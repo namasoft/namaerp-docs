@@ -104,6 +104,8 @@ When the user taps a lookup field in the app — the customer on a sales order, 
 
 When both **Criteria** and **Criteria Template** are filled, a record has to pass both. A line with no screen name or no field is ignored.
 
+A line can also filter a list instead of a lookup. On the *DeliveryDocument* screen, put a list name in **On Field**: **PendingOrders** for the driver's deliveries still to carry out, or **AssignDeliveryDocs** for the deliveries waiting to be taken. The criteria then narrows that list on top of the filter the app already sends. For example, a criteria of "delivery status is Delivering" keeps only the deliveries on the road in the driver's list. To replace the app's own filter on the PendingOrders list instead of adding to it, tick **Ignore Mobile Default Filter In Driver Pending Delivery Docs** in the [Mobile Apps Configurations](./mobile-apps-configuration.md#General-options). Leave **criteria Template** empty on these lines: a list has no open document for the template to read.
+
 The lines apply only to lookups made from the app. For the browser screens, the same job is done by [Field Filter with Criteria](/platform/field-filtering/field-filter-with-criteria.md).
 
 ![A fields extra filter line: sales order, customer, criteria definition](../../ar/modules/mobile/images/administration/mobile-fields-extra-filter-en.png)

@@ -147,12 +147,12 @@ The **Mobile Report Configurations** grid (إعدادات تقارير التط�
 
 ### Extra Fields Filter Lines
 
-The **Extra Fields Filter Lines** grid (فلترة الحقول الإضافية, `value.extraFieldsFilterLines`) adds a criteria to the pick list of one field on one app screen. When several lines match, the records must meet all of them. It does not filter the screen's own list. The **Mobile App Fields Extra Filter** screen does a similar job; see [Shaping the app's screens](./mobile-screen-customisation.md).
+The **Extra Fields Filter Lines** grid (فلترة الحقول الإضافية, `value.extraFieldsFilterLines`) adds a criteria to the pick list of one field on one app screen. When several lines match, the records must meet all of them. It does not filter the screen's own list, with one exception: on the *Delivery Document* screen, **Mobile Field ID** can hold a list name instead of a field, **PendingOrders** (deliveries to carry out) or **AssignDeliveryDocs** (deliveries waiting to be taken), and the criteria then filters that list. When **Ignore Mobile Default Filter In Driver Pending Delivery Docs** is ticked, the PendingOrders lines take the place of the app's own filter for that list. The **Mobile App Fields Extra Filter** screen does a similar job; see [Shaping the app's screens](./mobile-screen-customisation.md).
 
 | Column (Arabic / English) | Field id | What it does |
 |---|---|---|
 | نوع السجل في التطبيق / **Mobile Entity Type** | `value.extraFieldsFilterLines.mobileEntityType` | Required. The app screen the field is on. |
-| معرف الحقل في الهاتف / **Mobile Field ID** | `value.extraFieldsFilterLines.mobileFieldID` | Required. The field whose pick list is filtered, for example `fromDoc`. |
+| معرف الحقل في الهاتف / **Mobile Field ID** | `value.extraFieldsFilterLines.mobileFieldID` | Required. The field whose pick list is filtered, for example `fromDoc`. On the *Delivery Document* screen it can also be `PendingOrders` or `AssignDeliveryDocs`, to filter that list. |
 | المعايير / **Criteria** | `value.extraFieldsFilterLines.criteriaDefinition` | Required. The criteria the offered records must meet. |
 
 ### App bar items
