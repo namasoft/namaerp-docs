@@ -31,6 +31,10 @@ its own:
 | **Ignore Conditions For Loan Document** | `termConfig.ignoreConditionsForLoanDocument` | Skips the loan type's **Conditions Should Be Matched In Loan Document** grid (see [Loan Types](/modules/hr/loans/hr-loan-types#Eligibility-conditions)). The other checks still run: the employee's state against the allowed states on [HR Configuration](/modules/hr/setup/hr-configuration), and the loan type's minimum and maximum loan amount and instalment count. This is the exception term, for the loan that management approved despite the condition rows. |
 | **Generate Installments With Save** | `termConfig.generateInstallmentsWithSave` | When the document has no instalment lines, the instalment schedule is built automatically when it is saved, instead of waiting for the user to press *Generate Installments*. Lines already on the document are left alone. |
 
+Between these options and the two sides sits the **Accounting Effect By Criteria** grid, described in
+[its own section below](#Accounting-effect-by-criteria). It is how one loan term sends each group of
+employees to different accounts.
+
 **The Loan Request term** has a *Home* tab with the two loan options and nothing else — a request
 creates no accounting entry:
 
@@ -67,6 +71,7 @@ which accounts it hits and, importantly, **when the employee actually feels it**
 | **Debit** / **Credit** | `termConfig.debit`, `termConfig.credit` | The two account sides. |
 | **With Accounting Effect** | `termConfig.withAccountingEffect` | Ticked means the document **does** create an accounting entry — the opposite sense to the salary document's *Without Accounting Effect*. |
 | **Calculate Debit And Credit From Reward And Penalty** | `termConfig.calcDebitAndCreditFromRewardAndPenalty` | The accounts come from the reward or penalty **type** rather than from the two sides above. This is how one term serves a catalogue of reward types that each go to different accounts. |
+| **Accounting Effect By Criteria** | `termConfig.effectByCriteriaLines` | A grid that picks the two sides by criteria, described [below](#Accounting-effect-by-criteria). |
 | **Reward And Penalty Issue Method** | `termConfig.issueMethod` | Either **Issued Immediately** — the amount is paid or deducted on its own, at once — or **Issued With Salary**, where it waits and appears on the next payslip. |
 
 ::: warning The issue method changes who pays and when
@@ -92,6 +97,46 @@ overtime bonuses in one month.
 
 Rewards and penalties are on
 [Rewards and Penalties](/modules/hr/discipline/rewards-and-penalties).
+
+## Accounting effect by criteria
+
+Without this grid, a company that charges its sales staff's advances to one account and its factory
+staff's to another needs a separate term for each. The **Accounting Effect By Criteria** grid
+(`termConfig.effectByCriteriaLines`) on the **Loan Document** term and the **Reward and Penalty
+Document** term puts those cases in one term: each line says *which documents* it covers and *which
+two sides* they use.
+
+| Column | Field | What it does |
+|---|---|---|
+| **Employee Criteria Definition** / **Employee Query** | `empCriteriaDefinition`, `employeeQuery` | Match on the employee's master file. |
+| **HR Info Criteria** / **HR Info Query** | `hrInfoCriteriaDefinition`, `hrInfoQuery` | Match on the employee's HR information. An employee with no HR information never matches a line that uses them. |
+| **Document Criteria** / **Document Query** | `documentCriteria`, `documentQuery` | Match on the loan or reward document itself. |
+| **Debit** / **Credit** | `debit`, `credit` | The two [account sides](/platform/shared-master-files/accounting-side-config). Both are required on every line. |
+
+All the criteria and queries filled on a line must match; the ones left empty are ignored. Lines are
+tried from top to bottom and **the first one that matches is used**, for the full amount. A last line
+with no criteria therefore works as "everyone else". When no line matches, the term's own **Debit**
+and **Credit** are used, exactly as in a term with an empty grid.
+
+Say a loan term has a first line for employees of the Sales department, with a debit side pointing to
+*Sales staff advances*, and nothing else in the grid. A loan for a sales employee uses that line; a
+loan for an accountant uses the Debit and Credit groups below the grid.
+
+Each criteria column accepts only criteria made for its own type: employee, employee HR information,
+or the term's document type. Saving the term with another type is refused with:
+
+*Criteria type must be of {0}* — «المعايير يجب أن تكون للنوع {0}»
+
+What the grid does not override:
+
+- **Without Accounting Effect** on the loan term, and **With Accounting Effect** left off on the
+  reward term, still stop the entry.
+- **Calculate Debit And Credit From Reward And Penalty** still takes the accounts from the reward or
+  penalty type. The grid fills in only a side the type does not give.
+
+An aggregated reward and penalty batch that creates the entries itself follows the grid of the
+individual documents' term. The payment sides of the aggregated loan term are separate and are not
+affected.
 
 ## The government penalty term
 
