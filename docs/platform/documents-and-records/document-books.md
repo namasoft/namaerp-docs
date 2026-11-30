@@ -132,10 +132,27 @@ a draft's number is not the number it will end up with, which confuses users who
 number down on a piece of paper.
 
 Two switches change this. **Use Next Real Number For Drafts** on the book makes drafts draw from the
-real series straight away, so the number a user sees on the draft is the number the document keeps.
+real series straight away, so the number on a saved draft is normally the number the document keeps.
 Abandoned drafts then burn real numbers and leave gaps. The same option exists globally on the
 [Documents tab](/platform/global-config/global-config-documents); the book-level switch is the
 narrower override.
+
+With that option on, the number is reserved for the document at the moment it is saved:
+
+- **The number on a new, unsaved screen is only a preview.** If someone else saves first, your
+  document takes the next number when you save it.
+- **Two users saving at the same moment get different numbers**, whether they save drafts, commit, or
+  one of each.
+- **A save that fails gives its number back**, so the next document takes it and no gap is left.
+
+::: tip A draft's number can still change if another document already has it
+Drafts saved by earlier versions may share a number. The first one committed keeps it. The other one
+gets a new number the next time it is saved or committed, and the user sees this warning:
+*The code {0} is already used by another record, so this record will get a new code* — «الكود {0} مستعمل في سجل آخر، لذلك سيأخذ هذا السجل كودا جديدا»
+
+Nothing needs to be corrected by hand. Only a document that was never committed is renumbered this
+way; a committed document keeps its number.
+:::
 
 **Allow Printing Drafts** decides whether a document that is still a draft may be printed at all.
 Leave it off and users must commit before they can hand anything to a customer.

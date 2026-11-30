@@ -126,7 +126,7 @@ length of `5` gives you a maximum of `99999` the moment the cursor leaves the fi
 **Suffix Maximum** instead and the Suffix Length is raised to fit it.
 :::
 
-Two differences are worth spelling out.
+Three differences are worth spelling out.
 
 **The prefix is required only when Automatic Coding is on.** On a book a prefix is expected even for
 manual numbering, and a global option exists to relax that. On a group there is nothing to relax:
@@ -136,6 +136,11 @@ switch Automatic Coding off and the prefix simply is not asked for.
 customer in a group whose prefix is `WH-` and give it the code `X001`, and the commit fails with
 *"code must start with {0}"* — here `{0}` is `WH-`. The prefix is a property of the group, not merely of the numbers it
 generates.
+
+**A taken code is not replaced at commit.** With **Use Next Real Number For Drafts** on, a document whose
+number was committed on another document takes a new one when it is committed. A master file is refused
+instead, with
+*Code {0} exists before for record with id {1}* — «الكود {0} موجود مسبقا للسجل بالمعرف {1}».
 
 ::: tip Each group runs its own series
 As with books, the running number belongs to the group. Two groups of the same type with the same

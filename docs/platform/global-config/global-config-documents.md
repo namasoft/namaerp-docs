@@ -12,7 +12,7 @@ Every document in Nama gets its number from a **book** and its behaviour from a 
 
 ## Books and document terms
 
-**Do Not Allow Changing Document Code** `value.info.doNotAllowSpecifyingDocCode` *(default on)* — Users cannot type a document code by hand; the number always comes from the book's auto-coder. This is on by default for a good reason — hand-typed codes create gaps and duplicates that are painful to reconcile later.
+**Do Not Allow Changing Document Code** `value.info.doNotAllowSpecifyingDocCode` *(default on)* — Users cannot type a document code by hand; the number always comes from the book's auto-coder. This is on by default for a good reason — hand-typed codes create gaps and duplicates that are painful to reconcile later. Where **Use Next Real Number For Drafts** is on, a code typed on a document that has not been committed yet is replaced by the book's next number without a message.
 
 **Allow Empty Prefix For Manual Book** `value.info.allowEmptyPrefixForManualBook` — A manually coded book normally needs a code prefix so its documents can be told apart. Turn this on if you have a book whose numbers should stand alone.
 
@@ -44,7 +44,7 @@ A document term can *supply* values to the document it governs — a term for Ca
 
 ## Documents and drafts behaviour
 
-**Use Next Real Number For Drafts** `value.info.useNextRealNumberForDrafts` — Drafts normally draw from a separate draft sequence, so a draft that is never committed doesn't consume a real number. Turn this on and a draft takes the next real number instead, which keeps the committed series gap-free at the cost of burning numbers on abandoned drafts. With this off, a single book or auto-coder can still take real numbers for its own drafts by ticking its own **Use Next Real Number For Drafts**.
+**Use Next Real Number For Drafts** `value.info.useNextRealNumberForDrafts` — Drafts normally draw from a separate draft sequence, so a draft that is never committed doesn't consume a real number. Turn this on and a draft takes the next real number instead, so the number on the draft is normally the one the document keeps. The cost is that abandoned drafts use up real numbers and leave gaps in the committed series — see [Drafts and their numbers](/platform/documents-and-records/document-books#Drafts-and-their-numbers). With this off, a single book or auto-coder can still take real numbers for its own drafts by ticking its own **Use Next Real Number For Drafts**.
 
 **Create Entity System Entry For Draft Records** `value.info.createEntitySystemEntryForDraftRecord` — Writes a system entry for drafts as well as committed records. Needed when an integration or a report has to see documents before they are committed.
 
