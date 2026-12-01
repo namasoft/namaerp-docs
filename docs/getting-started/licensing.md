@@ -60,7 +60,7 @@ The server checks in with Namasoft's licence servers regularly. If it cannot, no
 
 ## Licence and support contract are two different dates
 
-The licence decides whether the system runs. The support contract decides whether Namasoft supports it. When the support contract is close to ending, an orange **Support Will Expire On** badge appears in the top bar with the date and the time remaining; once it has passed, a red **Support Expired On** badge replaces it. The system keeps working — but a support request raised from inside Nama is refused. Users with **Do Not Display Critical Errors To This User** ticked do not see either badge.
+The licence decides whether the system runs. The support contract decides whether Namasoft supports it. When the support contract is close to ending, an orange **Support Will Expire On** badge appears in the top bar with the date and the time remaining; once it has passed, a red **Support Expired On** badge replaces it. The system keeps working — but a support request raised from inside Nama is refused, and the [MCP server](/modules/ai/ai-mcp-server) refuses AI clients such as Claude, unless your licence carries an MCP end date of its own. Users with **Do Not Display Critical Errors To This User** ticked do not see either badge.
 
 ## Switching screens and features off for a company
 

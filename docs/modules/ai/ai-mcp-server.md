@@ -12,7 +12,7 @@ The [video guide on Getting Better Support with an AI Assistant](./ai-assisted-s
 
 ::: info Requirements
 - The AI module installed and licensed — without it, the server is not mounted at all.
-- If the licence carries an end date for the MCP subscription, that date must not have passed — after it, every request is refused (see [Messages you may see](#Messages-you-may-see)).
+- An MCP subscription that has not ended. It follows your **support contract**, unless your licence carries an MCP end date of its own — that date then applies, whether it falls before or after the end of support. The end date is the last working day; after it, every request is refused (see [Messages you may see](#Messages-you-may-see)).
 - A committed **API Credentials** record (**Basic → Documents → API Credentials** — the same credentials used with the REST API).
 - At least one committed tool defined on the **AI Tool Definition** screen.
 :::
@@ -356,6 +356,6 @@ When the server refuses a connection it answers every request with HTTP **401** 
 | *MCP authentication failed: Your API key expired on {0}* | The record's **Valid to** date has passed. | Extend **Valid to** on the record, or issue a new one. |
 | *MCP authentication failed: Your API key can be used only after {0}* | The record's **Valid from** date is still in the future. | Wait, or bring **Valid from** forward. |
 | *MCP authentication failed: The provided API key is prevented from login* | **Prevent Login** is ticked on the record. | Untick it if the connection should work. |
-| *MCP authentication failed: MCP subscription expired on {0}* | The MCP subscription in the server's licence ended on that date (written `yyyy-MM-dd`). Everything else may be fine — the same key worked the day before. | Renew the MCP subscription with Nama; the key does not need to change. |
+| *MCP authentication failed: MCP subscription expired on {0}. Contact Nama to renew your support contract or your MCP subscription* | The MCP subscription ended on that date (written `yyyy-MM-dd`). Unless your licence has an MCP end date of its own, this is the day your support contract ended. Everything else may be fine — the same key worked until then. Older releases show the message without its second sentence, and refuse from the start of that date instead of after it. | Renew the support contract with Nama, or the MCP subscription if it is separate. The key does not need to change. If the message stays after the renewal, run **Reload Configuration** so the server reads the new licence (see [When the licence changes](/getting-started/licensing#When-the-licence-changes)). |
 
 An HTTP **404** at `/basic-services/mcp` is a different matter: the AI module is not installed on that server, so there is no MCP server to answer.
