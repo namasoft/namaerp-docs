@@ -1926,6 +1926,7 @@
 - [Nama ERP Release Notes - August 2026](https://docs.namasoft.com/release-notes/2026/nama-erp-202608-release-notes.html) (ar: ملاحظات إصدار نما ERP - أغسطس 2026)
 - [Nama ERP Release Notes - September 2026](https://docs.namasoft.com/release-notes/2026/nama-erp-202609-release-notes.html) (ar: ملاحظات إصدار نما ERP - سبتمبر 2026)
 - [Nama ERP Release Notes - October 2026](https://docs.namasoft.com/release-notes/2026/nama-erp-202610-release-notes.html) (ar: ملاحظات إصدار نما ERP - أكتوبر 2026)
+- [Nama ERP Release Notes - November 2026](https://docs.namasoft.com/release-notes/2026/nama-erp-202611-release-notes.html) (ar: ملاحظات إصدار نما ERP - نوفمبر 2026)
 
 ## Video Tutorials
 
