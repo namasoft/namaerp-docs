@@ -45,6 +45,16 @@ When stored figures fall out of sync, these utilities recompute them and offer r
   <LandingCard icon="✅" title="Approval Repair Utilities" link="/admin/reprocessing/approval-repair-utilities.md" details="Refresh approval summaries and clear stale pending approvals." />
 </LandingGrid>
 
+## Data Purge
+
+When a database has grown for years, the purge deletes the detail of old, closed years and carries every balance forward on roll-up documents. It runs for hours and can not be undone, so it is prepared, checked and rehearsed first.
+
+<LandingGrid>
+  <LandingCard icon="🗄️" title="Data Purge" link="/admin/data-purge/" details="The whole purge: preparation, configuration, pre-flight check, dry run, run, resume and verification." />
+  <LandingCard icon="🧭" title="What a Data Purge Does" link="/admin/data-purge/data-purge-overview.md" details="What is deleted, archived, marked and carried forward, and what stays untouched." />
+  <LandingCard icon="🔁" title="When a Purge Fails" link="/admin/data-purge/purge-failure-and-resume.md" details="Where the error shows, why it is urgent, and how to resume it." />
+</LandingGrid>
+
 ## Administration Screens
 
 The settings and security screens an administrator reaches for when something is missing, slow or capped for a whole company.

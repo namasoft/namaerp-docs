@@ -33,7 +33,16 @@
     "/admin/reprocessing/suggest-index-creation.md",
     "/admin/reprocessing/database-size-and-index-utilities.md",
     "/admin/reprocessing/general-purpose-utility-queries.md",
-    "/admin/reprocessing/replication.md"
+    "/admin/reprocessing/replication.md",
+    "/admin/data-purge",
+    "/admin/data-purge/data-purge-overview.md",
+    "/admin/data-purge/data-purge-preparation.md",
+    "/admin/data-purge/purge-configuration-screen.md",
+    "/admin/data-purge/purge-preflight-and-dry-run.md",
+    "/admin/data-purge/running-a-data-purge.md",
+    "/admin/data-purge/purge-failure-and-resume.md",
+    "/admin/data-purge/after-a-data-purge.md",
+    "/admin/data-purge/data-purge-faq.md"
   ],
   "folderTitles": {
     "/admin": {
@@ -47,6 +56,10 @@
     "/admin/reprocessing": {
       "ar": "إعادة معالجة الحركات",
       "en": "Reprocessing Transactions"
+    },
+    "/admin/data-purge": {
+      "ar": "حذف البيانات القديمة (Purge)",
+      "en": "Data Purge"
     }
   }
 }

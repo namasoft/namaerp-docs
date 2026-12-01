@@ -207,7 +207,7 @@ and complains for as long as they are enabled. All of these appear in English on
 
 These three come from the document purge (**Administration → Purge Documents → Purge
 Configuration**). Each one clears itself as soon as the purge moves again. All appear in English
-only.
+only. How to read a failed purge and resume it is explained in [When a Purge Fails](/admin/data-purge/purge-failure-and-resume).
 
 | Message | What raised it | What to do |
 |---|---|---|
