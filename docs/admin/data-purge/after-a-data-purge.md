@@ -67,6 +67,7 @@ The archive is an ordinary SQL Server database on the same instance. It holds on
 - **No Nama screen or report reads it.** It is for SQL queries by support or by the customer's IT, for example to find an old invoice and its lines.
 - Attachments are not in it: an archived document keeps only the reference to its attachment, and the attachment itself was deleted with the document.
 - Later purges add to the same archive. A row is never copied twice.
+- The table `PurgeArchiveRun` lists the purge files that copied into it, with the cut-off and what each one copied. The roll-up balances of an earlier purge (the transactions of its Purge Journals and Purge Stock Receipts) are not in an archive that holds the detail behind them; they are only in an archive that was started empty after that purge ([The archive of a later purge](/admin/data-purge/data-purge-preparation#The-archive-of-a-later-purge)).
 - Back it up like the main database, and keep the backup taken just before the purge.
 
 ## What changes for users
