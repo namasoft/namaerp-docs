@@ -5,7 +5,7 @@ description: "How to start a Nama ERP data purge from the Purge Monitor, what ea
 
 # Running a Purge
 
-A purge runs in the background as a queue of **batches**: one to plan the work, one per document type, one per module (inventory, then ledger), and four to clean the history tables. Each batch works in short chunks that commit one by one, so the server can be restarted at any moment and the purge simply carries on. This page covers starting the run and following it on the Purge Monitor.
+A purge runs in the background as a queue of **batches**: one to plan the work, one per document type, one per module (inventory, then ledger), and one per history or system table to clean. Each batch works in short chunks that commit one by one, so the server can be restarted at any moment and the purge simply carries on. This page covers starting the run and following it on the Purge Monitor.
 
 ## Before you press Run
 

@@ -100,7 +100,7 @@ The **Dry run** tab shows:
 - cards with the totals: documents that *Will be copied to the archive and deleted*, *Will be deleted* and *Will be marked purged*, the *Transaction rows* and the *Cleanup tables*;
 - **Documents per type**: every document type with its behaviour and count;
 - **Transaction rows**: every transaction table with the rows to remove (a `~` marks an estimate, used for some of the matching tables);
-- **Cleanup tables**: actions history, version history, user notifications and pending tasks (*kept* when the configuration keeps them);
+- **Cleanup tables**: actions history, version history, user notifications and pending tasks (*kept* when the configuration keeps them), followed by the other [system tables](/admin/data-purge/purge-configuration-screen#The-system-tables) the run will clean, each with the number of rows it would remove;
 - **Negative groups carried forward**, when there are any.
 
 The same preview is written to **Last Run Log** on the configuration.
