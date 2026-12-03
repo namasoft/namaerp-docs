@@ -250,6 +250,10 @@ Behind all these documents, the core tracking updates. The Production System Ent
 
 This is real-time. Other users looking at the production order immediately see the updated status.
 
+### Cancelling an Execution
+
+To cancel a committed execution with a [Document Cancel Document](/platform/documents-and-records/document-cancel-document), cancel the documents it generated first (raw material issues, product deliveries, resource vouchers, mold vouchers, sample documents), each with its own cancel document, then cancel the execution. Those cancel documents are accepted even when **Can Update Generated Documents** is off in the execution's term. When the execution is cancelled or saved again, documents it generated that are already cancelled keep their Cancelled status; it does not delete or recreate them.
+
 ## Common Scenarios
 
 Let's see how this works in practice. Scenario 1 starts from a new order; the others pick the order up once the units have reached the first operation they show, which on a real order takes an execution out of operation 1 first.

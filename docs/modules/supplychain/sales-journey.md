@@ -1,6 +1,6 @@
 ---
 description: "The sales cycle step by step: the customer file and credit control, inquiries and quotations, the Sales Order and proforma, reservation and delivery, the Sales Invoice and e-invoicing, collection, returns and replacements, and sales forecasting."
-entities: [SalesInvoice, SalesOrder, SalesQuotation, SalesQuotationRequest, ProformaSalesInvoice, SalesReturn, SalesReturnRequest, SalesReplacement, SalesForecast]
+entities: [SalesInvoice, SalesOrder, SalesQuotation, SalesQuotationRequest, ProformaSalesInvoice, SalesReturn, SalesReturnRequest, SalesReplacement, SalesForecast, SalesOrderReturnRequest, SalesOrderReturn]
 ---
 # The Sales Journey
 
@@ -94,6 +94,8 @@ The last step is collecting what's due. In a **cash sale**, it's paid immediatel
 Sometimes sales don't stick. The **Sales Return** is used when the customer wants to return (a defective item, a wrong shipment, a change of mind within the return window, or damage in shipping). Most returns are entered directly as a Sales Return: the goods are received and their value is processed. A **Sales Return Request** (SalesReturnRequest) is optional - use it when returns need an approval step, then create the actual return once it is authorized.
 
 **Returning against a specific invoice:** each return line has an **Invoice** column. Its list shows only the customer's invoices that contain the line's item and are not yet fully returned. Choosing one fills the line's price and discounts from that invoice, so the customer is credited what they actually paid. The Sales Return then cannot take back more than that invoice line sold, counting what earlier returns already took; saving refuses with *You can not return {0} because returned qty will be {1} and allowed qty {2} only* — «لا يمكن رد كمية {0} حيث أن كمية المردود ستكون {1} و الكمية المسموح بها {2}». The same column works in the Sales Return Request and in the Service Center's sales return.
+
+**Returning a Sales Order:** the **Sales Order Return Request** (SalesOrderReturnRequest) is created from a Sales Order, and the **Sales Order Return** (SalesOrderReturn) from a Sales Order or from a Sales Order Return Request. Each records its journal entry through the accounting effects of its own term ([Accounting effects](/modules/supplychain/document-terms/doc-term-accounting-effects)). A return is accepted only for a request whose **Status** (`status`) is **Accepted** and that no other return has processed; the request's **Processed By** (`processedBy`) then names the return, and the request can no longer be edited or deleted until that return is deleted. Saving a return ticks **Returned** (`returned`) on the Sales Order; deleting the last return of the order clears it. Refusals (no Arabic text, shown in English on Arabic screens too): *Sales order return request {0} is not accepted*, *Sales order return request {0} is already processed by {1}*, *Sales order return request {0} is processed by {1}, delete {1} first*.
 
 **Accounting effect of a return:** debit sales returns (a contra-revenue account), debit inventory (goods coming back), debit tax (reversing it), credit receivables (the customer owes less).
 

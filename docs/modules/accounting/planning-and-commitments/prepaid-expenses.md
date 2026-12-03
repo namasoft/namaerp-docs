@@ -59,6 +59,8 @@ quarter or every year. The contract can generate those payments for you.
 3. Review or edit the grid, then save the contract. Saving generates one **Prepaid Expense Payment**
    document per grid line, dated on its period's from date and using the payment book and term from the
    contract's term. Remove a grid line and save again, and the payment document it generated is deleted.
+   A generated payment takes the tax percentage of its grid line; a payment entered by hand takes the
+   tax from the prepaid-expense item's tax plan.
 
 The button refuses to run without what it needs:
 
@@ -75,7 +77,7 @@ The prepaid system records its effect in two stages, and that's the whole point:
 - **When the contract is committed**, it records the prepaid amount as an asset — its effect runs through the **Debit / Credit** sides (plus **Discount** and **Tax** sides when present) for the line totals.
 - **Each monthly Prepaid Expense Ledger** then recognizes that month's share: it moves the month's portion out of the prepaid asset and into the expense account. Twelve months of an annual contract therefore produce twelve recognition entries, each carrying one-twelfth (or its day-prorated share).
 
-How each month's share is worked out is set on the contract's document term. With nothing ticked there, each calendar month takes its own days × the line's **Day Cost**, so a contract that doesn't start on the first of the month is prorated by actual days. **Use Fixed Monthly Amount** and **Repeat Installments Monthly on Contract Start Date Day** change that — see [Prepaid expenses](/modules/accounting/document-terms/acc-terms-investments-and-prepaid#Prepaid-expenses) in the term reference.
+How each month's share is worked out is set on the contract's document term. With nothing ticked there, each calendar month takes its own days × the line's **Day Cost**, so a contract that doesn't start on the first of the month is prorated by actual days. **Use Fixed Monthly Amount**, **Repeat Installments Monthly on Contract Start Date Day** and **Prorate First Installment by Month Days** change that — see [Prepaid expenses](/modules/accounting/document-terms/acc-terms-investments-and-prepaid#Prepaid-expenses) in the term reference.
 
 The generated monthly ledger and payment documents are created as **drafts**. A draft is written down, not counted, so each one writes its entry only when somebody commits it — normally the month's ledger at that month's end, and each payment when it is made. Saving the contract again updates the generated documents; those already committed are committed again with the new figures.
 
@@ -85,6 +87,6 @@ Where each side's account actually comes from is governed by the document term o
 
 - **"The whole amount hit one month as an expense"** — that's not how it should work; the contract books an asset and the **monthly ledger entries** recognize the expense over time. Check that the contract generated its monthly ledger documents, that they have been committed (they are generated as drafts), and that they were processed.
 - **"The monthly entries weren't generated"** — review the line's **from/to dates** and **month count**; the number of monthly entries follows that span.
-- **"A partial first or last month looks wrong"** — the split comes from the contract's term: partial months are prorated by actual days × **Day Cost** unless **Use Fixed Monthly Amount** or **Repeat Installments Monthly on Contract Start Date Day** is ticked there.
+- **"A partial first or last month looks wrong"** — the split comes from the contract's term: partial months are prorated by actual days × **Day Cost** unless one of the options in the term reference linked above is ticked there.
 - **"The wrong account was credited"** — check the line's **credit side** (specific account, supplier, subsidiary...) and the item's defaults.
 - **"Where do the asset/expense accounts come from?"** — from the **Prepaid Expense Contract** and **Prepaid Expense Ledger** terms; see [Document terms](../support/accounting-document-terms.md).

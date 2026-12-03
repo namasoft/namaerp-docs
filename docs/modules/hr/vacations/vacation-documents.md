@@ -88,7 +88,7 @@ Nama offers two different batch screens for vacations, and they aggregate along 
 
 ### Aggregated Vacation Document — one employee, many segments
 
-**Aggregated Vacation Document** (سند إجازة مجمع) is the opposite idea: **one employee's** long leave, split across several **segments** — for example, part of a long absence drawn from the annual balance and the remainder recorded as unpaid. Each grid line is a segment with its own vacation type, dates, and period (`Actual Vacation Period` / مدة الإجازة الفعلية can differ from the requested period), and — just like the multi-employee screen — **each line still spawns its own single Vacation Document** underneath.
+**Aggregated Vacation Document** (سند إجازة مجمع) is the opposite idea: **one employee's** long leave, split across several **segments** — for example, part of a long absence drawn from the annual balance and the remainder recorded as unpaid. Each grid line is a segment with its own vacation type, dates, and period (`Actual Vacation Period` / مدة الإجازة الفعلية can differ from the requested period), and — just like the multi-employee screen — **each line still spawns its own single Vacation Document** underneath. Each line also shows, read-only, the **Previous Main Vacation Type Balance** (`prevMainVacTypeBalance`) before the segment starts and the **Main Vacation Type Balance Remainder** (`mainVacTypeBalanceRemainder`) after it, taken from its generated Vacation Document.
 
 **Where to find it:** Payroll > Vacations > Aggregated Vacation Document.
 

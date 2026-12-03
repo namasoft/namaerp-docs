@@ -70,6 +70,8 @@ Some employees don't return from vacation just once a year — think of rotation
 | Vacation Reason (per line) | Why this particular stint was taken. |
 | Extend Last Vacation Return Date / Copy Start Date To Last Work Starting Date | The same housekeeping switches as on a single Work Starting Document, applied to the whole batch. |
 
+When **Extend last vacation return date** (`extendLastVacation`) is ticked, **From Document** is an Aggregated Vacation Document and the **Starting Date** is after its last line's return date, committing moves that last line's return date to the Starting Date, recalculates the line's and the document's vacation period, ticks the line's **Return date extended from aggregated starting document** (`extendedFromAggrStartDoc`) and re-saves the Aggregated Vacation Document, so the line's Vacation Document and its **Actual Vacation Period** follow the new return date.
+
 As with any [aggregated document](../concepts/hr-requests-and-documents.md), the individual Work Starting Documents underneath are system-managed — add, remove, and edit the lines on the batch rather than the singles it produces.
 
 ## Actions on this screen

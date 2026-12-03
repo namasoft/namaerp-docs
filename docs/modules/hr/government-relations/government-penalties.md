@@ -127,6 +127,8 @@ employee, period and violation lines, and a computed **Financial Penalty Total**
 | Financial Penalty | الغرامة المالية | The computed penalty for the line. |
 | Financial Penalty Total | إجمالى الغرامة المالية | The document's total penalty amount. |
 
+Both screens also carry five header attachments (`attachment`, `attachment1` to `attachment4`) and, on each line, five each of `description1`–`description5`, `date1`–`date5`, `n1`–`n5`, `ref1`–`ref5` and `attachment1`–`attachment5`. None of these fields is on the default screen; show them with a Screen Modifier. Building the document from a request copies the line description, date, number and reference fields, not the line attachments.
+
 ![Penalty Document](../../../ar/modules/hr/images/government-relations/ho-penalty-document-en.png)
 
 ## Actions on this screen

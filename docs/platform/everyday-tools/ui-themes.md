@@ -71,7 +71,10 @@ A theme set on the **user** or on the **security profile** is also applied **onc
 
 When none of the built-in themes fits — a company that wants its own brand colours, for example — themes can be defined as records on the **GUI Theme** screen (**Administration → Display Customization → New GUI Theme**). A theme record holds a full set of colours for the light version and another for the dark version, the font size and density, whether the toolbar shows labels, and the **Dark Nav Bar And Side Bar** default.
 
-**Edit My Theme**, on the **GUI Themes List** page of **Settings**, opens the user's own theme for editing. A theme that has **Only For User** filled in is visible to that user alone. Creating a theme that everyone can see needs the **Can Create Theme For All Users** permission in the user's security profile, so one person's experiment does not end up in everybody's list.
+- **Copy From** `copyFrom` — choosing a theme (custom or system) copies its light and dark colours, font size, density, dark-mode, layout and toolbar-label settings, **Dark Nav Bar And Side Bar** and extra CSS into the record being edited.
+- **Icons Color** `iconsColor` (in both **Light Color Theme** and **Dark Color Theme**) — colour of the icons inside fields and grid cells, such as the calendar icon of a date field and the open and search icons of a reference field. Empty = light blue.
+
+**Edit My Theme**, on the **GUI Themes List** page of **Settings**, opens the user's own theme for editing. A theme that has **Only For User** `onlyForUser` filled in is visible to that user alone. Creating a theme that everyone can see needs **Can Create Theme For All Users** `canCreateThemeForAllUsers` ticked in the user's security profile, so one person's experiment does not end up in everybody's list.
 
 ## Reports in the theme's colour
 

@@ -151,6 +151,8 @@ To upgrade Nama ERP manually:
 
 This tool will automatically download and apply the latest Nama ERP updates.
 
+Before it replaces the release, the upgrader copies the current `erp.war`, `basic-services.war` and the POS zip files to `Old-Releases\Old-Release-<yyyyMMddHHmmssSSS>` under the Tomcat folder. Only the three newest of these folders are kept; older ones are deleted.
+
 ### How to Allow Downloading Releases from Utils Page?
 
 To enable the system to download and install updates from the **utils** page (i.e., support self-upgrade functionality), the Tomcat service must run under the **Local System Account**.

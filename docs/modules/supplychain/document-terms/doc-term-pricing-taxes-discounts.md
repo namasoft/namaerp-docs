@@ -202,6 +202,8 @@ The flags below freeze prices after specific events so they are not recalculated
 | Do Not Update Prices After Term | `termConfig.doNotUpdatePricesAfterTerm` |
 | Do Not Update Prices After Value Date | `termConfig.doNotUpdatePricesAfterValueDate` |
 
+On a sales document, changing a line's item is still priced for the new item under **Do Not Update Prices And Discounts Copied From Document** and **Do Not Update Prices When There is Sales Doc In From Doc**. With the second one on, removing the **From Document** recalculates the prices and discounts of all lines.
+
 ## Installments
 
 These options govern installment scheduling on priced documents and the broader from-document set.

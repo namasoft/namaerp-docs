@@ -83,6 +83,8 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 
 **تجاهل صلاحيات السجل مع شاشات محددة** `value.info.ignoreRecordCapabilitiesIn` *(جدول)* — الشيء نفسه مقصوراً على أنواع الكيانات التي تسردها. وهو مفضَّل على الخيار الشامل أعلاه.
 
+**مراعاة فلتر المحددات في قائمة الموافقات الحالية** `value.info.considerDimensionsFilterInCurrentApprovalsList` *(مغلق افتراضياً)* — عند تفعيله تعرض قائمة **الموافقات الحالية** الحالات التي تطابق الشركة والقطاع والفرع والإدارة ومجموعة التحليل فيها محددات الدخول فقط. وعند إغلاقه تعرض كل الحالات المنتظرة للمستخدم أياً كانت محدداتها.
+
 **منع حذف المستخدم المرتبط ب Entity System Entries** `value.info.preventDeleteUserRelatedToEntitySystemEntries` *(مفعل افتراضياً)* — يرفض حذف مستخدم ما زالت المدخلات النظامية تشير إليه. اتركه مفعّلاً — فحذف مثل هذا المستخدم يكسر الأثر الرقابي الذي تمثله تلك المدخلات.
 
 ## طلبات إضافة المستخدمين
@@ -136,6 +138,7 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 | عدم عرض السجلات الممنوعة من الاستعمال في القوائم | Do Not Display Prevented Records In List View | `value.info.doNotdispPrevRecInListView` | [أمان السجلات](#mn-lsjlt) |
 | عرض السجلات التي لها صلاحية تعديل مع المستخدم الحالي بالإضافة إلى السجلات التي لها صلاحية مطالعة معه | Display Records With Update Capability To Users In Addition To Records With View Capability | `value.info.displayRecordsWithUpdateCapabilityToUsers` | [أمان السجلات](#mn-lsjlt) |
 | تجاهل صلاحيات السجل مع القوائم في كل الشاشات | Ignore Record Capabilities In All List Views | `value.info.ignoreRecordCapabilitiesInAllListViews` | [أمان السجلات](#mn-lsjlt) |
+| مراعاة فلتر المحددات في قائمة الموافقات الحالية | Consider Dimensions Filter in Current Approvals List | `value.info.considerDimensionsFilterInCurrentApprovalsList` | [أمان السجلات](#mn-lsjlt) |
 | منع حذف المستخدم المرتبط ب Entity System Entries | Prevent Delete User Related To Entity System Entries | `value.info.preventDeleteUserRelatedToEntitySystemEntries` | [أمان السجلات](#mn-lsjlt) |
 | تجاهل صلاحيات السجل مع شاشات محددة | Ignore Record Capabilities In Certain Entities | `value.info.ignoreRecordCapabilitiesIn` | [أمان السجلات](#mn-lsjlt) |
 | النوع | Entity Type | `value.info.ignoreRecordCapabilitiesIn.entityType` | [أمان السجلات](#mn-lsjlt) |

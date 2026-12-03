@@ -30,9 +30,10 @@ Second, the browser asks the server a much simpler question than "which form?" â
 any form at all for this record and this tab?"*. That answer is remembered in the browser tab for as
 long as the page stays open, keyed on the record type, the tab and the view, not on the record, so the
 first answer is reused for every record of that type printed from the same tab. If the answer is no,
-the print stops there. A user who may create printing forms is offered to build one from the screen
+no form is resolved: **Print** prints the screen itself as a PDF, or a user who may create printing forms is
+offered to build one from the screen
 (see [Straight from the Print button](/platform/reports/printing-form-wizard-guide#Straight-from-the-Print-button));
-anyone else sees *"There is no printing form for this screen. Ask your system administrator to create one."*
+otherwise the user sees *"There is no printing form for this screen. Ask your system administrator to create one."*
 If the remembered answer is yes but the server finds no form for this particular record, the user sees
 *"Could not find form to print record"*. So when you add a form for a user who has just been told
 there is nothing to print, that user has to **reload the page** before the new form is noticed â€” a

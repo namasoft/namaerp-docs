@@ -31,6 +31,7 @@ description: "وحدة الفواتير والضرائب والخصومات: ا�
   <LandingCard icon="📅" title="جداول الدفع" link="/ar/modules/invoicing/payment-schedules-user-guide.md" details="تقسيم الفاتورة إلى أقساط مجدولة وتتبّع كل تاريخ استحقاق." />
   <LandingCard icon="🔗" title="ربط المدفوعات بالفواتير" link="/ar/modules/invoicing/payment-entries.md" details="مطابقة سندات الدفع بالفواتير التي تسدّدها لإبقاء الأرصدة دقيقة." />
   <LandingCard icon="💳" title="المدفوعات الإلكترونية" link="/ar/modules/invoicing/online-payments.md" details="تحصيل مدفوعات الفواتير عبر بوابات الدفع الإلكتروني المتكاملة." />
+  <LandingCard icon="🧑‍💻" title="بوابة العملاء" link="/ar/modules/invoicing/customer-portal.md" details="موقع يناسب الجوال يدخله العميل برمز على جواله ليرى فواتيره وكشف حسابه ونقاطه ويحادث الدعم." />
 </LandingGrid>
 
 ## الفوترة الإلكترونية حسب الدولة

@@ -16,7 +16,7 @@ At first glance there is a lot on screen, but it settles into a few regions:
 
 - **The header**, across the top, carries the invoice's own details — its code and date, the customer, the salesman, the warehouse, and any extra fields your business uses. A running summary (total quantity, number of distinct items, and the amount) updates as you go.
 - **The favourites panel**, down one side, is a grid of quick buttons for the items you sell most. There is a small **quantity** box here and a search filter.
-- **The item-entry field** is where you type or scan an item.
+- **The item-entry field**, titled **Item Code / Barcode** («كود الصنف / الباركود»), is where you type or scan an item. The cursor goes back to it after the line's quantity buttons are pressed and after a window closes, so the next scan is not lost.
 - **The line grid** fills the middle: one row per item, with its quantity, unit price, discounts, tax and line total.
 - **The totals panel** sits to the side, showing the items value, the discounts, the tax, and the final **net** the customer pays.
 

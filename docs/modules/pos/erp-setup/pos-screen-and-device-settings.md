@@ -81,6 +81,8 @@ Every Pos Required Fields record reaches every register; there is nothing to att
 
 A list of **Country Code** lines with Arabic and English names, offered to the cashier when entering a new customer's phone number — useful in a tourist area where customers come from several countries.
 
+The record is picked in **Customer Phone Country Codes** (`customerPhoneCountryCodes`) on the register, else on POS Settings. The add-customer window then shows a country list next to the mobile number. The number is saved as the country code followed by the number without its leading zeros and without `+`; a number typed starting with `+` or `00` is kept as typed, without the `+` or the zeros. The **Field Formats** lines of the Fields & Screens Settings (see [Input Rules and Limits](/platform/fields-and-entities-settings/fields-settings-input-validation)) apply to customers created at the register, each only when its criteria match the customer, so the length and the first digits of the number can be set per country.
+
 ## Which payment methods appear: Nama POS Payment Methods Settings
 
 Each line names a **Payment Method** and the conditions under which it is **hidden** from the payment screen: a **Record Category**, an **Invoice Classification** and/or a **Customer** (a customer, customer category or customer class). When every condition filled on a line matches the current document, that method is not offered. Lines with no condition at all are ignored.

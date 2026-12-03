@@ -28,7 +28,7 @@ After that, the free item can be claimed in two ways:
 
 ### First Method: Claim at Scan During the Sale
 
-When the cashier scans a barcode of an item that matches one of the pending entitlements in the invoice, the system recognizes it immediately and converts the line into a **free line** (price zero) linked to the original qualifying item line.
+When the cashier scans a barcode of an item that matches one of the pending entitlements in the invoice, the system recognizes it immediately and converts the line into a **free line** (price zero) linked to the original qualifying item line. The free line keeps the scanned barcode and its size and colour, as a regular line does; an item picked from the search instead takes the barcode of the size and colour the offer gives.
 
 ![A claimed free line in the sales table: Free Item ticked, price zero](../../ar/modules/pos/images/sales/pos-free-items-claimed-en.png)
 
@@ -57,7 +57,7 @@ What if the cashier completely forgets about the free items and presses the paym
 
 > The following free items were automatically added to the invoice:
 
-**Second — Pending free items screen:** If after reconciliation there are still unfulfilled entitlements, the **Pending Free Items** window («أصناف مجانية لم تُضف») appears. Under *Customer is entitled to the following free items:* it lists the remaining free items and their quantities, with a barcode scan field below. The customer picks up the items from the shelf, the cashier scans them one by one, and each scanned item is added as a free line while the remaining quantity shown decreases. To add several units at once, type the quantity and the code with a star between them, in either order — `3*6221234567890` or `6221234567890*3`; a quantity above what is owed is added only up to what is owed.
+**Second — Pending free items screen:** If after reconciliation there are still unfulfilled entitlements, the **Pending Free Items** window («أصناف مجانية لم تُضف») appears. Under *Customer is entitled to the following free items:* it lists the remaining free items (each name followed by its barcode, or its item code) and their quantities, with a barcode scan field below. The customer picks up the items from the shelf, the cashier scans them one by one, and each scanned item is added as a free line while the remaining quantity shown decreases. To add several units at once, type the quantity and the code with a star between them, in either order — `3*6221234567890` or `6221234567890*3`; a quantity above what is owed is added only up to what is owed.
 
 ![The Pending Free Items window](../../ar/modules/pos/images/sales/pos-free-items-pending-en.png)
 

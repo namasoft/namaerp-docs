@@ -92,6 +92,8 @@ Counting starts at **1**, not 0. If the record does not have that many rows yet,
 so a template can build a standard three-line invoice out of nothing, with each row's item, quantity
 and warehouse set by three lines per row.
 
+**Line Index** on a header field is ignored. A detail field with no **Line Index** is refused when the template is saved: *The field {0} in the default values template {1} - line number {2} is a detail field, please enter the detail line number* — «الحقل {0} في قالب القيم الافتراضية {1} - السطر رقم {2} حقل تفصيلي، يرجى إدخال رقم سطر التفاصيل.»
+
 ### Values that are worked out rather than typed
 
 The **Expression** column takes a calculation instead of a fixed value, evaluated against the record

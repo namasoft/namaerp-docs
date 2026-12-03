@@ -136,7 +136,7 @@ You do not need to memorize these. The slide menu shows the shortcut next to eac
 
 ### Locking the screen
 
-Whenever you step away from the register — even for a moment — **lock the screen** with `F11`. The screen is then covered by a prompt, and someone must sign in to use the register again. This keeps sales from being rung up under your name while you are not there, and the lock/unlock is recorded for auditing.
+Whenever you step away from the register — even for a moment — **lock the screen** with `F11`. The screen is then covered by a prompt, and someone must sign in to use the register again. This keeps sales from being rung up under your name while you are not there, and the lock/unlock is recorded for auditing. The register also locks by itself after the **Auto Lock Period** set on [POS Settings](/modules/pos/erp-setup/pos-settings-screen).
 
 ![POS lock screen](../../ar/modules/pos/images/getting-started/pos-lock-dialog-en.png)
 
@@ -161,7 +161,7 @@ A profile is what answers questions like: *Can this person give a discount? Proc
 
 ## Language & theme
 
-Nama POS can run in more than one language. From the settings area you can switch the interface language; the choice is remembered on that register.
+Nama POS can run in more than one language. From the settings area you can switch the interface language; the choice is remembered on that register. When the user who signs in (or unlocks the screen) has a **Preferred Language** («اللغة المفضلة») on their user record, the register switches to it for that user.
 
 You can also switch between a **light** and a **dark** theme — dark is easier on the eyes in a dim shop, light is clearer under bright lights.
 

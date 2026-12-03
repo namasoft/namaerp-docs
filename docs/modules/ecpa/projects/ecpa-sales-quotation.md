@@ -169,6 +169,19 @@ expense documents or any kind of cost line on the project. When the job actually
 expenses are raised as project expense requests in the ordinary way, and it is those, not these, that
 a project invoice can bill.
 
+## The Fees page
+
+Record-only inputs; nothing on the quotation calculates from them.
+
+- **Fee Inputs** group: Company Legal Type `companyLegalType` (a Task Type), Issued Capital `issuedCapital`,
+  Paid Capital `paidCapital`, Partners Count `partnersCount`, Branches Count `branchesCount`, Has Foreign
+  Partners `hasForeignPartners`, Sold Shares Value `soldSharesValue`, Sale Contracts Count
+  `saleContractsCount`, Capital Increase Value `capitalIncreaseValue`, Overdue Chamber Years
+  `overdueChamberYears`, Extracts Count `extractsCount`. The same fields sit on the Managed Project's main
+  page in a Fee Inputs group, and are copied to it when the project is created from the quotation.
+- **Additional Fees** `feeLines` grid: Fee Item (a Task Type), Quantity, Amount, Remarks. It stays on the
+  quotation.
+
 ## The payment schedule
 
 Choose a **Payment Template** and the Payments grid is built and refreshed on every save: one line
@@ -254,6 +267,7 @@ Worth knowing before somebody goes looking for it on the new project:
   phase–discipline matrix are built on the project afterwards — see
   [Milestones and the Phase–Discipline Matrix](/modules/ecpa/projects/ecpa-milestones-and-matrix).
 - **The remarks lines stay on the quotation.**
+- **The Additional Fees grid stays on the quotation.**
 
 ## The job end to end
 

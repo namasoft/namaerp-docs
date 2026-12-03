@@ -122,7 +122,11 @@ Three groups of paperwork, every field typed by hand:
 - **مستندات الشركة المصنعة للمعدات الأصلية / OEM Documents** — the original-equipment supplier, the
   purchase invoice date, the OEM traffic letter number, its location and its receiving details.
 - **مستندات التسجيل / Registration Documents** — traffic letter stamping, certificate of data
-  number, certificate issuing date, certificate governorate.
+  number, certificate issuing date, certificate governorate, then the hand-over status of five papers —
+  **Bank Approval Letter**, **Insurance Policy**, **License**, **Traffic Letter** and **Deposit Cheque**
+  (`bankApprovalLetterStatus`, `insurancePolicyStatus`, `licenseStatus`, `trafficLetterStatus`,
+  `depositChequeStatus`; each *Not Delivered*, *Received* or *Not Used*) — and a **Sent** tick
+  (`documentsSent`).
 
 ![The Document Control Data tab: customs, OEM and registration paperwork](../../../ar/modules/servicecenter/images/cars-setup/sc-car-master-documents-en.png)
 

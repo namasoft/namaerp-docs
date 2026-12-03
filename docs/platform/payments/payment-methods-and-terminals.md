@@ -92,6 +92,7 @@ These settings matter only where cash drawers and shifts are used, in [cashier s
 | **Hide In Shifts** (إخفاء في شاشة الورديات) | Leaves the method off the POS shift screens. |
 | **Disable Actual Balance In POS** (تعطيل الرصيد الفعلي في نقطة البيع) / **Actual Balance Is Required In POS** (الرصيد الفعلي في نقطة البيع إجباري) | Whether the cashier enters a counted balance for this method at shift close, and whether that balance is mandatory. |
 | **Hide In POS Payment Dialog** (إخفاء في شاشة الدفع في نقاط البيع) | Hides the method from the POS payment screen. Ticking it also ticks the next two. |
+| **Show In More Payment Methods** (إظهار في طرق الدفع الأخرى, `showInMorePaymentMethods`) | On the POS tender screen, the method's row is folded behind the **Other payment methods** button while it holds no amount. The **Payment Methods** grid of the register (or of POS Settings, when the register has no payment methods) has the same column; a tick on the method or on its grid line folds it. See [Payment & Tender](/modules/pos/pos-payment-and-tender#Buttons-on-the-tender-screen). |
 | **Hide In Sales Payment** (إخفاء في دفع المبيعات) / **Hide In Returns Payment** (إخفاء في دفع المردودات) | Hides the method on sales only or on returns only. |
 | **Do Not Use In POS Payments** / **Do Not Use In POS Receipts** (لا تستخدم في مصروفات / مقبوضات نقاط البيع) | Keeps the method off the POS pay-out and pay-in screens. |
 | **Critical Pos Payment Method** (طريقة دفع حرجة لنقاط البيع) | Only POS users whose security profile has **Can Use Critical Methods** (إمكانية استعمال طرق الدفع الحرجة) can pick the method. |
@@ -164,7 +165,7 @@ If the PGW application is not running, the browser shows *There is no connection
 
 #### NearPay: an Android device on the shop network
 
-NearPay terminals are Android devices running the Nama POS app in payment gateway mode, and they are reached over the network:
+NearPay terminals are Android devices running the Nama POS app in payment gateway mode, and they are reached over the network. On the device, tick **Work As Payment Gateway** («العمل كبوابة دفع») in the Captain Order app's settings and set **Payment Gateway Port** («منفذ بوابة الدفع»; `7843` by default); the server address, user and register are then not needed, and the app opens straight into the gateway screen.
 
 - Set **IP Address** to the device's address on the shop network. **Port** can be left empty, and then `7843` is used. An address typed as `192.168.1.5:7843` also works.
 - When the Nama server can reach the device, the server sends the payment to it. The device reports the result back to the server, and the browser waits for it for up to 90 seconds.

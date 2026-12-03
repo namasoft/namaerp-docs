@@ -135,7 +135,10 @@ another — but it does mean a single click can change hundreds of records.
 
 **Upwards — the ancestors learn that part of them is gone.** The moment one child is sold, every
 level above it is marked *partially Sold*: the floor, the building, the block, the square and the
-project. The same happens with *partially Rented* on a lease. Blocks additionally keep three
+project. The same happens with *partially Rented* on a lease. Both flags (`partiallySold`,
+`partiallyRented`) are recalculated from what lies below each time a rent contract, sale or
+cancellation is saved or deleted, so they clear once nothing below is sold or rented; the Building
+screen shows them on its main page. Blocks additionally keep three
 counters of how many of their descendants are sold, rented and reserved, which is exactly what
 feeds the derived *Un Avaliable* status described above.
 

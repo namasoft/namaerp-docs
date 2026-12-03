@@ -236,6 +236,8 @@ Sometimes one value is not enough — the user wants five employees, or every br
    - `Dropdown` — chosen values appear as removable chips inside the input, and the full option list opens in a searchable menu. The right choice when the value set is large
    - `Chips` — every allowed value is shown as a clickable chip, selection toggling on click. The right choice for a handful of options you want visible without opening anything
 
+   In the new GUI, the user can switch any parameter that has `listDisplayType` set, on the report launch screen and on the report result screen: the button next to the parameter, a right-click on it, or **Alt + L** (cycles to the next type). A list parameter offers `Default`, `Dropdown` and `Chips`; a single-value parameter offers `Default` and `Chips`. The browser remembers the choice per user, report and parameter; **Back to report default** returns to the type in the report. A list parameter with `doNotAutoShowList = true` cannot be switched.
+
 ```xml
 <parameter name="MultiEmployee" class="java.util.List">
     <property name="entityType" value="Employee"/>
@@ -318,6 +320,10 @@ where $X{[BETWEEN],valueDate,FromValueDate,ToValueDate}
 ```
 
 Three things have to hold or the picker will not appear: the controller must be a `java.lang.String`, both date parameters must set `isForPrompting="false"` so they do not show up as separate prompts beside the picker, and `fromDateId` and `toDateId` must match the two parameter names exactly.
+
+- **Old GUI:** the controller shows as a **From** / **To** pair of dates on one row, written into the two linked parameters.
+- **Open ends:** either end may be left empty; only the end that has a value is filled.
+- **Default:** the controller's `defaultValue` is either a preset name (such as `ThisMonth`, `Last30`) or `from@to`, where each side is a date or a moving token from [Default values](#Default-values), such as `$monthStart()@$today()`. It applies in both GUIs.
 
 ### Grouping prompts into sections
 

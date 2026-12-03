@@ -29,6 +29,8 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 
 **نسخ الكمية إلى (Copy Quantity To Field With From Doc)** `termConfig.copyQuantityToFieldWithFromDoc` — بدلاً من حقل الكمية الاعتيادي (أو بالإضافة إليه)، ينسخ كمية المصدر إلى معرّف الحقل الهدف المحدد على السطر الجديد.
 
+**نسخ كل سطور فحص التوريد المخزني بالكمية كاملة (Copy All Stock Receipt Inspection Lines With Full Quantity)** `termConfig.copyAllInspectionLinesWithFullQty` — عند الإنشاء من فحص توريد مخزني، ينسخ كل السطور بكمياتها كاملة بدل الكمية المقبولة فقط. انظر [استلام المخزون في المستودع](/ar/modules/supplychain/receiving-stock).
+
 **جعل الكمية صفر مع بناءً على (Make Qty Zero With From Doc)** `termConfig.makeQtyZeroWithFromDoc` — ينسخ السطور من المصدر لكنه يصفّر كمية كل سطر منسوخ، فيُدخل المستخدم الكميات يدوياً.
 
 **جعل الكمية واحد مع اختيار الصنف الذي له سطر في بناءً على (Make Quantity One With Selection Of The Item That Has Line In FromDoc)** `termConfig.makeQtyOneWithSelectionOfTheItemThatHasLineInFromDoc` — عند اختيار صنف له سطر مقابل في المستند المصدر، تكون الكمية الافتراضية لذلك السطر 1 بدلاً من نسخ كمية المصدر.

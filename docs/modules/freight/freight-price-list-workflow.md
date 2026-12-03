@@ -55,9 +55,9 @@ choose the customer, and save.
 The same two buttons exist on the **Purchase Price Lists Element** list view, in the **More** menu,
 for when you would rather pick rates from across several suppliers: select the element rows, then
 **Create Sales Quotation** builds one new sales price list from all of them — each element on the tab
-of its own type, with its prices as they are — and **Update Sales
-Quotation** adds the selected ocean-freight, clearance, trucking and genset elements to an existing
-list.
+of its own type, with its prices and its ENS-CDD and ISPS amounts as they are — and **Update Sales
+Quotation** adds the selected ocean-freight, clearance, trucking, genset and other-services elements to
+an existing list.
 
 ![A service purchase price list with its four buttons](../../ar/modules/freight/images/pricing/frm-purchase-price-list-en.png)
 

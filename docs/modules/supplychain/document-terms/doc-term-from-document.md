@@ -28,6 +28,8 @@ These switches govern what is pulled from the origin document and how quantities
 
 **Copy Quantity To Field With From Doc** `termConfig.copyQuantityToFieldWithFromDoc` — Instead of (or in addition to) the normal quantity field, copy the origin quantity into the specified target field id on the new line.
 
+**Copy All Stock Receipt Inspection Lines With Full Quantity** `termConfig.copyAllInspectionLinesWithFullQty` — From a Stock Receipt Inspection, copy every line with its full quantity instead of only the accepted quantity. See [Receiving Stock](/modules/supplychain/receiving-stock).
+
 **Make Qty Zero With From Doc** `termConfig.makeQtyZeroWithFromDoc` — Copies lines from the origin but resets each copied line's quantity to zero, leaving the user to enter quantities manually.
 
 **Make Quantity One With Selection Of The Item That Has Line In FromDoc** `termConfig.makeQtyOneWithSelectionOfTheItemThatHasLineInFromDoc` — When selecting an item that has a corresponding line in the from-document, default that line's quantity to 1 instead of copying the origin quantity.

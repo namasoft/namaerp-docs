@@ -355,6 +355,15 @@ On its own, a manual run only executes the flow's lines. If those lines change f
 
 The "this record will go to approval" confirmation that the screen normally asks for is answered automatically, so the save needs no user interaction.
 :::
+
+### Who may run it manually
+
+The **Manual Run Allowed Users** grid (`manualRunAllowedUsers`) on the Entity Flow limits manual runs. Each line has **Allow - Disallow**, a **Target** (a user, security profile, employee or employee group) and **Document Criteria** the record must match; a line needs a Target or a criteria (*You must enter a target or a criteria definition*).
+
+- Empty grid: everyone may run the flow.
+- The first line matching the user and the record decides.
+- No line matches: refused if the grid has any Allow line, allowed if it has only Disallow lines.
+- A refused run fails with *You are not allowed to run entity flow {0} on {1}* (English only, no Arabic text in the product).
 ---
 
 ## `Automatic` — Automatic

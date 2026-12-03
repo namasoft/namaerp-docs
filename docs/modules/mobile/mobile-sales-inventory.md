@@ -15,7 +15,7 @@ The sales documents share the same screen layout, which makes moving between the
 - Two tabs: **Main page** and **Payment lines** (to record the collection accompanying the document).
 - Choosing the **customer** — with a **scan QR** icon for quick access, and an **add new customer** icon if they don't exist yet.
 - **Warehouse**, **locator** and **item** — all supporting search and barcode/QR scanning to add items quickly.
-- **Total price** and **delivery date**.
+- **Total price** and **delivery date**. On the Sales Invoice and Sales Order, the line price is fetched for the line's size and colour too, so a price set for a size or colour applies.
 - A **(+)** button to add a new item line, **attach file**, and **customer signature** and **rep signature**, then **Save**. After saving you can **print** the document to the configured printer.
 
 ![Sales invoice](../../ar/modules/mobile/images/sales-inventory/sales-invoice.jpg)
@@ -23,6 +23,14 @@ The sales documents share the same screen layout, which makes moving between the
 ::: info The help button (?)
 The green **(?)** button shown on the document screens opens contextual guidance that helps the user fill in the screen.
 :::
+
+### Customers
+
+The **Customer** menu target lists the customers. Tapping one opens **Customer Details** («بيانات العميل»), by default with the mobile, telephone, address and sales man, and two buttons: **Call** («اتصال») dials the mobile, else the telephone; **Navigate** («الملاحة») opens the map route to the customer's saved location and needs a connection. A [Mobile App Screen Modifier](/modules/mobile/mobile-screen-customisation) for the Customer type sets the fields instead, from `mobile`, `telephone`, `email`, `address`, `salesMan`, `balance`, `creditLimit` and `allowCredit`, and its card lines set the list cards. The balance is calculated only when the modifier shows it, and only while the server is reachable; otherwise the screen shows *Server not reachable; balance and credit limit show when online* — «لا يوجد اتصال بالخادم، الرصيد والحد الائتماني يظهران عند الاتصال».
+
+### Cars
+
+The menu targets **SISalesOrder**, **SIReceipt**, **SIFinalDelivery** and **SIAllocation** open the [Car Sales Order](/modules/servicecenter/car-sales/car-sales-order), the [Car Receipt](/modules/servicecenter/car-purchasing/car-receipt), the [Car Final Delivery](/modules/servicecenter/car-sales/car-final-delivery) and the [Car Allocation](/modules/servicecenter/car-sales/car-allocation) in the app, with the car's details. Each Car Receipt line has **Attachment 3** to **Attachment 10** (`details.attachment3` … `details.attachment10`) for photos of the car.
 
 ## Item inquiry
 

@@ -45,6 +45,8 @@ Every issue document needs:
 
 The system then reduces the inventory quantity at the source location, decreases inventory asset value, creates accounting entries (crediting inventory, debiting the expense or target account), records the specific serials or batches issued, and updates available quantities.
 
+The Stock Issue and the Stock Issue Request carry a **Shipping Company - shippingCompany** header field (a third party). It is copied with From Document between documents that have it (these two and the sales documents), unless it is listed in the term's fields not copied, and it is a column and a criteria field of the Stock Issue list.
+
 ## The Request-First Approach: Stock Issue Request (StockIssueReq)
 
 In many organizations, items aren't issued at random - someone requests them first. The **Stock Issue Request** records what is wanted before anything leaves the warehouse; it moves no stock itself.

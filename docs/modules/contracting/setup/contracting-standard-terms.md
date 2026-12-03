@@ -114,6 +114,10 @@ quantity on the card becomes 12 × the row's productivity (with its waste percen
 row's own quantity column is not used in that explosion — see
 [Term Analysis Cards](/modules/contracting/setup/contracting-term-analysis-cards#Filling-the-Card-Automatically).
 
+**Total Cost** `totalCost` (read-only) is the sum of the rows' total cost, recalculated on every save.
+An assay or estimated budget line with an empty unit cost takes its unit cost from this recipe on save —
+see [Contracting Assays](/modules/contracting/project-contracting/contracting-assays#The-terms-grid).
+
 ::: warning A leaf term cannot be saved without a recipe
 This is the rule that surprises everybody on their first day. Save a term whose Type is **Leaf**
 with an empty Contracting Items grid and the save is refused with *You must enter standard items*

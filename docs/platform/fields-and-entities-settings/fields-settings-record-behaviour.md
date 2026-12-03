@@ -89,6 +89,8 @@ A line with For Type, For Type List and Applicable For all empty applies to ever
 Leaving **Add To Page** empty does not mean "the default tab" — it means **every** tab of the screen, including the mobile screen and the quick-creation screen. A discussion panel repeated on eight tabs is not what anyone had in mind. Set a page name unless you genuinely want the panel everywhere.
 :::
 
+To delete discussion entries, open the record's discussions list, tick the rows and use **Delete Selected Discussion Records** (More menu or toolbar). Only the admin and users treated as admin may run it (*Only admin users can delete discussion records*, English only); the record's Action History logs the deletion with the number of entries deleted.
+
 ## Add Related Documents To
 
 The related-documents panel answers the other recurring question: what came out of this record? It is a collapsible list titled **Related From Documents** that shows every record whose *From Document* is the record on screen — on a sales order, the invoices made from it; on an invoice, the return made from it — so a user can walk down the chain without going back to the menu and searching.

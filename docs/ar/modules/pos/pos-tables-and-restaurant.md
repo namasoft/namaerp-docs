@@ -105,3 +105,5 @@ entities: [NamaPOSHall, NamaPOSTable, NamaPOSOrderReservation, NamaPOSCancelRese
 ![مفضلة كابتن أوردر](./images/mobile/pos-mobile-favourites-ar.png)
 
 ![إرسال من كابتن أوردر](./images/mobile/pos-mobile-send-ar.png)
+
+وحين يحصّل كابتن أوردر الدفع بنفسه، تقدّم شاشة الدفع فيه زر قسائم العميل غير المستخدمة (بصلاحية **إمكانية عرض قسائم العميل غير المستخدمة**) وزر **الدفع عن طريق مزود الدفع** كما في شاشة الدفع بالماكينة، الموضّحة في [الدفع والتحصيل](/ar/modules/pos/pos-payment-and-tender). والمبلغ الذي حصّله المزود يُرد للعميل إذا أُلغي الدفع قبل حفظ الفاتورة.

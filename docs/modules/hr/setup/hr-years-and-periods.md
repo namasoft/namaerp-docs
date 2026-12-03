@@ -33,6 +33,15 @@ Three buttons sit on the HR Year screen, above the periods grid. The first two a
 - **Open Periods** (فتح الفترات) — sets every period back to Opened.
 - **Create Next HR Year** (إنشاء سنة الرواتب التالية) — opens a new HR Year one year on: same HR calendar, start and end dates moved forward a year, coded with the new year's number, and a copy of every period (dates, days in month and aggregated period code carried over, codes and names regenerated). The new periods start **Closed**, so open the ones you are about to use before running payroll. The current year must be saved first, and the new one is not stored until you save it.
 
+## Effects Period
+
+**Use Effects Period In Salary Calculation** (`value.useEffectsPeriodInSalaryCalc`, «استعمال فترة المؤثرات في حساب الراتب») in [HR Configuration](/modules/hr/setup/hr-configuration) lets attendance and performance indicators be measured over dates other than the salary period (for example, the 21st to the 20th for a salary month of the 1st to the 30th). Off by default. While it is ticked:
+
+- **HR Year**: **Effects From Date** / **Effects To Date** (`effectsFromDate` / `effectsToDate`, «من تاريخ مؤثرات» / «إلى تاريخ مؤثرات») appear on the header, where they are required, and on each period line. Saving the year copies each line's effects dates to its HR Period. Save refuses an effects range that ends before it starts, period lines whose effects ranges overlap or leave a gap, a first or last line that does not start or end on the year's effects dates, an effects range that overlaps another year of the same HR calendar, and a gap between this year's effects dates and those of the year right before or after it.
+- **Salary Document**: **Effects From Date** is the later of the period's effects from date and the employee's commencement date; **Effects To Date** is the period's effects to date, or the document's **To Date** when that is earlier and the salary ends before the period end.
+- **Performance Indicator**: **Dates Basis** (`datesBasis`, «طريقة اعتبار التواريخ») appears, with `Salary Period` («فترة الراتب») or `Effects Period` («فترة المؤثرات»). Empty counts as Salary Period. When the HR Period has both effects dates, salary generation calculates attendance from the earlier of the two start dates to the later of the two end dates, and each indicator takes its value from the range its Dates Basis names.
+- **Match Manual Measures Value Date With Effects Dates** (`value.matchManualMeasuresWithEffectsDates`, «مطابقة تاريخ قيم المؤشرات اليدوية مع تواريخ المؤثرات»), which works only with the option above: on save, a **Manual Measure** or **Performance Measure** takes the HR Period whose effects dates contain its value date, and on commit its value date must lie inside that period's effects dates instead of its salary dates (*The value date {0} is not in the range of the HR Period {1} - {2} - {3}*).
+
 ## Salary Issuance: a payroll-stream tag, not a payment
 
 ::: warning Salary Issuance does not pay anyone

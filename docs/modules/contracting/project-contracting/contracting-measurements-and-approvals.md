@@ -111,7 +111,7 @@ On a specified job, the contractor does not simply buy tiles. He submits a speci
 
 ### Only the executive budget generates them
 
-This is the fact to get right. Submittals are not created by hand in normal use — they are **generated from the [executive budget](/modules/contracting/budgets/contracting-executive-budget.md)** when it is committed, and only from the executive one. The [estimated budget](/modules/contracting/budgets/contracting-estimated-budget.md) produces none, even though a budget item request will accept either as its source.
+This is the fact to get right. Submittals are not created by hand in normal use — they are **generated from the [executive budget](/modules/contracting/budgets/contracting-executive-budget.md)** when it is committed, and only from the executive one. The [estimated budget](/modules/contracting/budgets/contracting-estimated-budget.md) produces none, even though a budget item request will accept either as its source. A submittal entered by hand may name an executive budget, an estimated budget or a contracting project in **From Document** `fromDoc`, or leave it empty.
 
 The generation has three conditions:
 

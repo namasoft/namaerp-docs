@@ -143,6 +143,13 @@ routing grid; page 1 **Settings** with *Force Price List* and *Consider Paid Wit
 From Installments*. Everything above applies as written. See
 [The Sales Contract](/modules/realestate/sales/realestate-sales-contract).
 
+Two fields exist only on this term:
+
+| Field | ID | Effect |
+|---|---|---|
+| Concerned Party Accounts (page 0) | `termConfig.concernedPartyAccounts` | One account per installment type. On save, an installment line with an empty **Concerned Party Account for Payment And Receipt** gets the account of its type; a filled value is kept and can be changed on the line. |
+| Generated Unit Group Group (page 1) | `termConfig.genUnitGroupGroup` | The group of the unit group created from the contract's **Units Details** grid. Required when that grid is used. |
+
 ### Estate handover
 
 One page only, and it adds one option:

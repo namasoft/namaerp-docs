@@ -39,7 +39,9 @@ Three other routes fill an invoice:
 - type it and pick a maintenance order or a
   [maintenance estimation](/modules/crm/maintenance-cycle/crm-maintenance-estimations) in *From
   document* (the only two types it offers), letting the standard copier bring the header and grids
-  across;
+  across. The header (machine, header data, remarks and references) is skipped when the invoice's term
+  ticks **Do Not Copy Header Data Of From Doc** (`termConfig.doNotCopyHeaderDataOfFromDoc`), the grids when
+  it ticks **Do Not Copy Details Of From Doc** (`termConfig.doNotCopyDetailsOfFromDoc`);
 - type the lines by hand.
 
 Nothing links these routes to each other. Listing the same order on two invoices copies its lines

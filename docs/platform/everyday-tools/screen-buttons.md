@@ -25,7 +25,7 @@ Open any record and the toolbar sits directly above the tabs.
 | Duplicate | Opens a new, unsaved record pre-filled from the one in front of you |
 | Draft | Saves the record without committing it, so you can come back and finish it later |
 | Refresh | Re-reads the record from the server, throwing away unsaved edits |
-| Print | Prints the record with its default printing form |
+| Print | Prints the record with its default printing form; with no form, prints the screen as a PDF ([details](/platform/reports/printing-form-wizard-guide#Straight-from-the-Print-button)) |
 | Multi Printing | Opens the export dialog described below |
 | Approval | Opens the approval case of a record that is waiting on someone's decision |
 | Revised | Marks the record as revised — checked and sealed |
@@ -141,8 +141,9 @@ The list screen carries its own toolbar, and about half of it is the same as the
 ![The toolbar on the sales invoices list screen](../../ar/platform/images/screen-buttons/list-toolbar-en.png)
 
 New, Refresh, Print, Multi Printing, Delete and More mean exactly what they meant above, except that
-they act on the rows you have ticked rather than on a single open record. The rest are the list's
-own:
+they act on the rows you have ticked rather than on a single open record. **Print** with no row ticked
+prints the rows of the current page; when the list has no printing form, it downloads the grid as a
+PDF instead. The rest are the list's own:
 
 | Button | What it does |
 |---|---|

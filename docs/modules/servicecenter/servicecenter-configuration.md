@@ -89,7 +89,7 @@ The second group on the screen, **Cars Policies** (*تامين السيارات*
 
 | Option (Arabic / English) | Field id | What it does |
 |---|---|---|
-| صنف خدمة الوثيقة / **Policy Service Item** | `value.policyServiceItem` | The service item that a [car sales order](/modules/servicecenter/car-sales/car-sales-order) uses for the insurance policy's line. When the order's document term has **Add Policy Service Item Line With Save** (*إضافة سطر صنف خدمة الوثيقة مع الحفظ*) ticked, saving an order that names a policy adds one line for this item with quantity 1 and the policy value as its unit price, and keeps it in step on every save; the line is removed when the order has no policy or this option is empty. The item must be a service item, or the settings screen refuses to save with *Policy service item {0} must be a service item* — «صنف خدمة الوثيقة {0} يجب أن يكون صنف خدمة». |
+| صنف خدمة الوثيقة / **Policy Service Item** | `value.policyServiceItem` | The service item that a car sales order uses for the insurance policy's line when its term has **Add Policy Service Item Line With Save** (*إضافة سطر صنف خدمة الوثيقة مع الحفظ*) ticked; see [The insurance policy link](/modules/servicecenter/car-sales/car-sales-order#The-insurance-policy-link). The item must be a service item, or the settings screen refuses to save with *Policy service item {0} must be a service item* — «صنف خدمة الوثيقة {0} يجب أن يكون صنف خدمة». |
 | السماح بحساب قيمة الوثيقة يدوياٌ / **Allow Calculating Policy Value Manually** | `value.allowCalculatePolicyValueManually` | Keeps a policy value typed on the car insurance policy instead of working it out from the programme band. See [The Insurance Policy Record](/modules/servicecenter/car-insurance/car-insurance-policy). |
 
 ## What Is Not Here

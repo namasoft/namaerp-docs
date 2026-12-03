@@ -194,3 +194,17 @@ className="com.namasoft.modules.supplychain.domain.utils.plugnplay.StockAgesProc
 { title: 'CSV List Of StockAgesIdx IDs You Need', default: '0xFFFFFF44444,0xFFFF55566' }
 ]"
 />
+
+## Find Stock Ages Errors
+
+The **Stock Ages Errors** utility lists broken stock ages data and repairs the rows you choose. Opening it changes nothing.
+
+<UtilityLinkBuilder
+className="com.namasoft.modules.supplychain.domain.utils.plugnplay.StockAgesErrorsFinder"
+/>
+
+- **Documents whose stock ages lines disagree with their quantity lines** (missing lines, lines whose quantity line is gone, different quantities). **Fix selected documents** creates their stock ages lines again from the quantity transaction, which works in a closed year too. Documents still queued for the stock ages processor are skipped.
+- **Indexes with broken matching** (an index is one item dimension combination): totals different from the stock, remaining quantities that disagree with the matchers, open in and out at once, layers out of FIFO order, stock dated by a transfer instead of its receipt. **Rebuild selected indexes** queues a whole-index rebuild.
+- **Fix all of the ticked kinds** checks again and fixes every document and index of the ticked problem kinds.
+
+Each fix asks for confirmation. The queued work runs at the next configured stock ages processing time; check again once the processor's queue is empty.

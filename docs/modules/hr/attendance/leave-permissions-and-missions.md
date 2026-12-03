@@ -109,6 +109,8 @@ For a reason scoped to **Leave**, the fields that matter are:
 | Change Employee State To (تغيير حالة الموظف إلى) | Optionally flips the employee's working state (e.g. to Suspended) while this reason is in effect. |
 | Max Permissions Per Month / Max Permission Hours Per Month / Max Single Permission Hours | The same three caps as Leave Permission Configuration, set per reason. A reason's value is used only when no applicable Leave Permission Configuration rule sets that cap (see the order above). |
 
+A reason can also name a **Vacation Type** (`vacationType`). The **Vacation Reason** field on the Vacation Request, Vacation Document, Aggregated Vacation Request, Aggregated Vacation Document, Multi Employee Vacation, Vacation Compensation and Evacuation Party Document then lists only the reasons linked to the chosen vacation type and the reasons linked to none, and saving a reason linked to another type is refused with *Vacation reason {0} belongs to vacation type {1}, not {2}* — «سبب الإجازة {0} خاص بنوع الإجازة {1} وليس {2}».
+
 ## Mission Document — time out of the office on business
 
 Found at **Payroll > Time Attendance > Mission Document**.

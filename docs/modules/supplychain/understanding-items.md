@@ -158,6 +158,8 @@ Do you create 40 separate items? No! You create a single item with size and colo
 - Track inventory separately for "red-large" vs. "blue-small"
 - Report at the style level ("total shirt sales") or the variant level ("red-large sales")
 
+A row of the **Sizes and Colors** grid with **Not Used In POS - doNotUseInPOS** ticked is not sent to Point of Sale, so that colour/size and its code cannot be used there.
+
 ## Item Types: What Can You Do with This Item?
 
 Every item has flags that determine how it can be used:

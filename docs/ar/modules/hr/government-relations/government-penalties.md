@@ -119,6 +119,8 @@ entities: [HOViolationItem, HOViolationList, HOPenaltyDocument, HOPenaltyRequest
 | الغرامة المالية | Financial Penalty | العقوبة المحسوبة للسطر. |
 | إجمالى الغرامة المالية | Financial Penalty Total | إجمالي مبلغ عقوبة المستند. |
 
+وتحمل الشاشتان أيضاً خمسة مرفقات في الرأس (`attachment` و`attachment1` إلى `attachment4`)، وفي كل سطر خمسة من كلٍّ من `description1`–`description5` و`date1`–`date5` و`n1`–`n5` و`ref1`–`ref5` و`attachment1`–`attachment5`. لا يظهر أي منها في الشاشة الافتراضية؛ أظهرها عبر **تعديل شاشة** (Screen Modifier). وإنشاء السند من الطلب ينسخ حقول الوصف والتاريخ والرقم والمرجع في السطور، دون مرفقات السطور.
+
 ![سند مخالفة](../images/government-relations/ho-penalty-document-ar.png)
 
 ## الإجراءات في هذه الشاشة

@@ -156,6 +156,7 @@ The system will prompt you to select which demand sources to include:
 
 - ☑️ **Include Sales Orders** (تضمين أوامر البيع)
   - Includes confirmed customer orders within the date range
+  - With **Collect Only Sales Orders That Have Items With BOM** ticked in the term, only orders with at least one item that has a BOM ([MRP Planning Document terms](/modules/manufacturing/document-terms/mfg-terms-production-orders#MRP-Planning-Document))
 
 - ☑️ **Include Manual Demands** (تضمين الطلبات اليدوية)
   - Includes manually created demand documents
@@ -174,6 +175,8 @@ The system will:
 2. Extract item requirements from each document
 3. Populate the **Lines** (التفاصيل) collection with demand sources
 4. Create **Required Lines** (الاحتياجات) by aggregating demand according to the aggregation period
+
+Picking a **Demand Document** by hand on a **Lines** row adds its required lines to the **Desired** grid at once; deleting the row removes them. Required lines you added by hand are kept.
 
 ### Step 3: Review Required Lines
 
@@ -324,6 +327,10 @@ Click one of these action buttons:
 - **Generate Single Purchase Order For All Selected Lines** (إنشاء أمر شراء واحد بكل السطور المختارة)
   - Consolidates all selected purchase lines into one purchase document
   - Every selected purchase line goes into that one document; select at least one line first
+
+- **Generate MRP Purchase Requests** (إنشاء أمر شراء تخطيط)
+  - Creates one **MRP Purchase Request** per selected purchase line, whatever the line's **Order Type**, under the MRP Purchase Request book and term of the MRP document's term
+  - The request takes the line's supplier, warehouse and locator, and the item and quantity as its purchase line
 
 ::: warning Document Terms Required
 Ensure the MRP document's term names the books (and terms) for the documents you generate:
@@ -552,7 +559,7 @@ After generation:
 ::: warning Regeneration Behavior
 If you generate again:
 - A selected planned line that already has a document of its order type in **Doc** updates that document instead of creating a new one
-- Every other document of the same family that this MRP document generated earlier (production orders and production order requests, or purchase orders and item requests) — those with **From Doc** = this MRP document — is **deleted**
+- Every other document of the same family that this MRP document generated earlier (production orders and production order requests, purchase orders and item requests, or MRP purchase requests) — those with **From Doc** = this MRP document — is **deleted**
 - A document that cannot be deleted, because other documents depend on it, stops the generation with the deletion's own message
 
 Deleting the MRP document deletes the production orders, production order requests, purchase orders and item requests it generated.

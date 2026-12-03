@@ -13,6 +13,8 @@ The shared document-level discount, offer, and loyalty-point mechanics are docum
 
 The **Sales Price List** is the backbone of pricing: it sets each item's price for a specific customer segment, period, and currency. You can have multiple lists (retail, wholesale, VIP customers, promotions), and each list has an effective date range and a priority that decides between lists that overlap. Nobody picks a list on the invoice: when an item is entered, the system looks for the list lines that match the item, the customer and the document, and fills the price from them — see *How the Layers Stack* below.
 
+**Dimensions:** a price list line or an offer line matches a document when each of its dimensions (legal entity, sector, branch, department, analysis set) is empty or public, equals the document's, or is a composite dimension that contains the document's. So a line on a composite branch prices the documents of every branch inside it.
+
 ![Sales price list screen in NaMa ERP](../../ar/modules/supplychain/images/pricing/sales-price-list-en.png)
 
 ### Quantity-Based Pricing (PricingRange)
@@ -34,6 +36,8 @@ For loyalty programs, the **Sales Price in Points** lets you price items in poin
 ![Sales offers screen in NaMa ERP](../../ar/modules/supplychain/images/pricing/sales-offers-en.png)
 
 And the **Free Item Group** (FreeItemGroup) lets you offer several free items as a single bundle within the offer, with repeat rules and policies configured.
+
+**Time of day:** the header and every line of the six offer grids (item discounts, free items, invoice discounts, invoice offers, item-count offers, coupons) have **From-Time** / **To-Time** (`fromTime`, `toTime`), shown when **Use From Time To Time In Offers** (`value.useFromTimeToTimeInOffers`, [Supply Chain settings](/modules/supplychain/configuration/sales-and-offers-configuration)) is ticked. A line applies when the document's date is within its dates and the document's time, to the minute, is within its times, both ends included; an empty time means all day. Nama and the point of sale apply the same rule. On save, a line whose time is empty takes the header's. **To-Time** must be after **From-Time**, otherwise *To Time should be after From Time* — «إلى وقت يجب أن يكون بعد من وقت».
 
 ## Trading Seasons (Season)
 
@@ -136,7 +140,7 @@ The **Purchase Price List** and the **Vendor Discount** carry the same **Update 
 **On the Sales Offers screen** each grid has its own update button, because each grid has its own validity window:
 
 - **Update Details** — pushes the header's dates, dimensions, customer, invoice classification and price classifiers onto the item-discount lines, again as a list of Yes/No questions.
-- **Update Details From Time To Time** — a narrower one: it copies only the header's **from time** and **to time** onto every discount line, which is what an offer tied to certain hours of the day needs.
+- **Update From Time And To Time In All Lines** (`updateDetailsFromTimeToTime`) — a narrower one: it copies only the header's **From-Time** and **To-Time** onto every filled line of all six offer grids (see *Time of day* under [Offers and Free Items](#Offers-and-Free-Items-SalesOffers)).
 - **update Free Items**, **Update Invoice Discounts** and **Update Invoice Offers** — the same stamping, aimed at the free-items grid, the invoice-discount grid and the invoice-offers grid respectively.
 - **Update Coupons** and **Update Lines** — for the coupons grid and the offers-on-item-count grid; these ask about three things only: from date, to date and priority.
 - **Update Discounts Values - Percentages** — the price-updater engine again, this time writing discount values and percentages onto the item-discount lines.

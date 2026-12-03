@@ -142,6 +142,14 @@ In other words the system will not let you close a subcontract and walk away fro
 remaining balance of a hundredth or less is snapped to zero, so a penny does not keep an advance
 alive.
 
+**A taxed advance is recovered before tax.** When the advance has a tax percentage, its recovery line
+carries **Condition Value Before Tax** and a separate tax value (Condition Value Before Tax × the
+advance's **Tax Percentage**). On a Final extract and with *First Next Extract*, Condition Value Before
+Tax is the remaining balance less the tax still in it (Tax Value × Remaining Value ÷ Total After Taxes).
+With *Percentage From Due Value With Every Extract* it is the percentage of the extract value, unreduced,
+unless **Subtract Remaining Tax Value With Percent From Due Value With Every Extract** is ticked in the
+[contracting configuration](/modules/contracting/contracting-configuration).
+
 ::: info Where to see what was actually recovered
 Two places. On the advance itself, **Total Paid** and **Remaining Value**. On the extract, the
 **Statistics** page lists row by row which advance or other payment gave up how much on that extract,

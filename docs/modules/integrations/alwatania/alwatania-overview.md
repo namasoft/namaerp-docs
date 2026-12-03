@@ -39,7 +39,7 @@ how you fill in the Nama records.
 
 | Alwatania receives | From this Nama record | Notes |
 |---|---|---|
-| Provinces **and** Cities | Legal Entity | Every legal entity is sent twice: once as a province, and once as a city that belongs to that same province |
+| Provinces **and** Cities | Legal Entity | Every legal entity is sent twice: once as a province, and once as a city that belongs to that same province. The city's name is the **City** in the legal entity's address, or the legal entity's name when that is empty |
 | Branches | Group (master group) | Each group is placed in the city of its legal entity. A client's branch is its **customer group**, so the customer groups are the ones that matter |
 | Regions | Analysis Set | Placed in the city of its legal entity |
 | Client Classes | Customers' Class 5 | A client's class is the **Customer Class 5** field on the customer |

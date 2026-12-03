@@ -246,6 +246,19 @@ generates names the invoice, so it is not counted against the order. Decide once
 which of the two routes you use.
 :::
 
+**Satisfied Qty** / **Unsatisfied Quantity** (`satisfiedQty` / `unsatisfiedQty`) and **Satisfied Qty 2** /
+**Unsatisfied Quantity 2** (`satisfiedQty2` / `unsatisfiedQty2`) are updated only by a supply-chain document whose
+term ticks **Force Qty** (`forceTrackQtyOfRelatedDocs`); its **Related Doc Qty Fields** (`relatedDocQtyFields`) picks
+the pair (see [Quantity Tracking](/modules/supplychain/document-terms/doc-term-quantity-tracking#Tracking-Related-Documents-Quantities)).
+Unsatisfied = Quantity − Satisfied. Once a spare-part line has a satisfied quantity in either pair, the order's save
+is refused when that line is removed, its item is changed or its quantity drops below the larger satisfied
+quantity, and the order cannot be deleted:
+
+- *Can not remove spare part line {0} because quantity {1} of it was already satisfied* — «لا يمكن حذف سطر قطع الغيار رقم {0} لأنه تم تنفيذ كمية {1} منه بالفعل»
+- *Can not change the item in spare part line {0} because quantity {1} of it was already satisfied* — «لا يمكن تغيير الصنف في سطر قطع الغيار رقم {0} لأنه تم تنفيذ كمية {1} منه بالفعل»
+- *Quantity {0} in spare part line {1} is less than the already satisfied quantity {2}* — «الكمية {0} في سطر قطع الغيار رقم {1} أقل من الكمية التي تم تنفيذها بالفعل {2}»
+- *Can not delete this document because some spare part lines were already satisfied* — «لا يمكن حذف هذا المستند لأنه تم تنفيذ بعض سطور قطع الغيار بالفعل»
+
 ## Actions on this screen
 
 **Main page:**

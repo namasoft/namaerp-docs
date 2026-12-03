@@ -13,7 +13,7 @@ The **Weight Scale Configuration** holds the barcode specifications the station 
 
 | Field | Field id | What it does |
 |---|---|---|
-| Port Name/Number | `portName` | Required. The serial port the scale is plugged into. A port set in the station's own settings wins over this one. |
+| Port Name/Number | `portName` | Required. The serial port the desktop weight scale app opens (a port set in that app's own settings wins; with neither, `COM1`). The browser Weight Scale Station does not use it: it picks the port per device (see below). |
 | Printer Name (CSV) | `printerName` | The printer the sticker goes to. A printer set in the station's own settings wins over this one. |
 | Report Definition | `reportDefinition` | The sticker printed for each weighed line; it receives the preparation document, the line and its line code. With none, nothing is printed. |
 | Logout Due To Inactivity For (In minutes) | `logoutDueToInactivityFor` | Logs the operator out of the scale app after this many idle minutes. Empty or zero never logs out. |
@@ -45,6 +45,24 @@ Imagine a warehouse issuing cement in bags against stock issue requests:
 
 A line that was already weighed is refused at the station with *Weighted before*.
 
+The header **Order Status - orderStatus** of the preparation document and of its issue request follows the line statuses: *Packaged* when every line is *Packaged*, *Finished* when every line is *Packaged* or *Canceled*, otherwise *In Progress*. On the request this runs only while its status is empty, *Initial*, *In Progress*, *In Preparation*, *Packaged* or *Finished*, and a request already *Finished* stays *Finished* when its lines give *Packaged*.
+
+### The Weight Scale Station screen
+
+**Weight Scale Station** («محطة الميزان», menu **Weight Scale**) opens in the browser and talks to the scale over the computer's serial port, so it needs Google Chrome or Microsoft Edge; other browsers show *This browser cannot talk to the scale. Please use Google Chrome or Microsoft Edge.* — «هذا المتصفح لا يستطيع الاتصال بالميزان. يرجى استخدام Google Chrome أو Microsoft Edge.». Only one tab of a browser can run the station; a second tab shows *The weight scale station is already open in another tab of this browser. Use that tab, or close it and reload this page.* — «محطة الميزان مفتوحة بالفعل في تبويب آخر في هذا المتصفح. استخدم ذلك التبويب، أو أغلقه ثم أعد تحميل هذه الصفحة.».
+
+**Station Settings** («إعدادات المحطة», the gear icon) are saved on the device only:
+
+| Setting | Effect |
+|---|---|
+| **Baud Rate** («سرعة المنفذ (Baud Rate)») | The serial speed. Default 9600. |
+| **Printer** («الطابعة») | The sticker printer. Empty uses the configuration's **Printer Name (CSV)**. |
+| **Do not print stickers on this device** («عدم طباعة الاستيكر على هذا الجهاز») | Weighed lines are saved without printing. |
+| **Show the Reprint Last Sticker button on this device** («إظهار زر إعادة طباعة آخر استيكر على هذا الجهاز») | Shows **Reprint Last Sticker** («إعادة طباعة أخر استيكر»). Ticked by default. |
+| **Scale Port** → **Choose Another Port** («اختيار منفذ آخر») | Picks the scale's port. The chosen port is remembered on the device and connected without asking again. |
+
+Pressing **Print Sticker** does not wait for the server. The line goes to the device's **Send Queue** («قائمة الإرسال»), which is kept in the browser, survives a page reload and sends the lines in weighing order. Each line saved by the server prints its sticker through the Nama Printing Server, one sticker at a time in the same order. A line the server refuses is retried after a growing wait (from 5 seconds up to 5 minutes); after 10 attempts it is marked **Failed** («فشل») with the server's message. The counters **Unsent** («غير مرسل») and **Failed** show under the buttons; clicking them opens the queue, where **Retry Failed** («إعادة محاولة الفاشل») sends the failed lines again. A line the server reports as already weighed leaves the queue without a sticker.
+
 ### When the scale cannot give a reading
 
 Sometimes the scale is out of order or the load cannot sit on it, and the operator has to type the weight. That is allowed only for users who have **Allow Manual Weight Entry** ticked on their line of the **Authorities** grid in the Weight Scale Configuration. For them the scale app shows a **Manual Weight** button: it stops reading the scale and asks *Enter net weight manually*. A typed weight counts as stable, so the sticker can be printed straight away; text that is not a number is refused with *Invalid weight value*, and the app goes back to reading the scale.
@@ -53,11 +71,16 @@ Every line of the preparation document records where its weight came from in the
 
 ### Which lot a preparation line takes
 
-When lots are collected for the lines of a Weight Scale Preparation Document, they are normally taken in the usual
-lot order. Tick **Collect Lots From Smallest Sufficient Quantity, Otherwise From Largest** (group **Collect Lots** on the
-document's term) to keep big lots intact: for each line the lot whose available quantity is the smallest one that still
-covers the whole line is taken first; when no single lot covers it, the largest lot comes first and the same rule is
-repeated for the rest.
+A preparation line is never split over several lots, because its line code is single-use. When lots are collected
+(the **Collect Lots** button, or collecting from the list screen), each line takes one lot that covers its whole quantity,
+after deducting what earlier lines of the document took:
+
+- By default, the first such lot in the usual lot order of the supply chain settings.
+- With **Collect Lots From Smallest Sufficient Quantity, Otherwise From Largest - collectLotsByBestFitQty** (group
+  **Collect Lots** on the document's term), the one with the smallest available quantity, to keep big lots intact.
+
+When no lot covers the line, no lot is selected and the line's status becomes *Other 1* (a line already *Packaged* or
+*Canceled* keeps its status).
 
 ## Actions on this screen
 
@@ -73,7 +96,7 @@ repeated for the rest.
 
 **On the Weight Scale Preparation Documents Generator:**
 
-- **Documents To Prepare** — reads the document you are on and fills its grid with the documents that are waiting to be prepared on the scale, so you pick from a real list rather than searching for them.
+- **Documents To Prepare** — reads the document you are on and fills its grid with the documents that are waiting to be prepared on the scale, so you pick from a real list rather than searching for them. A request is waiting when its **Order Status** is empty, *Initial* or *In Progress* and at least one of its lines has no preparation document yet; the generator's dates, document code range, term, book, customer and warehouse narrow the list.
 - **Generate Weight Scale Preparation Documents** — the generator must be saved; it then creates the preparation documents for what the grid holds.
 
 ## Messages you may see

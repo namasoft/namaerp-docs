@@ -51,6 +51,13 @@ The term-sheet picker is filtered by the document's customer and project, so onc
 
 The columns are the ones you already know from the rest of the module: term code, term categories, the **standard term** that supplies the unit, the default rate and the accounts the eventual entry uses, *Treat As Detail* for a heading term you want to price as an ordinary line here, work area as a reporting dimension, the physical dimensions and the quantity derived from them, unit cost and total cost, unit price, discount, taxes, profit and total price.
 
+**Filled on save.** Saving from the screen or through import fills empty values on every leaf line (the
+[estimated budget](/modules/contracting/budgets/contracting-estimated-budget) does the same, dated by its **Start In**):
+
+- **Unit price**, when empty or zero: the [contracting price list](/modules/contracting/setup/contracting-price-lists) price for the line, else the standard term's **Default Unit Price** (only when the line's **UOM** is empty). Price before discount = unit price × quantity. A line with zero quantity is left alone.
+- **Unit cost**, when empty or zero, or when the standard term was changed and the unit cost was not: the sum over the standard term's [Contracting Items](/modules/contracting/setup/contracting-standard-terms) rows of (**Productivity**, or the row quantity when empty) × (1 + **Qty Waste Percentage** ÷ 100) ÷ **Executed Contract Quantity** × (the row's unit cost, or the cost element's **Default Purchase Price** when empty). **Total Cost** = unit cost × quantity + **Additional Costs**.
+- **Tax 1 / Tax 2 percentage**, only on the document's first save, when the line's percentage and the header's **Tax 1 %** / **Tax 2 %** are both empty: from the standard term's **Tax Plan** for the company and date, else the standard term's **Tax 1** / **Tax 2**.
+
 Two columns exist here that the contract's grid does not have:
 
 - **Manual Level** lets you force a line's outline depth instead of letting position decide it.

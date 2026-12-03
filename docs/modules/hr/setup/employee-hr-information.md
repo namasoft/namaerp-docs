@@ -70,7 +70,7 @@ The **Employee HR Information** screen has no buttons of its own. **Employment I
 
 A new hire's record usually comes together in this order: a [job offer](../recruitment/job-offers-and-tests.md) proposes a salary structure, a [work starting](../recruitment/work-starting.md) document creates the employee (and their HR Information record), and — if a whole cohort joined at once — Employment Information bulk-fills their component lines and vacation entitlements in a single pass. From then on, day-to-day adjustments for one person happen directly on their Employee HR Information record.
 
-The employee's own master record also carries the official identity and travel documents — passport, residency, work license, social insurance — that the [government relations](../government-relations/government-relations-overview.md) processes later read and update as visas and residencies are renewed.
+The employee's own master record also carries the official identity and travel documents — passport, residency, work license, social insurance — that the [government relations](../government-relations/government-relations-overview.md) processes later read and update as visas and residencies are renewed. Below the social insurance number and dates sits **First Social Insurance Registration Date** (`firstSocialInsuranceDate`), a date typed by hand on its own line; no document fills it.
 
 ## Related pages
 

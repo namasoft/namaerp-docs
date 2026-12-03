@@ -97,8 +97,31 @@ instalment codes are valid, and that the payment lines and standard terms are co
 ### The financing block
 
 For a financed deal the order carries an instalment block: the instalment programme, the financing
-bank or finance company and the reservation value — the details the salesperson enters from a
-[car instalment quotation](/modules/servicecenter/car-installments/car-installment-quotation.md).
+bank or finance company and the reservation value.
+
+**Bank Quotation** (*عرض سعر البنك* - `bankQuotation`) fills that block from an accepted
+[car instalment quotation](/modules/servicecenter/car-installments/car-installment-quotation.md):
+
+- It is enabled only when **Sale Type** is *Installment*; changing the sale type to anything else clears it and the data it copied.
+- The picker offers quotations of the order's customer whose **Quotation Status** is *Accepted*, whose **Customer Reply** is *Accepted* and that no other sales order uses.
+- Picking one fills the customer when empty, **Bank Price** (*سعر البنك* - `bankPrice`), **Installment Party** = Bank, **Financing Bank**, **Loan Amount** (*قيمة السلفة*) from the quotation's financing amount, **Bank Response Received** and **Bank Response Date**, and ticks **Block Car Sale** (*حظر بيع السيارة*) when the quotation's **Ban Status** is *Has Ban*. When the order has no item line yet, it also adds one line for the quotation's car, quantity 1.
+- Saving links the quotation to the order; changing the field or deleting the order releases it. Save is refused with:
+  - *Bank quotation can be selected only when the sale type is installment* — «لا يمكن اختيار عرض سعر البنك إلا إذا كان نوع البيع تقسيط»
+  - *Bank quotation {0} does not belong to customer {1}* — «عرض سعر البنك {0} لا يخص العميل {1}»
+  - *Bank quotation {0} must be accepted by both the bank and the customer* — «عرض سعر البنك {0} يجب أن يكون مقبولا من البنك ومن العميل»
+  - *Bank quotation {0} is already used in sales order {1}* — «عرض سعر البنك {0} مستخدم بالفعل في أمر البيع {1}»
+
+The **Basic Information** group also holds these fields:
+
+| Field | Values and rule |
+|---|---|
+| **Insurance Status** (*حالة التأمين* - `insuranceStatus`) | Insurance By Customer / Without Insurance / Insurance By Company / Insurance By Bank. With *Insurance By Company*, the **Policy** field is required on save. |
+| **Car Delivery** (*تسليم السيارة* - `carDeliveryMethod`) | Trust Receipt / Bank Letter. Record only. |
+| **Cheques Status** (*موقف الشيكات* - `chequesStatus`) | Available / Not Available. Record only. |
+| **Administrative Fees Type** / **Value** / **Amount** (*نوع / قيمة / مبلغ المصاريف الإدارية* - `adminFeesType`, `adminFeesValue`, `adminFeesAmount`) | Type *Value*: Amount = Value. Type *Percentage*: Amount = Value % of the **Loan Amount**. Amount is read-only and recalculated on save. |
+| **Other Administrative Fees**, **Deposit Certificate Value**, **Deposit Financing Value**, **Certificate Linked** (*مصاريف إدارية أخرى*، *قيمة شهادة الوديعة*، *قيمة تمويل الوديعة*، *ربط الشهادة*) | Typed. Record only. |
+
+None of these fields is booked.
 
 **قيمة الحجز (Reservation Value) is the booking deposit, and it can be booked.** The order's journal
 entry is built only when its document term fills the generic debit or credit side. That entry then

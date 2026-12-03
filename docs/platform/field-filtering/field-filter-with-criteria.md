@@ -35,6 +35,8 @@ The menu next to this one holds **Field Filtering**, a different screen with a s
 
 4. **Save** your changes.
 
+To limit a filter to certain people, fill the **Selected Group** grid (`applyOn`) with users, user groups or security profiles and set **Policy** (`policy`): **Apply On Selected** — the filter applies only to them; **Apply On All Except Selected** — it applies to everyone else. With the grid empty the filter applies to everyone. This is the same rule as on the [Criteria Based Validator](/platform/governance/criteria-based-validation#Limiting-the-check-to-certain-people).
+
 Each line of the grid takes these columns:
 
 | Column | What it does |

@@ -1,5 +1,5 @@
 ---
-entities: [SIInstallmentProgram, FinanceCompany, SISalesOrder]
+entities: [SIInstallmentProgram, FinanceCompany, SIBankEmployee, SISalesOrder]
 ---
 
 # شركات التقسيط وبرامج التقسيط
@@ -10,12 +10,13 @@ entities: [SIInstallmentProgram, FinanceCompany, SISalesOrder]
 
 أغلب عملاء الصحراء لا يدفعون ٨٧٬٠٠٠ نقداً. بل يدخلون سائلين عن ثمن رمال ٢٫٤ *في الشهر*، ويحتاج البائع جواباً قبل أن يمضي الحديث خطوة أخرى. ووُجدت **سيارات ← تقسيط سيارات** لتعين على هذا الحديث.
 
-هنا ملفان رئيسيان ومستند واحد:
+هنا ثلاثة ملفات رئيسية ومستند واحد:
 
 | السجل | بالإنجليزية | ما هو |
 |---|---|---|
 | **شركة تقسيط** | Finance Company | ملف الممول الرئيسي |
 | **برنامج تقسيط سيارة** | Car Installment Program | منتج التمويل: النسبة والمصاريف |
+| **موظف بنك** | Bank Employee (`SIBankEmployee`) | جهة اتصال في بنك ممول، تُختار في متابعة البنك بعرض السعر |
 | **عرض سعر تقسيط سيارة** | Car Installment Quotation | ورقة العرض التي تُسلَّم للعميل — راجع [صفحتها](/ar/modules/servicecenter/car-installments/car-installment-quotation.md) |
 
 ## ملف شركة التقسيط
@@ -29,6 +30,10 @@ entities: [SIInstallmentProgram, FinanceCompany, SISalesOrder]
 وتنشئ الصحراء `FIN-03` **بيان للتمويل**.
 
 وتختار شركة التقسيط في سطر عرض سعر التقسيط وفي كتلة التمويل في أمر بيع السيارة، ليسمّي الورقُ الممولَ الصحيح.
+
+## ملف موظفي البنوك (Bank Employee)
+
+**موظفين البنوك**، تحت **سيارات ← تقسيط سيارات**، ملف رئيسي فيه الكود والاسمان العربي والإنجليزي والمجموعة و**البنك** و**البنك السابق** والهاتف والبريد الإلكتروني و**اسم المدير** و**هاتف المدير** و**إيقاف الموظف** (`employeeSuspended`). والموظف الموقوف لا يُعرض في حقل **موظف البنك** في [متابعة البنك بعرض السعر](/ar/modules/servicecenter/car-installments/car-installment-quotation.md).
 
 ## برنامج التقسيط
 

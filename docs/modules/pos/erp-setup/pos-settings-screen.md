@@ -42,7 +42,6 @@ Two families of options have their own pages:
 | Do Not Consider Current Discount 1 … 8 Value When Recalculating Prices and Discounts | تجاهل قيمة الخصم 1 … 8 الحالية عند إعادة حساب الخصومات و الأسعار | `value.doNotConsiderCurrentDiscount1ValuesWhenRecalculating` … `value.doNotConsiderCurrentDiscount8ValuesWhenRecalculating` | One option per discount: on recalculation, that discount is recalculated from scratch instead of keeping the value already on the line. |
 | Consider Max Discount From Discount Applier | اعتبار أقصى خصم من مطبق الخصم | `value.considerMaxDiscountFromApplier` | When a supervisor authorises a discount, that supervisor's maximum discount applies, not the cashier's. |
 | Max Fraction Discount Value | أقصى قيمة مسموحة لخصم الكسور | `value.maxFractionDiscountValue` | The largest rounding ("fraction") discount a cashier may give. Also on the register. |
-| Use From Hour To Hour In Item Discounts | استخدام من ساعة - إلى ساعة في خصومات الأصناف | `value.useFromHourToHourInItemDiscs` | Adds *from hour / to hour* to item discounts, for happy-hour pricing. |
 | Copy Invoice Discount To | نسخ تخفيض الفاتورة إلى | `value.invoiceDiscountLocation` | Which line discount (3 to 8) receives the invoice-level discount. |
 | Add Header Discount 2 Field To Sales / Header Discount 2 Location | إضافة حقل تخفيض الكسور للمبيعات / نسخ تخفيض الكسور إلى | `value.addHeaderDiscount2ToSales` / `value.headerDiscount2Location` | Shows the rounding-discount field on the sales screen, and which line discount receives it. |
 | Allow Save With Zero Item Price | السماح بالحفظ في وجود أصناف سعرها صفر | `value.allowSaveWithZeroItemPrice` | Lets a document be saved with a zero-priced line. |
@@ -176,7 +175,7 @@ These features are described from the cashier's side in [Tables, Reservations & 
 
 | Setting (English) | On screen (Arabic) | Field id | What it does |
 |---|---|---|---|
-| Auto Lock Period | مدة الإقفال التلقائي | `value.autoTerminateTime` | The register locks after this many minutes without activity. Empty or zero never locks. |
+| Auto Lock Period | مدة الإقفال التلقائي | `value.autoTerminateTime` | The register locks after this many minutes without activity. Typing or clicking in an open window (such as the tender screen) counts as activity, and the lock window opens in front of any open window. Empty or zero never locks. |
 | Request Authorization From Another User When User Does Not Have Capability | طلب تفويض من مستخدم آخر عند عدم وجود الصلاحيات التالية | `value.requestAuthorizationFor` | A grid of capabilities. When a cashier lacks one of them, the register asks a supervisor to sign in and authorise the action instead of just refusing. |
 | Do Not Hide Fields If User Does Not Have Capability | عدم إخفاء الحقول في حالة عدم وجود صلاحية بها للمستخدم | `value.doNotHideFieldsIfUserHasNotCapability` | Menu entries the user may not use stay visible (disabled) rather than hidden. |
 | Enable Fingerprint | تفعيل البصمة | `value.enableFingerprint` | Turns on fingerprint sign-in — see [Fingerprint Login](../pos-fingerprint-login.md). |
@@ -206,7 +205,7 @@ Several options simply point at a record kept on its own settings screen under *
 | Grid | On screen (Arabic) | Field id | What it holds |
 |---|---|---|---|
 | Currencies | العملات | `value.currencies` | The currencies the registers accept. |
-| Payment Methods | طرق الدفع | `value.paymentMethods` | The methods offered at payment, their **Appearance order in Point Of Sale**, which one is the **Cash Payment Method** and which the **Default Payment Method**, and whether each shows in the additional methods. |
+| Payment Methods | طرق الدفع | `value.paymentMethods` | The methods offered at payment, their **Appearance order in Point Of Sale**, which one is the **Cash Payment Method** and which the **Default Payment Method**, whether each shows in the additional methods, and whether its row is folded behind **Other payment methods** (**Show In More Payment Methods**). |
 | Favourite Items / Fixed Favourite Items | الأصناف المفضلة / الأصناف المفضلة الثابتة | `value.favouriteItems` / `value.fixedFavouriteItems` | The favourite buttons, in up to five levels. |
 | Favourite Documents | المستندات المفضلة | `value.favouriteDocs` | Shortcut buttons that open a document type with a given category. |
 | Payment Terms / Receipt Terms / Sales Terms / Sales Return Terms | توجيهات المصروفات / المقبوضات / المبيعات / المردودات | `value.paymentTerms` / `value.receiptTerms` / `value.salesTerms` / `value.returnTerms` | Which term each document gets on the server — see [POS Document Terms](./pos-document-terms.md). |

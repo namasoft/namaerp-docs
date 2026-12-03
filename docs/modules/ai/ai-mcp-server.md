@@ -238,6 +238,12 @@ A new record starts from the same blank record a new screen would show, so the u
 
 Records are persisted through the standard entity gate, so all validations and effects (journal entries, inventory transactions, ...) work exactly as if the record were entered from the screen. If a record fails, the error details are returned to the model so it can correct and retry.
 
+**Checks before and after saving.**
+- A key that is not a field the importer can write refuses the whole call before anything is saved; the answer lists the unknown keys with the closest field ids. A value object is written nested (`{"termInfo":{"shortenLedger":true}}`), not as a dotted key.
+- A reference code that matches no record fails that record; the field is never saved empty.
+- A book, a term or a master group may be sent with its `code` alone when that code belongs to one type only; when several types use it, nothing is imported and the answer names the types.
+- The answer lists the records created and updated under the code each was actually saved with, which differs from the sent code when a book, a master group or a default-values template assigns it.
+
 **Attachments.** An attachment field cannot carry the file itself, so it takes a small object instead: `{"uploadId":"<token>"}` — exactly the `importValue` that `PrepareAttachmentUpload` returned, once the file has been sent to its link — or `{"url":"<http or https address>"}`, which makes the server download the file itself. Either may add `"fileName"` to store the file under another name. The `url` form follows the same rules as in the REST API: no addresses on the server itself or a private network, 50 MB at most by default — see [Uploading and Attaching Files](../../integration/nama-erp-api.md#Uploading-and-Attaching-Files). Giving both `uploadId` and `url` fails the record; an object with neither — such as the `{"id", "fileName", "size"}` object `GetRecord` returns — is ignored and the attachment stays as it is. To remove an attachment, give the field the string `"remove-attachment"` instead of an object: the record loses its attachment and the stored file is deleted, as when it is removed on the screen. An empty value (`""` or `null`) removes nothing — it is ignored. Any other plain string, a file path included, is never accepted: it fails the record with an English message explaining the two object forms.
 
 ### import_PrepareAttachmentUpload — a link to upload a file
@@ -302,8 +308,6 @@ The tools act as the key's user, so that user's [Field Settings](../../platform/
 - **`ImportRecord`** checks each record the way [Import Records](../../platform/import-export/importing-records.md#Fields-You-Are-Not-Allowed-to-Change) checks a sheet. A field the user may not change, or one the record's current approval step locks, is skipped by default: its value is ignored, the field keeps what it had (or its default, on a new record), and the rest of the record is saved, whether or not the value differed. The tool's answer then ends with a line naming them, for example *These fields were left unchanged because the user is not allowed to change them: Customer CUST001 (paymentPeriod)*. When the Global Config option **Reject Imports Containing Fields The User Cannot Change** ([Security and Login](../../platform/global-config/global-config-security.md#Record-security)) is on, such a record fails instead, whatever the value, and its error names the field. Adding or removing lines where that is prevented always fails the record. The full list of messages is on that page. A value written as `evalsql(...)` works only for a user with Full Authority.
 
 `GetRecord` returns *Disabled* fields because the user can see them, so a record read, edited and sent back whole has those fields skipped — or, with the option on, fails on them. Either way, have the model send only the fields it means to change, and tell the user about any fields the answer says were left unchanged.
-
-When the tools are working on a customer's server through Nama's remote support tools, rather than on the server they run on, `ImportRecord` always refuses such fields, as if the option were on. That server's own setting cannot be read from here, and servers from before the option was added refused them.
 
 ## A Complete Workflow
 

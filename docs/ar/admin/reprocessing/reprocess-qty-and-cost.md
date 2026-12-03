@@ -196,3 +196,17 @@ className="com.namasoft.modules.supplychain.domain.utils.plugnplay.StockAgesProc
 { title: 'CSV List Of StockAgesIdx IDs You Need', default: '0xFFFFFF44444,0xFFFF55566' }
 ]"
 />
+
+## البحث عن أخطاء أعمار المخزون (Find Stock Ages Errors)
+
+أداة **Stock Ages Errors** تعرض بيانات أعمار المخزون التالفة وتصلح الصفوف التي تختارها. وفتحها لا يغيّر شيئًا. وواجهتها بالإنجليزية فقط.
+
+<UtilityLinkBuilder
+className="com.namasoft.modules.supplychain.domain.utils.plugnplay.StockAgesErrorsFinder"
+/>
+
+- **Documents whose stock ages lines disagree with their quantity lines**: مستندات سطور أعمار المخزون فيها لا تطابق سطور الكميات (سطور ناقصة، أو سطور حُذف سطر كميتها، أو كميات مختلفة). والزر **Fix selected documents** ينشئ سطور أعمار المخزون لها من جديد من حركة الكميات، ويعمل ذلك في السنة المقفلة أيضًا. والمستندات التي ما زالت في طابور معالج أعمار المخزون تُتخطى.
+- **Indexes with broken matching** (الفهرس هو تركيبة محددات صنف واحدة): مجاميع تختلف عن الرصيد، أو كميات متبقية لا تطابق المطابقات، أو وارد ومنصرف مفتوحان معًا، أو طبقات خارج ترتيب الوارد أولًا يصرف أولًا، أو رصيد مؤرخ بتاريخ تحويل بدل تاريخ استلامه. والزر **Rebuild selected indexes** يضع إعادة بناء كاملة للفهرس في الطابور.
+- **Fix all of the ticked kinds**: يفحص من جديد ويصلح كل مستند وفهرس فيه أحد أنواع المشاكل المعلَّمة.
+
+كل إصلاح يطلب التأكيد. ويُنفَّذ العمل الموضوع في الطابور في موعد معالجة أعمار المخزون التالي المضبوط؛ فافحص من جديد بعد أن يفرغ طابور المعالج.

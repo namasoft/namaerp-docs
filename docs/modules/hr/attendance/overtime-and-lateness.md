@@ -164,7 +164,10 @@ part and for the day. There are two ways to resolve them.
 
 **A Forgot Check Out permission.** A leave permission of the *Forgot Check Out* type suppresses the
 no-check-out flag for that day — which is how the employee's own explanation gets into the record
-instead of a manual edit of the punches.
+instead of a manual edit of the punches. The permission's **To Date / To Hour** is used as the missing
+check-out; a *Forgot Check In* permission's **From Date / From Hour** is used as the missing check-in.
+Lateness, early leave and overtime are then worked out from that time, and the permission itself is
+not counted as permission time.
 
 **Automatic pairing.** **Merge Lines Missing Punch In With Lines Missing Punch Out**
 `value.mergeLinesMissingPucnhInOrOut` pairs an orphaned punch-in with an orphaned punch-out, as long

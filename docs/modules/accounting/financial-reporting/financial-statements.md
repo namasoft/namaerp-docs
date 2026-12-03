@@ -45,6 +45,8 @@ These are defaults. Picking the settings file on an issue file copies them into 
 
 A settings file is just the design; the numbers come from an **issue**. The **Issuing Financial Statement File** runs a settings file for a chosen period and stores the computed result as a saved issue. That snapshot is what the FS-issue reports print — and because each issue is preserved, you can compare this month's issue against last month's, or this year against last.
 
+**Comparative trial balance.** With **Trial Balance** (`trialBalance`) ticked and **Comparison Type** = **Two Years**, the issue file's **Trial Balance Compare** tab holds the result: the opening, transaction and balance debit/credit columns for the first range (**From/To Date**, **From/To Period**), the same columns marked **(2)** for the second range (**From Date 2**/**To Date 2**, **From Period 2**/**To Period 2**), and **Balance Difference** (`balanceDiff`) = (balance debit − balance credit) of the first range − (balance debit − balance credit) of the second.
+
 ![The Issuing Financial Statement File screen](../../../ar/modules/accounting/images/fs/fs-issue-file-en.png)
 
 ## Drilling down from a figure (link configurations)

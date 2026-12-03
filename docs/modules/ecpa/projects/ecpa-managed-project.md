@@ -110,6 +110,10 @@ A **Main Account** plus five numbered accounts. This is what lets a project act 
 
 Legal entity, sector, branch, department and analysis set — the ordinary Nama dimensions, carried by everything the project touches. See [Dimensions and Composite Dimensions](/platform/shared-master-files/dimensions-and-composite-dimensions) for what the five are and how one is created.
 
+### Fee Inputs
+
+Record-only fields (company legal type, capital, partners, branches and so on) copied from the quotation when the project is created from it. The list is on [Project Sales Quotation](/modules/ecpa/projects/ecpa-sales-quotation#The-Fees-page).
+
 ## Page 2 — Milestones
 
 Milestones are the phases the firm plans and bills against: concept, detailed design, site supervision. This page is where a project's phases are listed, and it is more than a list — **it is a generator**.

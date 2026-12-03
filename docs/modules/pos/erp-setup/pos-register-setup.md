@@ -62,7 +62,7 @@ A print form (**Report Definition** of type user form) already carries its own *
 The machine's printer wins over the form's printer, but only for the POS sales invoice and sales return. Kitchen (preparation) forms, forms listed under another form's **Related Forms**, and the forms of other documents keep using the printer written on the form. The name must match the printer's name in Windows exactly. If it is not installed on the machine, nothing prints and the error is written to the POS log.
 
 ::: tip Different full-invoice designs for different machines or invoices
-The full-invoice form is now chosen the same way as the small receipt: **Form Criteria**, **Record Category** and **Invoice Classification (Related To POS)** on the form are respected, and the first matching form in order wins. So two full-invoice forms can exist side by side — for example one with the criteria *Register = POS-01* and a general one after it — and each machine prints the one that matches.
+The full-invoice form is chosen the same way as the small receipt: **Form Criteria**, **Record Category** and **Invoice Classification (Related To POS)** on the form are respected, and the first matching form in order wins. So two full-invoice forms can exist side by side — for example one with the criteria *Register = POS-01* and a general one after it — and each machine prints the one that matches.
 :::
 
 ### Charges added to an invoice
@@ -113,6 +113,7 @@ One line per document type tells the server which **Book** and **Term** (*توج
 | Cash Payment Method | طريقة الدفع النقدي | The method that counts as **cash** — for change, the drawer and the cash reset at shift close. Only one line may be ticked. |
 | Default Payment Method | طريقة الدفع الافتراضية | The method the payment window starts on. |
 | Show In Additional Methods | عرض في طرق الدفع الإضافية | Shows the method under the additional methods rather than among the main buttons. |
+| Show In More Payment Methods | إظهار في طرق الدفع الأخرى | Folds the method's row behind the **Other payment methods** button of the tender screen while it holds no amount (see [Payment & Tender](/modules/pos/pos-payment-and-tender#Buttons-on-the-tender-screen)). |
 
 If the register has no payment methods of its own, the **Payment Methods** grid on POS Settings is used, including which one is the cash method.
 

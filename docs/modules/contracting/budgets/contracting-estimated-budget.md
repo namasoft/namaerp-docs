@@ -65,6 +65,8 @@ The grid is the same bill-of-quantities grid you know from the contract — one 
 | **Executive Term Code** (كود بند الموازنة التنفيذية) | names the line's opposite number in the paired executive budget, again by code, and again checked on save. One line may name several codes, separated by commas. |
 | **Executive Term Remark** | free description of that counterpart line. |
 
+On save, empty unit prices, unit costs and tax percentages on leaf lines are filled as on an assay, with **Start In** as the pricing date — see [Contracting Assays](/modules/contracting/project-contracting/contracting-assays#The-terms-grid).
+
 Two more columns are filled by the system and are the whole point of keeping a budget at all:
 
 - **Actual Quantity** (الكمية الفعلية) and **Actual Cost** (التكلفة الفعلية). Every document that spends money against a term code — material issues, the daily labour book, subcontractor extracts, purchase orders, miscellaneous invoices — writes a cost record when it is processed, and those records are then summed back onto the matching budget line. So *Actual Cost* on a budget line is your budget-versus-actual figure, sitting one column away from the cost you planned. The full list of what contributes is on [How Project Cost Is Built](/modules/contracting/costs/contracting-cost-model.md).

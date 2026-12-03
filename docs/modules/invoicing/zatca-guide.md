@@ -200,6 +200,7 @@ Every document also needs a **payment means**. Nama takes the term's **Payment M
 - **The item** is identified by its **Tax Authority Code**, or by its code if that is empty. **Calculate Item Code From** can take the code from the item's group, brand or category instead, and **Item Code Template** can build it from a pattern. This value is what appears as the line's item name on ZATCA's side.
 - **The unit** is the unit's **Tax Authority Code**.
 - **The price** is the unit price before tax, at 2 decimals. Discounts before tax become a discount on the line, and the document's header discount is spread over the lines.
+- **A free line** (**Free Item** - `freeItem` ticked) is sent at its price with a 100% line discount, so it adds nothing to the total before VAT; the VAT the document charges on it is still sent. With the global setting **No Taxes For Free Item** ticked ([General tax settings](/platform/global-config/global-config-taxes#General-tax-settings)) the line is sent at price zero instead. When every line sent is free and the document has no service fees charged to the customer, the invoice is flagged to ZATCA as a nominal supply.
 - **Service fees** charged to the customer are sent as a document-level charge. See [Service fees sent as a document charge](#Service-fees-sent-as-a-document-charge).
 
 How the unit price, discounts and service fees are worked out is set by the settings every country shares — **Unit Price Source**, **Quantity Fractional Places**, the **Discount Configs** grid and the **Service Fees And What Is Charged To Customer** grid. They are described in the general guide under [Shared settings on every country page](./e-invoices-guide.md#Shared-settings-on-every-country-page). **Item Description Template** and **Item Internal Code Template** play no part for Saudi Arabia: the line's name is the item code.
@@ -274,7 +275,7 @@ What is particular to ZATCA:
 - **One document per request.** Standard documents go to clearance, simplified ones to reporting, and the answer comes back in the same exchange. The line becomes **Sent** or **Not Sent Correctly** at once, with ZATCA's reasons on the line. There is nothing further to ask ZATCA afterwards, so **Check Tax Authority Status For Sent Document** has no effect for Saudi documents.
 - **There is no signing step to press.** Signing happens as part of sending.
 - **Send in order.** Because each document carries the hash of the one before it, send a unit's documents in date order and resend rejected ones once corrected, rather than leaving them behind.
-- **The cleared copy is kept.** For a standard invoice, ZATCA's cleared XML — with ZATCA's stamp and QR code — is stored on the submission line.
+- **The cleared copy is kept.** For a standard invoice, ZATCA's cleared XML — with ZATCA's stamp and QR code — is stored on the document's e-invoice submission entry (see [When a document does not arrive](./e-invoices-guide.md#When-a-document-does-not-arrive)).
 
 ### Deadlines
 

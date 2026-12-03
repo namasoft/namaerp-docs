@@ -71,6 +71,7 @@ You do not have to add lines one by one: pick a menu in **Copy Entities From Men
 | **Prevent Edit After Approval** | Once the record's approval is complete, it can no longer be edited. |
 | **Prevent Delete After Approval** | Once the record's approval is complete, it can no longer be deleted. |
 | **Prevent Modifying while Under Approval** | Prevents editing while an approval is in progress (see [Approvals System](/platform/approvals/approvals-system.md)). |
+| **Allowed Approval Decisions** (`allowedApprovalDecisions`) | The approval decisions the user sees and may take on this type, comma-separated: `Approve`, `Reject`, `Return`, `EscalateToSupervisor`, `ReturnToPreviousStep`, `EscalateToSpecificEmployee`, `ReturnToSpecificStep`, `EscalateToDirectSupervisor` (e.g. `Approve,Return`). Empty allows all. Any other value is refused on save with *Invalid approval decision {0} in line {1}, allowed values are {2}*. A disallowed decision is refused with *You are not allowed to take the approval decision {0} on {1}*. A matching line on the User screen wins over the profile's line; a profile with the header option Full Authority allows all. |
 
 The four *after print* and *after approval* columns are separate: ticking a *Prevent Edit…* column does not stop deletes, so tick the matching *Prevent Delete…* column as well when the record should be fully locked. On the User screen's own lines only the two *Prevent Edit…* columns appear.
 

@@ -153,7 +153,9 @@ Then each line's taxes are computed — from the **Legal Entity Taxes** grid on 
 to the same grid in the
 [module configuration](/modules/realestate/realestate-configuration.md), and finally to the tax plan
 on the estate or the tenant — and the whole **Rents** grid is replaced with what the generator
-produced.
+produced. On a rent contract (`RERentContract`) each line takes the rates in force on its own **due
+date** (the contract's value date when the due date is empty); offers and opening contracts use the
+value date for every line.
 
 Each finished line therefore carries three figures that are easy to confuse. **Amount** (المبلغ) is
 the rent the walk worked out, **Net value** (الصافي) is that amount plus any penalty and less any

@@ -94,6 +94,8 @@ After a run they carry the answer for each carton. **Roll Width** is the reel wi
 
 The **Force All Layers Roll Width** and **Force Layer 1** to **Force Layer 7 Roll Width** columns work the other way round: they are inputs, and they constrain the solver. Fill one and it will only consider reels of that width for that layer. Use them for a real requirement — finishing a part-used reel, a customer demand about appearance, a machine that runs only certain widths — and leave them empty otherwise, because every forced width is a choice taken away from the optimizer.
 
+**Manual Number of Pieces** (`manualNumberOfPieces`) is an input too. Filled, every reel the solver uses for that item is cut into exactly that many pieces across, and reels narrower than that many sheet widths plus the minimum trim are left out; **Operating Width** is then sheet width × this number. The permitted excess grows to at least this number, so **Total Planned Quantity** may exceed the requested quantity by up to one cut, and the trim may be larger than usual. Empty or zero, the solver chooses the number of pieces. A negative value is refused with *Manual number of pieces in line {0} can not be negative*, on save and on **Collect Materials**.
+
 ### Manual Adjustments: A Different Layer for This Plan Only
 
 Sometimes one plan needs a layer the specification does not name — the specified liner is short this week and a heavier one is in stock, say. Editing the specification would change it for every future order. The **Manual Adjustment in Material Planning** grid changes it for this planning document only.
@@ -295,6 +297,7 @@ And when a run finds nothing at all, look at the classes before you look at the 
 |---|---|---|
 | *CRTN order {0} is fully planned* — «تم تخطيط أمر الكرتون {0} بالكامل» | An order in the documents grid has no quantity left to plan; other planning documents already cover all of it. | Remove the order from this document. |
 | *Planned quantity {0} of carton specs {1} is more than the open quantity {2} in order {3}* — «الكمية المخططة {0} لمواصفة الكرتون {1} أكبر من الكمية المتبقية {2} في الأمر {3}» | The rows of one specification of an order plan more than the order still has open. | Lower **Manually Adjusted Quantity**, or raise the quantity on the order. |
+| *Manual number of pieces in line {0} can not be negative* — «عدد القطع اليدوي في السطر {0} لا يمكن أن يكون سالباً» | An items row has a negative **Manual Number of Pieces**. | Enter a positive number, or clear it to let the solver choose. |
 | *Carton specs is required in manual adjustment line {0}* — «المواصفات مطلوبة في سطر التعديل اليدوي {0}» | A manual adjustment row has no **Carton Specs**. | Pick the specification, or delete the row. |
 | *Line number is required in manual adjustment line {0}* — «رقم السطر مطلوب في سطر التعديل اليدوي {0}» | A manual adjustment row has no **Stage Line Number**. | Pick the layer it replaces. |
 | *Carton specs {0} in manual adjustment line {1} is not used in the planned items* — «المواصفات {0} في سطر التعديل اليدوي {1} غير مستخدمة في الأصناف المخططة» | The row adjusts a specification that is not in the Items grid. | Pick a specification from the Items grid, or delete the row. |

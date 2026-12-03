@@ -51,7 +51,7 @@ All five share one screen. Open `Basic → Dimensions → Branch` and press **Ne
 The identity block is the usual master-file one — **Code**, **Group** (the [master group](/platform/documents-and-records/master-groups) that files it in the tree), **Name1**, **Name2** and an **English Code**. Then come the fields that belong to dimensions specifically:
 
 - **Composite dimension** — this record stands for several others. The [next section](#Composite-dimensions-one-record-that-stands-for-several) is about what that means.
-- **Show Only In User Fields** — the dimension disappears from every lookup in the system *except* the ones on the user screen. It is how you create a value that exists only to describe a user's scope and can never be typed onto a document by mistake.
+- **Show Only In User Fields** `dimensionInfo.showOnlyInUserFields` — the dimension disappears from every reference-field lookup on other screens. It still shows in the fields of the user screen, in the window for choosing the login dimensions, and in list views. It is how you create a value that exists only to describe a user's scope and can never be typed onto a document by mistake.
 - **Visible to everyone** — the record behaves like PUBLIC for *viewing*: whoever the dimension belongs to, everybody can see records carrying it. Use it for the head office or the shared warehouse that every branch is allowed to look at.
 - **Attachment 1–5**, **Tax Authority Code**, **Bank account**, a background image and up to five logos — descriptive extras. The logos matter in printed forms, where a form can print the logo of the branch or company the document belongs to.
 - **Contact Info** — a full address, phones, e-mail and website. A branch's address is real data: printed forms and e-invoicing read it.
@@ -85,7 +85,7 @@ Each dimension type therefore has **two** menu items — `Branch` and `Composite
 
 Three rules govern the grid:
 
-- A composite **must** list at least one sub dimension, and a non-composite must list none.
+- A composite **must** list at least one sub dimension, and a non-composite must list none. Unticking **Composite dimension** empties the **Sub Dimensions** grid.
 - Sub dimensions must be **normal** records. A composite inside a composite is refused — the structure is exactly one level deep.
 - The **Parents** grid on a normal dimension is the mirror image, and it fills itself. Add Alexandria to *Delta Region* and *Delta Region* appears among Alexandria's parents when you save; there is nothing to maintain by hand there.
 

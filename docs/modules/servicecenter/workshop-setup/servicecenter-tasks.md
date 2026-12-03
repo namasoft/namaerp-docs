@@ -76,7 +76,7 @@ Below the basic block is the grid headed **Products** (منتج), and despite th
 | Record Category | تصنيف سجل | Optional. Lets you hold different rates for different categories of document. |
 | Item Tax and Tax 2 / 3 / 4, Total After Taxes | ضريبة مبيعات … | The tax treatment carried with the row. |
 | Description | الوصف | Free text. |
-| Legal Entity, Branch, Sector, Department, Analysis Set | الشركة، الفرع، القطاع، الإدارة، المجموعة التحليلية | Dimensions on the row. |
+| Legal Entity, Branch, Sector, Department, Analysis Set | الشركة، الفرع، القطاع، الإدارة، المجموعة التحليلية | Dimensions on the row. Each must be empty or public, equal the document's, or be a composite dimension that contains the document's; a row on a composite branch fits the documents of every branch inside it. |
 
 Al-Sahra keeps this simple: each of the five tasks carries **one row, for `MDL-SAIF16`**, at the labour time and the 120 rate in the table above. That is deliberate, and the next section explains why.
 

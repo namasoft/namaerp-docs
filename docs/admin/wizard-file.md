@@ -41,6 +41,13 @@ your licence covers are shown.
   **Selective Run** group) is ticked. Use it to re-run one area — for example after adding a module —
   without touching the others. **Do not run** has no effect on a plain **Apply Wizard**.
 
+Two questions pick a country template; both default to **Egypt** and switch to **KSA** when Saudi Arabia is chosen as the country:
+
+| Question | Step | Values | Effect |
+|---|---|---|---|
+| **Accounts Chart Template** (`accountsChartTemplate`) | Basics | Egypt, KSA | Which chart of accounts the wizard creates. |
+| **HR Setup Template** | Human Resources | Egypt, KSA | **KSA** creates the standard vacation types, salary components, GOSI formulas and provisions with no further questions. |
+
 New questions added in later versions appear the next time the Wizard File is saved; answers already
 given are kept.
 

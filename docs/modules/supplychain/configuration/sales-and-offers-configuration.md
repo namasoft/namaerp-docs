@@ -60,6 +60,8 @@ This page documents the **Sales & Offers** tab — settings for sales documents,
 
 **Prioritized Stop Other Discounts Across Offer Types** `value.prioritizedStopOtherDiscountsAcrossTypes` — Offers and discounts each carry a priority, and an offer can be flagged to *stop other discounts*. Normally that "stop" only affects offers of the same kind. When this is on, the strongest-priority offer that is flagged to stop other discounts becomes a single cut-off applied across **all** offer types at once — item discounts, whole-invoice (header) discounts, free-item offers, and item-count offers. Any offer or discount ranked below that cut-off is dropped, and manual discounts in the discount slots it clears are forced to zero. Use it when one top-priority promotion should override every weaker discount no matter which offer type produced it.
 
+**Use From Time To Time In Offers** `value.useFromTimeToTimeInOffers` — Shows **From-Time** / **To-Time** on the Sales Offers header and lines, so an offer applies only during those hours. The rule is on [Pricing, Offers & Coupons](/modules/supplychain/pricing-offers-and-coupons#Offers-and-Free-Items-SalesOffers).
+
 ## Offer Matching Dimensions
 
 When the *Consider Item Total Quantity In Invoice with Discounts and Offers* aggregation is used, the quantities of the same item spread across several invoice lines are summed together when checking offer/discount eligibility. The switches below decide which item properties are treated as *separate* when summing — turning one on means that property becomes part of the grouping key, so different values are counted separately rather than combined.

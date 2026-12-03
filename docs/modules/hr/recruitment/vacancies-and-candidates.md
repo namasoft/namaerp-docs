@@ -65,7 +65,7 @@ Found at **Payroll > Recruitment > Candidate**, an **HR Candidate** (متقدم 
 Three tabs round out the file:
 
 - **Contact Info** — address and phone/email details, the same shape used across Nama's contact-info block.
-- **Personal Information** — gender, nationality, birth date/place, marital status, religion, plus a **Qualifications** grid (qualification, institute, graduation date, grade).
+- **Personal Information** — gender, nationality, birth date/place, marital status, religion, **Residency** (`residency`: number, issue date, end date; **Create Employee** copies it to the employee), plus a **Qualifications** grid (qualification, institute, graduation date, grade).
 - **Test Result** — a read-only list of every HR Test Result line recorded for this candidate.
 
 Two grids on the main page carry the working history and the application scope:

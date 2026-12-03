@@ -36,7 +36,8 @@ A tool is only offered to the language model when it is **committed** and not in
 
 - **Query, report, and entity-flow tools** are advertised under their **English Code** as-is.
 - **System Tools**: each line in the tools grid may generate one or more tools, and each tool name is composed of a prefix plus the internal tool name. The prefix is the first non-empty value of **Tool Name (Must Be Unique)**, then **English Code**, then the record **code**, followed by an underscore. For example, a record whose code is `import` containing the `AITReadRecordTools` tool generates two tools, `import_FindRecords` and `import_GetRecord`.
-- **Every tool**, of every type, also takes five optional arguments you never define yourself: `loginLegalEntity`, `loginSector`, `loginBranch`, `loginDepartment` and `loginAnalysisSet`. They run the call as if the user had logged in to those dimensions — see [Choosing the login context](./ai-mcp-server.md#Choosing-the-login-context).
+- **Names must not repeat across definitions.** When two active definitions produce the same tool name, only the one whose definition code sorts first offers it; the other's tool is dropped and the server log names it (*Skipped tools … another definition already adds tools of those names; give this definition a different Tool Name*). Give the second definition its own **Tool Name (Must Be Unique)**.
+- **Every tool**, of every type, also takes five optional arguments you never define yourself: `loginLegalEntity`, `loginSector`, `loginBranch`, `loginDepartment` and `loginAnalysisSet`. They run the call as if the user had logged in to those dimensions — see [Choosing the login context](./ai-mcp-server.md#Choosing-the-login-context). Any other argument a tool does not declare is refused before the tool runs, and the answer suggests the closest parameter names.
 
 ## Security (Access Control)
 
@@ -267,6 +268,8 @@ Document terms and configuration entries are settings rather than records, so th
 |---|---|---|
 | `AITTermAndConfigReadTools` | `<prefix>ListTermAndConfigTargets`, `<prefix>GetTermOrConfigSchema` and `<prefix>ReadTermOrConfig` | List the document terms and configuration entries that can be configured, describe one target's settings the way its screen groups them, and read the values it currently holds |
 | `AITTermAndConfigWriteTools` | `<prefix>UpdateTermOrConfig` | Change the settings of one document term or configuration entry |
+
+For a document term, `ReadTermOrConfig` also returns the term record's own header fields (`termInfo`), such as `sendToTaxAuthority`, `shortenLedger` and `sortLedger`; `UpdateTermOrConfig` changes them through its `recordFields` argument (in `ImportRecord` shape), not through the settings patch.
 
 #### Discussion tools (Add Discussion Tools)
 

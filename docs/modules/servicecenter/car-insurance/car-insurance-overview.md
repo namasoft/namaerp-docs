@@ -83,6 +83,7 @@ The value is in the grid: **one row per price band**.
 | **Insurance Percentage** | نسبة التأمين | The negotiated rate for the band. Required. |
 | **Buyer Insurance Percentage** | نسبة تأمين المشتري | The buyer's rate. Feeds the *Policy Purchase Percentage* field on the insurance purchase invoice. |
 | **Policy Category** | فئة الوثيقة | *With Down Payment* (بتحمل) or *Without Down Payment* (بدون تحمل). Required. Copied onto the policy. |
+| **Item Section**, **Class 1**, **Class 2**, **Customer Share Percentage** (`customerSharePercentage`), **Insurance Expiry Date**, **Program Details** | قسم الصنف، تصنيف 1، تصنيف 2، نسبة تحمل العميل، تاريخ انتهاء التأمين، تفاصيل البرنامج | Optional, record only: they do not narrow the band choice and nothing copies them. |
 
 Al-Sahra's Rimal 2.4 sells at 87,000, so the row that covers it is the **50,000 → 150,000** band, with an insurance rate of **3.75 %** and a buyer rate of **3.6 %**.
 

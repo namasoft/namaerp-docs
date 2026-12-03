@@ -154,6 +154,8 @@ and a list of serial numbers is two of these pairs, not one complicated one.
 Each detail grid that has anything in it becomes a separate table on the printed page, fetched
 separately. Empty ones cost nothing and print nothing, so there is no reason to tidy them away.
 
+Unless the grid has a print condition of its own, a document line on which none of the grid's printed (not hidden) columns has a value is not printed — a zero number and an unticked box count as no value. When the document's grid is empty, neither the table nor its title and column headers print.
+
 ::: tip Options set on the page belong to the header
 The colours, striping and layout settings on the page-format tab shape the header block. The detail
 grids are built as tables in their own right and take their appearance from their own columns and
@@ -238,7 +240,10 @@ and builds a form that prints the selected rows as a list.
 The reader is not left guessing what happened:
 
 - **Fields grouped on the screen become the header block.** Composite fields are broken into their
-  parts, and buttons are ignored.
+  parts, and buttons are ignored. Each group with a title starts with a row that has **Show As Section
+  Title** `showAsSectionTitle` ticked; such a row prints its Arabic/English title as a full-width bar
+  on a new row, like a grid title. An untitled group holding the code gets the title *Basic
+  Information*. The column is in every **Header Fields N** grid and can be ticked by hand too.
 - **Each grid on the screen becomes one of the five detail grids**, in the order it appears, and the
   grid keeps its own title.
 - **A wide grid wraps instead of losing columns.** Twelve columns fit across the page; the rest of a
@@ -254,9 +259,18 @@ The reader is not left guessing what happened:
 
 ### Straight from the Print button
 
-A screen with no form used to stop at an error when someone pressed **Print**. Now, when a user who may
-create printing forms presses **Print** or **Print As** on an edit screen that has no form, Nama offers to
-build one there and then. A dialog titled **No Printing Form For This Screen** asks:
+**Print** on an edit screen that has no form prints the screen itself: a PDF of the open tab (title,
+status, fields and grids) opens in a new browser tab. Only the grid rows loaded on the screen are
+printed; the PDF then says *{0} of {1} rows are printed. The other rows were not loaded on the screen (…)*.
+This needs the **Print Once** capability on the record type, and for a record never committed, a
+security profile without **Do Not Allow Print Drafts**. The PDF is made in the browser and is not
+counted as a print. A user who may create printing forms also gets the hint *If you want to make your own
+printing form and print with it, press here*; pressing it builds a form (asking for the pages on a
+screen with several tabs) and prints with it.
+
+When a user who may create printing forms presses **Print As**, or **Print** without the right to print
+the screen, on an edit screen that has no form, Nama offers to build one there and then. A dialog titled
+**No Printing Form For This Screen** asks:
 
 > This screen has no printing form. Create one from the screen and print it?
 
@@ -282,7 +296,7 @@ Three things are different from the **More** menu route:
 
   Open that form in the wizard and check the fields under [Deciding when a form is used](#Deciding-when-a-form-is-used).
 
-Users who may not create printing forms get no dialog. Their Print button says:
+Users who may not create printing forms get no dialog. When their Print does not print the screen, it says:
 
 > There is no printing form for this screen. Ask your system administrator to create one.
 

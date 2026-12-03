@@ -41,6 +41,8 @@ You will see this choice on display columns, criteria, sorting and the search-fo
 | **List View Always Apply Default Criteria** | Re-applies the **List View Default Criteria** every time the list is opened, discarding whatever filter the user last left behind. Only meaningful when a default criteria is set — it stops users from getting stuck on a stale filter from a previous visit. |
 | **List View Prevent Auto Load** | Stops the list from loading automatically when it opens. The grid stays empty — with a reminder to add a filter — until the user types a filter and searches (or presses Refresh). Useful for very large lists where an unfiltered load would be slow. |
 
+**Always Visible** `alwaysVisible` on a **Displayed Columns** line shows the column to every user whatever columns they chose, and users cannot hide it from the column menu. The same column exists in a [Custom List View](/platform/list-views/custom-list-views). A line with both **Hidden** and **Always Visible** ticked is refused on save with *A column cannot be both hidden and always visible* (no Arabic translation; shown in English). A list shown inside an edit screen is changed the same way, by a modifier on the list's own type with the list's id in **Modified Layout Id (can be empty)** `modifiedLayoutId` — for the **Related From Documents** grid: **For Type** = Document Book, `modifiedLayoutId` = `relatedFromDocs`.
+
 ## Selector Pop-up (the searcher)
 
 These mirror the list-view settings, but apply to the pop-up used to pick a reference value:
@@ -53,7 +55,7 @@ These mirror the list-view settings, but apply to the pop-up used to pick a refe
 | **Criteria Fields (Criteria)** + *Effect On Criteria Fields (Criteria)* | The filter fields available inside the pop-up. |
 | **Sort Fields** + *Effect on Sort Fields* | The sort order in the pop-up. |
 | **Default Sort Type** | Ascending or Descending for the pop-up (field id `defaultSelectorPopupSortType`). |
-| **Criteria Fields (Used For Search For)** + *Effect On Criteria Fields (Used For Search For)* | The fields covered by the pop-up's single free-text **Search For** box — i.e. which columns a typed search term is matched against. |
+| **Criteria Fields (Used For Search For)** + *Effect On Criteria Fields (Used For Search For)* | The fields covered by the pop-up's single free-text **Search For** box — i.e. which columns a typed search term is matched against. A bare reference field id (such as `customer`) is matched on the referenced record's code and both names, or its code only when it points to a document. |
 | **Search Quick Filter** | The same quick filters, for the selector pop-up. |
 | **Searcher Template Columns** | Computed columns for the selector pop-up. |
 | **Searcher Default Page Size** | Rows per page in the pop-up — the same fixed choices **25, 50, 75, 100 or All**. |

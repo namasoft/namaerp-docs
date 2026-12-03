@@ -22,8 +22,9 @@ standalone record:
   (*موافقة ائتمانية*) — is a label you set by hand to track where each offer stands, and filter and
   report on.
 
-When the customer says yes, the salesperson enters the chosen programme, lender and figures into the
-financing block of the [car sales order](/modules/servicecenter/car-sales/car-sales-order.md).
+When the bank and the customer accept, pick the quotation in the **Bank Quotation** field of the
+[car sales order](/modules/servicecenter/car-sales/car-sales-order.md#The-financing-block), which copies its
+bank follow-up figures into the order.
 :::
 
 ## The screen
@@ -37,6 +38,13 @@ The header is mostly about the applicant, which tells you what the document is r
 **Customer data** carries the customer's name, ID number, mobile number and **Profession** (*المهنة*), followed by an **address** block and a separate **work address** block.
 
 **Car** carries the customer's **Current Car** (*السيارة الحالية*) — the [vehicle record](/modules/servicecenter/cars-setup/car-master-file.md) being traded or replaced — and a **Driving License Attachment** (*مرفق رخصة القيادة*). A further attachment slot holds the **ID Scan** (*مرفق صورة الهوية*), and a remarks block holds anything the customer said that is worth recording.
+
+**Quotation Follow Up With Bank** (*بيانات متابعة عرض السعر مع البنك* - `bankFollowUp`) records the bank's answer. All its fields are typed and independent of the grid: bank, **Bank Employee** (*موظف البنك* - `bankEmployee`), car, **Bank Price** (*سعر البنك*), **Financing Percent** (*نسبة التمويل*), **Financing Amount** (*قيمة التمويل*), **Installment Period In Months** (*مدة التقسيط بالشهر*), **Monthly Installment Amount** (*قيمة القسط الشهري*), **Ban Status** (*حالة الحظر*: Has Ban / Without Ban), **Bank Reply Date** (*تاريخ رد البنك*), **Bank Response Received** (*وصول جواب البنك*) and **Bank Approval Date** (*تاريخ موافقة البنك*).
+
+- The Bank Employee picker offers only employees not suspended, of the selected bank when one is set; changing the bank clears an employee of another bank. Saving with a newly picked suspended employee is refused with *Bank employee {0} is suspended* — «موظف البنك {0} موقوف».
+- Bank Response Received can be ticked only when Bank Reply Date is filled, and clearing the date unticks it.
+
+**Quotation Follow Up With Customer** (*بيانات متابعة عرض السعر مع العميل* - `customerFollowUp`): **Customer Reply** (*رد العميل*: Accepted, Under Follow Up, Received From Another Bank, Received From Another Showroom, Paid In Cash, Received From Another Deal, Cancellation), **Received From Another Quotation** (*استلام من عرض سعر آخر*, enabled only when the reply is *Received From Another Bank*, cleared otherwise) and **Next Follow Up Date** (*تاريخ المتابعة القادمة*).
 
 Then the grid, one row per financing option you want to show the customer, and the dimensions.
 
@@ -84,4 +92,4 @@ A workable routine:
 2. Work out the financing amount yourself — car price less the down payment the customer is actually putting down — and **type it into Financing Amount**.
 3. Pick the programme, type the years, and read the monthly instalment.
 4. Save, reopen, and read the figures back before printing anything.
-5. When the customer accepts, open the car sales order and **re-enter** the lender, the programme and the figures in its financing block by hand.
+5. When the bank and the customer accept, set **Quotation Status** to *Accepted* and **Customer Reply** to *Accepted*, then pick the quotation in the car sales order's **Bank Quotation** field.

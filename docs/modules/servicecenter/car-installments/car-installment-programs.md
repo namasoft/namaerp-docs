@@ -1,6 +1,6 @@
 ---
 description: "The Finance Company and Car Installment Program master files and the financing block on the car sales order: lender, rate and fees used to quote monthly instalments for a car."
-entities: [SIInstallmentProgram, FinanceCompany, SISalesOrder]
+entities: [SIInstallmentProgram, FinanceCompany, SIBankEmployee, SISalesOrder]
 ---
 # Finance Companies and Instalment Programmes
 
@@ -10,12 +10,13 @@ entities: [SIInstallmentProgram, FinanceCompany, SISalesOrder]
 
 Most of Al-Sahra's customers do not pay 87,000 in cash. They walk in asking what a Rimal 2.4 costs *a month*, and the salesperson needs an answer before the conversation goes any further. **cars → Car Installment** exists to support that conversation.
 
-Two master files and one document live here:
+Three master files and one document live here:
 
 | Record | Arabic | What it is |
 |---|---|---|
 | **Finance Company** | شركة تقسيط | The lender's master file |
 | **Car Installment Program** | برنامج تقسيط سيارة | The financing product: rate and fees |
+| **Bank Employee** (`SIBankEmployee`) | موظف بنك | A contact at a financing bank, picked in a quotation's bank follow-up |
 | **Car Installment Quotation** | عرض سعر تقسيط سيارة | The offer sheet given to the customer — see [its own page](/modules/servicecenter/car-installments/car-installment-quotation.md) |
 
 ## The finance company file
@@ -29,6 +30,10 @@ The **subsidiary account** (*الذمة*) makes the lender addressable in accoun
 Al-Sahra creates `FIN-03` **Bayan Finance** / *بيان للتمويل*.
 
 You pick a finance company on an instalment quotation line and in the financing block of a car sales order, so that the paperwork names the right lender.
+
+## The bank employee file
+
+**Bank Employees** (*موظفين البنوك*), under **cars → Car Installment**, is a master file with code, Arabic and English names, group, **Bank** (*البنك*), **Previous Bank** (*البنك السابق*), phone number, e-mail, **Manager Name** (*اسم المدير*), **Manager Phone** (*هاتف المدير*) and **Suspend Employee** (*إيقاف الموظف* - `employeeSuspended`). A suspended employee is not offered in the **Bank Employee** field of a [quotation's bank follow-up](/modules/servicecenter/car-installments/car-installment-quotation.md).
 
 ## The instalment programme
 

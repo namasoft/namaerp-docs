@@ -20,7 +20,9 @@ Both keys are the out-of-the-box defaults and can be changed — see
 
 Type into the top bar and the box first compares what you typed with the **names of screens** — the
 Arabic name, the English name, their plurals and the screen's internal name all at once. If any screen
-matches, the list shows **only screens**, and picking one opens that screen's list of records.
+matches, the list shows **only screens**, and picking one opens that screen's list of records. The
+screens include the general list screens that are in the user's menu, such as **All Records**,
+**Recycle Bin** and **Pending Task Schedules**, matched by their menu titles.
 
 Only when **no screen name matches** does the box go to the server and look for **records**. That is
 the behaviour to remember, because it explains the classic complaint: a user types part of a customer's

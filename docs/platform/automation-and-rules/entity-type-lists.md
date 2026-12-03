@@ -26,7 +26,7 @@ record — the rest of the screen is there to spare you typing.
 |---|---|
 | **copy Entities From Menu** and **copy Entities From Group** | A menu and one of its groups. They are not saved as part of the rule; they are the input to the button below. |
 | **Add From Group** | Reads that menu group — and the groups under it — and adds every screen it opens to the grid, skipping any already there. |
-| **Use As Module** | Turns the list into a filter group named *Module* on the screens described below. |
+| **Use As Module** `useAsModule` | Turns the list into a filter group named *Module* on the screens described below. |
 
 ![An Entity Type List holding three sales document types, with the copy-from-menu fields and the Add From Group button above the grid](../../ar/platform/images/entity-type-lists/entity-type-list-screen-en.png)
 
@@ -42,7 +42,7 @@ EntityType"* on the offending line.
 
 ## What Use As Module does
 
-Some system screens list records of every kind at once — pending tasks, version history, the
+Some system screens list records of every kind at once — pending tasks, the recycle bin, the
 notification inbox, the employee approvals screen. A list of entity types with **Use As Module** ticked
 becomes a filter group called **Module** on exactly those screens, with one button per list, so a user
 can narrow a mixed list down to "the documents my team cares about" in a click. The list's own name is

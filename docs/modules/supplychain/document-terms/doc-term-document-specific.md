@@ -332,7 +332,7 @@ The weighing chain has its own book and term options on three terms. [Weight Sca
 
 *Weight Scale Preparation Document (سند تحضير - الميزان) — group Collect Lots:*
 
-**Collect Lots From Smallest Sufficient Quantity, Otherwise From Largest** `termConfig.collectLotsByBestFitQty` — When lots are collected for a line, the lot with the smallest available quantity that still covers the whole line is taken first; when no single lot covers it, the largest lot comes first and the rule repeats for the rest. Without it, lots are taken in the usual order.
+**Collect Lots From Smallest Sufficient Quantity, Otherwise From Largest** `termConfig.collectLotsByBestFitQty` — Each line takes the lot with the smallest available quantity that covers its whole quantity, instead of the first covering lot in the usual order. See [Which lot a preparation line takes](/modules/supplychain/weight-scale#Which-lot-a-preparation-line-takes).
 
 *Weight Scale Preparation Documents Generator (سند إنشاء سندات تحضير الميزان) — Generation tab, group Weight Scale:*
 

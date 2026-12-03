@@ -86,6 +86,13 @@ For organizations in the Gulf there are additional documents usually gathered un
 
   ![Create residence renewal request](../../ar/modules/mobile/images/hr/residence-renewal-request.jpg)
 
+## Employee info and salaries
+
+- **Employee Info** («بيانات الموظف») shows the employee's own record in tabs: **Main** (code, names, position, department, supervisor, job, state and dimensions), **Personal Info** (nationality, dates, residency and passport), **Bank Info** and **Contact Info**. A tab with no data is hidden.
+- **Salary Document** («سند الراتب») lists the employee's own salary documents, newest period first, with a date filter. When the phone has a fingerprint, face or screen lock, the list opens only after the user passes it. Tapping a document shows its salary details line by line.
+
+Both are menu targets of a [menu definition](/modules/mobile/mobile-application-guide#Customizing-the-home-screen-and-the-menu) (link targets **EmployeeInfo** and **SalaryDocument**).
+
 ## Notes for the administrator
 
 The books used for each type (attendance, vacations, permissions…) and their working criteria are configured from the [Mobile Apps Configurations](/modules/mobile/mobile-apps-configuration) screen. You can also **restrict the creation of attendance, vacation and permission documents to the app only**, or allow editing for authorized users only, and customize the **attendance summary** cards shown on the home screen. These screens appear in the menu only if the employee self-service module is licensed for your organization.

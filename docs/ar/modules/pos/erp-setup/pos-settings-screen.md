@@ -42,7 +42,6 @@ menu: نقاط البيع ← الإعدادات ← إعدادات نقاط ا�
 | تجاهل قيمة الخصم 1 … 8 الحالية عند إعادة حساب الخصومات و الأسعار | Do Not Consider Current Discount 1 … 8 Value When Recalculating Prices and Discounts | `value.doNotConsiderCurrentDiscount1ValuesWhenRecalculating` … `value.doNotConsiderCurrentDiscount8ValuesWhenRecalculating` | خيار لكل خصم: عند إعادة الحساب يُحسب هذا الخصم من جديد بدلًا من الإبقاء على قيمته الموجودة في السطر. |
 | اعتبار أقصى خصم من مطبق الخصم | Consider Max Discount From Discount Applier | `value.considerMaxDiscountFromApplier` | حين يفوّض مشرف خصمًا، يُطبَّق أقصى خصم للمشرف لا للكاشير. |
 | أقصى قيمة مسموحة لخصم الكسور | Max Fraction Discount Value | `value.maxFractionDiscountValue` | أكبر خصم كسور (تقريب) يمكن للكاشير منحه. موجود أيضًا في الماكينة. |
-| استخدام من ساعة - إلى ساعة في خصومات الأصناف | Use From Hour To Hour In Item Discounts | `value.useFromHourToHourInItemDiscs` | يضيف «من ساعة / إلى ساعة» إلى خصومات الأصناف، لعروض ساعات محددة. |
 | نسخ تخفيض الفاتورة إلى | Copy Invoice Discount To | `value.invoiceDiscountLocation` | أي خصم سطر (من 3 إلى 8) يستقبل تخفيض الفاتورة. |
 | إضافة حقل تخفيض الكسور للمبيعات / نسخ تخفيض الكسور إلى | Add Header Discount 2 Field To Sales / Header Discount 2 Location | `value.addHeaderDiscount2ToSales` / `value.headerDiscount2Location` | يُظهر حقل تخفيض الكسور في شاشة المبيعات، وأي خصم سطر يستقبله. |
 | السماح بالحفظ في وجود أصناف سعرها صفر | Allow Save With Zero Item Price | `value.allowSaveWithZeroItemPrice` | يسمح بحفظ مستند فيه سطر سعره صفر. |
@@ -176,7 +175,7 @@ menu: نقاط البيع ← الإعدادات ← إعدادات نقاط ا�
 
 | الإعداد كما يظهر على الشاشة | الاسم الإنجليزي | معرّف الحقل | ما يفعله |
 |---|---|---|---|
-| مدة الإقفال التلقائي | Auto Lock Period | `value.autoTerminateTime` | تُقفل الماكينة بعد هذا العدد من الدقائق دون نشاط. الفارغ أو الصفر لا يُقفل أبدًا. |
+| مدة الإقفال التلقائي | Auto Lock Period | `value.autoTerminateTime` | تُقفل الماكينة بعد هذا العدد من الدقائق دون نشاط. والكتابة أو النقر داخل نافذة مفتوحة (مثل شاشة الدفع) يُحسب نشاطًا، ونافذة القفل تظهر أمام أي نافذة مفتوحة. الفارغ أو الصفر لا يُقفل أبدًا. |
 | طلب تفويض من مستخدم آخر عند عدم وجود الصلاحيات التالية | Request Authorization From Another User When User Does Not Have Capability | `value.requestAuthorizationFor` | جدول صلاحيات. حين تنقص الكاشير إحداها تطلب الماكينة من مشرف أن يدخل ويفوّض العملية بدلًا من رفضها. |
 | عدم إخفاء الحقول في حالة عدم وجود صلاحية بها للمستخدم | Do Not Hide Fields If User Does Not Have Capability | `value.doNotHideFieldsIfUserHasNotCapability` | تبقى عناصر القائمة غير المسموحة للمستخدم ظاهرة (معطّلة) بدلًا من إخفائها. |
 | تفعيل البصمة | Enable Fingerprint | `value.enableFingerprint` | يفعّل الدخول بالبصمة — راجع [الدخول بالبصمة](../pos-fingerprint-login.md). |
@@ -206,7 +205,7 @@ menu: نقاط البيع ← الإعدادات ← إعدادات نقاط ا�
 | الجدول على الشاشة | الاسم الإنجليزي | معرّف الحقل | ما يحتويه |
 |---|---|---|---|
 | العملات | Currencies | `value.currencies` | العملات التي تقبلها الماكينات. |
-| طرق الدفع | Payment Methods | `value.paymentMethods` | الطرق المعروضة عند الدفع، و**ترتيب الظهور في برنامج نقاط البيع**، وأيها **طريقة الدفع النقدي** وأيها **طريقة الدفع الافتراضية**، وهل تظهر في طرق الدفع الإضافية. |
+| طرق الدفع | Payment Methods | `value.paymentMethods` | الطرق المعروضة عند الدفع، و**ترتيب الظهور في برنامج نقاط البيع**، وأيها **طريقة الدفع النقدي** وأيها **طريقة الدفع الافتراضية**، وهل تظهر في طرق الدفع الإضافية، وهل يُطوى صفها خلف **طرق دفع أخرى** (**إظهار في طرق الدفع الأخرى**). |
 | الأصناف المفضلة / الأصناف المفضلة الثابتة | Favourite Items / Fixed Favourite Items | `value.favouriteItems` / `value.fixedFavouriteItems` | أزرار المفضلة، حتى خمسة مستويات. |
 | المستندات المفضلة | Favourite Documents | `value.favouriteDocs` | أزرار مختصرة تفتح نوع مستند بتصنيف محدد. |
 | توجيهات المصروفات / توجيهات المقبوضات / توجيهات المبيعات / توجيهات المردودات | Payment Terms / Receipt Terms / Sales Terms / Sales Return Terms | `value.paymentTerms` / `value.receiptTerms` / `value.salesTerms` / `value.returnTerms` | أي توجيه يأخذه كل مستند على الخادم — راجع [توجيهات مستندات نقاط البيع](./pos-document-terms.md). |

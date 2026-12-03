@@ -130,7 +130,7 @@ A service fee with no row in the grid is handled the way each country does it. S
 
 ## Sending: collect, check, send
 
-Open a new **Tax Authority Submission Document**, choose the configuration, and set the range you want to cover — a date range, a document range, or a narrowing by legal entity, branch, department, sector or analysis set.
+Open a new **Tax Authority Submission Document**, choose the configuration, and set the range you want to cover — a date range, a document range, or a narrowing by legal entity, branch, department, sector or analysis set. **Collect Document From Creation Date Time** / **Collect Document To Creation Date Time** (`minCreationDateTimeToCollectDocs`, `maxCreationDateTimeToCollectDocs`) limit the collection to documents created inside that date-time range, both ends included.
 
 1. **Collect Tax Authority Documents** fills the grid with every eligible document in that range that has not been accepted yet. Nothing has left the building at this point.
 2. **Validate Tax Authority Documents** runs the authority's rules against the collected lines and reports what would be rejected — a missing buyer identity, an item with no registered code, an address field left blank. Fix the source documents, collect again, and repeat until it is clean.
@@ -173,6 +173,8 @@ There is also a [retry flow](/entity-flows/core/EASendNotSentTaxAuthorityDocumen
 Work from the line outward. The submission line holds the authority's own message, and it is usually specific: a buyer with no tax number and no accepted identity document, an item whose code is not registered, a tax with no mapped category, an address missing a building number. For Egypt, the messages Nama itself raises before anything is sent are listed under [Messages you may see](./egypt-einvoice-guide.md#Messages-you-may-see), together with the portal's signature refusal. The Saudi messages are under the ZATCA guide's [Messages you may see](./zatca-guide.md#Messages-you-may-see). Search those tables for the text the customer pasted. Fix it on the source document rather than on the submission — the submission is a snapshot, and the next collection will pick up the corrected version.
 
 If the authority accepted a document but you have since changed it, the two export actions settle the argument. **Export Cleared / Sent XML For Selected Lines** gives you the payload the authority actually holds; **Export Current XML For Selected Lines** regenerates it from today's data. If the two differ, the document was edited after submission — which in most countries means it must be cancelled and re-issued rather than quietly corrected.
+
+What was sent is stored once per document, gzip-compressed, on its e-invoice submission entry (table `EInvoiceSubmissionEntry`, columns `einvoiceAsStringGz`, `einvoiceAsJsonGz`, `docESignatureGz`, `signedInvoiceBase64Gz`, `qrCodeBase64Gz`); the submission document's lines hold no copy. These columns are binary, so a custom SQL query or report cannot read them as text — use the export actions above.
 
 Deadlines are the other frequent cause. A document older than **Max Days To Send Invoices** will not be collected at all, which looks like the system ignoring it. That is deliberate: the authority would refuse it. Getting it accepted then means going through the authority's own late-submission process, not changing anything in Nama.
 

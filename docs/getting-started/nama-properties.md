@@ -83,6 +83,7 @@ These are a blunt instrument for an emergency — a leaked account, an office th
 | `local-external-attachments-folder` | The folder this server keeps externalized attachments in. It overrides **External Attachments Folder** of [global configuration](/platform/global-config/global-config-attachments) on this server only, and is used only for attachments stored outside the database, which are the ones saved while **Externalize Attachments** is on there; it does not move attachments out of the database by itself. |
 | `max-single-attachment-size-kb` | Rejects a single attachment larger than this. |
 | `max-total-attachment-size-gb` | Caps the total size of attachments. |
+| `disable-mobile-attachments` | When `true`, the mobile apps exchange no attachments: none are sent to the app, and attachments the app sends are ignored (the record keeps the ones it has). Only for older app builds that fail on the current attachment format. Default `false`. |
 
 ## Background work
 

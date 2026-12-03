@@ -24,6 +24,10 @@ The **Questionnaire** screen lets you choose a questionnaire template and a cust
 
 ![Questionnaire](../../ar/modules/mobile/images/crm-delivery/questionnaire.jpg)
 
+## CRM
+
+The menu targets **CRMLead**, **CRMCall** and **CRMFollowUp** open the [CRM Lead](/modules/crm/sales-pipeline/crm-leads), the [CRM Call](/modules/crm/activities/crm-calls) and the [Follow Up Document](/modules/crm/activities/crm-tasks-and-follow-ups) in the app; add them to a [menu definition](/modules/mobile/mobile-application-guide#Customizing-the-home-screen-and-the-menu). The lead and call lists hold the records whose **Responsible Employee** («الموظف المسئول») is the user's employee or an employee whose supervisor is the user's employee. The follow-up list holds the follow-ups related to those leads.
+
 ## Delivery
 
 The delivery module serves delivery drivers and reps, and its screens appear under the **Shipping** group or the **Delivery module** depending on the configuration:

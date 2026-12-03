@@ -49,7 +49,7 @@ The values block is the input side of the whole document. The schedule generator
 | Total Rent Value | إجمالي إيجارات العقد | **Calculated.** The net of the rent lines only — the lines whose type is *Installment*. |
 | Total Contract Value | إجمالي قيمة التعاقد | **Calculated.** The net of *all* lines, so it includes commission, deposit, water, maintenance and expenses. |
 
-Every percentage and its matching value are kept in step in both directions against the annual base: type 10% into Insurance % on our 120,000 lease and 12,000 appears in the value, and typing 12,000 into the value puts 10% back into the percentage. That applies to commission, insurance, maintenance, water and collection commission alike.
+Every percentage and its matching value are kept in step in both directions against the annual base: type 10% into Insurance % on our 120,000 lease and 12,000 appears in the value, and typing 12,000 into the value puts 10% back into the percentage. That applies to commission, insurance, maintenance, water and collection commission alike. On save, a value you typed for commission, insurance, maintenance, water or a yearly increase is kept exactly as typed, with the percentage computed from it rounded to the currency's decimal places; the value is recalculated from the percentage only when the two no longer match.
 
 ::: tip Two totals, two different meanings
 The gap between *Total Rent Value* and *Total Contract Value* is a frequent support question. The first is what the tenant pays for occupying the property; the second is everything the contract obliges him to pay, deposit and charges included. If they differ by exactly the deposit and the commission, nothing is wrong.

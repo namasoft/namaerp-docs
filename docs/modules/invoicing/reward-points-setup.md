@@ -1,11 +1,11 @@
 ---
-entities: [RewardPointsConfig, RewardPointCalculatorConfig, RewardPointsOpening, PeriodicRewardPointsGrantDocument, RewardPointsRestriction]
+entities: [RewardPointsConfig, RewardPointCalculatorConfig, RewardPointsOpening, PeriodicRewardPointsGrantDocument, RewardPointsRestriction, ExpiredRewardPointsEffectCreation, ExpiredRewardPointsEffect]
 ---
 # Setting Up Nama Reward Points
 
 This page walks through setting up Nama's own loyalty programme: how customers earn points on their invoices, when those points become usable and when they expire, how they are spent, and how to load opening balances or bar a customer. The notification templates and the STC Qitaf connection are on [Customer Reward Points](/modules/invoicing/reward-points).
 
-All five screens are under **Basic → Documents**.
+All seven screens are under **Basic → Documents**.
 
 ## 1. The programme: Reward Points Configuration
 
@@ -45,7 +45,7 @@ The rate lives in a separate screen, **Customer Reward Point Calculator**, and o
 - **From Amount** / **To Amount** (`fromAmount`, `toAmount`): the rule applies only when the amount falls in this band, both ends included. With the **Per Invoice** method the amount is the invoice's total that earns points (a sales return is matched against its original invoice's total, so it takes points back at the band the invoice earned them in). With the periodic method it is the customer's total spend for the period.
 - **Max Points Per Invoice** (`maxPointsPerInvoice`): the most points one invoice can earn from this rule, however large it is. Empty or 0 means no limit. With one point per 10 and a maximum of 200, an invoice worth 10,000 earns 200 points instead of 1,000. The limit is per rule: when an invoice's lines match two rules, each rule's points are capped on their own and then added up. It applies to the **Per Invoice** method only; the periodic method grants on the period's total, not per invoice.
 
-Values filled in the header are copied into every line of the grid, so the header holds what the lines share. Calculators are tried in ascending **Priority** order, and for each invoice line the first rule that matches the item, the customer and the date gives the rate. A line that no rule matches earns nothing. The share of an invoice paid with discount coupons, which is how redeemed points are paid, earns no points.
+Values filled in the header are copied into every line of the grid, so the header holds what the lines share; the header counts as a rule of its own only when the grid has no lines. Calculators are tried in ascending **Priority** order, and for each invoice line the first rule that matches the item, the customer, the date, the amount band and the dimensions gives the rate. Dimensions are compared with the invoice line's dimensions, or the invoice header's where the line leaves one empty; a composite dimension on the calculator matches every dimension inside it (legal entity, sector, branch, department, analysis set). A line that no rule matches earns nothing. The share of an invoice paid with discount coupons, which is how redeemed points are paid, earns no points.
 
 ### Payment methods that earn no points
 
@@ -72,6 +72,8 @@ To stop a payment method from earning points, use this option rather than an **A
 
 When an invoice is processed, its points are recorded against the customer. The customer's screen lists them with their usable-from and expiry dates. A sales return takes back the points earned on the returned value. When the original invoice was held down by **Max Points Per Invoice**, the return takes back points at the same reduced rate: in the example above, the invoice of 10,000 earned 200 points instead of 1,000, so returning half of it takes back 100 points, not 200. If the customer no longer has enough usable points to give back, the return is refused. Cancelling an invoice is refused for the same reason.
 
+A sales return refunded through a payment method with **Use To Sell And Purchase Reward Points** (`useToSellAndPurchaseRewardPoints`) ticked gives the refunded value back to the customer as points, whether or not the original invoice earned any: value × **Amount Per Points For Redeeming** ÷ **Point Per Amount**, taken from the payment method's **Reward Points Configuration**, else from the return's.
+
 ## 4. Redeeming
 
 On the invoice, **Request Redeem Customer Amount** shows the customer's remaining points and their value and asks for the amount to redeem. It creates a discount coupon worth that amount and sends the customer a one-time code, unless **Redeem Points Without OTP** is ticked. Once the code is entered, the coupon is added to the invoice's payments and the points are deducted, oldest first. At the point of sale the same thing happens through the reward points dialog (see [Payment and tender](/modules/pos/pos-payment-and-tender)).
@@ -82,7 +84,8 @@ On the invoice, **Request Redeem Customer Amount** shows the customer's remainin
 - **Periodic Reward Points Grant Document** is the second half of the **Periodic** method. Give it a **From Date** and a **To Date**. On save it adds up each customer's spend in that period, picks the calculator line whose **From Amount** / **To Amount** band contains the total, and grants the points as of the **Reward Date** (`rewardDate`; the To Date when left empty). The lines list shows each customer's total amount, points and their value.
 
   The grant also records what those points are worth. Its document term's **Effects** tab has a **Debit** side (`termConfig.debit`) and a **Credit** side (`termConfig.credit`), and each customer's line posts its **points value**, in the company's main currency, between them: typically a loyalty expense on the debit side and a points liability on the credit side. Each side is filled like any other account side, with an account source and account, a subsidiary account type, narrations and dimension sources (`termConfig.debit.accountSource.type`, `termConfig.debit.accountRef`, `termConfig.debit.subsidiaryAccountType`, `termConfig.debit.narrationTemplate`, and the same under `termConfig.credit.`). [Accounting Side Config](/platform/shared-master-files/accounting-side-config) explains each of them.
-- **Reward Points Restriction** bars customers for a date range. Each line names a customer with a **From Date** and **To Date** and ticks **Prevent Granting**, **Prevent Redeem** or both. Leave the configuration in the header empty to bar the customer from every programme.
+- **Reward Points Restriction** bars customers for a date range. Each line names a customer with a **From Date** and **To Date** and ticks **Prevent Granting**, **Prevent Redeem** or both. Leave the configuration in the header empty to bar the customer from every programme. Saving an invoice of a customer barred from granting on the invoice date cancels that invoice's points.
+- **Expired Reward Points Effect Creation** records the value of expired points. Its criteria: **From Date** / **To Date** (`fromDate`, `toDate`, compared with the points' expiry date), **Reward Points Configuration** (`rewardPointsConfig`), from/to customer, customer category, customer classes 1–5, and from/to legal entity, sector, branch, department and analysis set (the customer's dimensions). Saving stores the criteria only. **Generate Documents** (`generateDocs`) creates **Expired Reward Points Effect** documents: one line per expired points transaction with the customer, value date, **Expiry Date**, **Expired Points** and **Points Value** (expired points × **Amount Per Points For Redeeming** ÷ **Point Per Amount**). The creation's term sets **Effect Document Book**, **Effect Document Term** and **Max. Lines Per Generated Doc.** (`termConfig.effectBook`, `termConfig.effectTerm`, `termConfig.maxLinesPerGeneratedDoc`; 1000 when empty); book and term are required. Pressing the button again rebuilds the same documents. Points already settled by another creation's effect document are left out, and cancelling the creation deletes its effect documents. The effect document's term holds the **Debit** and **Credit** sides (`termConfig.debit`, `termConfig.credit`) that each line's points value is recorded between.
 
 ## Messages you may see
 
@@ -96,3 +99,5 @@ On the invoice, **Request Redeem Customer Amount** shows the customer's remainin
 | *Reward points config file {0} must be {1} type* — «ملف إعدادات نقاط المكافأة {0} يجب أن يكون من النوع {1}» | A calculator points at a configuration that is not Nama Reward. | Choose a Nama Reward configuration. |
 | *You can not cancel the document because there are {1} redeemed points for customer {0}* | A periodic grant whose points have been spent cannot be cancelled. This message has no Arabic text and shows in English on Arabic screens too. | Reverse the redemptions first. |
 | *You can not remove the customer {0} because there are {1} redeemed points* | An opening line whose points have been spent cannot be removed. Shown in English on Arabic screens too. | Keep the line. |
+| *There are no expired reward points that match the selected filters* — «لا توجد نقاط مكافأة منتهية الصلاحية تطابق الفلاتر المحددة» | **Generate Documents** found no expired points left to settle for the criteria. | Widen the criteria. |
+| *The expired points of line {0} are already posted by document {1}* — «تم ترحيل النقاط المنتهية في السطر {0} من قبل بالمستند {1}» | Another creation's effect document already settled those points. | Remove the line. |

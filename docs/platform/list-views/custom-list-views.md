@@ -55,7 +55,8 @@ invoices whose *customer* equals the *customer* on the invoice you are looking a
 **Displayed Columns**, **Template Columns**, **Criteria Fields (Criteria)** and **Sort Fields** add
 columns, computed columns, filter fields and sort fields to the block's list. They are filled in the same
 way as on a Screen Modifier. The list always starts with one column showing the record itself, and your
-columns are added after it.
+columns are added after it. **Always Visible** `alwaysVisible` on a **Displayed Columns** line works as
+on the [Screen Modifier](/platform/screen-modifier/screen-modifier-list-and-search#List-View).
 
 **Added As a Block To** decides where the block appears. Each line places it on one screen:
 

@@ -27,7 +27,7 @@ Sends notifications to users based on a query and one or more templates. You can
 - SMS messages
 
 ### System
-Executes the native SQL statement in **Query** directly against the database; saving a System task with an empty **Query** is refused. Use this for maintenance operations, data cleanup, or batch updates. The statement runs as-is, so use it with care.
+Executes the native SQL statement in **Query** directly against the database; saving a System task with an empty **Query** is refused (*A task schedule of type System runs a query, so the query field is required* — «جدولة المهام من النوع نظامي تنفذ استعلامًا، لذلك حقل الاستعلام مطلوب»), and so is one with a **Class Name** (*The class name {0} is used only by task schedules of type Action. Change the schedule type to Action, or clear the class name* — «اسم العنصر {0} يُستخدم فقط مع جدولة المهام من النوع إجراء. غيّر نوع الجدولة إلى إجراء أو امسح اسم العنصر»). Use this for maintenance operations, data cleanup, or batch updates. The statement runs as-is, so use it with care.
 
 ### Action
 Runs a server action class. This is the most flexible option—you enter the fully qualified class name of the action and up to 15 parameters. The system validates the parameters before execution and shows a description of what the action does (and of each parameter it expects) directly on the screen. Instead of a class name, you can paste a Groovy script into **Groovy Script**: the task then runs the script, and **Class Name** shows the script's class name after saving. See [Groovy Script Examples](/entity-flows/groovy/) for ready-made scripts.
@@ -292,6 +292,8 @@ Turn on **Enable Execution Log** to keep a history of every run. Each time the t
 This gives you an at-a-glance audit trail: you can confirm a task is actually firing on schedule, see how long each run takes, and spot a run that failed.
 
 To stop the history growing without end — an every-minute job writes more than 1,400 lines a day — fill **Execution Log Retention By Days** on the task header. Each logged run then deletes this task's log lines older than that many days. Leave it at 0 or empty to keep every line.
+
+To clear lines by hand, tick them in the **Task Schedule Execution Log** list and use **Delete Selected Lines** (More menu or toolbar). Only the admin and users treated as admin may run it: *Only the admin and users treated as admin can delete the task execution log* — «حذف سجل تشغيل المهمة متاح لمدير النظام ومن يعامل كمدير نظام فقط».
 
 ### Error Notification
 Configure **Notification Definition Used When an Error Occurs** to send an alert whenever a scheduled run fails. The field offers only notification definitions written for Task Schedule, and the chosen one must have **Manually** ticked, or saving answers *"The notification definition must be manual and for task schedule"*.

@@ -55,7 +55,7 @@ Reading the columns by purpose rather than by their captions, a rate line carrie
 
 The **default price** is the one that lands on the term line. The minimum and maximum are a price
 band. When an assay, a contracting offer, a project contract or a subcontract is saved, each term line's net unit price (its
-total price divided by its quantity) is checked against the band of the price list line that matches
+**Price Before Taxes** divided by its quantity) is checked against the band of the price list line that matches
 it, and a price outside the band stops the save with one of these messages on the unit price:
 
 *Unit price must not be less than {0}* — «سعر الوحدة لا يمكن أن يكون أقل من {0}»

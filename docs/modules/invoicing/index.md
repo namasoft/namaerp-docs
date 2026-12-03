@@ -31,6 +31,7 @@ Rewarding customers, and the full path from invoice to settled payment.
   <LandingCard icon="📅" title="Payment Schedules" link="/modules/invoicing/payment-schedules-user-guide.md" details="Split an invoice into scheduled instalments and track each due date." />
   <LandingCard icon="🔗" title="Linking Payments to Invoices" link="/modules/invoicing/payment-entries.md" details="Match payment vouchers to the invoices they settle so balances stay accurate." />
   <LandingCard icon="💳" title="Online Payments" link="/modules/invoicing/online-payments.md" details="Collect invoice payments through integrated online payment gateways." />
+  <LandingCard icon="🧑‍💻" title="Customer Portal" link="/modules/invoicing/customer-portal.md" details="A mobile-friendly site where customers sign in by mobile code to see invoices, statement and points, and chat with support." />
 </LandingGrid>
 
 ## Electronic Invoicing by Country

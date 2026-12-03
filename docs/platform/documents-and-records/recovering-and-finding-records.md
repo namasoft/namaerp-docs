@@ -96,7 +96,8 @@ have a code, a name or a date but do not know which screen the record lives on.
 The columns cover what every record has in common: the type, code and name, the legal entity,
 branch, sector, department and analysis set, the **File Status** (draft, committed, cancelled…),
 the **Value Date**, book, term and group, the **First Author**, the **Creation Date** and the
-**Last update Date**. The filters add the **Actual Code**, the **English Code**, the **Module**, and
+**Last update Date**. **Remark** `remark` is a column hidden by default, and a filter and sort option.
+The filters add the **Actual Code**, the **English Code**, the **Module**, and
 whether the record is a master file or a document. Open any row to jump straight to that record on
 its own screen.
 

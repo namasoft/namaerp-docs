@@ -93,6 +93,7 @@ The tables group the permissions by what they control. The **Arabic** column is 
 |---|---|---|
 | Can Pay With Credit Val | إمكانية الدفع آجل | Leaving part of the invoice on the customer's account. |
 | Can Delay Invoice Payment | إمكانية تأجيل دفع الفاتورة | Saving an invoice now and taking payment later. |
+| Can Show Customer Unused Coupons *(grid only)* | إمكانية عرض قسائم العميل غير المستخدمة | The button next to the **Coupon** row of the tender screen, and the **Customer Unused Coupons** button of Captain Order's payment screen, that list the customer's valid coupons with a remaining balance (see [Payment & Tender](/modules/pos/pos-payment-and-tender#Buttons-on-the-tender-screen)). **All Capabilities** grants it. |
 | Can Show Payments Details | إمكانية الإطلاع على تفاصيل الدفع في المبيعات | Seeing the payment breakdown of a sale. |
 | Prevent Using Critical Methods *(restriction)* | منع استعمال طرق الدفع الحرجة بنقاط البيع | Payment methods marked **Critical Pos Payment Method** on the Payment Method screen cannot be chosen. |
 | Prevent Fraction Discount *(restriction)* | منع خصم الكسر | Blocks the small "round-off" discount (capped by **Max Fraction Discount Value** on the register or POS Settings). |

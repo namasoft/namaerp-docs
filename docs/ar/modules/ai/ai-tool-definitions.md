@@ -35,7 +35,8 @@ menu: الذكاء الاصطناعي ← الملفات ← تعريف أداة
 
 - أدوات **الاستعلام والتقرير ومسار الكيان**: تُعلن الأداة باسم **الكود الإنجليزي** (English Code) كما هو.
 - **أدوات النظام (System Tool)**: كل سطر في جدول الأدوات قد يولّد أداة أو أكثر، ويتركب اسم كل أداة من بادئة + اسم الأداة الداخلي. البادئة هي أول قيمة غير فارغة من: **اسم الأداة (يجب أن يكون فريداً)** ثم **الكود الإنجليزي** ثم **الكود**، يليها شرطة سفلية. فمثلًا سجل كوده `import` يحتوي صنف `AITReadRecordTools` يولّد أداتين اسمهما `import_FindRecords` و `import_GetRecord`.
-- **كل أداة**، من أي نوع، تأخذ أيضًا خمسة مدخلات اختيارية لا تعرّفها أنت: `loginLegalEntity` و`loginSector` و`loginBranch` و`loginDepartment` و`loginAnalysisSet`. وهي تنفّذ النداء كأن المستخدم سجّل دخوله على تلك المحددات — انظر «اختيار سياق الدخول» في صفحة [خادم MCP](./ai-mcp-server.md).
+- **لا يتكرر اسم أداة بين التعريفات.** إذا أنتج تعريفان فعّالان اسم الأداة نفسه فلا يعرضها إلا التعريف الذي يأتي كوده أولًا في الترتيب، وتُسقط أداة الآخر ويذكرها سجل الخادم (*Skipped tools … another definition already adds tools of those names; give this definition a different Tool Name*). أعطِ التعريف الثاني **اسم الأداة (يجب أن يكون فريداً)** خاصًا به.
+- **كل أداة**، من أي نوع، تأخذ أيضًا خمسة مدخلات اختيارية لا تعرّفها أنت: `loginLegalEntity` و`loginSector` و`loginBranch` و`loginDepartment` و`loginAnalysisSet`. وهي تنفّذ النداء كأن المستخدم سجّل دخوله على تلك المحددات — انظر «اختيار سياق الدخول» في صفحة [خادم MCP](./ai-mcp-server.md). وأي مُدخل آخر لم تعرّفه الأداة يُرفض قبل تشغيلها، ويقترح الرد أقرب أسماء المدخلات إليه.
 
 ## الصلاحيات (التحكم في الوصول)
 
@@ -266,6 +267,8 @@ menu: الذكاء الاصطناعي ← الملفات ← تعريف أداة
 |---|---|---|
 | `AITTermAndConfigReadTools` | `<prefix>ListTermAndConfigTargets` و `<prefix>GetTermOrConfigSchema` و `<prefix>ReadTermOrConfig` | سرد التوجيهات وإدخالات الإعدادات القابلة للتهيئة، ووصف إعدادات هدف واحد منها بنفس تجميع شاشته، وقراءة القيم المضبوطة فيه فعلًا |
 | `AITTermAndConfigWriteTools` | `<prefix>UpdateTermOrConfig` | تعديل إعدادات توجيه واحد أو إدخال إعدادات واحد |
+
+وللتوجيه تُعيد `ReadTermOrConfig` أيضًا حقول رأس سجل التوجيه نفسه (`termInfo`) مثل `sendToTaxAuthority` و`shortenLedger` و`sortLedger`، وتغيّرها `UpdateTermOrConfig` عبر مُدخلها `recordFields` (بشكل `ImportRecord`) لا عبر رقعة الإعدادات.
 
 #### أدوات المناقشات (Add Discussion Tools)
 

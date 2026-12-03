@@ -25,7 +25,7 @@ column on the POS Sales Return screen in the ERP.
 
 When most of a long invoice comes back, it is quicker to remove the few lines that stay with the customer. When only a few items come back, it is quicker to scan just those. The **Return Type** field (*نوع المرتجع*) chooses between the two:
 
-- **A full return** (the default) — the invoice lines load with their sold quantities, and the cashier lowers or removes what is not coming back.
+- **A full return** (the default) — the invoice lines load with their sold quantities and the whole invoice comes back. The quantity of a line loaded from the invoice cannot be changed, and while the invoice's lines are shown on the grid none of them can be deleted; the register refuses with a message asking for a partial return instead (see [Messages you may see](#Messages-you-may-see)).
 - **A partial return** — the invoice lines load at zero quantity. Each scan of an item adds one piece to the first invoice line of that item that still has quantity left to return, so when the same item was sold at two prices the customer gets back what they paid for each piece. Lines still at zero when the cashier pays are dropped from the return.
 
 Changing the type after the invoice is picked loads its lines again from scratch. The field appears only after it is added to **Main Page Fields** on the **Return Settings** page of the POS screen settings (see [Screen, Keyboard & Device Settings](./erp-setup/pos-screen-and-device-settings.md)).
@@ -51,6 +51,8 @@ The button is the same one the sales invoice screen has, and the register shows 
 ### The refund
 
 How the money goes back mirrors how it came in. You can refund cash from the drawer, return it to the same payment method, or issue a **credit note** instead of cash (see below). If the original was paid by several methods, the refund can follow the same split.
+
+A payment method can force part of the refund back through itself (**Returns Must Be Refunded With This Method** and **Must Be With Fees Percentage In Return** — see [Payment Methods and Payment Terminals](/platform/payments/payment-methods-and-terminals)). When the original invoice was paid through an online payment provider (Geidea, Tamara), the return's tender screen opens with that payment's authorization number already on the method's row, and with the amount too when the method has **Returns Must Be Refunded With This Method**; confirming refunds the amount through the provider.
 
 ![Return refund](../../ar/modules/pos/images/returns/pos-return-refund-en.png)
 
@@ -118,10 +120,13 @@ The redemption side of both credit notes and coupons is also described on the [P
 
 ## Messages you may see
 
-These come from returns waiting for the server (see [Returns waiting for the server](#Returns-waiting-for-the-server)).
+The first three come from the return type; the rest from returns waiting for the server (see [Returns waiting for the server](#Returns-waiting-for-the-server)).
 
 | Message | Why | What to do |
 |---|---|---|
+| *Quantities of a full return cannot be changed. Choose partial return to return part of the invoice* — «لا يمكن تعديل الكميات في المرتجع الكلي. اختر مرتجع جزئي لإرجاع جزء من الفاتورة» | The cashier changed the quantity of an invoice line on a **Full Return**. | Set **Return Type** to **Partial Return**. |
+| *Lines of a full return cannot be deleted. Choose partial return to return part of the invoice* — «لا يمكن حذف سطور المرتجع الكلي. اختر مرتجع جزئي لإرجاع جزء من الفاتورة» | The cashier deleted a line of a **Full Return**. | Set **Return Type** to **Partial Return**. |
+| *Line {0}, item {1}: cannot exceed invoice quantities* — «السطر {0}، الصنف {1}: لا يمكن تخطي كميات الفاتورة الأصلية» | At payment, a line of a return or a replacement returns more of the item than the original invoice holds for it. | Lower the quantity on the line named. |
 | *You cannot close the shift while these returns are not confirmed by the server: {0}. Open them from the held documents to confirm or complete them, or delete them* — «لا يمكن غلق الوردية و هناك مردودات لم يؤكد السيرفر استلامها: {0}. افتحها من المستندات المعلقة لتأكيدها أو استكمالها، أو احذفها» | The listed returns are still pending server confirmation. No setting turns this check off. | Open each one from the held documents and handle it as described above, then close the shift. |
 | *Return {0} is already saved on the server as {1}. Press OK to save it on this point of sale too. Do not refund the customer again* — «المردود {0} محفوظ بالفعل على السيرفر برقم {1}. اضغط موافق لحفظه على نقطة البيع أيضا. لا ترد المبلغ للعميل مرة أخرى» | The server already has this return, with the same items and quantities. | Press OK. Do not give the customer any money. |
 | *Return {0} was saved on this point of sale* — «تم حفظ المردود {0} على نقطة البيع» | The pending return was confirmed. | Nothing; it now counts in the shift like any other return. |

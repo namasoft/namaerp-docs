@@ -50,6 +50,7 @@ The home screen is the employee's daily launch point. At the top it shows the us
 ![Home screen — attendance card and information panel](../../ar/modules/mobile/images/overview/home-attendance-dashboard.jpg)
 
 - **Check-in card** — a quick "Check In / Check Out" button without opening the payroll menu.
+- **Total Vacations** («إجمالي الإجازات») — two bars: the **Year Balance** («الرصيد المستحق سنويا», the yearly accrued vacation) and the **Reminder Balance** («الرصيد الحالي», the current balance). The same bars head the vacation screen.
 - **Information panel** — a summary of the current workday (today's hours, whether you've checked in, days attended this month).
 - **Monthly attendance** — colored cards summarizing the month: actual attendance, required hours, lateness, overtime, permission hours, and days of holidays, vacations, missions and absence.
 
@@ -165,6 +166,7 @@ The record has two grids:
 | **Group Code** | The group the screen belongs to. Leave it empty to put the item in the **More** tab instead of the **Menu** tab |
 | **Link Target** | The app screen to open (vacation request, sales order, customer visit, settings, log out…) |
 | **App Shortcut** | Required when the target is **Home Shortcut**: the shortcut set to open |
+| **Mobile Dashboard** / **Web Dashboard** | For the **Dashboard** target: the Mobile Application Dashboard, or the BI dashboard (shown as a web page inside the app), that the line opens. Fill one at most; both on one line is refused with *A line can have either a mobile dashboard or a web dashboard, not both* — «يمكن أن يحتوي السطر على لوحة جوال أو لوحة ويب، وليس كلتيهما». The line's **Web Dashboard** is ignored for a user who has a Mobile Application Dashboard of their own. Both empty opens the user's own dashboard ([which one](/modules/mobile/mobile-administration#The-Mobile-Application-Dashboard)) |
 | **App Home Replacement** | Makes this screen the user's home page — see below |
 
 Screens in a group whose module the organization is not licensed for stay hidden, even when they are listed here.
@@ -184,6 +186,7 @@ To give a user a home page made of big shortcut cards, first create a **Mobile A
 | **Shortcut Type** | **Create View** opens a new, empty document of that kind. **List View** opens the list of existing records |
 | **Group Icon Name** | The card's icon, using the same icon names as the menu groups |
 | **Icon Color** / **Background Color** | The card's colours |
+| **Mobile Dashboard** / **Web Dashboard** | For a card whose target is **Dashboard**, as in the menu definition's **Target Items** |
 
 Then pick that record in the **Home Shortcuts** field of the menu definition. From then on the user's **Home** tab shows only this grid of cards; the attendance card and the monthly summary no longer appear.
 
@@ -191,7 +194,7 @@ A shortcut set can also sit in the menu rather than on the home page: add a **Ta
 
 ### Opening the app on a different screen
 
-Tick **App Home Replacement** on one **Target Items** line to make that screen the user's home: whenever the app would go back to the home page, it opens this screen instead — useful for a driver who should always land on their delivery tasks. Only one line per definition may carry the option, and it takes effect only on a line that has a **Group Code**.
+Tick **App Home Replacement** on one **Target Items** line to show that screen inside the **Home** tab in place of the usual home content, with the bottom navigation bar kept — useful for a driver who should always land on their delivery tasks. The screen can be a dashboard (the line's **Web Dashboard**, else the user's own dashboard), a list, or a shortcut group; a shortcut group with a single **List View** card opens that list directly. A screen that cannot be shown inside the home page leaves the usual home content. Only one line per definition may carry the option.
 
 ## Syncing and working offline
 

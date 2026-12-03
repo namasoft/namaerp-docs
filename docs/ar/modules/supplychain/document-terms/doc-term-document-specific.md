@@ -336,7 +336,7 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 
 *سند تحضير - الميزان (Weight Scale Preparation Document) — مجموعة تجميع الشحنات:*
 
-**تجميع الشحنات من أقل كمية كافية وإلا فمن الكمية الأكبر (Collect Lots From Smallest Sufficient Quantity, Otherwise From Largest)** `termConfig.collectLotsByBestFitQty` — عند تجميع الشحنات لسطر، تؤخذ أولًا الشحنة ذات أقل كمية متاحة تكفي السطر كله؛ وإن لم تكفه شحنة واحدة، تؤخذ الشحنة الأكبر أولًا وتتكرر القاعدة للباقي. وبدونه تؤخذ الشحنات بالترتيب المعتاد.
+**تجميع الشحنات من أقل كمية كافية وإلا فمن الكمية الأكبر (Collect Lots From Smallest Sufficient Quantity, Otherwise From Largest)** `termConfig.collectLotsByBestFitQty` — يأخذ كل سطر الشحنة ذات أقل كمية متاحة تكفي كميته كلها، بدل أول شحنة كافية بالترتيب المعتاد. انظر [موازين الوزن](/ar/modules/supplychain/weight-scale).
 
 *سند إنشاء سندات تحضير الميزان (Weight Scale Preparation Documents Generator) — تبويب الإنشاء التلقائي، مجموعة الميزان:*
 

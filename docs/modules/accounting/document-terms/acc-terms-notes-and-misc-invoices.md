@@ -97,6 +97,9 @@ What is particular to the miscellaneous term:
 | **External Payment Docs That Pay Themselves** | `termConfig.externalPaymentDocsThatPayThemselves` | A grid of payment document types (with criteria and queries) that settle the invoice by themselves when it is saved. |
 | **E-Invoice Bank Account Field**, **E-Invoice Payment Terms Field** | `termConfig.eInvoiceBankAccountField`, `termConfig.eInvoicePaymentTermsField` | As on the notes. |
 
+A miscellaneous document that is sent to the tax authority with **Tax Authority Debit Note** (`termInfo.taxDebitNote`) ticked on its term must be outgoing: a sale (**Is Sales Not Purchase** without **Invoice Return**) or a purchase return (**Invoice Return** without **Is Sales Not Purchase**). Otherwise saving fails with:
+*The document cannot be sent as a debit note because it is not a sales document* — «لا يمكن إرسال المستند كإشعار مدين لأنه ليس مستند بيع»
+
 The **Serivce Fees** group carries four service-fee pairs — **Service Fees 1…4 Debit / Credit**
 (`termConfig.serviceFees1Debit` … `termConfig.serviceFees4Credit`) — and the deduction switches
 **Service Fees 2…4 Deduction** (`termConfig.serviceFees2Deduction`, `termConfig.serviceFees3Deduction`,

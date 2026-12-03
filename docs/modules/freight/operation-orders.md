@@ -21,7 +21,7 @@ An operation order starts by identifying who is involved in the shipment:
 - **Shipping Line** — the supplier carrying out the ocean freight.
 - **Subsidiary** — the party billed financially (customer, supplier, employee, account…).
 
-You also set whether the shipment is **Import** or **Export**, and **Collect** or **Prepaid**.
+You also set whether the shipment is **Import** or **Export**, and **Collect** or **Prepaid**. **Is Multimodal** `isMultimodal` marks a shipment carried by more than one mode of transport; it is a record-only flag.
 
 ## Voyage and container data
 

@@ -26,6 +26,10 @@
 
 ![استبيان](./images/crm-delivery/questionnaire.jpg)
 
+## إدارة علاقات العملاء (CRM)
+
+الشاشات المستهدفة **CRMLead** و**CRMCall** و**CRMFollowUp** تفتح في التطبيق [خيط البيع](/ar/modules/crm/sales-pipeline/crm-leads) و[الاتصال](/ar/modules/crm/activities/crm-calls) و[سند المتابعة](/ar/modules/crm/activities/crm-tasks-and-follow-ups)؛ أضفها إلى [تعريف القائمة](/ar/modules/mobile/mobile-application-guide). وتعرض قائمتا خيوط البيع والاتصالات السجلات التي **الموظف المسئول** فيها هو موظف المستخدم أو موظف مشرفه موظف المستخدم. وتعرض قائمة سندات المتابعة السندات المرتبطة بخيوط البيع تلك.
+
 ## التوصيل
 
 تخدم وحدة التوصيل سائقي ومندوبي التوصيل، وتظهر شاشاتها تحت مجموعة **الشحن** أو **موديول التوصيل** حسب التهيئة:

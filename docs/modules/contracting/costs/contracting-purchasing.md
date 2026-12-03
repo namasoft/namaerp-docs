@@ -140,7 +140,8 @@ cost is also deposited as a *Materials* slice that a
 [Cost Execution](/modules/contracting/costs/contracting-cost-execution) can absorb. A
 [Contracting Material Issue](/modules/contracting/costs/contracting-project-materials) of the same
 material later adds its own cost again, so when the issue is meant to carry the cost, tick the option
-on the order's term. A further option, *Effect In Contracting Term Cost Entries Before Approval*,
+on the order's term. Saving an order while the option is ticked removes any cost and quantity the order
+wrote earlier; deleting the order always removes them. A further option, *Effect In Contracting Term Cost Entries Before Approval*,
 makes those entries appear **at save, before the order is approved**, for implementations that want
 the commitment visible during the approval cycle rather than after it; abandoning the draft removes
 them again.

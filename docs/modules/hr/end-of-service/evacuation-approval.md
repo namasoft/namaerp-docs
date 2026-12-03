@@ -60,6 +60,11 @@ identifies the person and the leave in question — **Employee** (`الموظف`
 **Vacation Type** (`نوع الإجازة`) — and points at the **Approval Settings** (`إعدادات الموافقة`)
 template to use.
 
+When **From Document** (`fromDoc`) is a Vacation Request, Vacation Document, Aggregated Vacation
+Request or Aggregated Vacation Document, the list shows only documents whose return date is on or
+after the document's value date, and picking one copies its employee, start date, return date,
+vacation period and contact information during the vacation (`contInfoDuringVacat`).
+
 Its **Approval State** (`حالة الموافقة`) is updated every time one of its approvals is saved, and
 takes one of four values:
 

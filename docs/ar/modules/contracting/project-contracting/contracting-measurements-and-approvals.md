@@ -104,7 +104,7 @@ entities: [MeasurementsRequest, ApplicationForm, AppFormElement, CustomerSubmitt
 
 ### الموازنة التنفيذية وحدها هي التي تولّدها
 
-هذه هي الحقيقة الجديرة بالإحكام. فالاعتمادات لا تُنشأ باليد في الاستخدام المعتاد، بل **تُولَّد من [الموازنة التنفيذية](/ar/modules/contracting/budgets/contracting-executive-budget.md)** عند اعتمادها، ومنها وحدها. أما [الموازنة التقديرية](/ar/modules/contracting/budgets/contracting-estimated-budget.md) فلا تولّد شيئاً، وإن كان طلب شراء خامات الموازنة يقبل أي منهما مصدراً له.
+هذه هي الحقيقة الجديرة بالإحكام. فالاعتمادات لا تُنشأ باليد في الاستخدام المعتاد، بل **تُولَّد من [الموازنة التنفيذية](/ar/modules/contracting/budgets/contracting-executive-budget.md)** عند اعتمادها، ومنها وحدها. أما [الموازنة التقديرية](/ar/modules/contracting/budgets/contracting-estimated-budget.md) فلا تولّد شيئاً، وإن كان طلب شراء خامات الموازنة يقبل أي منهما مصدراً له. والاعتماد المُدخَل باليد يجوز أن يسمّي في حقل **بناءً على** `fromDoc` موازنة تنفيذية أو موازنة تقديرية أو مشروع مقاولات، أو أن يتركه فارغاً.
 
 وللتوليد ثلاثة شروط:
 

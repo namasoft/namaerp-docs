@@ -101,6 +101,8 @@ The **Stock Receipt Inspection** document records arriving items for inspection 
 
 This ensures only quality-approved items reach your available stock. More details in [Quality Control](./quality-control.md).
 
+Each line's **Decision - decision** sets its **Accepted Qty**: *Accepted* and *Accepted With Condition* accept the whole quantity, *Rejected* accepts none, *Partially Rejected* accepts the quantity minus the rejected quantity. A document created from the inspection copies each line with its **Accepted Qty**, and drops lines with no accepted quantity. With **Copy All Stock Receipt Inspection Lines With Full Quantity - copyAllInspectionLinesWithFullQty** ticked on the new document's term, every line is copied with its full quantity, whatever the decision.
+
 ::: tip Additional costs and revaluation
 When you need to distribute freight or customs charges across a receipt, or adjust inventory value without changing quantity, those are separate documents (additional cost and cost revaluation) covered in [Inventory Costing & Revaluation](./inventory-costing.md). For bulk materials weighed on a scale, see [Weight Scale](./weight-scale.md).
 :::

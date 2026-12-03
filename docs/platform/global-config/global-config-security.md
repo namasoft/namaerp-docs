@@ -83,6 +83,8 @@ Like Estidamah, ticking this needs `use-ldap-for-authentication=true` (or `use-c
 
 **Ignore Record Capabilities In Certain Entities** `value.info.ignoreRecordCapabilitiesIn` *(table)* — The same, restricted to the entity types you list. Prefer this over the blanket option above.
 
+**Consider Dimensions Filter in Current Approvals List** `value.info.considerDimensionsFilterInCurrentApprovalsList` *(default off)* — On: the **Current Approvals** list shows only the cases whose legal entity, sector, branch, department and analysis set match the login dimensions. Off: it shows every case waiting for the user, whatever its dimensions.
+
 **Prevent Delete User Related To Entity System Entries** `value.info.preventDeleteUserRelatedToEntitySystemEntries` *(default on)* — Refuses to delete a user that system entries still reference. Leave it on — deleting such a user breaks the audit trail those entries represent.
 
 ## User add requests
@@ -136,6 +138,7 @@ Every field on this tab with its exact on-screen label in both languages, so you
 | `value.info.doNotdispPrevRecInListView` | Do Not Display Prevented Records In List View | عدم عرض السجلات الممنوعة من الاستعمال في القوائم | [Record security](#Record-security) |
 | `value.info.displayRecordsWithUpdateCapabilityToUsers` | Display Records With Update Capability To Users In Addition To Records With View Capability | عرض السجلات التي لها صلاحية تعديل مع المستخدم الحالي بالإضافة إلى السجلات التي لها صلاحية مطالعة معه | [Record security](#Record-security) |
 | `value.info.ignoreRecordCapabilitiesInAllListViews` | Ignore Record Capabilities In All List Views | تجاهل صلاحيات السجل مع القوائم في كل الشاشات | [Record security](#Record-security) |
+| `value.info.considerDimensionsFilterInCurrentApprovalsList` | Consider Dimensions Filter in Current Approvals List | مراعاة فلتر المحددات في قائمة الموافقات الحالية | [Record security](#Record-security) |
 | `value.info.preventDeleteUserRelatedToEntitySystemEntries` | Prevent Delete User Related To Entity System Entries | منع حذف المستخدم المرتبط ب Entity System Entries | [Record security](#Record-security) |
 | `value.info.ignoreRecordCapabilitiesIn` | Ignore Record Capabilities In Certain Entities | تجاهل صلاحيات السجل مع شاشات محددة | [Record security](#Record-security) |
 | `value.info.ignoreRecordCapabilitiesIn.entityType` | Entity Type | النوع | [Record security](#Record-security) |

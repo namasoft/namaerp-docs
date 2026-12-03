@@ -71,6 +71,8 @@ A **WhatsApp Message** says *what* is sent. It names its **Configuration**, and 
 | **Allowed Repetition Time In Seconds** | A cool-down: the same record cannot message the same number again until this many seconds have passed |
 | **WhatsApp Message State Changed Notification** | A manual notification definition to run when the provider reports that a message changed state (delivered, read, replied…) |
 
+**respond.io page:** the **Parameters** grid has a **Parameter Type** column (`parameterType`): **Body** fills a variable of the template body, **URL Button** fills the template's URL button. Before sending, Nama looks up the recipient's mobile in respond.io and, if no contact has it, creates one named by **Contact Name Template** (the mobile when that is empty).
+
 The cool-down is the switch for "do not message the customer twice in five minutes because two people saved the order". A message that comes too soon is refused with:
 
 *The message has already been sent to {0} at {1}, you can send it again at {2}* — «هذه الرسالة قد تم إرسالها إلى {0} في الوقت {1} يمكنك إعادة إرسالها في الوقت {2}»
@@ -126,6 +128,10 @@ Messages cannot be edited, deleted, replied to or forwarded.
 The ticks beside your messages show how far each one got: a clock while it is being sent, a grey tick once the server has it, a blue double tick once it has been read, and a red mark if it failed.
 
 New messages arrive instantly while the system is open, and users who have the Nama mobile app also get a push notification on their phone with the sender's name and the start of the message.
+
+### Ending a chat
+
+Any participant can press **End chat** in a conversation; after the confirmation the chat moves to **Ended** for everyone in it and shows *{0} ended this chat on {1}*. The conversation list filters by **Open**, **Ended** and **All**. Sending a message in an ended chat between users reopens it. A **Support chat · portal customer** chat (one opened from the [Customer Portal](/modules/invoicing/customer-portal)) stays read-only once ended; the customer starts a new one.
 
 ### Messages you may see
 

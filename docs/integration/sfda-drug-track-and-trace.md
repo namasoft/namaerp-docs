@@ -189,7 +189,7 @@ Pick a field on the Purchase Invoice to hold the notification number — usually
 | **Status** | **Waiting Receipt**, **Partially Received** or **Fully Received** |
 | **GTIN**, **Item**, **Batch Number**, **Expiry Date** | What was dispatched. The item is found from the GTIN, using the configuration's **GTIN Source** |
 | **Quantity**, **Received Quantity**, **Remaining Quantity** | What was dispatched, what your purchase invoices have received so far, and what is left |
-| **Supplier** | The supplier whose GLN sent the notification |
+| **Supplier** | The supplier owning the GLN that sent the notification: its main GLN, or a GLN in its **Extra Info** grid |
 | **Related Invoices**, **Receipt Document** | The purchase invoices that received it, and the latest of them |
 | **Last Pull Date** | When the row was last read from the Authority |
 
@@ -204,7 +204,7 @@ The received quantities follow your purchase invoices: committing, editing or de
 
 The check compares the invoice with the notification as the Authority holds it now — it reads the notification afresh every time — and refuses when:
 
-- the GLN of the invoice's supplier is not the GLN that sent the notification;
+- the GLN that sent the notification is neither the supplier's main GLN nor one of the GLNs in the supplier's **Extra Info** grid (see [Suppliers with several sites](#Suppliers-with-several-sites));
 - a line whose item is **Subject To RSD Tracking** has a GTIN that is not in the notification, or a lot that is not one of the dispatched batches for that GTIN;
 - the notification carries an expiry date and the line's expiry date differs from it;
 - the invoice, together with the purchase invoices already committed for the same notification, receives more of a GTIN and batch than was dispatched.
@@ -212,6 +212,15 @@ The check compares the invoice with the notification as the Authority holds it n
 Lines of untracked items are ignored, and an invoice with no notification number is not checked at all.
 
 There are two ways to run it. To stop a mismatched invoice from being saved, add the entity flow action [EAValidateSFDARSDIncomingDispatches](/entity-flows/supplychain/EAValidateSFDARSDIncomingDispatches) to the Purchase Invoice; its page says which event to attach it to. To check a saved invoice by hand, use **Validate Against RSD Notifications** in the invoice's More menu — it lists every mismatch at once, or answers *Done successfully*.
+
+### Suppliers with several sites
+
+A supplier that dispatches from several sites has one GLN per site.
+
+- **Supplier → Extra Info grid → GLN - gln**: one row per site GLN, beside the supplier's main **GLN**. On save the supplier refuses a grid GLN that is not 13 digits with a valid check digit, that repeats the main GLN or another row, or that belongs to another supplier (as main or grid GLN).
+- When [EAValidateSFDARSDIncomingDispatches](/entity-flows/supplychain/EAValidateSFDARSDIncomingDispatches) runs on save, each invoice line gets the GLN that sent its notification in **RSD Supplier GLN - rsdSupplierGLN**. The **Validate Against RSD Notifications** action does not fill it.
+- A Stock Receipt created from the Purchase Invoice copies **RSD Supplier GLN** to its lines. On a Stock Receipt entered by hand, type it on the lines.
+- The Stock Receipt's report names each line's **RSD Supplier GLN** as the counterpart; lines with different GLNs go in separate reports, and a line with no value uses the GLN from the operation's **GLN Source**. The reverse movement for products already accepted goes to the GLN of the report that accepted them.
 
 ## Messages you may see
 
@@ -226,7 +235,10 @@ The receiving side raises these messages:
 | *SFDA RSD: dispatch notification {0} carries no products* — «SFDA RSD: إشعار رصد رقم {0} لا يحتوي على أي أصناف» | The Authority answered, but the notification lists no products | Check the number with the supplier |
 | *SFDA RSD: configuration {0} has no credential carrying a user name and a password* — «SFDA RSD: إعدادات تتبع الأدوية {0} لا تحتوي على بيانات اعتماد بها اسم مستخدم وكلمة مرور» | No row of the **Credentials** grid has both a user name and a password, so nothing can read the notification | Complete the Credentials grid |
 | *SFDA RSD: choose the SFDA RSD configuration to read the dispatch notifications with* — «SFDA RSD: اختر إعدادات تتبع الأدوية (رصد) التي تُقرأ بها إشعارات الشحن» | **Refresh Incoming Dispatches** was run without an RSD Configuration | Run it again and choose the configuration |
-| *SFDA RSD: dispatch notification {0} was sent by GLN {1}, while the GLN of supplier {2} is {3}* — «SFDA RSD: إشعار رصد رقم {0} مُرسَل من رقم الموقع العالمي (GLN) {1}، بينما رقم الموقع العالمي للمورد {2} هو {3}» | The notification came from a different party than the invoice's supplier | Correct the supplier on the invoice, or the GLN on the supplier's record |
+| *SFDA RSD: dispatch notification {0} was sent by GLN {1}, which is not one of the GLNs of supplier {2}* — «SFDA RSD: إشعار رصد رقم {0} مُرسَل من رقم الموقع العالمي (GLN) {1}، وهو ليس من أرقام الموقع العالمي للمورد {2}» | The sending GLN is neither the supplier's main GLN nor in its **Extra Info** grid | Correct the supplier on the invoice, or add the site GLN to the supplier's **Extra Info** grid |
+| *GLN {0} must be 13 digits with a valid check digit* — «رقم الموقع العالمي (GLN) {0} يجب أن يكون 13 رقمًا ورقم التحقق الأخير فيه صحيح» | Saving a supplier whose **Extra Info** grid has a malformed GLN | Correct the GLN |
+| *GLN {0} is repeated on supplier {1}* — «رقم الموقع العالمي (GLN) {0} مكرر في المورد {1}» | The grid GLN repeats the main GLN or another row | Remove the duplicate |
+| *GLN {0} already belongs to supplier {1}* — «رقم الموقع العالمي (GLN) {0} مسجل بالفعل للمورد {1}» | Another supplier has this GLN | Keep each GLN on one supplier |
 | *SFDA RSD: line {0}: item {1} is not part of dispatch notification {2}* — «SFDA RSD: السطر {0}: الصنف {1} غير موجود في إشعار رصد رقم {2}» | No product in the notification has this item's GTIN | Check the item on the line, or its GTIN |
 | *SFDA RSD: line {0}: batch {1} of item {2} is not part of dispatch notification {3}* — «SFDA RSD: السطر {0}: رقم التشغيلة {1} للصنف {2} غير موجود في إشعار رصد رقم {3}» | The GTIN is in the notification, but not with this batch | Correct the lot on the line to the dispatched batch |
 | *SFDA RSD: line {0}: expiry date {1} of item {2} differs from {3} in dispatch notification {4}* — «SFDA RSD: السطر {0}: تاريخ الإنتهاء {1} للصنف {2} يختلف عن {3} في إشعار رصد رقم {4}» | The line's expiry date is not the one the supplier reported | Correct the expiry date on the line |

@@ -84,6 +84,7 @@ entities: [SIInsuranceProgram, InsuranceCompany, ExternalAgency]
 | **نسبة التأمين** | Insurance Percentage | النسبة المتفق عليها للشريحة. إجبارية. |
 | **نسبة تأمين المشتري** | Buyer Insurance Percentage | نسبة المشتري. تغذّي حقل *نسبة شراء الوثيقة* في فاتورة شراء الوثيقة. |
 | **فئة الوثيقة** | Policy Category | *بتحمل* أو *بدون تحمل*. إجبارية. تُنسخ على الوثيقة. |
+| **قسم الصنف**، **تصنيف 1**، **تصنيف 2**، **نسبة تحمل العميل** (`customerSharePercentage`)، **تاريخ انتهاء التأمين**، **تفاصيل البرنامج** | Item Section, Class 1, Class 2, Customer Share Percentage, Insurance Expiry Date, Program Details | اختيارية وللتسجيل فقط: لا تضيّق اختيار الشريحة ولا يُنسخ منها شيء. |
 
 ورمال ٢٫٤ لدى الصحراء تُباع بـ ٨٧٬٠٠٠، فالسطر الذي يغطيها هو شريحة **٥٠٬٠٠٠ ← ١٥٠٬٠٠٠**، بنسبة تأمين **٣٫٧٥٪** ونسبة مشترٍ **٣٫٦٪**.
 

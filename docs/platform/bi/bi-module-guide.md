@@ -25,6 +25,13 @@ Here is one of them running:
 
 Dashboards are rendered on the **Home page** — that is where users meet them day to day. To open a specific one while you are setting it up, open its dashboard record and press **Open Dashboard** in the action bar. Once the dashboard is on screen, its own toolbar carries **Refresh**, **Open Dashboard**, **View Options** (the ⋮ button) and **Filters**.
 
+Next to **Refresh** are two export buttons (not in design mode). Both export the expanded widgets only and add the filled global filters; the file is named `Dashboard.<yyyyMMdd.HHmm>.xlsx` / `.pdf`.
+
+- *Export to Excel 2007*: one workbook. The first sheet, **Index**, links to one sheet per data widget (slicers, card menus and recent-visits widgets are skipped). A chart is drawn as an Excel chart that reads its numbers from a **Data View** sheet at the end of the file; a chart that cannot be drawn is exported as a table. Tables export every row, server-paged ones included. A **Filters** sheet lists the filter values.
+- *Export to PDF*: the dashboard as it looks on screen, on A4 landscape pages, the filters band on top. Widgets of one row stay on one page; buttons, toolbox icons and grid paging bars are not printed.
+
+**Dashboard Design** (the palette button; not in design mode, and not on a dashboard shown inside an edit screen) applies any [GUI theme](/platform/everyday-tools/ui-themes) — system or custom — to the dashboard and all its widgets, charts included. **Current Theme** turns it off. A theme with **Dark Mode** set to Yes or No forces that mode on the dashboard. The browser remembers each user's last choice. While a design is applied, HTML widgets can read its colours as CSS variables: `--dsh-bg`, `--dsh-card`, `--dsh-border`, `--dsh-text`, `--dsh-title`, `--dsh-muted`, `--dsh-accent`, `--dsh-positive`, `--dsh-negative` and `--dsh-chart-1` … `--dsh-chart-8`. With **Current Theme** they are not set, so give each a fallback: `var(--dsh-bg, #ffffff)`.
+
 ---
 
 ## Chart Types
@@ -541,6 +548,8 @@ Each section only appears if the corresponding mapping is defined, and **Drill d
 ## The Chart Toolbox
 
 Every chart can carry a small row of icons in its top-right corner, but they are **hidden by default**. Turn them on from the dashboard toolbar: **View Options** (the ⋮ button) → **Show Chart Toolbox**. The choice is remembered in your browser and applies to every dashboard you open.
+
+Two icons are always in the header of a chart and of an HTML widget, toolbox or not: **Save as Image** (a PNG file) and **Export to Excel 2007**. On an HTML widget the Excel icon shows only when its content has a table, and it exports the content's tables.
 
 With the toolbox on, a chart offers:
 

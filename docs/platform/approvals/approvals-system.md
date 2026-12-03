@@ -148,6 +148,16 @@ Beyond the **Allow Modification While Waiting Approval** option on the Approval 
 - **Scope**: Applies to the specific approval step
 - **UI Behavior**: Only listed fields remain editable; all others are disabled
 
+The other lock columns of the steps grid:
+
+| Column | Rule |
+|---|---|
+| **Not Allowed Editing Fields** (`notAllowedEditingFields`) | Comma-separated field ids that are disabled while the step waits; the other fields stay editable. Cannot be filled together with Allow Editing Fields on the same step: *You can not fill both {0} and {1} in the same step* — «لا يمكن تعبئة {0} و {1} معا في نفس الخطوة». |
+| **Prevent Line Insert** / **Prevent Line Delete** / **Prevent Line Copy** (`preventLineInsert`, `preventLineDelete`, `preventLineCopy`) | Block adding, deleting or copying lines, only in the grids that have a field in Not Allowed Editing Fields. Ticking one without a grid field there is refused: *Preventing line insert, delete or copy needs at least one grid field in {0}, it applies only to the grids of these fields* — «منع إدراج أو حذف أو نسخ الأسطر يتطلب حقلًا واحدًا على الأقل من حقول الجداول في {0}، ويُطبق فقط على جداول هذه الحقول». |
+| **Keep Lock After Approval** (`keepLockAfterApproval`) | The step's locks stay on the record after the whole approval ends approved. When several such steps have Allow Editing Fields, only the fields common to all stay editable, and they must share at least one: *Steps that keep their lock after approval must share at least one field in {0}* — «الخطوات التي يستمر قفلها بعد اكتمال الموافقة يجب أن تشترك في حقل واحد على الأقل في {0}». |
+
+The **Step Lock Exemptions** grid (`stepLockExemptions`) lists, per step **Sequence**, the users or security profiles that the step's locks do not apply to. A user exempted from only some of the steps whose kept locks combine is still locked.
+
 **How Field-Level Control Works:**
 
 ::: info Field Editing Logic

@@ -35,6 +35,10 @@ owner's and rider's ID documents), the authorization and operating card, and the
 Accounts** (`حافظة الحسابات`), which are required. **Custodian** names the employee who holds the car
 today, and the **Custody Details** grid keeps who held it from which date.
 
+The **Partner Shares** (`partnerShares`) grid splits the car's ownership: each line has a **Partner**
+(a partner, employee or third party) and **shares**; saving calculates each line's **shares percentage**
+as its shares × 100 ÷ **total shares** (`totalShares`, read-only, the sum of the lines).
+
 **Car Brand** (`ماركة سيارة`) is a plain code-and-name list, and each **Car Model** (`موديل سيارة`) belongs
 to a brand. A Car Model also carries a **Tax Plan**: when a car is itself the item on an electronic
 invoice line, its tax is worked out from its model's tax plan. Both lists sit under

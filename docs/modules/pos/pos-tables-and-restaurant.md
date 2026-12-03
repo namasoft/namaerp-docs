@@ -105,3 +105,5 @@ A waiter opens a table, adds items — tapping favourites for speed and picking 
 ![Captain Order favourites](../../ar/modules/pos/images/mobile/pos-mobile-favourites-en.png)
 
 ![Captain Order send](../../ar/modules/pos/images/mobile/pos-mobile-send-en.png)
+
+When Captain Order takes payment itself, its payment screen offers the same **Customer Unused Coupons** button (under **Can Show Customer Unused Coupons**) and **Pay Through Payment Provider** button as the register's tender screen, described in [Payment & Tender](/modules/pos/pos-payment-and-tender#Online-payment-Geidea-and-Tamara). An amount the provider took is refunded to the customer if the payment is cancelled before the invoice is saved.

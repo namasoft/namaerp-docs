@@ -103,6 +103,7 @@ When it finishes you get **your own file back**, annotated. That returned workbo
 
 - successful rows are stamped **`inserted`** in column A;
 - failed rows are stamped **`erorr`** in column A, and the reason is written into the `@errors` cell at the end of the row — with detail lines getting their own error cells on their own sheets;
+- a sheet without an `@errors` column (one built by hand) gets the reason in the first column after its last field; in an Excel file that column is also headed `@errors` on the real headings row and *Errors الاخطاء* on the human headings row next to it (see [Export File Format](/platform/import-export/export-file-format));
 - a row saved without some of its fields (see [Fields You Are Not Allowed to Change](#Fields-You-Are-Not-Allowed-to-Change)) is stamped `inserted`, and the same cell at the end of the row names the fields that were left unchanged.
 
 So the repair loop is simple and self-correcting: download the returned file, fix the rows stamped `erorr`, and upload the same file again. The rows already marked `inserted` are skipped on the second pass, so nothing is imported twice — including those carrying a note, which are already saved.

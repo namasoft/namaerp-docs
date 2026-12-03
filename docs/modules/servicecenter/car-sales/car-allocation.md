@@ -40,6 +40,11 @@ and the allocation cancel document is the only thing that clears them.
 The document also writes a status line on the car — typically moving it to *مخصص (Allocated)* — if
 the configuration has a status updater line targeting the allocation.
 
+Below the lines, the **Payment Documents** (*سندات الدفع* - `externalPaymentLines`) grid lists the
+payment documents recorded against the allocation: document, payment date, value and **Do Not Affect
+Remaining** (*عدم التأثير على المتبقي*). A receipt recorded against the allocation adds its line, and
+removing the receipt removes it; saving fills each line's payment date from its document.
+
 ::: info The allocation fields are a stamp, not a lock
 The five fields answer "who is this car promised to?" on the car's screen and in reports. They do not
 hold the car: a car allocated to Layla Al-Harbi can still be

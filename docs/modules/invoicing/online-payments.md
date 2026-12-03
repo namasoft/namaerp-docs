@@ -60,6 +60,19 @@ Geidea is a card acquirer in Saudi Arabia, the UAE and Egypt. Unlike KNet and My
 
 A Geidea configuration saves without a success entity flow or a payment method, because the invoice button and the point of sale take the payment before the document is saved. Links sent for documents that are already saved still apply the payment through the [payment actions](#Payment-Actions---Automating-Post-Payment-Workflows), so fill those when you use links.
 
+### Tamara
+
+Tamara is a buy-now-pay-later provider. Nama opens an in-store Tamara session for the amount, the customer approves it on Tamara's side, and Nama completes the order at Tamara. On the sales invoice it is taken with **Pay with Tamara** (see [Taking payments with Tamara](#Taking-payments-with-Tamara)).
+
+| Field | Field id | What it does |
+|---|---|---|
+| **API Token** | `apiToken` | The merchant token Tamara issued. Required. |
+| **Test Mode** | `testMode` | Ticked: Tamara's sandbox. Empty: Tamara's live platform. |
+| **Minimum Payment Amount** / **Maximum Payment Amount** | `minPaymentAmount`, `maxPaymentAmount` | The range of amounts Nama sends to Tamara. Empty or zero means no limit on that side. |
+| **Expire Link After (Hours)** | `expireLinkAfter` | Life of an SMS session. Tamara accepts 5 minutes to 24 hours, so a longer value is cut to 24 hours. Empty leaves Tamara's default. |
+
+A Tamara configuration saves without a success entity flow or a payment method.
+
 ## Setting Up Online Payment Configuration
 
 Navigate to **Basic > Documents > Online Payment Configuration** to create your payment gateway settings.
@@ -392,9 +405,13 @@ If you close the dialog before the customer pays, Nama deletes the link at Geide
 
 When the line's payment method is not linked to Geidea, Nama uses the first payment method that is. When the invoice is saved, every Geidea payment line is checked again with Geidea: it must be confirmed as paid, it must not be used by another document, and its value must not be more than the amount Geidea collected.
 
+**Pay with Geidea** and **Pay with Tamara** work in the new interface only. In the old interface the button takes no payment and shows:
+
+*Paying with Geidea works only in the new interface, and no payment was taken. Open the document in the new interface and use Pay with Geidea* — «الدفع عن طريق جيديا متاح في الواجهة الجديدة فقط، ولم يتم أخذ أي دفعة. افتح المستند من الواجهة الجديدة ثم اضغط الدفع عن طريق جيديا»
+
 ### At the point of sale
 
-A POS payment method linked to a Geidea configuration shows a **Pay Through Payment Provider** button next to its payment line. It opens the same kind of dialog, with **Send Payment Link (SMS)** and **Show Payment QR Code**.
+A POS payment method linked to a Geidea or Tamara configuration shows a **Pay Through Payment Provider** button next to its payment line. It opens the same kind of dialog, with **Send Payment Link (SMS)** and **Show Payment QR Code**. Holding the invoice until paid, cancelling and refunds at the register are described in [Payment & Tender](/modules/pos/pos-payment-and-tender#Online-payment-Geidea-and-Tamara).
 
 ### A link for a saved document
 
@@ -405,6 +422,16 @@ When the customer pays, Geidea calls your **GUI URL** and Nama applies the payme
 ### The Payment Links Creation Document
 
 With a Geidea configuration, **Create Payment Links** creates one Geidea link per customer line and has Geidea send it by both SMS and e-mail. The customer needs a mobile number or an e-mail address. When the link is paid, the amount is spread over that customer's documents in the details grid, in order, and receipt vouchers are created as the [document term](#Automatic-Receipt-Voucher-Creation) says.
+
+## Taking payments with Tamara
+
+Create a **Payment Method** whose **Online Payment Configuration** (`onlinePaymentConfig`) is the Tamara configuration. On the sales invoice, **Pay with Tamara** (`PayWithTamara`) opens the same dialog as **Pay with Geidea**:
+
+1. The amount is the current payment line's value, or the invoice's amount when the line is empty. **Customer Mobile** is filled from the invoice's customer and can be changed.
+2. **Send Link by SMS** has Tamara text the customer (the mobile is required). **Show QR Code** shows a code the customer scans (no mobile needed). A mobile starting with 0 gets the country code of the invoice currency (SAR 966, AED 971, BHD 973, KWD 965, OMR 968).
+3. Nama asks Tamara every five seconds. Once the customer approves, Nama authorises and captures the order at Tamara, so it enters the merchant's settlement, then fills the payment line with the payment method, Tamara's order id in **Authorization Number** (`paymentLines.authorizationNumber`) and the amount.
+
+Closing the dialog before the customer pays cancels the order at Tamara. When the line's payment method is not linked to Tamara, Nama uses the first payment method that is. On save, a payment line with a Tamara payment method is accepted only when Tamara captured that order, no other document uses it, and the line's value is not above the amount paid.
 
 ## GoPay: SADAD bills for Saudi Arabia
 
@@ -511,6 +538,15 @@ These error codes help you and your customers understand why a payment failed an
 | *Geidea payment {0} is already used in document {1}* — «عملية الدفع {0} في جيديا مستخدمة بالفعل في المستند {1}» | The same Geidea payment is on another saved document. | Take a new payment for this document. |
 | *The payment value {0} is more than the amount paid through Geidea {1}* — «قيمة الدفع {0} أكبر من المبلغ المدفوع عن طريق جيديا {1}» | The line's value was raised after the payment was taken. | Put the line back to the amount paid, and take the difference separately. |
 | *The online payment config file is not My Fatoorah or Geidea online payment method* — «ملف إعدادات الدفع الإلكتروني ليس ماي فاتورة أو جيديا» | A Payment Links Creation Document points at a KNet configuration. | Choose a MyFatoorah or Geidea configuration. |
+| *Could not connect to Geidea: {0}* — «تعذر الاتصال بجيديا: {0}» | Nama could not reach Geidea; the reason follows the colon. | Check the server's internet access and **API Base URL**. |
+| *Geidea returned a web page instead of a payment reply, please check the API URL in the online payment configuration {0}* — «أعادت جيديا صفحة ويب بدلاً من رد الدفع، برجاء مراجعة رابط الـ API في إعدادات الدفع الإلكتروني {0}» | The address answered with a web page, not Geidea's API. | Correct **API Base URL**, or empty it. |
+| *Customer mobile number is required to pay with Tamara* — «رقم جوال العميل مطلوب للدفع عن طريق تمارا» | **Send Link by SMS** was pressed with no mobile. | Type the mobile, or use **Show QR Code**. |
+| *Amount {0} can not be paid with Tamara, allowed amounts are from {1} to {2}* — «لا يمكن دفع المبلغ {0} عن طريق تمارا، المبالغ المسموح بها من {1} إلى {2}» | The amount is outside the Tamara configuration's limits. | Take the rest another way, or change the limits. |
+| *Tamara rejected the request: {0}* — «رفضت تمارا الطلب: {0}» | Tamara refused the call; its reason follows the colon. | Correct what the reason names. |
+| *There is no payment method linked to a Tamara online payment configuration* | No payment method's **Online Payment Configuration** is a Tamara one. Shown in English on Arabic screens too. | Link a payment method to the Tamara configuration. |
+| *The payment with {0} is not confirmed by Tamara, use Pay with Tamara to take it* | The line's **Authorization Number** is not an order Tamara captured. Shown in English on Arabic screens too. | Take the payment with **Pay with Tamara**. |
+| *Tamara payment {0} is already used in document {1}* | The same Tamara order is on another document. Shown in English on Arabic screens too. | Take a new payment. |
+| *The payment value {0} is more than the amount paid through Tamara {1}* | The line's value was raised after the payment. Shown in English on Arabic screens too. | Put the line back to the amount paid. |
 | *Entity activity id {0} must exist in go-pay activities* | The GoPay configuration's **Entity Activity ID** is not one of the lines in **GoPay Activities**. This message shows in English on Arabic screens too. | Pick an id from the grid, or fetch the activities again. |
 | *You must choose document book for Receipt Voucher in GoPay configuration file* — «يجب اختيار دفتر لسند القبض فى ملف إعدادات GoPay» | A GoPay payment arrived but **Receipt Voucher Fields Map** gives the voucher no book. | Add the book to the fields map. |
 | *The entity type {0} does not support GoPay* — «النوع {0} لا يدعم خدمة GoPay» | The document type cannot be sent to GoPay. | Send only the documents described under [GoPay](#GoPay-SADAD-bills-for-Saudi-Arabia). |
