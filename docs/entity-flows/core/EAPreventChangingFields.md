@@ -31,6 +31,7 @@ Data integrity validation during entity save/commit operations for previously co
 **Parameter 1:** Field IDs (Required)
 - Comma/line-separated field IDs to protect
 - Examples: `code,name1` or `details.n1`
+- Header fields that the system fills itself, such as `taxable` on purchase documents, can't be protected: listing one makes every save of a committed record fail with *Can not find Field getter method*. Fields inside lines are not affected.
 
 **Parameter 2:** Prevent Adding New Lines (Optional)
 - Boolean value: `true` or `false`
