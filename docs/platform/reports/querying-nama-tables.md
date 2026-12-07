@@ -16,11 +16,12 @@ Each rule below exists because skipping it gives a query that runs without error
 | **A reference that can point at several types takes two columns** | One holds the id, the other the entity type: `fromDoc_id` and `fromDoc_type` on a document, `subsidiaryId` and `subsidiaryEntityType` on a ledger line. Filter on the type as well as the id. |
 | **`name1` is Arabic, `name2` is English** | Customers, items, warehouses, branches and every other master file have both. Pick the column that matches the report's language. |
 | **Ledger amounts live in `LedgerTransLine`** | When a document is processed, its accounting effect is written to `LedgerTransLine`: `debitLocalAmount` and `creditLocalAmount` in the company's currency, `account_id`, the subsidiary pair, and `originType` / `originId` pointing back at the document. Balances come from here, not from document totals. |
+| **An invoice's cost is in the cost tables** | A Sales Invoice's own entry and lines carry no cost. The goods leave on the Stock Issue linked to it (a generated one is coded `<invoice code>_01`, `_02`, …, and `StockIssue.invoiceId` points back at the invoice), and the cost of each issued line is kept in `CostOutTransLine.netCost` when the [Issue Cost Policy](/modules/supplychain/configuration/costing-configuration#Costing-Method) is Average, or `FifoCostTransLine.outCost` (rows with `effectType = 'Out'`) when it is FIFO. Both tables carry `invoiceId` / `invoiceType` and `item_id`, so they join straight to the invoice, per item. A sales return's cost comes back on `CostInTransLine` (Average) or the `In` rows of `FifoCostTransLine` (FIFO), with `invoiceType = 'SalesReturn'`. A margin read from the invoice alone comes out at 100%. |
 | **Quantities live in `QtyTransLine`** | Every stock movement is a row with `item_id`, `warehouse_id`, `netQty` in the item's main unit, and `qtyTransType` set to `In` or `Out`. `netQty` is never negative, so the direction comes from `qtyTransType`. For the quantity on hand right now, `ItemDimensionsQty.net` holds the running balance and matches the sum of the movements. |
 
 `netValue` on a sales line is the value after its discounts, with tax included.
 
-## Three worked queries
+## Worked queries
 
 Sales per customer per month, counting only real invoices:
 
@@ -49,6 +50,38 @@ WHERE t.subsidiaryEntityType = 'Customer'
 GROUP BY c.code, c.name1, c.name2
 HAVING SUM(t.debitLocalAmount - t.creditLocalAmount) <> 0
 ```
+
+Gross margin per sales invoice and item. The `cost` part reads both cost tables, so it works under either policy:
+
+```sql
+WITH cost AS (
+  SELECT invoiceId, item_id, netCost AS cost
+  FROM CostOutTransLine
+  WHERE invoiceType = 'SalesInvoice'
+  UNION ALL
+  SELECT invoiceId, item_id, outCost
+  FROM FifoCostTransLine
+  WHERE invoiceType = 'SalesInvoice' AND effectType = 'Out'
+), sales AS (
+  SELECT l.salesInvoice_id AS invoiceId, l.item_id,
+         SUM(l.netValue - ISNULL(l.tax1Value, 0) - ISNULL(l.tax2Value, 0)
+                        - ISNULL(l.tax3Value, 0) - ISNULL(l.tax4Value, 0)) AS netSales
+  FROM SalesInvoiceLine l
+  JOIN SalesInvoice h ON h.id = l.salesInvoice_id
+  WHERE h.commitedBefore = 1
+  GROUP BY l.salesInvoice_id, l.item_id
+)
+SELECT h.code, i.code AS itemCode, s.netSales,
+       ISNULL(c.cost, 0) AS cost, s.netSales - ISNULL(c.cost, 0) AS margin
+FROM sales s
+JOIN SalesInvoice h ON h.id = s.invoiceId
+JOIN InvItem i ON i.id = s.item_id
+LEFT JOIN (SELECT invoiceId, item_id, SUM(cost) AS cost FROM cost GROUP BY invoiceId, item_id) c
+       ON c.invoiceId = s.invoiceId AND c.item_id = s.item_id
+ORDER BY h.code, i.code
+```
+
+Revenue here is `netValue` less the line's taxes, which is right when every tax is added on top of the line. If a term deducts a tax (withholding) or keeps one out of the total, adjust that expression. An invoice whose Stock Issue has not been created yet shows a cost of 0.
 
 Quantity on hand per item and warehouse, from the movements (add `AND q.valueDate <= @date` for the position on a past date):
 

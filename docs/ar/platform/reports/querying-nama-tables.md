@@ -16,11 +16,12 @@
 | **المرجع الذي يقبل أكثر من نوع له عمودان** | عمود للمعرّف وآخر لنوع الكيان: `fromDoc_id` و`fromDoc_type` في المستند، و`subsidiaryId` و`subsidiaryEntityType` في سطر القيد. صفِّ على النوع مع المعرّف. |
 | **`name1` عربي و`name2` إنجليزي** | للعملاء والأصناف والمخازن والفروع وكل الملفات الرئيسية الاسمان معًا. اختر العمود الذي يناسب لغة التقرير. |
 | **مبالغ دفتر الأستاذ في `LedgerTransLine`** | عند معالجة المستند يُكتب أثره المحاسبي في `LedgerTransLine`: المبلغان `debitLocalAmount` و`creditLocalAmount` بعملة الشركة، و`account_id`، وعمودا الذمة، و`originType` / `originId` اللذان يشيران إلى المستند. الأرصدة تؤخذ من هنا، لا من إجماليات المستندات. |
+| **تكلفة الفاتورة في جداول التكلفة** | قيد فاتورة المبيعات وسطورها لا تحمل أي تكلفة. تخرج البضاعة بسند الصرف المخزني المرتبط بها (والسند المولَّد منها كوده `<كود الفاتورة>_01` و`_02` …، ويشير `StockIssue.invoiceId` إلى الفاتورة)، وتُحفظ تكلفة كل سطر منصرف في `CostOutTransLine.netCost` إذا كانت [سياسة تكلفة الخروج](/ar/modules/supplychain/configuration/costing-configuration#Tryq-ltklf-Costing-Method) هي المتوسط (Average)، أو في `FifoCostTransLine.outCost` (الصفوف التي فيها `effectType = 'Out'`) إذا كانت فيفو (FIFO). ويحمل الجدولان `invoiceId` / `invoiceType` و`item_id`، فيُربطان بالفاتورة مباشرة لكل صنف. وتعود تكلفة مردود المبيعات في `CostInTransLine` (المتوسط) أو في صفوف `In` من `FifoCostTransLine` (فيفو)، مع `invoiceType = 'SalesReturn'`. فمن يحسب الهامش من الفاتورة وحدها يخرج له 100%. |
 | **الكميات في `QtyTransLine`** | كل حركة مخزنية صف فيه `item_id` و`warehouse_id` و`netQty` بالوحدة الرئيسية للصنف، و`qtyTransType` بقيمة `In` أو `Out`. لا تكون `netQty` سالبة أبدًا، فالاتجاه يؤخذ من `qtyTransType`. وللرصيد الحالي يحمل `ItemDimensionsQty.net` الرصيد الجاري، وهو يساوي مجموع الحركات. |
 
 قيمة `netValue` في سطر المبيعات هي القيمة بعد خصومات السطر شاملة الضريبة.
 
-## ثلاثة استعلامات محلولة
+## استعلامات محلولة
 
 مبيعات كل عميل في كل شهر، من الفواتير الفعلية وحدها:
 
@@ -49,6 +50,38 @@ WHERE t.subsidiaryEntityType = 'Customer'
 GROUP BY c.code, c.name1, c.name2
 HAVING SUM(t.debitLocalAmount - t.creditLocalAmount) <> 0
 ```
+
+مجمل الربح لكل فاتورة مبيعات ولكل صنف فيها. الجزء `cost` يقرأ جدولي التكلفة معًا، فيعمل مع أي من السياستين:
+
+```sql
+WITH cost AS (
+  SELECT invoiceId, item_id, netCost AS cost
+  FROM CostOutTransLine
+  WHERE invoiceType = 'SalesInvoice'
+  UNION ALL
+  SELECT invoiceId, item_id, outCost
+  FROM FifoCostTransLine
+  WHERE invoiceType = 'SalesInvoice' AND effectType = 'Out'
+), sales AS (
+  SELECT l.salesInvoice_id AS invoiceId, l.item_id,
+         SUM(l.netValue - ISNULL(l.tax1Value, 0) - ISNULL(l.tax2Value, 0)
+                        - ISNULL(l.tax3Value, 0) - ISNULL(l.tax4Value, 0)) AS netSales
+  FROM SalesInvoiceLine l
+  JOIN SalesInvoice h ON h.id = l.salesInvoice_id
+  WHERE h.commitedBefore = 1
+  GROUP BY l.salesInvoice_id, l.item_id
+)
+SELECT h.code, i.code AS itemCode, s.netSales,
+       ISNULL(c.cost, 0) AS cost, s.netSales - ISNULL(c.cost, 0) AS margin
+FROM sales s
+JOIN SalesInvoice h ON h.id = s.invoiceId
+JOIN InvItem i ON i.id = s.item_id
+LEFT JOIN (SELECT invoiceId, item_id, SUM(cost) AS cost FROM cost GROUP BY invoiceId, item_id) c
+       ON c.invoiceId = s.invoiceId AND c.item_id = s.item_id
+ORDER BY h.code, i.code
+```
+
+الإيراد هنا هو `netValue` مطروحًا منه ضرائب السطر، وهذا صحيح إذا كانت كل الضرائب تُضاف على السطر. إذا كان النوع يخصم ضريبة (ضريبة الخصم والإضافة) أو يُبقي ضريبة خارج الإجمالي فعدّل هذا التعبير. والفاتورة التي لم يُنشأ سند صرفها المخزني بعد تظهر تكلفتها صفرًا.
 
 الكمية المتاحة لكل صنف في كل مخزن، من الحركات (أضف `AND q.valueDate <= @date` لرصيد في تاريخ سابق):
 
