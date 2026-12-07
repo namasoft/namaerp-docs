@@ -1,5 +1,5 @@
 ---
-description: "The Security Profile screen tab by tab: full authority, standard security lines for viewing, editing, printing and revision, menu, field, page, list view, action and custom capability security, extra filters, deliberately hidden fields, assigned users and the messages you may see."
+description: "The Security Profile screen tab by tab: full authority, standard security lines for viewing, editing, printing and revision, menu, field, page, list view, action and custom capability security, extra filters, system tables access for the API, deliberately hidden fields, assigned users and the messages you may see."
 entities: [SecurityProfile]
 menu: Administration → Security → Security Profile
 ---
@@ -186,6 +186,29 @@ The resolution logic here is the inverse of standard security lines:
 
 The common pattern therefore is: a line with action `*` and *Disabled* for a type (locking everything down), plus explicit *Enabled* lines for the few actions the role actually needs.
 
+## System Tables Access Page
+
+The **System Tables Access** grid sets which system tables the role may read through the [System Tables API](/integration/nama-erp-api#System-Tables-API), and which of their fields.
+
+| Column | Field id | Meaning |
+|---|---|---|
+| **Table Name** | `tableName` | A table name, or a pattern where `*` matches any text: `*`, `Item*`. Case is ignored. Required. |
+| **Allow - Disallow** | `allowDisallow` | *Allow* or *Prevent*. Required; a new line starts as *Allow*. |
+| **View Sensitive Fields** | `viewSensitiveFields` | Also serve the table's sensitive fields, such as costs and minimum prices. Each table's sensitive fields are listed in [Tables you can read](/integration/nama-erp-api#Tables-you-can-read). |
+| **Hidden Fields** | `hiddenFields` | Comma-separated field ids this line hides as well. A group such as `data` hides every field under it. |
+| **Description** | `remarks` | Free text. |
+
+How the lines combine for one table:
+
+1. Only tables opened to the API count. `*` means every one of them.
+2. The lines whose **Table Name** matches the table are collected. If none matches, the table is refused: an empty grid grants nothing.
+3. If any matching line is *Prevent*, the table is refused. So `*` *Allow* plus `DebtLine` *Prevent* opens every table except `DebtLine`.
+4. Otherwise the table is allowed:
+   - sensitive fields are served if **any** matching line ticks **View Sensitive Fields**. Ticking it on a `*` line unlocks the sensitive fields of every table;
+   - the **Hidden Fields** of every matching line are never served, even when **View Sensitive Fields** is ticked.
+
+The user whose login id is `admin` skips this grid: it reads every table, sensitive fields included. **Full Authority** does not skip it. Fields a table keeps for internal use are never served to anyone.
+
 ## Header Options on the Main Page
 
 Alongside the tables, the security profile header carries defaults and switches that apply to every user assigned this profile (most are also present on the user record, where the user's value takes priority):
@@ -246,6 +269,7 @@ A permission refusal always names the thing it checked, and that tells you which
 | *The user {0} level ({1}) does not include the entity type {2}* — «المستخدم {0} يتبع المستوى {1} و هو غير مسموح له بحفظ السجلات من النوع {2}» | Neither grid — this is the **User Level**, which comes from the licence and is checked before any profile row. A profile cannot grant past it. | See [Users and Login](/platform/security/users-and-login#User-Level). Moving the user to a level that covers the type is the only route, and the levels available are the ones your licence defines. |
 | *Current User {0} Cannot Recommit Records, Please Review Security Profile Options* — «المستخدم الحالي {0} لا يستطيع إعادة حفظ الملفات برجاء مراجعة اختيارات ملف الصلاحيات» | The **Allow Record Recommitting** switch — one of the four reprocessing switches that are on by default but [hidden from the screen](#Fields-Hidden-on-Purpose). It has been turned off for this role. | Have someone whose profile keeps it do the recommit, or show the field again and tick it. |
 | *Current User {0} Cannot Rereplicate Records, Please Review Security Profile Options* — «المستخدم الحالي {0} لا يستطيع إعادة مزامنة الملفات برجاء مراجعة اختيارات ملف الصلاحيات» | The **Allow ReReplicate Record** switch, hidden in the same way. | As above. |
+| *System table {0} cannot be read through the API* — «جدول النظام {0} لا يمكن قراءته من خلال الـ API» | Saving the profile: a **Table Name** on the **System Tables Access** page has no `*` and is not a table the API serves. | Correct the name; the tables are listed in [Tables you can read](/integration/nama-erp-api#Tables-you-can-read). |
 | *{0} can not be deleted because current user dos not have the authority for deleting drafts* — «لا يمكن حذف {0} لأن المستخدم الحالي لا يملك صلاحية حذف المسودات» | Deleting a draft is its **own** authority, separate from Delete. Granting Delete does not grant it. | Tick the draft-delete authority on the row for that entity type. |
 | *{0} can not be deleted because current user is not the creator of this draft* — «لا يمكن حذف {0} لأن المستخدم الحالي ليس هو منشئ المستند» · *You can not delete the record {0} because you did not create it* — «لا يمكنك حذف السجل {0} حيث أنك لست منشئ السجل» · *You can not edit the record {0} because you did not create it* — «لا يمكنك تعديل السجل {0} حيث أنك لست منشئ السجل» | The authority is granted, but only for the user's **own** records — see [Record-Level Security](/platform/security/record-level-security). | Widen the row beyond own-records. These three checks compare the user with the record's creator only; the *View Records created by Users* table on the user record widens what the user sees, not what they may edit or delete. |
 

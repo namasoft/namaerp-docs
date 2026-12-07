@@ -24,10 +24,11 @@ Administrators find it on the **Utilities** page as **Open API Browser**. You ca
 http[s]://<server-ip-or-domain>/erp/browseapi/
 ```
 
-That first page links to two lists:
+That first page links to three lists:
 
 - **Entities API** (`/erp/browseapi/browseentitiesapi.html`): every entity on the server. This is the page described below.
 - **Special Purpose APIs** (`/erp/browseapi/browsespecialpurposesapi.html`): APIs built for one integration, such as attendance machine synchronization.
+- **System Tables API** (`/erp/browseapi/browsesystemtablesapi.html`): the system tables you may read, such as stock balances; see [System Tables API](#System-Tables-API).
 
 ![The entities page of the API browser](../ar/integration/images/rest-api-browser.png)
 
@@ -628,7 +629,7 @@ Open the entity from the [API browser](#Finding-an-Entity) and send requests fro
 - **401 Unauthorized**: The API key is missing, invalid, not yet valid, expired or prevented from login, or its user is not authorized for the operation.
 - **500 Internal Server Error**: An unexpected server-side error.
 
-The API never answers 201, 403 or 404. A code or id that does not exist is reported inside the body, under `failed_records`.
+The record operations never answer 201, 403 or 404. A code or id that does not exist is reported inside the body, under `failed_records`. The [System Tables API](#System-Tables-API) also answers 403, 404 and 405; see [its messages](#Messages-from-system-table-calls).
 
 ### Error Response Format
 A record that fails inside a `save`, `findByIdOrCode` or `delete` request is listed under `failed_records` with its `errors`. When the whole request fails, with an invalid key for example, the body is a single failure object:
@@ -660,6 +661,122 @@ These are the refusals of the key itself. All of them answer 401, and none has a
 | *Your API key can be used only after {0}* | **Valid from** on the record is a later date than today. | Change **Valid from**, or wait for that date. |
 | *Your API key expired on {0}* | **Valid to** on the record is before today. | Extend **Valid to**. |
 | *The provided API key is prevented from login* | **Prevent Login (Includes POS, Apps, and All Other System Components)** is ticked on the record. | Untick it. |
+
+---
+
+## System Tables API
+
+System tables are the tables Nama keeps for itself, such as stock balances and open debts. They have no screen and no entity operations. A system table opened to the API can be listed, read-only, through one call:
+
+```http
+POST /erp/rest/v1/systemtables/{table}/list
+X-API-Key: {api-key}
+Content-Type: application/json
+```
+
+- `{table}` is the table name from the list below, matched ignoring case.
+- Authentication is the same as for records ([API Key Authentication](#1-API-Key-Authentication-Recommended)). The key's user needs a line for the table in **System Tables Access** on their security profile; see [System Tables Access Page](/platform/security/security-profiles#System-Tables-Access-Page).
+- `list` is the only operation and `POST` is the only method. Any other method answers 405, and any other path answers 404.
+- The **System Tables API** list of the [API browser](#Accessing-the-API-Browser) (`/erp/browseapi/browsesystemtablesapi.html`) shows the tables the key's user may read, and opens a reference for each one. A table's description is served at `/erp/browseapi/openapi/systemtables/{table}.json`; add `?exampleCode=Find@First` to use the first row you can read as the example.
+
+### Tables you can read
+
+| Table | What it holds | Rows returned | Fields that need **View Sensitive Fields** |
+|---|---|---|---|
+| `ItemDimensionsQty` | Stock quantity per item, its dimensions (revision, size, colour, lot, serial and the others) and warehouse | The warehouse's legal entity and dimensions | `avgCost`, `netCost`, `qtyFromCost`, `totalAdjustment` |
+| `SalesPriceSysLine` | Sales prices in effect per item, unit, price list, customer and date range; `lastUpdateDate` tells which changed | Its own dimensions | `minPrice` |
+| `InvItemCode` | Barcodes and alternative codes per item, unit, size, colour and revision | Its own legal entity and dimensions | — |
+| `DebtLine` | Receivables and payables with their remaining amounts and value dates | Its own dimensions | — |
+| `DimensionsBalance` | Account balances per period and dimension | Its own legal entity and dimensions | — |
+| `ItemLot` | Lot expiry, production and retest dates | **All rows** | — |
+| `ItemSerial` | Serial number status, warehouse, last customer and last supplier | The warehouse's legal entity and dimensions | `lastCost` |
+| `RewardPointTransactionSysEntry` | Customer reward points, with remaining and expired points | **All rows** | — |
+| `SysVacationsBalance` | Vacation balances per employee and year | The employee's legal entity and dimensions | — |
+
+"Rows returned" means: rows of the session's current legal entity, plus the sector, branch, department and analysis set the user is restricted to, exactly as [record lists](/platform/security/record-level-security) are filtered. The call adds no filter of its own. A table marked **All rows** returns every row to anyone allowed to read it.
+
+### Request
+
+```json
+{
+  "startPage": 1,
+  "pageSize": 200,
+  "textCriteria": "dimensions.specificDimensions.warehouse.code,In,WH1@A=@XWH2,AND;",
+  "orderBy": "data.net:desc",
+  "responseFields": "dimensions.item,dimensions.specificDimensions.warehouse,data.net,data.netWithReservation",
+  "groupBy": "dimensions.item,dimensions.specificDimensions.warehouse"
+}
+```
+
+| Field | Default | Rule |
+|---|---|---|
+| `startPage` | 1 | Counts from 1. |
+| `pageSize` | 25 | At most 1000. A larger value is refused (record lists cut it to 1000 instead). |
+| `textCriteria` | none | The [text criteria format](#Query-Criteria--Sorting). A path may go through a reference into the referenced record: `dimensions.specificDimensions.warehouse.legalEntity.code,Equal,01,AND;`. A value is the only thing a field can be compared with. |
+| `orderBy` | `id` (grouped: the grouped fields) | The [order by format](#Order-By-Format). When grouping, only grouped or summed fields. |
+| `responseFields` | Every field you may read (grouped: the grouped and numeric fields) | Comma-separated field ids. A group such as `data` stands for every field under it. |
+| `groupBy` | none | Comma-separated field ids. Rows are grouped by them, and every numeric response field that is not grouped is summed. Any other response field must be grouped. Criteria filter the rows before grouping. |
+
+**Field ids** are paths, such as `data.net` or `dimensions.specificDimensions.warehouse`. The table's reference in the API browser lists the ones you may read, with each field's English and Arabic name and, for a reference, the entity type it points to.
+
+A field your profile hides, or a sensitive field you may not see, is refused wherever the request names it — response fields, criteria, order or groupBy — rather than left out silently. A criteria path through a reference is also checked against the referenced entity's field security.
+
+### Response
+
+The envelope is the same as a record list. References come back as `{id, code, name1, name2}` (the parts the referenced record has), never as the referenced record's other fields. A reference that can point to several entity types comes back as `{id, entityType, code}`. Dates, numbers and choices are written the way records are.
+
+```json
+{
+  "totalRecordsCount": 929,
+  "records_count": 1,
+  "records": {
+    "ItemDimensionsQty": [
+      {
+        "dimensions": {
+          "item": {"id": "…", "code": "SH-001", "name1": "…", "name2": "…"},
+          "specificDimensions": {"warehouse": {"id": "…", "code": "01", "name1": "…", "name2": "…"}}
+        },
+        "data": {"net": 12, "netWithReservation": 9}
+      }
+    ]
+  }
+}
+```
+
+With `groupBy`, each entry is one group, it has no `id`, and `totalRecordsCount` counts groups.
+
+### Example: stock per item and warehouse
+
+The stock on hand of every item in warehouses `WH1` and `WH2`, one row per item and warehouse. `data.net` is the quantity on hand and `data.netWithReservation` the quantity left after reservations, both in the item's base unit.
+
+```http
+POST /erp/rest/v1/systemtables/ItemDimensionsQty/list
+X-API-Key: {api-key}
+Content-Type: application/json
+
+{
+  "pageSize": 500,
+  "textCriteria": "dimensions.specificDimensions.warehouse.code,In,WH1@A=@XWH2,AND;",
+  "groupBy": "dimensions.item,dimensions.specificDimensions.warehouse",
+  "responseFields": "data.net,data.netWithReservation"
+}
+```
+
+Without `groupBy`, the same call returns one row for each revision, size, colour, lot and serial the item holds in the warehouse.
+
+### Messages from system table calls
+
+| Message | Status | Why | What to do |
+|---|---|---|---|
+| *Unknown system table {0}* — «جدول النظام {0} غير معروف» | 404 | `{table}` is not one of the tables above. | Check the name. |
+| *You are not allowed to read the system table {0}* — «غير مسموح لك بقراءة جدول النظام {0}» | 403 | No **System Tables Access** line on the user's profile matches the table, or a matching line is *Prevent*. | Add an *Allow* line; see [System Tables Access Page](/platform/security/security-profiles#System-Tables-Access-Page). |
+| *System tables are read with POST /rest/v1/systemtables/{0}/list* — «جداول النظام تُقرأ بطلب POST إلى /rest/v1/systemtables/{0}/list» | 404 or 405 | The method is not `POST` (405), or the path does not end in `/list` (404). | Send `POST` to `…/systemtables/{table}/list`. |
+| *Unknown field {0}* — «الحقل {0} غير معروف» | 400 | A field id in the request is not a field of the table, or goes through a list. | Take the field id from the table's reference in the API browser. |
+| *You are not allowed to view the field {0}* — «غير مسموح لك بعرض الحقل {0}» | 400 | The field is hidden by the table, by the profile line's **Hidden Fields**, or by the referenced entity's field security; or it is sensitive and no matching line ticks **View Sensitive Fields**. | Remove the field from the request, or change the profile line. |
+| *Field {0} must be in groupBy or be numeric* — «الحقل {0} يجب أن يكون ضمن groupBy أو أن يكون رقميًا» | 400 | With `groupBy`, a response or order field is neither grouped nor a number. | Group by it, or remove it. |
+| *Field {0} can only be compared with a value* — «الحقل {0} يمكن مقارنته بقيمة فقط» | 400 | A criteria line compares the field with another field. | Compare with a value. |
+| *Page size can not exceed {0}* — «حجم الصفحة لا يمكن أن يزيد عن {0}» | 400 | `pageSize` is above 1000. | Page through the rows with `startPage`. |
+| *Invalid number {0} in {1}* — «الرقم {0} في {1} غير صحيح» | 400 | `startPage` or `pageSize` is not a whole number. | Send a number. |
 
 ---
 
@@ -710,14 +827,14 @@ date1,Equal,06-07-2025,AND;
 creationDate,GreaterThanOrEqual,2025-07-06T13:05:00.000,AND;
 amount,GreaterThan,1000,AND;
 status,Equal,Active,OR;
-type,In,Type1|Type2|Type3,AND;
+type,In,Type1@A=@XType2@A=@XType3,AND;
 ```
 
 **Supported Operators:**
 - **Equality**: `Equal`, `NotEqual`
 - **Comparison**: `GreaterThan`, `GreaterThanOrEqual`, `LessThan`, `LessThanOrEqual`
 - **Text Matching**: `StartsWith`, `NotStartsWith`, `EndsWith`, `NotEndWith`, `Contains`, `NotContain`
-- **List Operations**: `In`, `NotIn`
+- **List Operations**: `In`, `NotIn`. Separate the values with `@A=@X`; see [Multiple Values with In/NotIn](/platform/automation-and-rules/text-criteria-guide#Multiple-Values-with-InNotIn)
 - **Grouping**: `OpenBracket`, `CloseBracket`
 
 **Logical Relationships:**
