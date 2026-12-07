@@ -612,7 +612,7 @@ SELECT CASE WHEN {money.netValue} > 100000 THEN 1 ELSE 0 END
 لكي يعمل التصعيد التلقائي، يجب إنشاء **Task Schedule** بالإعداد التالي:
 - **Schedule Type**: Action
 - **Class Name**: اختيار أحد الخيارين:
-  - `EAAutoEscalateApprovalToSupervisor` - يصعّد إلى **المدير الأعلى** للمعتمِد، تماماً كقرار **تصعيد إلى المدير الأعلى**
+  - `EAAutoEscalateApprovalToSupervisor` - يصعّد إلى **المدير الأعلى** للمعتمِد، تماماً كقرار **تصعيد إلى المدير الأعلى**. لا يقرأ حقل **المشرف المباشر**، والمعتمِد الذي حقل **المدير الأعلى** فارغ عنده لا يُصعَّد ([التفاصيل](/entity-flows/core/EAAutoEscalateApprovalToSupervisor))
   - `EAAutoEscalateApprovalToFallBackEmployee` - يصعّد إلى **الموظف الاحتياطي** المحدد في تعريف الموافقة
 - **Schedule Frequency**: يوصى بالتشغيل كل 15-30 دقيقة للتحقق من الموافقات المتأخرة
 :::

@@ -611,7 +611,7 @@ The **Critical Fields** grid at the bottom of the **Advanced** tab lists field i
 For auto-escalation to work, you must create a **Task Schedule** with the following configuration:
 - **Schedule Type**: Action
 - **Class Name**: Choose one of:
-  - `EAAutoEscalateApprovalToSupervisor` - Escalates to the approver's **Supervisor** (the higher manager), exactly like the **Escalate to Supervisor** decision
+  - `EAAutoEscalateApprovalToSupervisor` - Escalates to the approver's **Supervisor** (the higher manager), exactly like the **Escalate to Supervisor** decision. It does not read **Direct Supervisor**; an approver whose **Supervisor** is empty is not escalated ([details](/entity-flows/core/EAAutoEscalateApprovalToSupervisor))
   - `EAAutoEscalateApprovalToFallBackEmployee` - Escalates to the **Fallback Employee** defined in the approval definition
 - **Schedule Frequency**: Recommended to run every 15-30 minutes to check for overdue approvals
 :::

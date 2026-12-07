@@ -10,7 +10,7 @@ entities: [EntityFlow]
 
 ## Overview
 
-Automatically escalates overdue approval cases to the supervisor of the assigned employee when timeout periods are exceeded. Uses organizational hierarchy instead of fallback employees.
+Automatically escalates overdue approval cases to the **Supervisor** (`Employee.supervisor`, المدير الأعلى) of each waiting approver when the timeout period is exceeded. It records the same step as the manual **Escalate To Supervisor** decision. It does not read **Direct Supervisor** (`Employee.directSupervisor`, المشرف المباشر).
 
 ## When This Action Runs
 
@@ -24,7 +24,7 @@ Automatically escalates overdue approval cases to the supervisor of the assigned
 1. **Finds overdue approvals** where `nearestAutoEscalateDate` has passed and state is "InProgress"
 2. **Validates escalation candidates** haven't already been escalated
 3. **Checks timeout configuration** in approval definition
-4. **Escalates to supervisor** of current candidate employee using organizational hierarchy
+4. **Escalates to the Supervisor** field on the waiting candidate's employee record, as an **Escalate To Supervisor** step with the comment "Auto escalate"
 
 ## Database Tables Affected
 
@@ -42,9 +42,8 @@ Automatically escalates overdue approval cases to the supervisor of the assigned
 
 ## Key Differences from Fallback Escalation
 
-- **Target:** Escalates to employee's direct supervisor (hierarchy-based)
-- **Logic:** Uses organizational hierarchy to find supervisor
-- **Configuration:** No specific fallback employee configuration needed
+- **Target:** The waiting approver's **Supervisor** (`Employee.supervisor`), not **Direct Supervisor**. No flow escalates to Direct Supervisor automatically.
+- **Configuration:** No fallback employee is needed on the approval definition
 
 ## Configuration Requirements
 
@@ -52,9 +51,9 @@ Automatically escalates overdue approval cases to the supervisor of the assigned
 - **Automatic Escalate To After Period** (`autoEscalateAfter`): Must specify time period (value + unit). It is counted for each waiting candidate from the time the approval was requested from that candidate
 - **Examples:** "2 Days", "1 Week", "4 Hours"
 
-### Employee Hierarchy
-- **Supervisor Relationship:** Employees must have supervisor configured in HR module
-- **Organizational Structure:** Clear reporting hierarchy must be established
+### Employee Supervisor
+- Fill **Supervisor** (المدير الأعلى) on the employee record of every approver who should be escalated. Filling only **Direct Supervisor** is not enough.
+- An approver whose **Supervisor** is empty is not escalated: the step fails with "Employee {0} does not have a supervisor", the case stays with that approver, and the next run tries again.
 
 ## SQL Query Example
 
