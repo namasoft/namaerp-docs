@@ -35,6 +35,13 @@ In the **Details** tab you match the note's value against specific **invoices** 
 
 A note issued **based on** an invoice can do more than move the party's balance: it can also count as a **payment** on that invoice and reduce what is still remaining on it, exactly as a receipt or payment voucher would. You switch that on in the note's **document term**, in the **Invoice Payment Options** group, with **Add Credit/Debit Notes To Invoice Payment Documents**.
 
+The note settles the invoice only when it is the kind of document that invoice accepts:
+
+- A debit note counts as a **payment** and a credit note as a **receipt**. **Treat in Debt Ages Similarly To** (`termConfig.debtAgesTreatment`) on the note's term swaps this.
+- An incoming invoice (purchase invoice, sales return) accepts payments. An outgoing invoice (sales invoice, purchase return) accepts receipts. A miscellaneous invoice takes its direction from its term: see [Is Sales Not Purchase and Invoice Return](/modules/accounting/document-terms/acc-terms-notes-and-misc-invoices#Miscellaneous-Invoice-Misc-Purchase-Request-and-Misc-Purchase-Order).
+- A note of the wrong kind is skipped and no message is shown. Its entry is still recorded, but the invoice's paid and remaining amounts do not change. For example, a plain credit note based on a purchase invoice leaves that invoice's remaining as it was. To reduce what you owe a supplier on a purchase invoice, use a **debit note**, or a credit note whose term sets **Treat in Debt Ages Similarly To** to Payment Voucher.
+- Exception: when **Use System Entries For Payment/Receipt Documents Relationship to Invoices** and **Deduct Payments And Receipts In Invoices Remaining** are both ticked in Global Config, an invoice counts both kinds.
+
 The next question is which figure the invoice should be settled with. By default the system uses the note's **Amount** — the value *before* tax. That's the right answer when the tax on the note is handled separately, but not when the note is a full tax document in its own right: a customer who receives a credit note of 1,000 plus 150 sales tax expects 1,150 to come off the invoice, not 1,000.
 
 For that case turn on **Calculate Value Including Tax As Invoice Payment** in the same group. The note then settles the invoice with its **Total After Taxes** instead of its Amount, so both the invoice's remaining balance and the debt-ages entry the note produces against it move by the full tax-inclusive value. The option applies to the invoice the note is **based on** in the header; invoices you match line by line in the **Details** tab keep the values entered on their own lines. Leave the option off and the behavior is unchanged.

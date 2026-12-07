@@ -49,7 +49,7 @@ These options decide how the note settles the party's open debts.
 | Option | Field | What it does |
 |---|---|---|
 | **Exclude Tax 1…4 / Discount1…8 / Header Discount In Invoice Value** | `termConfig.excludeTax1InInvoiceValue` … `termConfig.excludeHeaderDiscountInInvoiceValue` | When an invoice is chosen, its **invoice value** on the note is the invoice net minus the ticked taxes and plus the ticked discounts — so a note for "the price before VAT" picks up the right figure. |
-| **Add Credit/Debit Notes To Invoice Payment Dcouments** | `termConfig.addNoteToInvoicePaymentDocs` | On commit the note is registered against the source invoice as one of its payment documents, so the invoice's paid and remaining amounts include it. |
+| **Add Credit/Debit Notes To Invoice Payment Dcouments** | `termConfig.addNoteToInvoicePaymentDocs` | On commit the note is registered on the invoice it is **based on** as a payment or a receipt. The invoice counts it in its paid and remaining amounts only if it accepts that kind; otherwise the note is skipped and no message is shown. See [Settling the invoice the note is based on](/modules/accounting/money-in-and-out/credit-and-debit-notes#Settling-the-invoice-the-note-is-based-on). |
 | **Calculate Value Including Tax As Invoice Payment** | `termConfig.useTotalAfterTaxesAsInvoicePayment` | The amount registered on the invoice is the note's total after taxes instead of its net. |
 | **Treat in Debt Ages Similarly To** | `termConfig.debtAgesTreatment` | Payment Voucher or Receipt Voucher. A credit note normally works like a receipt and a debit note like a payment; this flips the side the note takes in debt ages. |
 | **Do Not Check Invoices Total With Header Amount** | `termConfig.doNotCheckTotalInvoices` | Allows the invoices grid to add up to more than the note's amount. |
@@ -85,8 +85,8 @@ What is particular to the miscellaneous term:
 
 | Option | Field | What it does |
 |---|---|---|
-| **Is Sales Not Purchase** | `termConfig.isSalesNotPurchase` | Makes the document a sale: the entry, payments and electronic invoice run in the sales direction. Use it to bill a customer for a service with this document. |
-| **Invoice Return** | `termConfig.returnInvoice` | Turns the document into a return — it runs in the opposite direction, and is sent electronically as a credit note. |
+| **Is Sales Not Purchase** | `termConfig.isSalesNotPurchase` | Makes the document a sale. Use it to bill a customer for a service with this document. See the direction rules below the table. |
+| **Invoice Return** | `termConfig.returnInvoice` | Reverses the direction: a purchase becomes a purchase return and a sale becomes a sales return. The document is sent electronically as a credit note. It does **not** swap the main Debit and Credit. See the direction rules below the table. |
 | **Expand Payment Method Effect** | `termConfig.expandPaymentMethodEffect` | Records the payment-method fees as their own lines instead of netting them. |
 | **Taxable**, **Modifiable Tax**, **Tax Plan**, **Allow Editing Header Tax In Details** | `termConfig.taxable`, `termConfig.modifiableTax`, `termConfig.taxPlan`, `termConfig.allowEditingHdrTaxInDetails` | Copied onto the document: whether the tax plan applies, whether the user may change the percentages, which plan, and whether a line may carry a different tax from the header. |
 | **Pay Installments In Order** | `termConfig.payInstallmentsInOrder` | Payments must settle the oldest instalment first. |
@@ -96,6 +96,13 @@ What is particular to the miscellaneous term:
 | **Copy Remaining Quantity From Doc Considering Fields** | `termConfig.copyRemainingQtyFromDocConsideringFields` | When lines are copied from the earlier document, each comes in at its quantity less Consumed Quantity 1 or 2; fully consumed lines are left out. Together with the option above, this lets an order be invoiced in several parts. |
 | **External Payment Docs That Pay Themselves** | `termConfig.externalPaymentDocsThatPayThemselves` | A grid of payment document types (with criteria and queries) that settle the invoice by themselves when it is saved. |
 | **E-Invoice Bank Account Field**, **E-Invoice Payment Terms Field** | `termConfig.eInvoiceBankAccountField`, `termConfig.eInvoicePaymentTermsField` | As on the notes. |
+
+**Is Sales Not Purchase** and **Invoice Return** together set the document's direction. A sale or a purchase return is **outgoing**. A purchase or a sales return is **incoming**. The direction decides:
+
+- which documents settle it. An outgoing document accepts receipts (receipt vouchers, credit notes) and an incoming one accepts payments (payment vouchers, debit notes). See [Settling the invoice the note is based on](/modules/accounting/money-in-and-out/credit-and-debit-notes#Settling-the-invoice-the-note-is-based-on).
+- which main side takes the customer's or supplier's amount and which takes the company's, and which side the cash and payment-method lines go to.
+
+The direction does **not** choose the accounts. The main **Debit** and **Credit** are recorded exactly as set on the term. A return term needs its own sides, the reverse of the invoice term's. For example, a copy of a purchase term with only **Invoice Return** ticked still debits the expense and credits the supplier.
 
 A miscellaneous document that is sent to the tax authority with **Tax Authority Debit Note** (`termInfo.taxDebitNote`) ticked on its term must be outgoing: a sale (**Is Sales Not Purchase** without **Invoice Return**) or a purchase return (**Invoice Return** without **Is Sales Not Purchase**). Otherwise saving fails with:
 *The document cannot be sent as a debit note because it is not a sales document* — «لا يمكن إرسال المستند كإشعار مدين لأنه ليس مستند بيع»
