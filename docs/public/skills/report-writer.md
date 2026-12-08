@@ -71,6 +71,7 @@ system parameters, bilingual labels and an amount pattern.
 	xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
 	name="CustomerSales" language="groovy" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail"
 	columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5b0c1e9a-3c1d-4d55-9a57-1f2e3d4c5b6a">
+	<style name="Base" isDefault="true" fontName="Times New Roman" fontSize="10"/>
 	<parameter name="FromDate" class="java.util.Date">
 		<property name="arabic" value="من تاريخ"/>
 		<property name="english" value="From Date"/>
@@ -184,6 +185,10 @@ order by c.code]]>
 ### Rules the skeleton follows
 
 - **`language="groovy"`** on `<jasperReport>`. Any other language is refused on save.
+- **Font: `Times New Roman`**, the only font Nama ships with Arabic glyphs for PDF. Current servers default to it,
+  but older ones default to `SansSerif`, where Arabic shows in HTML and disappears from PDF and print. So keep the
+  `isDefault="true"` style and put `fontName="Times New Roman"` on every other `<style>` you add (named styles do not
+  inherit from the default one).
 - **Prompt titles** come from the `arabic` and `english` properties. Every parameter without
   `isForPrompting="false"` (or an `ignore` property) becomes a prompt. The system parameters (`loginUserName1`,
   `loginLegalEntityLogo`, `reportName1`, …) are recognised by name and never prompted; their list is in

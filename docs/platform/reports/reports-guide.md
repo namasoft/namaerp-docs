@@ -840,7 +840,13 @@ A typical result is a two-part template — one part A4, one A3 — chosen by a 
 
 ## Fonts and Arabic PDF output
 
-Nama ERP ships with **Times New Roman** registered for Arabic text, and that is what a report gets unless you say otherwise. To use anything else — Cairo, Amiri, Droid Arabic Naskh — the font has to be packaged and installed on the server, because the PDF has to carry the font with it.
+Nama ERP ships with one font registered for PDF output: **Times New Roman**, embedded, with Arabic glyphs. It is also the server's default font: a text element with no font name — on the element, its style or the report's default style — gets Times New Roman. Wizard reports and printed forms set it explicitly, and so does a [Report Style](/platform/reports/report-styles) with an empty Font.
+
+::: warning Arabic shows in HTML but is missing from PDF and print
+On older versions the default font was `SansSerif`, which has no Arabic glyphs in PDF: a hand-written `.jrxml` that names no font loses every Arabic word in PDF and print, keeping only digits and Latin text. Fix the report, or upgrade: declare a default style, `<style name="Base" isDefault="true" fontName="Times New Roman" fontSize="10"/>`, and put `fontName="Times New Roman"` on every other `<style>` — named styles do not inherit from the default style.
+:::
+
+To use anything else — Cairo, Amiri, Droid Arabic Naskh — the font has to be packaged and installed on the server, because the PDF has to carry the font with it.
 
 There is also [a video walking through these steps](https://youtu.be/n08xmWekB1s).
 
