@@ -141,7 +141,7 @@ The account whose code/login ID is `admin` is the built-in super user. It bypass
 
 ### Treat As Admin
 
-The **Allow Access to Admin Restricted Functionality (utils.html, kill tasks, logout users and so on)** flag in user settings (field id `treatAsAdmin`) does *not* grant data permissions — it grants access to restricted *administrative functions*: the maintenance page `utils.html`, stopping running tasks, logging out other users, and similar. Grant it carefully to senior system administrators who operate the system but are subject to a normal Security Profile for business data.
+The **Allow Access to Admin Restricted Functionality (utils.html, kill tasks, logout users and so on)** flag in user settings (field id `treatAsAdmin`) does *not* grant data permissions — it grants access to restricted *administrative functions*: the maintenance page `utils.html`, stopping running tasks, logging out other users, and similar. The user also passes the checks that the purge (the Purge Configuration and the Purge Monitor), the [system tables](/platform/security/security-profiles#System-Tables-Access-Page) and the orphaned cost transactions repair make for the `admin` user. Grant it carefully to senior system administrators who operate the system but are subject to a normal Security Profile for business data.
 
 ### User Level
 

@@ -16,7 +16,7 @@ Open it from **Administration → Purge Documents → Purge Configuration**. The
 |---|---|
 | **Run Purge** | With **Dry Run (preview only)** ticked, writes a preview of what would be deleted into **Last Run Log** and changes nothing. With it cleared, starts the real purge after a single confirmation. Prefer the Purge Monitor for the real run; see the warning below. |
 | **Populate Purge Grids** | Fills the two document grids with a suggestion for every document type that has documents in the range. Nothing is saved until you save the record. |
-| **Create Missing Indexes** | Creates the indexes the purge needs and drops the old foreign keys that slow it down. Needs the admin user signed in through the Namasoft CRM. See [Indexes and old foreign keys](/admin/data-purge/data-purge-preparation#9-Indexes-and-old-foreign-keys). |
+| **Create Missing Indexes** | Creates the indexes the purge needs and drops the old foreign keys that slow it down. Needs the `admin` user, or a user [treated as admin](/platform/security/users-and-login#Treat-As-Admin), signed in through the Namasoft CRM. See [Indexes and old foreign keys](/admin/data-purge/data-purge-preparation#9-Indexes-and-old-foreign-keys). |
 | **Purge Monitor** | Opens the [Purge Monitor](/admin/data-purge/purge-preflight-and-dry-run) on this configuration. |
 
 ::: warning Run the real purge from the Purge Monitor
@@ -191,8 +191,8 @@ From **Planning** onwards the record can no longer be edited or deleted, and a d
 | *The term {0} must be for the type {1}* — «التوجيه {0} يجب أن يكون للنوع {1}» | The term belongs to another document type. | Choose the right term. |
 | *Purge already started, can not edit purge file {0}* — «بدأ الحذف بالفعل، لا يمكن تعديل ملف الحذف {0}» | The purge has started. | Nothing to change; resume it if it failed. |
 | *Can not delete purge config after starting it* — «لا يمكن حذف ملف إعدادات الحذف بعد بدء تشغيله» | The purge has started. | A started configuration is kept for good. |
-| *Only admin user can edit this file* — «يمكن للمستخدم المسؤول فقط تعديل هذا الملف» | The user is not admin. | Sign in as admin. |
-| *Only admin user can run the purge* — «يمكن للمستخدم المسؤول فقط تشغيل الحذف» | The user is not admin. | Sign in as admin. |
+| *Only admin user can edit this file* — «يمكن للمستخدم المسؤول فقط تعديل هذا الملف» | The user is neither `admin` nor [treated as admin](/platform/security/users-and-login#Treat-As-Admin). | Sign in as `admin`, or tick **Allow Access to Admin Restricted Functionality (utils.html, kill tasks, logout users and so on)** for the user. |
+| *Only admin user can run the purge* — «يمكن للمستخدم المسؤول فقط تشغيل الحذف» | The user is neither `admin` nor [treated as admin](/platform/security/users-and-login#Treat-As-Admin). | Sign in as `admin`, or tick **Allow Access to Admin Restricted Functionality (utils.html, kill tasks, logout users and so on)** for the user. |
 | *Dry-run preview for purge config {0} written to the Last Run Log field.* — «تمت كتابة معاينة التشغيل التجريبي لملف إعدادات الحذف {0} في حقل سجل آخر تشغيل.» | **Run Purge** was pressed with **Dry Run (preview only)** ticked. | Read **Last Run Log**. |
 | *Purge for config {0} has been queued and will run in the background* — «تمت جدولة الحذف لملف الإعدادات {0} وسيعمل في الخلفية» | The real purge was accepted. | Follow it on the Purge Monitor. |
 | *Purge configuration {0} is already running in the background (status {1}); it will continue automatically. Re-run it only if it has failed.* — «ملف إعدادات الحذف {0} قيد التشغيل بالفعل في الخلفية (الحالة {1})، وسيستمر تلقائيا. لا تعد تشغيله إلا إذا فشل.» | Run was pressed on a purge that is running. | Nothing; it continues by itself. |

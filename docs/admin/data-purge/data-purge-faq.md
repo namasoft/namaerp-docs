@@ -74,7 +74,7 @@ No. A purge can only move forward. A configuration whose cut-off is not later th
 
 ### Who can run it?
 
-The admin user, with the critical security levels of the purge allowed by the Namasoft CRM. **Create Missing Indexes** additionally needs the admin user signed in through the Namasoft CRM. In practice the purge is run by Namasoft support or an implementer with that access.
+The `admin` user or a user [treated as admin](/platform/security/users-and-login#Treat-As-Admin), with the critical security levels of the purge allowed by the Namasoft CRM. **Create Missing Indexes** additionally needs that user signed in through the Namasoft CRM. In practice the purge is run by Namasoft support or an implementer with that access.
 
 ### What does Mark Purged leave in the database?
 

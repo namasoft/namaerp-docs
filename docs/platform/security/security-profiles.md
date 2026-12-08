@@ -207,7 +207,7 @@ How the lines combine for one table:
    - sensitive fields are served if **any** matching line ticks **View Sensitive Fields**. Ticking it on a `*` line unlocks the sensitive fields of every table;
    - the **Hidden Fields** of every matching line are never served, even when **View Sensitive Fields** is ticked.
 
-The user whose login id is `admin` skips this grid: it reads every table, sensitive fields included. **Full Authority** does not skip it. Fields a table keeps for internal use are never served to anyone.
+The user whose login id is `admin`, and any user [treated as admin](/platform/security/users-and-login#Treat-As-Admin), skips this grid: it reads every table, sensitive fields included. **Full Authority** does not skip it. Fields a table keeps for internal use are never served to anyone.
 
 ## Header Options on the Main Page
 
