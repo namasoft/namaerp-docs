@@ -180,6 +180,10 @@ ORDER BY s.creationDate DESC
 - `{columnName}` يعطي قيمة ذلك العمود من **الصف الأول**؛
 - `{loop(rows)} … {endloop}` يكرر ما بينهما مرة **لكل صف**.
 
+العمود الذي اسمه كلمة محجوزة في Tempo (`comment`، `subject`، `table`، `row`، `cell`، `msg`، …) لا يُعرض، و`{comment}`
+يخفي باقي وسوم الصف دون أي رسالة خطأ. غيّر اسم هذا العمود في الاستعلام (`AS decisionNote`). القائمة الكاملة في
+[أسماء محجوزة في Tempo](/ar/admin/tempo#sm-mHjwz-fy-Tempo).
+
 مثلًا، مع الاستعلام
 
 ```sql

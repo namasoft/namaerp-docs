@@ -92,6 +92,32 @@ This Employee's Arabic name is {employee.name1}
 This Employee's Arabic name is {subsidiary.$toReal.name1}
 ```
 
+#### Names Tempo reserves
+
+Tempo checks the text in braces against its keywords before it treats it as a field or a query column. When
+the whole text in the braces is one of the words below, in any letter case, Tempo runs the keyword and never shows the field or
+column with that name. It raises no error. The same holds for `%{…}%` with CSS-friendly brackets.
+
+| Kind | Reserved words |
+|---|---|
+| Blocks | `comment`, `tempo` |
+| Tables | `table`, `row`, `cell`, `opentable`, `closetable` |
+| Messages | `msg`, `openmsg`, `closemsg`, `sendto`, `subject` |
+| Switches and markers | `enter`, `newwindow`, `openinnewwindow`, `directlinks`, `shortlinks`, `plainlinks`, `usenewguiforlinks`, `dynamiccriteria`, `@rownumber`, `creatorvalue` |
+| Links | `approvelink`, `rejectlink`, `returnlink`, `escalatelink`, `escalatetodirectsupervisorlink`, `returntoprevioussteplink`, `listviewlink`, `listcriteria`, `parammultivalue` |
+| HTTP requests | `httprequest`, `requesturl`, `requestmethod`, `contenttype`, `charset`, `headername`, `headervalue`, `paramname`, `paramvalue`, `bodypartname`, `bodypartvalue`, `fullbody`, `requestdescription1`, `requestdescription2`, `requestrelatedtoid1`, `requestrelatedtoid2` |
+| Closing words | `end`, `endif`, `endloop`, `endtable`, `endrow`, `endcell`, `endcomment`, `endmsg`, `endsendto`, `endsubject`, `endlink` and the other `end…` words that close a block |
+
+- `{comment}` does the most damage. It hides everything after it up to `{endcomment}`, or up to the end of the enclosing
+  block, closing HTML tags included. In an HTML widget that loops over rows, each row then ends up nested
+  inside the one before it.
+- Text in braces that starts with `else`, such as `{elseValue}`, is read as the `else` of an `{if…}`.
+- A name that only *starts* with a reserved word is an ordinary field: `{commentText}`, `{subjectLine}` and
+  `{endDate}` work, and so does a path such as `{customer.comment}`.
+
+To show a query column that has a reserved name, rename it in the query (`SELECT a.comment AS decisionNote`)
+and write `{decisionNote}`.
+
 ---
 
 ### 2. Writing Comments

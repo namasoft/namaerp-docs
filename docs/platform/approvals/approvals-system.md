@@ -442,10 +442,26 @@ The system can generate customized summaries for approval requests that provide 
 - Powerful for complex summaries requiring calculated data or aggregations
 
 **4. Flush Before Summary**
-- **flushBeforeSummary**: Forces database commit before generating summary
-- Ensures all changes are persisted before summary calculation
-- Required when summary depends on data that might not be saved yet
-- Use only with summaryQuery
+- **flushBeforeSummary**: writes the record to the database before the summary is built, so that a
+  **Summary Query** finds the rows of a record being saved for the first time. A definition saved with a query
+  but without this option shows the warning *You specified a query, consider selecting the option Flush Before Summary*.
+
+::: warning An update approval's summary shows the values before the edit
+When the approval is for an edit to a record that was saved before (**Use With Update** on a master file, or on a
+document once [update approvals on documents](#An-update-approval-on-a-document-will-not-save) are allowed), the
+edit is not written to the record's tables until the last step approves it. Until then it is held in the record's
+`draftXML` column. So:
+
+- a **Summary Query** that reads the record's tables (`SalesInvoice`, `SalesInvoiceLine`, …) gets the values before
+  the edit, whatever the options;
+- with **Flush Before Summary** ticked, the `{field}` parameters inside the query (`{money.total}`) and a
+  **Summary Template** without a query also give the values before the edit.
+
+To show the edited values, untick **Flush Before Summary**. Then either write a **Summary Template** with no query,
+or pass the values into the query as parameters: `SELECT {money.discount1Total} AS requestedDiscount`. A new record
+still needs the flush for its query to find its rows, so if the same definition also has **Use With Insert**, give
+the update case a separate definition.
+:::
 
 ## Step-by-Step Configuration Guide
 
@@ -477,7 +493,7 @@ The system can generate customized summaries for approval requests that provide 
 | **Consider Approval Request Date As Creation Date** | Use approval request date as record creation date |
 | **Summary Template** | Tempo template for custom approval summaries |
 | **Summary Query** | SQL query to gather data for summary generation |
-| **Flush Before Summary** | Commit changes to database before generating summary |
+| **Flush Before Summary** | Write the record to the database before building the summary, so a Summary Query finds a new record's rows. See the update-approval caveat under [Approval Summary Configuration](#Approval-Summary-Configuration) |
 
 ### Step 2: Configure Approval Steps
 

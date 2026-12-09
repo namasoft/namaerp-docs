@@ -92,6 +92,31 @@ This Employee's Arabic name is {employee.name1}
 This Employee's Arabic name is {subsidiary.$toReal.name1}
 ```
 
+#### أسماء محجوزة في Tempo
+
+تقارن Tempo النص الذي بين الأقواس بكلماتها المحجوزة قبل أن تعامله كحقل أو كعمود في الاستعلام. فإذا كان النص كله إحدى الكلمات
+التالية، بأي حالة أحرف، نفّذت Tempo الكلمة ولم تعرض الحقل أو العمود الذي يحمل هذا الاسم أبدًا، ولا تظهر أي رسالة خطأ. وينطبق
+الأمر نفسه على `%{…}%` عند استعمال الأقواس المتوافقة مع CSS.
+
+| النوع | الكلمات المحجوزة |
+|---|---|
+| الكتل | `comment`، `tempo` |
+| الجداول | `table`، `row`، `cell`، `opentable`، `closetable` |
+| الرسائل | `msg`، `openmsg`، `closemsg`، `sendto`، `subject` |
+| المفاتيح والعلامات | `enter`، `newwindow`، `openinnewwindow`، `directlinks`، `shortlinks`، `plainlinks`، `usenewguiforlinks`، `dynamiccriteria`، `@rownumber`، `creatorvalue` |
+| الروابط | `approvelink`، `rejectlink`، `returnlink`، `escalatelink`، `escalatetodirectsupervisorlink`، `returntoprevioussteplink`، `listviewlink`، `listcriteria`، `parammultivalue` |
+| طلبات HTTP | `httprequest`، `requesturl`، `requestmethod`، `contenttype`، `charset`، `headername`، `headervalue`، `paramname`، `paramvalue`، `bodypartname`، `bodypartvalue`، `fullbody`، `requestdescription1`، `requestdescription2`، `requestrelatedtoid1`، `requestrelatedtoid2` |
+| كلمات الإغلاق | `end`، `endif`، `endloop`، `endtable`، `endrow`، `endcell`، `endcomment`، `endmsg`، `endsendto`، `endsubject`، `endlink` وباقي كلمات `end…` التي تغلق كتلة |
+
+- أشدها ضررًا `{comment}`: فهو يخفي كل ما بعده حتى `{endcomment}` أو حتى نهاية الكتلة التي تحتويه، ومن ذلك وسوم HTML
+  الختامية. ففي عنصر HTML يدور على الصفوف يصير كل صف متداخلًا داخل الصف الذي قبله.
+- النص الذي يبدأ بـ `else` بين الأقواس، مثل `{elseValue}`، يُقرأ على أنه `else` تابع لـ `{if…}`.
+- الاسم الذي *يبدأ* فقط بكلمة محجوزة حقل عادي: `{commentText}` و`{subjectLine}` و`{endDate}` تعمل، وكذلك المسار
+  `{customer.comment}`.
+
+ولعرض عمود في الاستعلام اسمه كلمة محجوزة، غيّر اسمه في الاستعلام (`SELECT a.comment AS decisionNote`) واكتب
+`{decisionNote}`.
+
 ---
 
 ### 2. كتابة التعليقات

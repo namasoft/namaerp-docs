@@ -194,6 +194,10 @@ run over the query result:
 - `{columnName}` gives that column's value from the **first row**;
 - `{loop(rows)} … {endloop}` repeats its contents once **per row**.
 
+A column whose name is a Tempo keyword (`comment`, `subject`, `table`, `row`, `cell`, `msg`, …) is not shown,
+and `{comment}` hides the rest of the row's markup without an error. Rename such a column in the query
+(`AS decisionNote`). The full list is in [Names Tempo reserves](/admin/tempo#Names-Tempo-reserves).
+
 For example, with the query
 
 ```sql
