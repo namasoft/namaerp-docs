@@ -24,6 +24,7 @@ Most of a site's settings work the same way on every platform, and they are expl
 | Amazon | Amazon / Amazon (Sandbox) | [Amazon order notifications](/modules/ecommerce/amazon-order-notifications.md) |
 | Salasa | Salasa | [Salasa integration](/modules/ecommerce/salasa-integration.md) |
 | OTO | OTO Updater | [OTO stock synchronisation](/modules/ecommerce/oto-stock-sync.md) |
+| Juthor | Juthor | [Juthor stock synchronisation](/modules/ecommerce/juthor-stock-sync.md) |
 
 Omniful is set up on its own screen rather than on a Magento Site; see [Omniful integration](/modules/ecommerce/omniful-integration.md).
 
@@ -230,7 +231,7 @@ For example, a shop that sells from the two retail warehouses but never from the
 
 ### One total, or one figure per location
 
-By default the shop receives one total quantity per product. Shops that keep stock per branch or location can receive one figure per Nama warehouse instead: fill **Link Ecommerce Warehouses By Nama** with a **Warehouse** and its **Ecommerce Warehouse Id** in the shop. Each location then receives the stock of its own warehouse, worked out as in steps 1 and 2 above; the minimum-quantity rule and the rounding of steps 3 and 4 apply only to the single total, so they do not change per-location figures. Warehouses that are not in the grid are not sent. This grid is used by Salla, Zid, Shopify and OTO only. On every other platform leave it empty, and the shop receives the total. The platform pages explain the location ids.
+By default the shop receives one total quantity per product. Shops that keep stock per branch or location can receive one figure per Nama warehouse instead: fill **Link Ecommerce Warehouses By Nama** with a **Warehouse** and its **Ecommerce Warehouse Id** in the shop. Each location then receives the stock of its own warehouse, worked out as in steps 1 and 2 above; the minimum-quantity rule and the rounding of steps 3 and 4 apply only to the single total, so they do not change per-location figures. Warehouses that are not in the grid are not sent. This grid is used by Salla, Zid, Shopify, OTO and Juthor only (Juthor requires it). On every other platform leave it empty, and the shop receives the total. The platform pages explain the location ids.
 
 ### Resending quantities
 
@@ -254,7 +255,7 @@ Failed requests are retried automatically a limited number of times. The limit i
 | **Max retry for item quantity update request** | `value.maxRetryForQtyChangeReq` | Retries of a stock quantity sent to the shop. |
 | **Max retry for item price update request** | `value.maxRetryForPriceChangeReq` | Retries of a price sent to the shop. |
 
-Left empty or zero, a field falls back to **Max Retry Number For Pending Tasks** in [Global Configuration](/platform/global-config/global-config-notifications#Sending-settings) (250 by default). A request that has used up its retries stays failed until you press **Retry Selected Lines**.
+Left empty or zero, a field falls back to **Max Retry Number For Pending Tasks** in [Global Configuration](/platform/global-config/global-config-notifications#Sending-settings) (250 by default). Retries follow each other without a pause. A request that has used up its retries is **Blocked** until you press **Retry Selected Lines**, or until the item's stock changes again: a quantity request then starts over, with zero trials and the latest figures.
 
 To be told about failures, add rows to **Ecommerce Event Actions Line** on the **Statistics** tab: pick the event (**Update Item Quantity**, **Update Item Price**, **Update Item**, **Item Not Found** or **Configuration Not Matched**) and the notifications to send when a request fails, when it stops being retried, and when it succeeds after failing.
 
@@ -277,7 +278,7 @@ A typical use: a line with a unit price of 200 and a 25% discount 1, with Origin
 
 **Update Ecommerce Prices** sends only the lines not sent yet; the **Request Created** column shows which ones were. Changing a line's item or price makes it eligible again, so you can correct a few lines and press the button once more. **Resend Prices To E-Commerce site - Including Previously Sent** sends every line again. **Clear Lines Discounts** removes all the line discounts from the document. **Update Ecommerce Items** sends the document's items to the shop as products.
 
-The product is found in the shop by SKU, as for stock. A product the shop does not have fails with *Could not find item with sku {0} in ecommerce site {1}*. Price requests are listed in **Items Prices Change Requests** on the site's **Statistics** tab, with the same **Retry Selected Lines** and **Delete Finished Requests** actions. Prices are not sent to OTO, Atheer, Salasa or Amazon sites.
+The product is found in the shop by SKU, as for stock. A product the shop does not have fails with *Could not find item with sku {0} in ecommerce site {1}*. Price requests are listed in **Items Prices Change Requests** on the site's **Statistics** tab, with the same **Retry Selected Lines** and **Delete Finished Requests** actions. Prices are not sent to OTO, Juthor, Atheer, Salasa or Amazon sites.
 
 ## Sending items
 

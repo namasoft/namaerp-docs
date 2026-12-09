@@ -2,7 +2,7 @@
 # Handcrafted landing — GenNamaDocsIndex skips this file because of the .custom-index
 # marker in this folder (see hasHandcraftedHomePage in GenNamaDocsIndex.java)
 title: تكامل التجارة الإلكترونية
-description: "أدلة ربط نما بالمتاجر الإلكترونية ومنصات التنفيذ: الإعدادات المشتركة لتكامل التجارة الإلكترونية، ثم سلة وزد وشوبيفاي وووكومرس وBigCommerce وأثير وسلاسه وOTO وأمازون وOmniful، وما ينتقل في كل اتجاه."
+description: "أدلة ربط نما بالمتاجر الإلكترونية ومنصات التنفيذ: الإعدادات المشتركة لتكامل التجارة الإلكترونية، ثم سلة وزد وشوبيفاي وووكومرس وBigCommerce وأثير وسلاسه وOTO وJuthor وأمازون وOmniful، وما ينتقل في كل اتجاه."
 ---
 
 # تكامل التجارة الإلكترونية
@@ -37,6 +37,7 @@ description: "أدلة ربط نما بالمتاجر الإلكترونية و�
 <LandingGrid>
   <LandingCard icon="🏭" title="سلاسه" link="/ar/modules/ecommerce/salasa-integration.md" details="اجعل أحداث مستودعات سلاسه تُنشئ التحويلات المخزنية ومردودات المبيعات وتحدّث حالة التوصيل في نما." />
   <LandingCard icon="📊" title="مزامنة المخزون مع OTO" link="/ar/modules/ecommerce/oto-stock-sync.md" details="أرسل مخزون كل مخزن في نما إلى موقع التنفيذ المقابل لدى OTO كلما تغيّر." />
+  <LandingCard icon="🔔" title="مزامنة المخزون مع Juthor" link="/ar/modules/ecommerce/juthor-stock-sync.md" details="أرسل مخزون كل مخزن في نما إلى webhook الـ stock.changed لدى Juthor كلما تغيّر." />
   <LandingCard icon="📦" title="إشعارات طلبات أمازون" link="/ar/modules/ecommerce/amazon-order-notifications.md" details="تحويل إشعارات تغيّر الطلبات من SP-API في أمازون إلى مستندات مبيعات تلقائيًا، لكل الحالات أو للحالات التي تختارها فقط، عبر طابور SQS." />
   <LandingCard icon="🚛" title="التكامل مع Omniful" link="/ar/modules/ecommerce/omniful-integration.md" details="تكامل ثنائي الاتجاه مع منصّة سلاسل الإمداد Omniful لإدارة المستودعات وتنفيذ الطلبات." />
 </LandingGrid>

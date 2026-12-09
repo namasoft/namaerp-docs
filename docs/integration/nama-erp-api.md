@@ -695,6 +695,8 @@ Content-Type: application/json
 
 "Rows returned" means: rows of the session's current legal entity, plus the sector, branch, department and analysis set the user is restricted to, exactly as [record lists](/platform/security/record-level-security) are filtered. The call adds no filter of its own. A table marked **All rows** returns every row to anyone allowed to read it.
 
+Juthor also receives each stock change as it happens, pushed by a **Juthor** site, so it does not need to poll `ItemDimensionsQty`; see [Juthor stock synchronisation](/modules/ecommerce/juthor-stock-sync.md).
+
 ### Request
 
 ```json
