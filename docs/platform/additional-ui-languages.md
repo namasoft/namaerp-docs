@@ -1,11 +1,11 @@
 ---
-description: "How to add French, Urdu, Turkish or Chinese as extra interface languages beside Arabic and English: the Additional Languages grid in Global Configuration, the language menu, the Name 3 to Name 5 fields and their translation columns."
+description: "How to add French, Urdu, Turkish, Chinese, Hindi or Bengali as extra interface languages beside Arabic and English: the Additional Languages grid in Global Configuration, the language menu, the Name 3 to Name 5 fields and their translation columns."
 entities: [ConfigEntry, TranslationOverRider]
 ---
 # Additional Interface Languages
 
 Nama always has an Arabic and an English interface. Up to three more languages can be added from
-French, Urdu, Turkish and Chinese (Simplified). Each one has its own translations, its own record
+French, Urdu, Turkish, Chinese (Simplified), Hindi and Bengali. Each one has its own translations, its own record
 names and its own column for translation overrides.
 
 ## Adding a language
@@ -16,14 +16,13 @@ reload the page.
 
 | Column | Values | Meaning |
 |---|---|---|
-| **Language** | French, Urdu, Turkish, Chinese | The language. Each language can be added once. |
+| **Language** | French, Urdu, Turkish, Chinese, Hindi, Bengali | The language. Each language can be added once. |
 | **Base Language** | Arabic, English | The language it falls back to. Text with no translation in this language shows in the base language. Wherever the system behaves differently for Arabic and English, this language behaves like its base language. |
 | **Translation Column** | Language 3, Language 4, Language 5 | The column of the [Translation Overrider](/platform/translations) lines that holds this language's overrides. Each column can be used once. |
 | **Name Field 1** to **Name Field 5** | Name1, Name2, Name 3, Name 4, Name 5 | The names to show for a record in this language, in order: the first one that is filled in on the record is shown. Name Field 1 is required. A name can appear once per line, and the line must include Name1 or Name2. |
 
 - The grid takes at most three lines.
-- The text direction is fixed per language: Urdu is right to left; French, Turkish and Chinese are left
-  to right. The base language does not change it.
+- The text direction is fixed per language: Urdu is right to left; the others are left to right. The base language does not change it.
 - **Use French Instead Of English** must be off while the grid has lines. With it on, French works as
   if it were a single line: base language English, names Name2 then Name1, overrides in the **English**
   column of the Translation Overrider.
