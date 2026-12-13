@@ -11,7 +11,7 @@ Each line of a Translation Overrider names the label it changes and gives the ne
 
 ## Supported languages
 
-Each line has an **Arabic** and an **English** column, and three more: **Language 3**, **Language 4** and **Language 5**. Each of these holds the overrides of the [additional interface language](/platform/additional-ui-languages) whose **Translation Column** names it; a column no language uses is ignored. With **Use French Instead Of English** on, French overrides go in the **English** column.
+Each line has an **Arabic** and an **English** column, and six more: **Language 3** to **Language 8**. Each of these holds the overrides of the [additional interface language](/platform/additional-ui-languages) whose **Translation Column** names it; a column no language uses is ignored. With **Use French Instead Of English** on, French overrides go in the **English** column.
 
 ## Translating screen names (singular and plural)
 

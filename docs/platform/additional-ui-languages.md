@@ -4,7 +4,7 @@ entities: [ConfigEntry, TranslationOverRider]
 ---
 # Additional Interface Languages
 
-Nama always has an Arabic and an English interface. Up to three more languages can be added from
+Nama always has an Arabic and an English interface. Any of these languages can be added:
 French, Urdu, Turkish, Chinese (Simplified), Hindi and Bengali. Each one has its own translations, its own record
 names and its own column for translation overrides.
 
@@ -18,10 +18,10 @@ reload the page.
 |---|---|---|
 | **Language** | French, Urdu, Turkish, Chinese, Hindi, Bengali | The language. Each language can be added once. |
 | **Base Language** | Arabic, English | The language it falls back to. Text with no translation in this language shows in the base language. Wherever the system behaves differently for Arabic and English, this language behaves like its base language. |
-| **Translation Column** | Language 3, Language 4, Language 5 | The column of the [Translation Overrider](/platform/translations) lines that holds this language's overrides. Each column can be used once. |
-| **Name Field 1** to **Name Field 5** | Name1, Name2, Name 3, Name 4, Name 5 | The names to show for a record in this language, in order: the first one that is filled in on the record is shown. Name Field 1 is required. A name can appear once per line, and the line must include Name1 or Name2. |
+| **Translation Column** | Language 3 to Language 8 | The column of the [Translation Overrider](/platform/translations) lines that holds this language's overrides. Each column can be used once. |
+| **Name Field 1** to **Name Field 5** | Name1, Name2, Name 3, Name 4, Name 5 | The names to show for a record in this language, in order: the first one that is filled in on the record is shown. Name Field 1 is required. A name can appear once per line, and the line must include Name1 or Name2. Lines can share a name field. |
 
-- The grid takes at most three lines.
+- The grid takes at most six lines.
 - The text direction is fixed per language: Urdu is right to left; the others are left to right. The base language does not change it.
 - **Use French Instead Of English** must be off while the grid has lines. With it on, French works as
   if it were a single line: base language English, names Name2 then Name1, overrides in the **English**
@@ -73,7 +73,7 @@ A label in an added language comes from, in order:
 - The mobile app, the POS, the customer portal, email templates and e-invoices use Arabic and English
   only.
 - The on-screen translation editor (**Alt + Ctrl + T**) and **Export Translations** fill the Arabic and
-  English columns only; enter Language 3 to Language 5 on the Translation Overrider lines by hand.
+  English columns only; enter Language 3 to Language 8 on the Translation Overrider lines by hand.
 
 ## Messages you may see
 
@@ -82,7 +82,7 @@ These appear when Global Configuration is saved.
 | Message | Why | What to do |
 |---|---|---|
 | *Uncheck {0} before adding additional languages, French can be added as one of the additional languages* — «ألغِ اختيار {0} قبل إضافة لغات إضافية، ويمكن إضافة الفرنسية كإحدى اللغات الإضافية» | **Use French Instead Of English** is on and the grid has lines. | Turn the option off and add French as a line. |
-| *You can add at most {0} additional languages* — «يمكن إضافة {0} لغات إضافية على الأكثر» | The grid has more than three lines. | Remove a line. |
+| *You can add at most {0} additional languages* — «يمكن إضافة {0} لغات إضافية على الأكثر» | The grid has more than six lines. | Remove a line. |
 | *The language {0} is repeated at line {1}* — «اللغة {0} مكررة في السطر {1}» | Two lines have the same language. | Keep one line per language. |
 | *The translations column {0} is repeated at line {1}* — «عمود الترجمات {0} مكرر في السطر {1}» | Two lines use the same Translation Column. | Give each line its own column. |
 | *The name field {0} is repeated in the same line* — «حقل الاسم {0} مكرر في نفس السطر» | One line lists the same name twice. | List each name once. |

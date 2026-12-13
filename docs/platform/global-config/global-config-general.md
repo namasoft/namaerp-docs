@@ -13,7 +13,7 @@ The General tab holds the settings that don't belong to any one business area bu
 
 **Use French Instead Of English** `value.info.useFrenchInsteadOfEnglish` — Adds French as an interface language, based on English. It must be off while **Additional Languages** has lines; [Additional Interface Languages](/platform/additional-ui-languages) explains how it behaves.
 
-**Additional Languages** `value.info.additionalLanguages` — Up to three more interface languages beside Arabic and English, chosen from French, Urdu, Turkish, Chinese, Hindi and Bengali. The columns and rules are on [Additional Interface Languages](/platform/additional-ui-languages).
+**Additional Languages** `value.info.additionalLanguages` — More interface languages beside Arabic and English, chosen from French, Urdu, Turkish, Chinese, Hindi and Bengali. The columns and rules are on [Additional Interface Languages](/platform/additional-ui-languages).
 
 **Audio Speech Context Language** `value.info.audioSpeechContextLanguage` — When a user dictates into a field instead of typing, the speech service needs to know which language and accent to expect. The choices are Egyptian Arabic, Saudi Arabic, Kuwaiti Arabic, US English and French. Picking the variant your users actually speak makes a noticeable difference to recognition accuracy.
 
