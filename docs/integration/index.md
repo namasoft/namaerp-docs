@@ -11,6 +11,7 @@ Nama ERP rarely lives alone. Sooner or later you'll need it to talk to something
 
 <LandingGrid>
   <LandingCard icon="🔌" title="Nama ERP REST API" link="/integration/nama-erp-api.md" details="Read and write Nama data programmatically over a REST interface." />
+  <LandingCard icon="🧑‍💼" title="HR Employee Evaluations API" link="/integration/hr-evaluations-api.md" details="Read an employee's direct supervisor and latest committed annual evaluation, split into goals and competencies." />
   <LandingCard icon="🔗" title="Integration Scenarios" link="/integration/system-integration-scenarios.md" details="Common patterns for connecting Nama with other systems." />
   <LandingCard icon="📧" title="Sending Invoices & Documents" link="/platform/fields-and-entities-settings/fields-settings-integrations.md" details="Invoice Retriever lines: turn a printed form into a public link a customer opens without logging in." />
   <LandingCard icon="🕒" title="Attendance Machines" link="/integration/attendance-machines-integration.md" details="Pull punch data from attendance devices into Nama." />

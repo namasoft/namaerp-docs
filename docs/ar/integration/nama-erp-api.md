@@ -27,7 +27,7 @@ http[s]://<server-ip-or-domain>/erp/browseapi/
 وتحمل هذه الصفحة الأولى روابط إلى ثلاث قوائم:
 
 - **Entities API** ‏(`/erp/browseapi/browseentitiesapi.html`): كل الكيانات الموجودة على الخادم، وهي الصفحة التي يشرحها ما يلي.
-- **Special Purpose APIs** ‏(`/erp/browseapi/browsespecialpurposesapi.html`): واجهات بُنيت لتكامل واحد بعينه، مثل مزامنة أجهزة الحضور والانصراف.
+- **Special Purpose APIs** ‏(`/erp/browseapi/browsespecialpurposesapi.html`): واجهات بُنيت لتكامل واحد بعينه، مثل مزامنة أجهزة الحضور والانصراف و[واجهة تقييمات الموظفين](/ar/integration/hr-evaluations-api).
 - **System Tables API** ‏(`/erp/browseapi/browsesystemtablesapi.html`): جداول النظام التي يحق لك قراءتها، مثل أرصدة المخزون؛ راجع [واجهة جداول النظام](#wjh-jdwl-lnZm-System-Tables-API).
 
 ![صفحة الكيانات في متصفح الواجهة البرمجية](images/rest-api-browser.png)

@@ -27,7 +27,7 @@ http[s]://<server-ip-or-domain>/erp/browseapi/
 That first page links to three lists:
 
 - **Entities API** (`/erp/browseapi/browseentitiesapi.html`): every entity on the server. This is the page described below.
-- **Special Purpose APIs** (`/erp/browseapi/browsespecialpurposesapi.html`): APIs built for one integration, such as attendance machine synchronization.
+- **Special Purpose APIs** (`/erp/browseapi/browsespecialpurposesapi.html`): APIs built for one integration, such as attendance machine synchronization and the [HR Employee Evaluations API](/integration/hr-evaluations-api).
 - **System Tables API** (`/erp/browseapi/browsesystemtablesapi.html`): the system tables you may read, such as stock balances; see [System Tables API](#System-Tables-API).
 
 ![The entities page of the API browser](../ar/integration/images/rest-api-browser.png)

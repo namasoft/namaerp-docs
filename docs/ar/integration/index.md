@@ -10,6 +10,7 @@ title: التكاملات الخارجية
 
 <LandingGrid>
   <LandingCard icon="🔌" title="واجهة REST البرمجية لنظام نما" link="/ar/integration/nama-erp-api.md" details="اقرأ بيانات نما واكتبها برمجيًا عبر واجهة REST." />
+  <LandingCard icon="🧑‍💼" title="واجهة تقييمات الموظفين" link="/ar/integration/hr-evaluations-api.md" details="اقرأ المشرف المباشر للموظف وآخر تقييم سنوي معتمد له، مقسماً إلى أهداف وجدارات." />
   <LandingCard icon="🔗" title="سيناريوهات الربط" link="/ar/integration/system-integration-scenarios.md" details="أنماط شائعة لربط نظام نما بالأنظمة الأخرى." />
   <LandingCard icon="📧" title="إرسال الفواتير والمستندات" link="/ar/platform/fields-and-entities-settings/fields-settings-integrations.md" details="أسطر استرجاع الفواتير: حوّل نموذج طباعة إلى رابط عام يفتحه العميل دون تسجيل دخول." />
   <LandingCard icon="🕒" title="ماكينات الحضور والانصراف" link="/ar/integration/attendance-machines-integration.md" details="اسحب بيانات البصمة من أجهزة الحضور إلى نظام نما." />

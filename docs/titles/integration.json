@@ -2,6 +2,7 @@
   "sortedPaths": [
     "/integration",
     "/integration/nama-erp-api.md",
+    "/integration/hr-evaluations-api.md",
     "/integration/system-integration-scenarios.md",
     "/integration/attendance-machines-integration.md",
     "/integration/attcron-agent.md",
