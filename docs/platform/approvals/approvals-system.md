@@ -158,6 +158,8 @@ The other lock columns of the steps grid:
 
 The **Step Lock Exemptions** grid (`stepLockExemptions`) lists, per step **Sequence**, the users or security profiles that the step's locks do not apply to. A user exempted from only some of the steps whose kept locks combine is still locked.
 
+The locks hold only while the approval is waiting, or after it ends approved for steps with **Keep Lock After Approval**. Once the request is returned (**Return**), rejected (**Reject**) or cancelled with **Revoke Approval Request**, every field of the draft is editable again, so you can fix it and resubmit it without deleting it.
+
 **How Field-Level Control Works:**
 
 ::: info Field Editing Logic
