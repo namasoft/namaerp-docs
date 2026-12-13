@@ -29,6 +29,7 @@ description: "الأدوات العامة التي تشترك فيها كل وح
   <LandingCard icon="🌲" title="القوائم" link="/ar/platform/menus/" details="شجرة التنقل نفسها — مم تتكوّن، وكيف تعدّلها بحيث تصمد تعديلاتك لإعادة البناء، ولماذا يرى مستخدم وصلة لا يراها غيره." />
   <LandingCard icon="📋" title="قوائم العرض" link="/ar/platform/list-views/" details="قوائم العرض المخصصة، والفلاتر السريعة، والتعديل الجماعي والعمليات الجماعية على السطور التي تختارها، وقصر المستخدم على سنة مالية واحدة." />
   <LandingCard icon="🔤" title="تعديل الترجمات" link="/ar/platform/translations.md" details="غيّر أي مسمّى أو مصطلح في النظام ليطابق مصطلحات مؤسستك." />
+  <LandingCard icon="🌐" title="لغات الواجهة الإضافية" link="/ar/platform/additional-ui-languages.md" details="أضف الفرنسية أو الأردية أو التركية أو الصينية بجانب العربية والإنجليزية، بأسماء سجلات خاصة بها." />
   <LandingCard icon="🔧" title="أعدادات الحقول و الشاشات" link="/ar/platform/fields-and-entities-settings/" details="تحكّم في سلوك الحقول: قواعد الإدخال، والبحث في المراجع، والأيقونات، والحقول المحسوبة، والترقيم التلقائي، والتكامل مع الأنظمة الخارجية." />
 </LandingGrid>
 

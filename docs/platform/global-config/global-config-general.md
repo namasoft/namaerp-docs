@@ -5,13 +5,15 @@ menu: Administration → Settings → System Settings
 
 # General
 
-The General tab holds the settings that don't belong to any one business area but shape how numbers, dates and text look everywhere: what the second interface language is, how many decimal places a rate carries, how a Hijri date is written, and what the three item measure fields mean.
+The General tab holds the settings that don't belong to any one business area but shape how numbers, dates and text look everywhere: which interface languages there are, how many decimal places a rate carries, how a Hijri date is written, and what the three item measure fields mean.
 
 ![General tab](../../ar/platform/global-config/images/gc-general-en.png)
 
 ## Language and regional settings
 
-**Use French Instead Of English** `value.info.useFrenchInsteadOfEnglish` — Nama ships with an Arabic and an English interface. Turning this on replaces the English side with French everywhere: menus, field labels, action names and report text. It is a swap, not an addition — you get Arabic and French, not all three.
+**Use French Instead Of English** `value.info.useFrenchInsteadOfEnglish` — Adds French as an interface language, based on English. It must be off while **Additional Languages** has lines; [Additional Interface Languages](/platform/additional-ui-languages) explains how it behaves.
+
+**Additional Languages** `value.info.additionalLanguages` — Up to three more interface languages beside Arabic and English, chosen from French, Urdu, Turkish and Chinese. The columns and rules are on [Additional Interface Languages](/platform/additional-ui-languages).
 
 **Audio Speech Context Language** `value.info.audioSpeechContextLanguage` — When a user dictates into a field instead of typing, the speech service needs to know which language and accent to expect. The choices are Egyptian Arabic, Saudi Arabic, Kuwaiti Arabic, US English and French. Picking the variant your users actually speak makes a noticeable difference to recognition accuracy.
 
@@ -64,6 +66,7 @@ Every field on this tab with its exact on-screen label in both languages, so you
 | Field id | English label | Arabic label | Meaning |
 |---|---|---|---|
 | `value.info.useFrenchInsteadOfEnglish` | Use French Instead Of English | استعمال الفرنسية بدلا من الإنجليزية | [Language and regional settings](#Language-and-regional-settings) |
+| `value.info.additionalLanguages` | Additional Languages | لغات إضافية | [Language and regional settings](#Language-and-regional-settings) |
 | `value.info.audioSpeechContextLanguage` | Audio Speech Context Language | لغة التعرف على الصوت | [Language and regional settings](#Language-and-regional-settings) |
 | `value.info.addedHoursToTime` | Added Hours To Time (Time Zone Diff) | الساعات المضافة للوقت (Time Zone Diff) | [Language and regional settings](#Language-and-regional-settings) |
 | `value.info.alwaysEnsureTimeZone` | Always Ensure Time Zone | التأكد دائما من المنطقة الزمنية | [Language and regional settings](#Language-and-regional-settings) |
