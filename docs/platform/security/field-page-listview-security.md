@@ -78,6 +78,8 @@ A single type may have several list views — and you can add more: a Screen Mod
 
 Resolution follows the usual pattern — user rows first, then profile rows; within each set, among the rows for that list view, a row for the exact type wins, then a row for a type list, then a row with no type. **If nothing matches, the view is allowed**: list view security is an opt-in restriction, so only add rows for the views you care about.
 
+**Admin-only list views.** Two list views are the exception: *Quantity Transaction* (List View Id `QtyTrans` on Stock Issue) and *Ledger Transaction* (`LedgerTrans` on Journal Entry) list every transaction line in the database and load slowly, so with no matching row they open only for admins. An admin is a user with a *Full Authority* security profile, the user `admin`, or a user with *Allow Access to Admin Restricted Functionality* ticked. To give anyone else access, add a row: Entity Type *Stock Issue* (or *Journal Entry*), List View Id `QtyTrans` (or `LedgerTrans`), *Allow*. Without that row the menu item is hidden and opening the list is refused.
+
 ::: info
 A full-access security profile cannot contain list view security rows at all — the system rejects that combination on save, because the full-access profile would ignore them anyway.
 :::
