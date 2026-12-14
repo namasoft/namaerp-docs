@@ -28,7 +28,7 @@ http[s]://<server-ip-or-domain>/erp/browseapi/
 
 - **Entities API** ‏(`/erp/browseapi/browseentitiesapi.html`): كل الكيانات الموجودة على الخادم، وهي الصفحة التي يشرحها ما يلي.
 - **Special Purpose APIs** ‏(`/erp/browseapi/browsespecialpurposesapi.html`): واجهات بُنيت لتكامل واحد بعينه، مثل مزامنة أجهزة الحضور والانصراف و[واجهة تقييمات الموظفين](/ar/integration/hr-evaluations-api).
-- **System Tables API** ‏(`/erp/browseapi/browsesystemtablesapi.html`): جداول النظام التي يحق لك قراءتها، مثل أرصدة المخزون؛ راجع [واجهة جداول النظام](#wjh-jdwl-lnZm-System-Tables-API).
+- **System Tables API** ‏(`/erp/browseapi/browsesystemtablesapi.html`): كل جداول النظام المتاحة للواجهة البرمجية، مثل أرصدة المخزون؛ راجع [واجهة جداول النظام](#wjh-jdwl-lnZm-System-Tables-API).
 
 ![صفحة الكيانات في متصفح الواجهة البرمجية](images/rest-api-browser.png)
 
@@ -677,7 +677,7 @@ Content-Type: application/json
 - `{table}` هو اسم الجدول من القائمة أدناه، ولا يُفرَّق فيه بين الحروف الكبيرة والصغيرة.
 - المصادقة هي نفسها المستخدمة للسجلات ([المصادقة بمفتاح الواجهة البرمجية](#1-lmSdq-bmftH-lwjh-lbrmjy-API-Key-mwS-bh)). ويحتاج مستخدم المفتاح إلى سطر للجدول في **صلاحيات جداول النظام** في ملف صلاحياته؛ راجع [صفحة صلاحيات جداول النظام](/ar/platform/security/security-profiles#SfH-SlHyt-jdwl-lnZm-System-Tables-Access).
 - `list` هي العملية الوحيدة و`POST` هو الأسلوب الوحيد. أي أسلوب آخر يرد بـ 405، وأي مسار آخر يرد بـ 404.
-- قائمة **System Tables API** في [متصفح الواجهة البرمجية](#lwSwl-l-mtSfH-lwjh-lbrmjy) ‏(`/erp/browseapi/browsesystemtablesapi.html`) تعرض الجداول التي يحق لمستخدم المفتاح قراءتها، وتفتح مرجعاً لكل منها. ووصف الجدول متاح على `/erp/browseapi/openapi/systemtables/{table}.json`؛ أضف `?exampleCode=Find@First` لاستخدام أول سطر يمكنك قراءته مثالاً.
+- قائمة **System Tables API** في [متصفح الواجهة البرمجية](#lwSwl-l-mtSfH-lwjh-lbrmjy) ‏(`/erp/browseapi/browsesystemtablesapi.html`) تعرض كل جداول النظام المتاحة للواجهة البرمجية بكل حقولها، أياً كان من يفتحها ودون تسجيل دخول؛ فهي مرجع فقط، وقراءة الجدول ما زالت تحتاج الصلاحية المذكورة أعلاه. وتفتح مرجعاً لكل جدول. ووصف الجدول متاح على `/erp/browseapi/openapi/systemtables/{table}.json`؛ أضف `?exampleCode=Find@First` لاستخدام أول سطر يمكنك قراءته مثالاً، إذا كنت مسجلاً الدخول.
 
 ### الجداول المتاحة للقراءة
 

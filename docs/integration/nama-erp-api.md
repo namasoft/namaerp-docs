@@ -28,7 +28,7 @@ That first page links to three lists:
 
 - **Entities API** (`/erp/browseapi/browseentitiesapi.html`): every entity on the server. This is the page described below.
 - **Special Purpose APIs** (`/erp/browseapi/browsespecialpurposesapi.html`): APIs built for one integration, such as attendance machine synchronization and the [HR Employee Evaluations API](/integration/hr-evaluations-api).
-- **System Tables API** (`/erp/browseapi/browsesystemtablesapi.html`): the system tables you may read, such as stock balances; see [System Tables API](#System-Tables-API).
+- **System Tables API** (`/erp/browseapi/browsesystemtablesapi.html`): every system table opened to the API, such as stock balances; see [System Tables API](#System-Tables-API).
 
 ![The entities page of the API browser](../ar/integration/images/rest-api-browser.png)
 
@@ -677,7 +677,7 @@ Content-Type: application/json
 - `{table}` is the table name from the list below, matched ignoring case.
 - Authentication is the same as for records ([API Key Authentication](#1-API-Key-Authentication-Recommended)). The key's user needs a line for the table in **System Tables Access** on their security profile; see [System Tables Access Page](/platform/security/security-profiles#System-Tables-Access-Page).
 - `list` is the only operation and `POST` is the only method. Any other method answers 405, and any other path answers 404.
-- The **System Tables API** list of the [API browser](#Accessing-the-API-Browser) (`/erp/browseapi/browsesystemtablesapi.html`) shows the tables the key's user may read, and opens a reference for each one. A table's description is served at `/erp/browseapi/openapi/systemtables/{table}.json`; add `?exampleCode=Find@First` to use the first row you can read as the example.
+- The **System Tables API** list of the [API browser](#Accessing-the-API-Browser) (`/erp/browseapi/browsesystemtablesapi.html`) shows every system table opened to the API, with all its fields, whoever opens it and without a login; it is a reference only, and reading a table still needs the access above. It opens a reference for each table. A table's description is served at `/erp/browseapi/openapi/systemtables/{table}.json`; add `?exampleCode=Find@First` to use the first row you can read as the example, when you are logged in.
 
 ### Tables you can read
 
