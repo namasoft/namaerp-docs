@@ -2109,6 +2109,7 @@ Compare reference fields by `.code` (or `.id`), and print `.name1` (Arabic) or `
 
 ::: warning oldData only exists while an existing record is being updated
 On insert there is no previous version, so every `{oldData.…}` is empty. Use it in notifications that fire on update. Master files and documents always carry it; most other record types do not, and there both `{oldData.…}` and the `changesAs…` fields stay empty. The same `oldData` also works in validation queries — see [Criteria-based validation](/platform/governance/criteria-based-validation).
+For the last saved version of a record that has not been committed yet (a draft, or a document in its approval cycle), use `{beforeChangeData.…}` — see [Comparing against the last saved version](/platform/governance/criteria-based-validation#Comparing-against-the-last-saved-version).
 :::
 ---
 

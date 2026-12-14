@@ -165,6 +165,39 @@ On insert there is no previous version, so `{oldData.…}` is empty. Tick **Vali
 (and untick Insert) on rules built around it.
 :::
 
+### Comparing against the last saved version
+
+`{oldData.…}` is empty while a record that was never committed is saved as a draft or acted on in
+an approval cycle. `{beforeChangeData.…}` is filled in those cases too: it is the record as last
+saved, before the current change.
+
+| The record | `{beforeChangeData.…}` holds |
+|---|---|
+| Committed, no draft waiting | The last committed version, the same as `{oldData.…}` |
+| Committed, with a draft waiting (an edit going through approval) | The last saved draft |
+| Never committed (a draft, or a document in its first approval cycle) | The last saved draft |
+| New, never saved | Nothing: every value is empty |
+
+It works with **Draft**, **Update** and **With Approval**. Use it for rules that must hold while a
+document is still in its approval cycle. Calculated fields, such as the document total, are
+recalculated before a **Draft** rule runs.
+
+A query that names both `{details.…}` and `{beforeChangeData.details.…}` pairs the lines by
+position. It fails when the two line counts differ, so check the count in the When query first.
+Freezing the amounts and lines once a point is passed takes two rules:
+
+```sql
+-- Rule 1, Then Query: no line added or removed, and the total unchanged
+select case when {details.$size} = {beforeChangeData.details.$size}
+  and {money.value.amount} = {beforeChangeData.money.value.amount} then 1 else 0 end
+
+-- Rule 2, When Query: the same line count (add your own "point passed" condition)
+select case when {details.$size} = {beforeChangeData.details.$size} then 1 else 0 end
+-- Rule 2, Then Query, with Lines Should Match on: each line keeps its place and its amount
+select case when {details.id} = {beforeChangeData.details.id}
+  and {details.amount} = {beforeChangeData.details.amount} then 1 else 0 end
+```
+
 ### A query that returns nothing counts as "yes"
 
 If a query returns no rows at all, the system treats the half as holding. That sounds like a
