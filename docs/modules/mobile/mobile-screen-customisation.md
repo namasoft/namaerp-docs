@@ -79,13 +79,13 @@ These four refusals all come from the same rule — which columns go with which 
 
 ## Your own wording for the app's labels — Mobile App Translation Override
 
-Every label the app shows comes from its own built-in dictionary, in Arabic and in English. A translation override replaces entries in that dictionary for everyone. Each line of the **Details** grid replaces one entry:
+Every label the app shows comes from its own built-in dictionary, one per [app language](/modules/mobile/mobile-application-guide#settings-screen). A translation override replaces entries in that dictionary for everyone. Each line of the **Details** grid replaces one entry:
 
 | Column | What it does |
 |---|---|
 | **Mobile Entity Type** | Optional. Leave it empty to change the label everywhere in the app. Fill it to change the label on that one screen only — for example to call `description1` "Shelf number" on the stock taking screen while it keeps its usual name elsewhere. |
 | **On Field** | The dictionary entry to replace. The drop-down suggests the entries the app uses, such as `description1`, `customer` or `Settings`. Required. |
-| **Arabic** / **English** | The new wording for each language. Fill one or both: an empty one leaves that language's label as it was. |
+| **Arabic** / **English** | The new wording for each language. Fill one or both: an empty one leaves that language's label as it was. The other six app languages take no override. |
 
 The override is merged into the app's dictionary when the user logs in or reloads the app data, and it stays in force until you make the line inactive.
 

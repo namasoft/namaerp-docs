@@ -7,7 +7,7 @@ description: "Landing page for the Nama Mobile app: what each field team can do 
 hero:
   name: Nama Mobile
   text: The ERP in your pocket
-  tagline: Clock in, issue invoices, count stock and follow up customer visits — from the phone, in Arabic and English, and it works even offline
+  tagline: Clock in, issue invoices, count stock and follow up customer visits — from the phone, in eight languages, and it works even offline
   image:
     src: /hero.svg
     alt: Nama Mobile
@@ -68,7 +68,7 @@ features:
 - **Offline-first** — the app downloads the data it needs locally on login and syncs documents when the network is available, so work in the field never stalls.
 - **Adapts to your license** — modules and screens appear in the menu according to what your organization has licensed and the user's permissions.
 - **Configured centrally** — the administrator controls the app's behavior entirely from the Mobile App configuration screen on the server: books, criteria, print templates and permissions.
-- **Bilingual and white-labelable** — Arabic and English, and it ships under multiple brands for Nama's customers.
+- **Multilingual and white-labelable** — Arabic, English, French, Urdu, Turkish, Chinese, Hindi and Bengali, and it ships under multiple brands for Nama's customers.
 
 ## Where do I start?
 

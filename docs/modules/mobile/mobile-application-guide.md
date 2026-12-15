@@ -11,7 +11,7 @@ entities: [MobileAppMenuDefinition, MobileAppShortcut]
 The app works **offline-first**: when you log in it downloads a copy of the data it needs (customers, items, currencies, vacation types… depending on the licensed modules) and stores it locally on the device, then syncs documents back to the server whenever a connection is available. That means a field rep can keep working even on a weak network.
 :::
 
-The app supports Arabic and English, and ships under different brands (white labeling) for Nama's various customers — such as **NAMASOFT**, **SoftVision**, **Exceed**, **Capital** and **Cleopatra**. Each build carries its own name and icon but shares the same features described in this guide.
+The app supports eight languages (see [The Settings screen](#settings-screen)), and ships under different brands (white labeling) for Nama's various customers — such as **NAMASOFT**, **SoftVision**, **Exceed**, **Capital** and **Cleopatra**. Each build carries its own name and icon but shares the same features described in this guide.
 
 ## What this guide covers
 
@@ -100,12 +100,16 @@ The **More** tab gathers settings and utilities:
 - **Request Device fingerPrint Document** — sends the phone's identifier to the server so an administrator can bind the user to this phone (see [Binding users to their phones](/modules/mobile/mobile-device-binding)).
 - **Additional items** defined by the administrator on the server side.
 
-### The Settings screen
+### The Settings screen {#settings-screen}
 
 Settings are divided into several tabs:
 
 **General settings**
-- **Language**: Arabic or English.
+- **Language**: Arabic, English, French, Urdu, Turkish, Chinese (Simplified), Hindi or Bengali, each listed by its own name. Tap **Save Changes** to apply it.
+  - On first launch the app uses the phone's language when it is one of these, otherwise English.
+  - Arabic and Urdu screens run right to left.
+  - Texts the server keeps only in Arabic and English show the English one in the other six languages: record names (a **Local Name** card line prints the English name), menu group titles, report titles, item templates, terms and conditions, server messages and [translation overrides](/modules/mobile/mobile-screen-customisation).
+  - Date pickers show in English in the other six languages.
 - **Server URL**, email and device code.
 
 **Printer settings** — the app supports a wide range of thermal printers including Bluetooth printers, **Sunmi** devices, C75 and others. You can set:
