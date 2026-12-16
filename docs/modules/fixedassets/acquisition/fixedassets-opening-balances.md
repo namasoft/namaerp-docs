@@ -33,6 +33,10 @@ capitalised out of a finished contracting project, with the
 [creation document](/modules/fixedassets/master-files/fixedassets-creation-document.md) — each
 with its code, name, type, classifications and location. The asset picker on the opening document
 shows only assets in **Initial** (ابتدائي) status.
+Assets that are already **Running** in Nama, with past depreciation booked by journal entries, cannot
+be opened again: load that depreciation with the
+[additional depreciation column](/modules/fixedassets/depreciation/fixedassets-depreciation-document.md#Depreciation-Booked-Outside-Nama)
+instead.
 
 (If you prefer, the opening document can create the records itself: switch on the module setting
 **Add Fixed Assets Creation Columns To Fixed Assets Opening And Purchase** and the grid gains the

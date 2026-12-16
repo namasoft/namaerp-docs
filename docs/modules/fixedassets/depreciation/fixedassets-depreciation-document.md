@@ -46,12 +46,13 @@ always a local-currency figure.
 |---|---|
 | **Fixed Asset** | the asset being depreciated |
 | **Amount** | its instalment for this period |
+| **Additional Depreciation** (`details.additionalDepreciation`) | an extra amount charged on top of the instalment, typed by hand; see [Depreciation Booked Outside Nama](#Depreciation-Booked-Outside-Nama) |
 | **Asset Location** | copied from the asset |
 | **Legal Entity / Analysis set / Branch / Sector / Department** | the asset's dimensions, copied onto the line |
 
 You cannot type in this grid. The asset column and the amount column are locked, and the dimensions
-and location are copied from the asset when the document is saved. The **only** editing action
-available is deleting a line.
+and location are copied from the asset when the document is saved. Apart from the **Additional
+Depreciation** column described below, the only editing action available is deleting a line.
 
 That is deliberate, and it is the right model: the instalment is not an opinion, it is the output of
 the formula on
@@ -109,6 +110,59 @@ Alongside the entry, committing also:
 If the accounting request fails, it is retried from the **Business Requests** list view — filter for
 failed requests, select the rows and use the **More** menu → *Reprocess* / *Recommit*. The document
 itself does not need to be touched.
+
+## Depreciation Booked Outside Nama
+
+The **Additional Depreciation** (إهلاك إضافي) column loads depreciation that was taken outside the
+module onto the asset. The usual case: running assets were bought with purchase documents, their
+depreciation for past years was booked with manual journal entries, and their accumulated depreciation
+in the module is therefore zero. An opening document cannot fix that, because it accepts only assets
+in **Initial** status.
+
+The column is refused unless the module option
+[Allow Additional Depreciation In Fixed Asset Depreciation](/modules/fixedassets/fixedassets-configuration.md#Additional-Depreciation)
+is on, and only a Namasoft support session can turn that option on.
+
+A line with an additional depreciation **E** charges:
+
+**Instalment = E + (current value − salvage value − E) ÷ remaining life**
+
+A line with the column empty or zero uses the normal formula on
+[How Depreciation Works](/modules/fixedassets/depreciation/fixedassets-depreciation-concepts.md).
+The instalment is recalculated when the document is saved.
+
+Example: an asset has a current value of 240,000, a salvage value of 3,000, 36 periods of remaining
+life, and 57,000 of depreciation booked outside Nama. With E = 57,000 the January line charges
+57,000 + (240,000 − 3,000 − 57,000) ÷ 36 = 57,000 + 5,000 = **62,000**. From February the asset
+charges its normal instalment of 5,000 a period.
+
+The whole instalment, E included, is booked like any other line: debit the depreciation account,
+credit the accumulated depreciation account. It also reduces the asset's current value and its
+remaining life by one period, exactly as a normal line does.
+
+Rules checked on save:
+
+- E cannot be negative.
+- E cannot exceed the asset's current value minus its salvage value on the document's value date.
+- E cannot be changed on a line that was already committed. Delete the document and create it again.
+- A committed line keeps its E even if the module option is later turned off.
+
+The [aggregated depreciation document](/modules/fixedassets/depreciation/fixedassets-aggregated-depreciation.md)
+has no additional depreciation column.
+
+### Moving Past Depreciation onto the Assets
+
+1. Issue a [properties document](/modules/fixedassets/depreciation/fixedassets-properties-document.md)
+   for each asset, dated on the first day of the first period to depreciate in Nama. Set the
+   **Useful Life**, the real **Salvage Value**, and the **Remaining Life** the asset has left on that
+   date.
+2. Create the depreciation document for that period and press **Collect Assets**. On each line,
+   type the depreciation already taken on that asset into **Additional Depreciation**. Save and
+   commit.
+3. Step 2 books the past depreciation as expense a second time, because the journal entries already
+   booked it. Reverse that with one journal entry in the same period, for the total of the
+   **Additional Depreciation** column: debit the account that holds the past accumulated
+   depreciation, credit the depreciation expense account.
 
 ## The Term, and the One Option Worth Knowing
 
@@ -213,3 +267,7 @@ takes a period range and creates the individual runs for you.
 | *Can not depreciate the fixed asset {0} in the period {1} because last depreciation was in period {2}* — «لا يمكن إهلاك الأصل {0} في الفترة {1} حيث أنه كان آخر إهلاك للأصل كان في الفترة {2}» | There is a gap between the asset's last depreciated period and the period on this document. | Run the missing periods first, or cover them with a prevent-depreciation document, then come back to this one. |
 | *Value Date must be last date in Fiscal Period* — «التاريخ الفعلي يجب أن يكون آخر تاريخ في الفترة» | The value date is not the last day of the document's fiscal period. | Set the value date to the period's last day. |
 | *Cannot Depreciate Asset {0} because of next document {1}* — «لا يمكن إهلاك الأصل {0} لوجود المستند {1}» | Another document dated after this run has already touched the asset. | Undo `{1}` first, or turn on the term option described above when `{1}` is an addition, deduction, transfer or partial disposal. |
+| *Additional depreciation for asset {0} at line {1} is not allowed by the fixed assets configuration* — «الإهلاك الإضافي للأصل {0} في السطر {1} غير مسموح به في إعدادات الأصول الثابتة» | A new line has a value in **Additional Depreciation** and the module option is off. | Clear the column, or ask Namasoft support to turn the option on. |
+| *Additional depreciation for asset {0} at line {1} can not be negative* — «الإهلاك الإضافي للأصل {0} في السطر {1} لا يمكن أن يكون سالبًا» | **Additional Depreciation** holds a negative amount. | Enter zero or a positive amount. |
+| *Additional depreciation {0} for asset {1} at line {2} exceeds its depreciable value {3}* — «الإهلاك الإضافي {0} للأصل {1} في السطر {2} أكبر من القيمة القابلة للإهلاك {3}» | **Additional Depreciation** is larger than the asset's current value minus its salvage value. | Enter at most `{3}`, or correct the salvage value with a properties document first. |
+| *The additional depreciation of asset {0} can not be changed after the document is committed, delete the document and create it again* — «لا يمكن تعديل الإهلاك الإضافي للأصل {0} بعد اعتماد المستند، احذف المستند وأنشئه من جديد» | **Additional Depreciation** was changed on a committed line. | Delete the document and create it again with the right amount. |

@@ -1,5 +1,5 @@
 ---
-description: "The Fixed Assets module settings screen: the salvage floor, which dimensions reach the ledger and where they come from, period closing, purchase taxes, opening balances, creating asset records from documents and the disposal grid."
+description: "The Fixed Assets module settings screen: the salvage floor, which dimensions reach the ledger and where they come from, period closing, purchase taxes, opening balances, creating asset records from documents, the disposal grid and additional depreciation."
 menu: Assets → Settings → Fixed Assets Settings
 ---
 # Module Configuration
@@ -8,7 +8,7 @@ Most of what the Fixed Assets module does is decided document by document, on th
 
 **There is exactly one such record per database.** It is not per company, not per branch: the settings apply to every legal entity and every branch alike, and there is no override. It is created for you at installation, so you never add a new one — you open the existing one, change what you need and save.
 
-You reach it from **Assets → Settings**. The screen is a single tab holding twenty-two options. They are set out below grouped by what they affect rather than by where they sit on the page, because several of them only make sense next to each other.
+You reach it from **Assets → Settings**. The screen is a single tab holding twenty-three options. They are set out below grouped by what they affect rather than by where they sit on the page, because several of them only make sense next to each other.
 
 ![The Fixed Assets settings screen](../../ar/modules/fixedassets/images/config/fa-configuration-screen-en.png)
 
@@ -128,6 +128,16 @@ See [Disposing of an Asset](/modules/fixedassets/disposal/fixedassets-disposal.m
 **Update Tax Registration Number And Commercial Registration Number With Save In Asset Purchase document And Addition Deduction** — *نسخ بيانات التسجيل الضريبي والسجل التجاري في سندات الشراء والإضافة والاستبعاد للأصل مع الحفظ* · `value.updateTaxRegNoAndCommercialRegNoWithSaveInAssetPurchaseAndAdditionDeduction`
 
 With this on, saving a Fixed Asset Purchase or an Addition and Deduction document (single or aggregated) copies the supplier's Arabic and English name, tax registration number and commercial registration number onto the document, each one only where the field is still empty. The purchase document also copies them, with its manual reference, down to any line where they are empty. Duplicating such a document clears these fields on the copy, so the copy picks them up afresh from its own supplier. That is what e-invoicing needs. With it off, saving leaves these fields exactly as they were typed.
+
+## Additional Depreciation
+
+**Allow Additional Depreciation In Fixed Asset Depreciation** — *السماح بإهلاك إضافي في سند إهلاك الأصول الثابتة* · `value.allowAdditionalDepreciationInFADepreciation`
+
+With this on, the depreciation document accepts an amount in its **Additional Depreciation** column, charged on top of a line's instalment. It exists to load depreciation that was booked outside the module onto the assets. The formula, the checks and the steps are on [The Depreciation Document](/modules/fixedassets/depreciation/fixedassets-depreciation-document.md#Depreciation-Booked-Outside-Nama). With it off, a new line with an amount in that column is refused; lines already committed keep theirs.
+
+Switching it **on** is not an ordinary edit. The option sits at a protected security level, and a save that turns it on from a normal session is refused with
+*"You are not authorized to change the field  {0} because it belongs to the security level {1}, please contact technical support team"*
+— with `value.allowAdditionalDepreciationInFADepreciation` and `L1Dragon` filling the two placeholders. Only a Namasoft support session can enable it. Turning it back off is not gated.
 
 ## Actions on This Screen
 
