@@ -82,6 +82,26 @@ after deducting what earlier lines of the document took:
 When no lot covers the line, no lot is selected and the line's status becomes *Other 1* (a line already *Packaged* or
 *Canceled* keeps its status).
 
+## Reading the Weight on Supply Chain Documents
+
+The **Read First Weight** («الوزنة الأولى») and **Read Second Weight** («الوزنة الثانية») actions put a scale reading into the **Gross Weight** (first) or **Empty Weight** (second) of the document's last line; the weight columns come from [Add Gross Weight and Net Weight Fields To](./configuration/documents-and-details-configuration.md). They work without the Nama Printing Server in Google Chrome and Microsoft Edge (new interface only):
+
+1. When a scale port is chosen on this device, the weight is read from that port.
+2. Otherwise, or when that port fails, the weight is read from the Nama Printing Server (port 9494), as before.
+3. When neither gives a weight, **Weight Scale Settings** («إعدادات الميزان») opens with *No weight could be read. Choose the port of the scale connected to this device, or start the Nama Printing Server.* — «لم يتم قراءة أي وزن. اختر منفذ الميزان المتصل بهذا الجهاز، أو قم بتشغيل خادم الطباعة من نما.» Press **Choose Another Port**, pick the scale's port and press **Save**; the weight is then read.
+
+To change the settings later, add the **Weight Scale Settings** action to the document's screen. Its settings are saved on the device only and must match the scale; the defaults are those of the Nama Printing Server:
+
+| Setting | Default |
+|---|---|
+| **Baud Rate** («سرعة المنفذ (Baud Rate)») | 2400 |
+| **Data Bits** («عدد بتات البيانات (Data Bits)») | 7 |
+| **Parity** («التماثل (Parity)») | Even |
+| **Stop Bits** («بتات التوقف (Stop Bits)») | 1 |
+| **Weight Decimal Places** («عدد الخانات العشرية للوزن») | 0. How many of the digits the scale sends come after the decimal point. |
+
+**Test Reading** («تجربة القراءة») reads the scale once with the settings on screen. The browser lets one tab or program at a time use a port: the Weight Scale Station and these actions share the port chosen on the device, so do not run the Nama Printing Server on the same port. In the old interface **Weight Scale Settings** is refused with *Weight scale settings are available only in the new interface, because they are saved on each device. The old interface reads the weight from the printing server*, and the old interface keeps reading the weight from the Nama Printing Server.
+
 ## Actions on this screen
 
 **On the Stock Issue Request and the Raw Material Issue Request:**
