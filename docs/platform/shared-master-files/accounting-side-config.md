@@ -48,8 +48,29 @@ An account side typed directly into a term may be left completely empty — the 
 ::: danger A Side Configuration replaces the block — it does not merge with it
 When a side's **Side Configuration** is filled in, everything else typed into that same block is ignored: the account, the subsidiary type, the narrations, the dimension sources, all of it. The system uses the referenced record as it stands.
 
-This matters because the fields stay on screen and keep showing whatever was there before. A term that used to credit account 4100 directly, and later had a Side Configuration added, still *reads* as though it credits 4100 — but its amounts go wherever the referenced record says. If an entry lands on an account nobody recognises, check the Side Configuration field before checking anything else, and clear it to go back to the values typed in the block.
+This matters because the fields stay on screen and keep showing whatever was there before. A term that used to credit account 4100 directly, and later had a Side Configuration added, still *reads* as though it credits 4100 — but its amounts go wherever the referenced record says. If an entry lands on an account nobody recognises, check the Side Configuration field before checking anything else, and clear it to go back to the values typed in the block. Then check the referenced record's [Applies To](#Choosing-another-side-by-condition-Applies-To) grid, which can hand the line on to yet another record.
 :::
+
+## Choosing another side by condition (Applies To)
+
+The **Applies To** grid `appliesTo`, below the account side, lets this record hand a ledger line to a different Accounting Side Config when conditions hold. With the grid empty, the record is used as it stands.
+
+Each time the system builds a ledger line from this record, it checks the grid lines top to bottom. The first line whose filled-in conditions all hold wins: the record in its **Side Configuration** `appliesTo.sideConfig` builds that ledger line in place of this one (account, subsidiary type, narrations, dimension sources, all of it). When no line matches, this record's own side is used.
+
+| Column | The condition holds when |
+|---|---|
+| Entity Type `appliesTo.entityType` | The document being processed is of this type. |
+| Book `appliesTo.book` · Term `appliesTo.term` | The document's book / term is this one. |
+| Legal Entity · Sector · Branch · Department · Analysis set (`appliesTo.legalEntity` · `appliesTo.sector` · `appliesTo.branch` · `appliesTo.department` · `appliesTo.analysisSet`) | The line being processed carries this value in that dimension. |
+| Criteria `appliesTo.criteria` | The document matches this [Criteria Definition](/platform/automation-and-rules/criteria-definitions). |
+| Reverse Criteria `appliesTo.reverseCriteria` | The document does **not** match this Criteria Definition. |
+| Apply When Query `appliesTo.applyWhenQuery` | The query, run against the document, does not return `0` or false as its first value. No rows at all counts as holding. |
+| Do Not Apply When Query `appliesTo.doNotApplyWhenQuery` | The query's first value is `0` or false. |
+
+- An empty column is no condition. A line with only a Side Configuration matches every ledger line, so put it last as the fallback.
+- The chosen record is used as it stands: its own Applies To grid is not checked.
+- When Entity Type is filled in, the Book and Term pickers list only active books and terms of that type, and the Criteria and Reverse Criteria pickers only criteria for that type. Saving refuses one of another type.
+- Saving also refuses a line that has conditions but no Side Configuration, and a line that points at the record being saved. See [Messages you may see](#Messages-you-may-see).
 
 ## Sharing a side, and when not to
 
@@ -64,3 +85,11 @@ Changing a record does not rewrite entries that already exist. Documents process
 - Shared sides are the norm: about 9 in 10 companies keep Accounting Side Config records. A typical company keeps about ten, and the largest tenth more than forty.
 - Use grows with the size of the installation. About 4 in 5 of the least busy third of companies keep them, against more than 9 in 10 of the busiest third, where more terms repeat the same sides.
 - Part of it is not optional. Roughly 3 in 5 companies define additional costs and about 2 in 5 define payment methods, and both take their account sides only from these records, as do the tax and discount other sides on invoice terms.
+
+## Messages you may see
+
+| Message | Why | What to do |
+|---|---|---|
+| *The side configuration is required in line {0} of Applies To* — «الجانب المحاسبي مطلوب في السطر {0} من يطبق على» | Applies To line {0} has a condition but no Side Configuration. | Fill in the Side Configuration, or delete the line. |
+| *Line {0} of Applies To can not use the same side configuration* — «لا يمكن أن يستخدم السطر {0} من يطبق على نفس الجانب المحاسبي» | Applies To line {0} points at the record being saved. | Choose another record. |
+| *{0} in line {1} of Applies To is not for the entity type {2}* — «{0} في السطر {1} من يطبق على ليس لنوع الكيان {2}» | The book, term, criteria or reverse criteria on that line belongs to a type other than the line's Entity Type. | Pick one for that type, or change the Entity Type. |

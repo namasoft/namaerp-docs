@@ -16,7 +16,7 @@ Open the document's **Document Term** (توجيه), then the **Effect** / **Invo
 
 Every debit, credit, tax, discount, cash, fees, warehouse, coverage and service-fee "side" on the effect pages is the **same building block** — one account-side object. The field ids below use the main debit side (`termConfig.config.debit`) as the example prefix; every other side exposes the same sub-fields under its own prefix (e.g. `termConfig.config.credit.subsidiaryAccountType`, `termConfig.cash.accountSource.type`).
 
-**Side Configuration** `termConfig.config.debit.sideConfig` — Points the side at an [Accounting Side Config](/platform/shared-master-files/accounting-side-config) record: the same block of settings saved once as a master file and shared by as many terms as need it.
+**Side Configuration** `termConfig.config.debit.sideConfig` — Points the side at an [Accounting Side Config](/platform/shared-master-files/accounting-side-config) record: the same block of settings saved once as a master file and shared by as many terms as need it. That record can itself switch to another record by condition; see [Applies To](/platform/shared-master-files/accounting-side-config#Choosing-another-side-by-condition-Applies-To).
 
 ::: warning A Side Configuration replaces the block, it does not merge with it
 Once this field is filled in, every other field in the same block is ignored — the account, the subsidiary type, the narrations, the dimension sources, all of it. The fields stay on screen showing whatever was typed there before, so a side can read as though it records to one account while actually recording somewhere else entirely. Clear the Side Configuration to go back to the values typed in the block.
