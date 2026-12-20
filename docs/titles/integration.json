@@ -2,6 +2,9 @@
   "sortedPaths": [
     "/integration",
     "/integration/nama-erp-api.md",
+    "/integration/custom-front-ends-web-apps.md",
+    "/integration/web-app-examples.md",
+    "/integration/nama-server-api-for-groovy.md",
     "/integration/hr-evaluations-api.md",
     "/integration/system-integration-scenarios.md",
     "/integration/attendance-machines-integration.md",

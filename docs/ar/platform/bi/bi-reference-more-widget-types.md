@@ -226,9 +226,9 @@ HTML حين يأتي المحتوى من البيانات. انظر [TextBlock](
 | `nama.approvals.isCandidate(currentCandidates)` | تعطي `true` إذا كان المستخدم الحالي من المسؤولين عن الخطوة الحالية في حالة الموافقة. أعطها عمود `currentCandidates` من حالة الموافقة |
 | `nama.approvals.canDecide(caseId, {decision})` | نفس التحقق، لكن تسأل الخادم عن حالة واحدة. ومع `decision` تتحقق أيضًا أن هذا المستخدم مسموح له باتخاذ هذا القرار |
 | `nama.approvals.showHistory(caseId)` | تعرض خطوات حالة الموافقة حتى الآن |
-| `nama.openRecord(entityType, id)` | تفتح السجل فوق اللوحة، كما يفعل رابط العنصر. أضف `{mode: 'navigate'}` للانتقال إلى شاشته بدلًا من ذلك |
+| `nama.openRecord(entityType, id)` | تفتح السجل فوق اللوحة، كما يفعل رابط العنصر. أضف `{mode: 'navigate'}` للانتقال إلى شاشته بدلًا من ذلك، أو `{mode: 'newTab'}` لفتح تلك الشاشة في تبويب آخر من المتصفح. وبدون معرّف تفتح شاشة سجل جديد. وكل خياراتها في [الواجهات المخصصة](/ar/integration/custom-front-ends-web-apps#namaui-wlTbaa-wftH-lsjlt-wlmlft-wlmwfqt) |
 | `nama.refreshWidget(element)` | تعيد تحميل العنصر الذي يحتوي `element` |
-| `nama.currentUser()` | بيانات المستخدم الحالي: `userId` و`userCode` و`employeeId` و`employeeCode` و`language` (`ar` أو `en`) |
+| `nama.currentUser()` | بيانات المستخدم الحالي: `userId` و`userCode` و`loginId` و`name1` و`name2` و`employeeId` و`employeeCode` و`language` (`ar` أو `en`) |
 
 القرارات هي: `Approve` (موافقة)، `Reject` (رفض)، `Return` (إرجاع)، `ReturnToPreviousStep` (إرجاع للخطوة السابقة)،
 `ReturnToSpecificStep` (إرجاع لخطوة محددة)، `EscalateToDirectSupervisor` (تصعيد إلى المشرف المباشر)،
@@ -306,6 +306,10 @@ HTML أخرى.
 فلا يفعل الزر هناك شيئًا. وفي عنصر HTML يُفتح في إطار مستقل (**HTMLOpenInIFrame** = `true`) تصل الأزرار إلى الدوال باسم
 `nama` أيضًا، أما السكربت الذي يعمل أثناء تحميل الإطار فعليه استعمال `window.parent.nama`.
 :::
+
+الجدول أعلاه هو الجزء من `nama` الذي يتعامل مع الموافقات والعناصر. أما بقيته (قراءة السجلات وحفظها، والمخزون، وأسعار
+الأصناف، ومنطق الشاشة نفسه، والنوافذ والطباعة)، والقواعد التي يجب أن يلتزم بها سكربت العنصر، وتطبيقات الويب للصفحة التي
+تضيق بها حدود العنصر، ففي [واجهات مخصصة: عناصر HTML وتطبيقات الويب](/ar/integration/custom-front-ends-web-apps).
 
 ::: danger لا تضع روابط الموافقة التي تصل بالبريد في لوحة
 روابط الموافقة والرفض في رسائل الموافقات تحمل رقمًا سريًا يسمح لأي شخص معه الرابط أن يتخذ القرار باسم الموظف الذي أُرسل

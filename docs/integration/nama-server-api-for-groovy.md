@@ -1,0 +1,328 @@
+---
+title: "Nama Server API for Groovy"
+description: "The nama object in Groovy code on the server, for Web App endpoints and for entity actions: find, create, change, save and delete records, prices, SQL, emails and notifications, with approvals and refusals."
+entities: [WebApp, EntityFlow]
+---
+
+# Nama Server API for Groovy
+
+`nama` is an object that Groovy code on the server uses to work with Nama ERP records: read, create, change, save and delete them, get prices, run queries, send emails and notifications. It is there in two places, the same object with the same calls:
+
+| Where | What the code is |
+|---|---|
+| A [Web App endpoint](/integration/custom-front-ends-web-apps#Groovy-endpoints) | `server/<name>.groovy`, called by a page with `nama.app.call` |
+| An [entity action](/entity-flows/core/EAGroovyAction) | The **Groovy Script** of an entity flow line or of a task schedule line |
+
+**No import is needed for it.** Nama adds it to every script it compiles. A script that has a variable, a field or a parameter of its own named `nama` keeps using its own. Groovy or Java code compiled elsewhere imports it: `import static com.namasoft.scripting.NamaApi.nama`.
+
+`nama` in a page (`window.nama`) and `nama` on the server are two different objects. The page's one is described in [Custom Front-Ends](/integration/custom-front-ends-web-apps).
+
+**Use `nama` before any other server class.** Its calls are a contract: they get additions, never changes. Everything else that a script can import (`Persister`, `EntityMediator`, `GenericReference`, ...) belongs to Nama's own code and can change in any release.
+
+**It is not bound by the user's security**, like entity flows: `nama` checks no entity rights, no field security and no dimensions. The code decides who may do what. Validations, numbering, entity flows, approvals and accounting and stock effects do run.
+
+```groovy
+// server/confirm-order.groovy of a Web App
+class ConfirmOrder implements WebAppEndpoint {
+    Object handle(WebAppRequest req) {
+        def body = req.json()
+        def order = nama.find('SalesOrder', body.order) ?: nama.fail('There is no such order', 404)
+        if (order.salesMan?.id != nama.employee?.id)
+            nama.fail('This order belongs to another salesman', 403)
+
+        order = nama.edit(order)
+        nama.set(order, [remarks: body.note, date1: nama.today])
+        def outcome = nama.save(order)
+        return [code: order.code, waitingForApproval: outcome.waitingForApproval]
+    }
+}
+```
+
+Complete programs: [Web App Examples](/integration/web-app-examples).
+
+## In an entity action
+
+```groovy
+import com.namasoft.infra.domainbase.datafields.LongTextDF
+import com.namasoft.infra.domainbase.entity.base.EntityAction
+import com.namasoft.infra.domainbase.util.Result
+
+class EAFollowUpTask implements EntityAction<Object> {
+    Result doAction(Object invoice, LongTextDF... parameters) {
+        def task = nama.create('WorkTask', [
+                code: "FU-${invoice.code}", name1: "متابعة ${invoice.code}", name2: "Follow up ${invoice.code}",
+                taskStatus: 'NotStarted', actualResponsible: invoice.salesMan, ref1: invoice])
+        nama.save(task)
+        return Result.createSuccessResult()
+    }
+}
+```
+
+| Subject | In an entity action |
+|---|---|
+| **The record of the flow** | Change it with `nama.set(object, ...)` and nothing else: no `nama.edit`, no `nama.save`. Nama is already saving it, and these calls are refused for it. On a **Manual** action, and in a task schedule, nothing is saving the record: there use `nama.edit` and `nama.save` |
+| **When a change of that record is stored** | On a target action that runs before the record is written, such as **Pre Update Calculated Fields**, **Update Calculated Fields** or **Validate On Save**. Use **Post Commit** for work on other records |
+| **Other records** | `nama.create`, `nama.edit`, `nama.save` and `nama.delete` work as in an endpoint, inside the save of the flow's record: if that save is refused later, they are undone with it |
+| **Refusing** | `nama.fail('message')` refuses the save with that message. To show several messages at once return a failure `Result`, as in [EAGroovyAction](/entity-flows/core/EAGroovyAction). The user sees *Error while executing entity flow ...* before the message unless the class overrides `shouldNotDisplayEntityFlowNameWhenFailure()` to return `true` |
+| **The user** | `nama.user`, `nama.employee` and the dimensions are those of whoever saves the record; in a task schedule, of the user it runs as |
+| `nama.sql.file` | Endpoints only: an entity action has no files |
+
+Two complete entity actions written with `nama`: [Follow-up task from a quotation, and a discount limit](/entity-flows/groovy/EAFollowUpTaskFromQuotation).
+
+## Reading the data model
+
+The scripts get Nama's own record objects. Their properties are the field ids of the data model: the [data model site](https://dm.namasoft.com), or the MCP tools `<prefix>DescribeFields` and `<prefix>GetEnumValues`.
+
+| In the data model | In Groovy |
+|---|---|
+| Entity type `SalesInvoice` | `'SalesInvoice'` in `nama.find`, `nama.create`, ... |
+| Field id `valueDate` | `invoice.valueDate` |
+| Nested id `money.netValue` | `invoice.money.netValue` |
+| Reference `customer` | `invoice.customer` is the customer record itself: `invoice.customer?.contactInfo?.mobile` |
+| Grid `details` with the column `item.item` | `invoice.details.each { line -> line.item.item.code }` |
+| An id of the form `details.price.unitPrice` | `price.unitPrice` on each line of `details` |
+| A reference that can point to several entity types (`ref1`, `fromDoc`) | `nama.find(order.ref1.entityType.toString(), order.ref1.id)` |
+| The columns of the table | Not used in Groovy. They are for SQL: `nama.sql` and `.sql` endpoints |
+
+Any nested object or reference can be empty: read through it with `?.`.
+
+**Values are wrapped.** A number, a text, a date or a tick of a record is a Nama value object, not a plain Java value.
+
+| To | Write |
+|---|---|
+| Compare and calculate with a number | `line.price.netValue > 100`, `line.price.netValue + 5`, `invoice.details.sum { it.price.netValue }` |
+| Compare a code or a text | `invoice.code.toString() == 'SI-1'` |
+| Test a tick | `customer.b1?.primitiveValue` (`true`, `false` or `null`) |
+| Test an option of a list | `invoice.documentFileStatus.toString() == 'Draft'` |
+| Get the plain value of any of them | `.primitiveValue`: `BigDecimal`, `String`, `LocalDate`, `Boolean` |
+| **Set** a field | `nama.set(invoice, 'remarks', 'text')`. Assigning a plain value (`invoice.remarks = 'text'`) fails with `GroovyCastException`. A value of another record may be assigned as it is: `invoice.remarks = order.remarks` |
+| Compare two records | By their id: `invoice.customer?.id == other.customer?.id` |
+
+## Find and list
+
+```groovy
+def customer = nama.find('Customer', 'C-0001')                  // by code or id. null when there is none
+def order    = nama.find('SalesOrder', body.order)              // also {entityType, id, code}, as a page sends a reference
+
+def orders = nama.list('SalesOrder', [criteria: 'customer.code,Equal,C-0001,AND;', orderBy: 'valueDate desc', pageSize: 20, page: 1])
+```
+
+| Option of `nama.list` | Meaning |
+|---|---|
+| `criteria` | The criteria text of [nama.records](/integration/custom-front-ends-web-apps#namarecords) |
+| `orderBy` | One field id, with ` desc` after it for the opposite order |
+| `pageSize`, `page` | Without `pageSize` all the records are loaded. `page` starts from 1 |
+| `onlyMyDimensions` | `true`: only records of the dimensions the user may see. Default `false` |
+
+- **Never join text that came from a page into `criteria`.** Choose the records with `nama.sql.rows` and its parameters, then load each with `nama.find`.
+- `nama.find` also finds a record that the same call saved before it, by code or by id.
+- Records are whole objects. To show a long list, or a total, use a query.
+- **A record from `nama.find` or `nama.list` is for reading.** `nama.set` on it is refused. Changing its grids directly (`order.details.clear()`) is not refused and is **wrong**: it changes the saved lines without any validation. Open it with `nama.edit` first.
+
+## Create and change
+
+```groovy
+def order = nama.create('SalesOrder', [book: 'SO', term: 'SO', customer: customer, legalEntity: nama.legalEntity, branch: nama.branch])
+def item = nama.find('InvItem', 'ITM-001')
+order.details.add(nama.newLine(order, 'details', [
+        'item.item'                       : item,
+        'quantity.quantity.primeQty.value': 3,
+        'quantity.quantity.primeQty.uom'  : item.primaryUOM.baseUnit,
+        'price.unitPrice'                 : 12.5]))
+nama.save(order)
+
+order = nama.edit('SalesOrder', order.code)                     // null when there is none
+nama.set(order, 'remarks', 'urgent')
+nama.set(order.details[0], 'quantity.quantity.primeQty.value', 5)
+order.details.removeAll { it.item.item.code.toString() == 'ITM-002' }
+nama.save(order)
+```
+
+| Call | Does |
+|---|---|
+| `nama.create(type)`, `nama.create(type, values)` | A new record, not saved yet |
+| `nama.newLine(record, grid)`, `nama.newLine(record, grid, values)` | A new line for that grid. **Add it to the grid yourself**, as above |
+| `nama.edit(type, codeOrId)`, `nama.edit(record)` | A saved record or a draft, opened for change |
+| `nama.set(target, field, value)`, `nama.set(target, values)` | Sets fields of a record or of a line, in the order written, and returns the target |
+
+**What `nama.set` accepts**
+
+| Field | Value |
+|---|---|
+| Number | A number, or a text that is a number: `12.5`, `'12.5'`. A field of whole numbers refuses `2.5` |
+| Text | Anything; it is stored as text |
+| Date | `'yyyy-MM-dd'`, `'dd-MM-yyyy'`, a `LocalDate`, or a date of another record |
+| Date and time | `'yyyy-MM-ddTHH:mm:ss'`, a `LocalDateTime`, or `nama.now` |
+| Tick | `true` / `false` |
+| An option of a list | Its id: `'NotStarted'` |
+| Reference | The record, its code or its id, or the `{entityType, id, code}` a page sends |
+| Reference that can point to several entity types | The record, `'Customer#C-0001'`, or `[entityType: 'Customer', code: 'C-0001']` |
+| Attachment | `nama.file(name, content)`, an attachment of another record, or the id of a file that Nama holds. An address is refused: a page must not choose what the server connects to |
+| Any | `null` or a blank text empties it |
+
+- A nested field is written with dots, and the objects on the way are created: `nama.set(customer, 'contactInfo.mobile', '0555')`.
+- A field id that does not exist, a code that is not found and a value of the wrong kind are refused with a message that names the field.
+- A grid cannot be set: add lines with `nama.newLine`.
+
+**What a new record gets by itself.** The entity's own initial values, and at the save its number. No [Default Values Template](/platform/everyday-tools/default-values-templates) and none of the screen's field logic is applied: give the book, the term, the legal entity and every other required field yourself.
+
+- **A document's number** comes from its book. **A master file's code** comes from its `group`, when the group numbers its records; otherwise set `code`.
+- **Calculated fields** (the totals of lines and of the document) are calculated at the save.
+- **A line gets nothing from its item.** Set its unit (`quantity.quantity.primeQty.uom`; the item's base unit is `item.primaryUOM.baseUnit`), and its price and discounts: see [Prices](#Prices). Without the unit the save is refused with *Field Item Quantity | UOM is required, can not be empty*.
+
+**An opened record has to be saved.** A record that was opened with `nama.edit` and not saved when the code ends stops the whole call with an error, because its changes would otherwise be stored without validation. So check first with `nama.find`, and call `nama.edit` when you are sure to change it. After `nama.save`, call `nama.edit` again before you change the record again.
+
+## Save, approvals and questions
+
+```groovy
+def outcome = nama.save(order)                                  // the record is saved as the screen's Save button saves it
+if (outcome.waitingForApproval) { /* an approval has started: the record is not final yet */ }
+outcome.warnings.each { nama.log(it) }                          // the warnings the screen would show, as text
+
+nama.saveDraft(order)                                           // no validations, no approval
+nama.delete(order)                                              // through approvals too
+```
+
+After `nama.delete` do not use the record again in the same call.
+
+| Outcome | What happened |
+|---|---|
+| `waitingForApproval` is `false` | Saved, or deleted |
+| `waitingForApproval` is `true` | An [approval definition](/platform/approvals/approvals-system) covers the record. The approval has started; until it ends, a saved record is not final and a deleted record still exists. Tell the user so |
+| The call throws | Refused. The message is Nama's own, in the user's language, and goes to the page or to the screen by itself |
+
+**One transaction.** Everything one call does is stored together at its end, or not at all. In an entity action that includes the save of the flow's record.
+
+**A refused save or delete undoes the whole call, also when the code catches the exception.** Do not use `try` to go on after a refusal: test before saving.
+
+**A validation that asks a question** (type **Confirm**) refuses the save with the question as its message, because nobody is there to answer. `nama.save(order, [confirmed: true])` answers yes to all of them; `nama.delete` takes the same option. An endpoint then answers with status **409**, so that its page can ask and call again:
+
+```js
+let answer;
+try {
+  answer = await nama.app.call('place', order);
+} catch (e) {
+  if (e.status !== 409) throw e;
+  if (!await nama.ui.confirm(e.message, {yesNo: true})) return;
+  answer = await nama.app.call('place', {...order, confirmed: true});    // the endpoint: nama.save(order, [confirmed: body.confirmed == true])
+}
+```
+
+## Refusing: nama.fail
+
+`nama.fail(message)` stops the code, undoes everything it did and answers with the message. The message is shown as written.
+
+```groovy
+def customer = nama.find('Customer', body.customer) ?: nama.fail('There is no such customer', 404)
+```
+
+In an endpoint the second value is the HTTP status: `400` (the default), `403` or `404`. In an entity action it has no effect.
+
+## Prices
+
+`nama.price` gives the sales price of an item with the discounts and taxes of the price lists and offers.
+
+```groovy
+def price = nama.price(item: 'ITM-001', customer: 'C-0001', quantity: 3)
+def line = nama.newLine(order, 'details', [
+        'item.item': 'ITM-001', 'quantity.quantity.primeQty.value': 3, 'price.unitPrice': price.unitPrice])
+(1..8).each { slot ->
+    def discount = price."discount$slot"
+    if (discount?.percentage)
+        nama.set(line, "price.discount${slot}.percentage", discount.percentage)
+}
+```
+
+| Parameter | Meaning |
+|---|---|
+| `item` | Required. This and every other reference: the record, its code or its id |
+| `customer`, `quantity`, `date` | Default: no customer, 1, today |
+| `uom` | Default: the item's base unit |
+| `legalEntity`, `sector`, `branch`, `department`, `analysisSet` | Default: the login's |
+| `invoiceClassification`, `priceClassifier1` to `priceClassifier5`, `revision`, `color`, `size` | When prices depend on them |
+
+The answer has the fields of a sales line's `price`: `unitPrice`, `price` (the total before discounts), `discount1` to `discount8` and `tax1` to `tax4` (each with `percentage`, `value` and `afterValue`) and `netValue`. `unitPrice` is 0 when Nama finds no price; an unknown item or customer is refused.
+
+The answer is the same as [`nama.lookups.itemPrice`](/integration/custom-front-ends-web-apps#namalookupsitemPrice) gives a page for the same item, customer and quantity; the page's call also takes a document term. When the price matters, let the endpoint ask for it: a price sent by a page can be changed by its user.
+
+## SQL
+
+```groovy
+def rows  = nama.sql.rows('select code, name1 from Customer where {xIN,code,codes} order by code', [codes: ['C-1', 'C-2']])
+def first = nama.sql.first('select top 1 id, code from SalesOrder where customer_id = {customer} order by valueDate desc', [customer: customer.id])
+def count = nama.sql.value('select count(*) from SalesOrder where salesMan_id = {loginEmployeeId}')
+def same  = nama.sql.file('reports/top-items', [fromDate: body.fromDate])          // server/reports/top-items.sql of the app
+```
+
+- One `SELECT` only. The placeholders, the session parameters (`loginUserId`, `accessibleBranchIds`, ...) and the refused statements are those of [SQL endpoints](/integration/custom-front-ends-web-apps#SQL-endpoints). Parameters may also be values of a record (`customer.id`, `order.valueDate`).
+- `rows` is a list of Maps (`row.code`), `first` one Map or `null`, `value` the first column of the first row or `null`.
+- The query sees what the same call has saved before it.
+- A result above the row limit is refused, not cut.
+- **Never put a value in the text of the query**: `"... where code = '$code'"` is refused. Use a parameter.
+- There is no call that changes tables. Change records with `nama.edit` and `nama.save`.
+
+## Emails and notifications
+
+```groovy
+nama.email(to: ['someone@example.com', order.customer], subject: "Order ${order.code}", body: '<p>Thank you</p>',
+        attachments: [nama.file('order.csv', csvText)], about: order)
+
+nama.notify(to: order.salesMan, title: "Order ${order.code} was confirmed", about: order)
+```
+
+| Parameter | `nama.email` | `nama.notify` |
+|---|---|---|
+| `to` | An address, an employee (record or code), a customer or another record with contact data, or a list of them | An employee (record or code), a user record, or a list of them |
+| `subject` / `title` | Text | Text, required |
+| `body` | HTML or text | HTML or text. Without it the title is shown |
+| `attachments` | Files made with `nama.file`, or attachment fields of records | |
+| `about` | The record the message belongs to. Default: the Web App, or the record of the flow | The record the notification opens. The same default |
+| `from` | One of the senders in the email settings | |
+
+- Both are stored with the rest of the call and sent shortly after by Nama's background jobs. A call that fails sends nothing.
+- `nama.email` answers the list of addresses. A record without an address is left out and noted in the server log: an empty list means that no email goes out.
+- `nama.notify` answers the number of people notified.
+
+## Other libraries
+
+| Need | Use |
+|---|---|
+| JSON | Jackson: `new com.fasterxml.jackson.databind.ObjectMapper()`, `writeValueAsString(map)`, `readValue(text, Map)`. **`groovy.json` is not installed with Nama**: `import groovy.json.JsonOutput` does not compile |
+| Calls to another service | The JDK's `java.net.http.HttpClient`. Give each request a `timeout`: the call keeps a database transaction open while it waits |
+| A key or a password | Never in a file of the app. Read it from a Java option of the server, `System.getProperty('accountant.key')`, set with `-Daccountant.key=...` |
+| Dates | `java.time` (`LocalDate`, `Duration`) and `groovy-datetime`. `groovy-xml`, `groovy-sql`, `groovy-templates` and the other Groovy modules are not installed |
+
+## The rest
+
+| Call | Gives |
+|---|---|
+| `nama.user` | The logged-in user's record |
+| `nama.employee` | The user's employee, or `null` |
+| `nama.legalEntity`, `nama.sector`, `nama.branch`, `nama.department`, `nama.analysisSet` | The login dimensions, or `null` |
+| `nama.lang` | `'ar'` or `'en'` |
+| `nama.today`, `nama.now` | The date; the date and time |
+| `nama.file(name, content)` | A file from bytes, a text (stored as UTF-8) or an input stream, for an attachment field or an email |
+| `nama.toMap(record, fields)` | A Map of the wanted fields, ready to be returned to a page: `nama.toMap(order, ['code', 'customer', 'money.netValue'])`. A reference becomes `{entityType, id, code, name1, name2}`, a group of fields (`money`, a line) a Map of its own fields, an attachment `{id, fileName, size}` |
+| `nama.log(message)` | Writes to the server log, with the name of the endpoint or the action in front |
+
+A misspelled option or parameter (`nama.list('Customer', [orderby: 'code'])`) is refused with the list of the known ones.
+
+## Messages you may see
+
+| Message | Why | What to do |
+|---|---|---|
+| *Field {0} can not be set because record {1} is not opened for change. Get it with nama.edit instead of nama.find, and call nama.edit again after each save* — «لا يمكن تغيير الحقل {0} لأن السجل {1} غير مفتوح للتعديل. احصل عليه باستخدام nama.edit بدلًا من nama.find، واستدع nama.edit مرة أخرى بعد كل حفظ» | `nama.set` on a record from `nama.find` or `nama.list`, or on a record already saved in this call | Open it with `nama.edit` |
+| *Record {0} was opened with nama.edit but was never saved. Call nama.save after changing it, or use nama.find to read it only* — «تم فتح السجل {0} باستخدام nama.edit ولم يتم حفظه. استدع nama.save بعد تعديله، أو استخدم nama.find لقراءته فقط» | The code ended with a record opened and not saved; nothing of the call was stored | Save it, or read it with `nama.find` |
+| *{0} can not be used with record {1} because Nama is already saving it. Change its fields directly, or with nama.set, in an action that runs before the save* — «لا يمكن استخدام {0} مع السجل {1} لأن نما يقوم بحفظه بالفعل. غيّر حقوله مباشرة، أو باستخدام nama.set، في إجراء يعمل قبل الحفظ» | An entity action called `nama.edit`, `nama.save`, `nama.saveDraft` or `nama.delete` on the record of its own flow | Use `nama.set` on it, on a target action before the save |
+| *There is no field {0} in {1}* — «لا يوجد حقل {0} في {1}» | A field id that the record does not have | Take the id from the data model |
+| *No record with the code or id {0} was found for the field {1}* — «لم يتم العثور على سجل بالكود أو المعرف {0} للحقل {1}» | `nama.set` of a reference with a code that does not exist | Check the code; nothing is saved without it |
+| *The value {0} is not valid for the field {1}* — «القيمة {0} غير صالحة للحقل {1}» | A text that is no number, a fraction in a field of whole numbers, a tick that is not true or false, a date in another form | See [What nama.set accepts](#Create-and-change) |
+| *{0} is a grid, so it can not be set. Add lines to it with nama.newLine* — «{0} جدول، لذلك لا يمكن تغيير قيمته مباشرة. أضف إليه سطورًا باستخدام nama.newLine» | `nama.set(order, 'details', ...)` | Add lines with `nama.newLine` |
+| *{0} has no parameter {1}. It takes: {2}* — «{0} ليس به معامل باسم {1}. المعاملات المتاحة: {2}» | A misspelled option | Use one of the names listed |
+| *The SQL given to nama.sql has values pasted into its text. Write it between single quotes with placeholders such as {0}, and pass the values in the second parameter* — «نص الاستعلام المرسل إلى nama.sql به قيم مدمجة داخله. اكتبه بين علامتي تنصيص مفردتين مع متغيرات مثل {0}، ومرر القيم في المعامل الثاني» | The query was written in double quotes with `${...}` in it | Write it in single quotes with `{name}` placeholders |
+| *nama.sql.file works in the endpoints of a Web App only. Write the query in the script with nama.sql.rows* — «nama.sql.file يعمل في endpoints تطبيقات الويب فقط. اكتب الاستعلام داخل السكربت باستخدام nama.sql.rows» | `nama.sql.file` in an entity action | Put the query in the script |
+| *No {0} with the code or id {1} was found* — «لم يتم العثور على {0} بالكود أو المعرف {1}» | `nama.price` with an item, a customer or a unit that does not exist | Check the code |
+| *{0} has no contact data, so no email can be sent to it* — «{0} ليس به بيانات اتصال، لذلك لا يمكن إرسال بريد إلكتروني إليه» | `to` of `nama.email` is a record of a kind that has no contact data | Pass an address, an employee or a customer |
+| *A notification can be sent to an employee or a user only, and {0} is neither* — «يمكن إرسال الإشعار إلى موظف أو مستخدم فقط، و{0} ليس أيًا منهما» | `to` of `nama.notify` is another kind of record | Pass the employee or the user |
+| *No employee with the code or id {0} was found to receive the message* — «لم يتم العثور على موظف بالكود أو المعرف {0} لاستلام الرسالة» | `to` of `nama.email` or `nama.notify` is a code that no employee has | Check the code |
+| *nama.fail can answer with the status 400, 403 or 404 only, not {0}* — «يمكن أن يرد nama.fail بالحالة 400 أو 403 أو 404 فقط، وليس {0}» | Another status in `nama.fail` | Use one of the three |

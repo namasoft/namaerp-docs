@@ -50,6 +50,9 @@
   "EACreateSerialForLineSubsidiary": {
     "source": "modules/accounting/accountingdomain/src/main/java/com/namasoft/modules/accounting/domain/utils/actions/EACreateSerialForLineSubsidiary.groovy"
   },
+  "EADiscountLimitAndNotify": {
+    "source": "modules/supplychain/supplychaindomain/src/main/java/com/namasoft/modules/supplychain/domain/utils/plugnplay/groovy/EADiscountLimitAndNotify.groovy"
+  },
   "EAEInvoiceCreationWithCustomServiceFees": {
     "source": "modules/supplychain/supplychaindomain/src/main/java/com/namasoft/modules/supplychain/domain/utils/plugnplay/groovy/EAEInvoiceCreationWithCustomServiceFees.groovy"
   },
@@ -69,6 +72,9 @@
   "EAFixUOMConversionsToBaseUnit": {
     "source": "modules/supplychain/supplychaindomain/src/main/java/com/namasoft/modules/supplychain/domain/utils/plugnplay/groovy/abella/EAFixUOMConversionsToBaseUnit.groovy",
     "customerPackage": "abella"
+  },
+  "EAFollowUpTaskFromQuotation": {
+    "source": "modules/supplychain/supplychaindomain/src/main/java/com/namasoft/modules/supplychain/domain/utils/plugnplay/groovy/EAFollowUpTaskFromQuotation.groovy"
   },
   "EAGenMultiplePurchaseInvoicesFromQuotationWithCurrency": {
     "source": "modules/supplychain/supplychaindomain/src/main/java/com/namasoft/modules/supplychain/domain/utils/plugnplay/groovy/EAGenMultiplePurchaseInvoicesFromQuotationWithCurrency.groovy"

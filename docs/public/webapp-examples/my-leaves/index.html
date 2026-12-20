@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My leave requests</title>
+  <script src="../_sdk/nama.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header><h1 id="title"></h1></header>
+  <form class="card" id="request">
+    <h2 id="requestTitle"></h2>
+    <div class="fields">
+      <label><span id="typeLabel"></span><select id="type" required></select></label>
+      <label><span id="startLabel"></span><input id="start" type="date" required></label>
+      <label><span id="returnLabel"></span><input id="return" type="date" required></label>
+      <label class="wide"><span id="remarksLabel"></span><input id="remarks" maxlength="200"></label>
+    </div>
+    <button class="primary" id="send"></button>
+    <button type="button" id="draft"></button>
+  </form>
+  <div class="card"><h2 id="listTitle"></h2><table id="leaves"></table></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

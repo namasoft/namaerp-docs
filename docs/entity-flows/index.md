@@ -119,6 +119,7 @@
     - [Rebuild a Cancel Contract's Expense Lines From the Lease](/entity-flows/groovy/EAFillExpensesWithRecommitRECancelContract.md)
     - [Show What the System Thinks Each Day Is for an Employee](/entity-flows/groovy/EAFindDaysInfoForEmployee.md)
     - [Rewrite an Item's Unit Conversions to the Base Unit](/entity-flows/groovy/EAFixUOMConversionsToBaseUnit.md)
+    - [Follow Up a Sales Quotation With a Work Task, and Limit Its Discount](/entity-flows/groovy/EAFollowUpTaskFromQuotation.md)
     - [Create One Purchase Order per Supplier From a Purchase Quotation](/entity-flows/groovy/EAGenMultiplePurchaseOrdersFromQuotation.md)
     - [Create One Purchase Order per Recommended Supplier From a Purchase Request](/entity-flows/groovy/EAGenPurchaseOrdersPerRecommendedSupplier.md)
     - [Tick a Line Flag on Every Line That Shares a Reference](/entity-flows/groovy/EAGroovyUpdateRefInMiscPurchaseInvDetails.md)

@@ -23,6 +23,8 @@ Each page has a **Script** link to a `.groovy` file and shows the same source at
 
 [EAGroovyAction](/entity-flows/core/EAGroovyAction) explains how the system compiles and runs these scripts.
 
+**New scripts should use `nama`.** Every script gets the [Nama Server API for Groovy](/integration/nama-server-api-for-groovy) with no import: `nama.find`, `nama.create`, `nama.save`, `nama.price`, `nama.notify` and the rest. Its calls stay the same across releases, while the internal classes that the older scripts on these pages import can change. [Follow Up a Sales Quotation With a Work Task](/entity-flows/groovy/EAFollowUpTaskFromQuotation.md) is written that way.
+
 Each page is marked one of two ways:
 
 - **Recommended pattern**: generic. It works as it is, controlled through its parameters.
@@ -104,6 +106,7 @@ Each page is marked one of two ways:
   <LandingCard icon="🆓" title="Add Free Lines From the References on Each Sales Line" link="/entity-flows/groovy/EAAddFreeLinesFromLineReferences.md" details="Reference 1-3 plus Number 1-3 on a sales line become free lines under it." />
   <LandingCard icon="🛑" title="Force Do Not Update Prices At All on Sales Return Request Terms" link="/entity-flows/groovy/EASetDoNotUpdateSalesPrice.md" details="A Document Term flow that forces one term setting on save." />
   <LandingCard icon="📊" title="Maintain Limit Sales Qty Lines From Items and Customers" link="/entity-flows/groovy/EAMaintainLimitSalesQtyFromItem.md" details="Find-or-create a Limit Sales Qty record by query and keep this item's or customer's line in it." />
+  <LandingCard icon="📞" title="Follow Up a Sales Quotation With a Work Task, and Limit Its Discount" link="/entity-flows/groovy/EAFollowUpTaskFromQuotation.md" details="Written with the nama API: a task for the salesman per quotation, a refused discount above a limit and a notification above a lower one." />
 </LandingGrid>
 
 </div>

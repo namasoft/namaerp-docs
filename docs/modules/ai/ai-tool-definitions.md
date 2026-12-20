@@ -178,7 +178,7 @@ Picking classes one by one from the suggestion list is slow, and a tool group is
 | Button | What it adds | Who it is for |
 |---|---|---|
 | **Add Export Tools** | 4 classes, 12 tools — understand an entity, search and read records, import records, upload and download attachment files | anyone connecting an external MCP client to read and write data |
-| **Add Report Tools** | 3 classes, 7 tools — read a report's SQL, run it, correct it; run a dashboard and check what each chart shows | administrators and support staff chasing wrong figures in a report or a dashboard |
+| **Add Report Tools** | 5 classes, 17 tools — read a report's SQL, run it, correct it; run a dashboard and check what each chart shows; read and change HTML widgets and the files of Web Apps | administrators and support staff chasing wrong figures in a report or a dashboard, and whoever writes custom pages |
 | **Add Term and Config Tools** | 2 classes, 4 tools — read and change document terms and configuration entries | administrators who configure documents |
 | **Add Discussion Tools** | 2 classes, 2 tools — add a discussion to a record, list a record's discussions | an in-app assistant that comments on records |
 
@@ -258,6 +258,19 @@ When the widget is saved with `ImportRecord`, its `chartConfigJSON` must be sent
 
 ::: info A parameter the widget does not have is reported, not refused
 A widget's parameters are the lines of its **inputs** grid. A value sent for an id that is not one of them cannot reach the query, so the widget runs without it — and a `{name}` in its SQL that matches no input is bound to `NULL`, which usually means no rows at all. The widget tools say so in their answer, naming the parameters that were not applied, so an empty chart is not mistaken for a period with no sales.
+:::
+
+#### Web App and HTML widget tools (Add Report Tools)
+
+These two classes are how a custom page is written and deployed from an MCP client: the HTML of a dashboard widget, and the files of a Web App with its SQL and Groovy server endpoints. What each tool takes, the push loop and the rules a page must follow are in [Custom Front-Ends: HTML Widgets and Web Apps](/integration/custom-front-ends-web-apps).
+
+| Tool Class Name | Generated tool(s) | Purpose |
+|---|---|---|
+| `AITHtmlWidgetTools` | `<prefix>GetHtmlWidget` and `<prefix>PutHtmlWidget` | Read an HTML dashboard widget (its query, **HTML Arabic**, **HTML English**, inputs and frame setting), and change any of those without touching the rest of the widget |
+| `AITWebAppTools` | `<prefix>ListWebApps`, `<prefix>ListWebAppFiles`, `<prefix>GetWebAppFile`, `<prefix>PutWebAppFiles`, `<prefix>EditWebAppFile`, `<prefix>DeleteWebAppFiles`, `<prefix>UploadWebAppZip` and `<prefix>DownloadWebAppZip` | List the Web Apps and their files, read a file, create, replace, edit and delete files, and move a whole app as a zip |
+
+::: danger The Web App tools write code that runs on the server
+A file under `server/` in a Web App is a SQL query or a Groovy class the server runs for whoever opens the app. The tools obey the user's rights on the **Web App** entity, so give them, and edit rights on that entity, only to people you would trust with the database itself. Delete the `AITWebAppTools` line from a definition that should stay read-only.
 :::
 
 #### Term and configuration tools (Add Term and Config Tools)

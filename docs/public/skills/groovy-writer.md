@@ -123,6 +123,26 @@ examples' offset.
 
 ## Step 3 — Write the Script
 
+### Use `nama` First: No Import Needed
+
+Every entity action script, and every Web App endpoint, gets **`nama`**, the stable server API, with no import. Read its page before writing: https://docs.namasoft.com/integration/nama-server-api-for-groovy (raw Markdown: `https://docs.namasoft.com/integration/nama-server-api-for-groovy.md`; in a local copy `docs/integration/nama-server-api-for-groovy.md`). Its calls stay the same across releases; `Persister`, `EntityMediator`, `CriteriaBuilder` and the other internal classes below may change in any release, so reach for them only when `nama` has no call for the job.
+
+| Job | With `nama` |
+|---|---|
+| Find a record by code or id | `nama.find('Customer', code)` (null when none) |
+| List records | `nama.list('SalesOrder', [criteria: 'customer.code,Equal,C1,AND;', orderBy: 'valueDate desc', pageSize: 20])` |
+| Create / change another record | `nama.create(type, [field: value])`, `nama.edit(type, codeOrId)`, then `nama.set(record, field, value)` and `nama.save(record)` (approvals and validations run) |
+| Add a line | `record.details << nama.newLine(record, 'details', ['item.item': item, ...])` (it does not add itself) |
+| Change the flow's own record | `nama.set(object, 'field', value)` on an action before the save; never `nama.edit` / `nama.save` on it (refused) |
+| Refuse | `nama.fail('message')`, or return `Result.createFailureResult(...)` for several messages |
+| Price of an item | `nama.price(item: code, customer: code, quantity: 3).unitPrice` |
+| A query | `nama.sql.rows('select ... where x = {name}', [name: value])` (single quotes, `{name}` parameters) |
+| Email / notification | `nama.email(to: ..., subject: ..., body: ..., about: object)`, `nama.notify(to: employeeCode, title: ..., about: object)` |
+
+Field names come from the data model (Step 2): `invoice.money.netValue`, `line.item.item.code`. Values are Nama value objects: compare numbers directly, compare texts with `.toString()`, set fields with `nama.set` (plain assignment of a Java value fails). A worked script: https://docs.namasoft.com/entity-flows/groovy/EAFollowUpTaskFromQuotation
+
+The rest of this step describes the established style of the older scripts, which use the internal classes directly.
+
 ### Package & Class Naming
 
 ```groovy
@@ -382,6 +402,7 @@ Full page: https://docs.namasoft.com/entity-flows/core/EAGroovyAction.html
 - `shouldNotDisplayEntityFlowNameWhenFailure()` should return `true` when the action is a pure validator
 - Yes/no fields: `BooleanDF.isTrue/isFalse`, never `ObjectChecker.isTrue`
 - Packages and imports are lowercase `com.namasoft...`
+- Prefer `nama` (no import) over internal classes; never `nama.edit`/`nama.save` on the flow's own record; a line from `nama.newLine` must be added to its grid by the script; `groovy.json` is not installed, use Jackson `ObjectMapper`
 
 ---
 

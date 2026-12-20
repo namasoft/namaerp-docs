@@ -14,9 +14,10 @@ import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 // VitePress treats a link to an unknown extension as a page and appends .html. The Groovy example
-// sources under public/groovy-examples/ are plain files, so .groovy must count as a known extension,
+// sources under public/groovy-examples/ and the .sql endpoints under public/webapp-examples/ are plain files,
+// so .groovy and .sql must count as known extensions,
 // both for link rendering at build time and for the client router (it reads import.meta.env).
-process.env.VITE_EXTRA_EXTENSIONS = 'groovy'
+process.env.VITE_EXTRA_EXTENSIONS = 'groovy,sql'
 
 const HOSTNAME = 'https://docs.namasoft.com/'
 const SEARCH_INDEX_STABLE_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), 'search-index.json')

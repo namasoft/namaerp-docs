@@ -243,9 +243,9 @@ button can never do something that user could not do by hand.
 | `nama.approvals.isCandidate(currentCandidates)` | `true` when the current user is one of the people who can decide on the case's current step. Give it the approval case's `currentCandidates` column |
 | `nama.approvals.canDecide(caseId, {decision})` | The same check, asked of the server for one case. With a `decision`, it also checks that this user is allowed to take that decision |
 | `nama.approvals.showHistory(caseId)` | Shows the approval case's steps so far |
-| `nama.openRecord(entityType, id)` | Opens the record over the dashboard, as a widget link does. Add `{mode: 'navigate'}` to go to its screen instead |
+| `nama.openRecord(entityType, id)` | Opens the record over the dashboard, as a widget link does. Add `{mode: 'navigate'}` to go to its screen instead, or `{mode: 'newTab'}` to open that screen in another browser tab. Without an id it opens the screen of a new record. All its options are in [Custom Front-Ends](/integration/custom-front-ends-web-apps#namaui-print-openRecord-files-approvals) |
 | `nama.refreshWidget(element)` | Reloads the widget that contains `element` |
-| `nama.currentUser()` | The current user's `userId`, `userCode`, `employeeId`, `employeeCode` and `language` (`ar` or `en`) |
+| `nama.currentUser()` | The current user's `userId`, `userCode`, `loginId`, `name1`, `name2`, `employeeId`, `employeeCode` and `language` (`ar` or `en`) |
 
 The decisions are `Approve`, `Reject`, `Return`, `ReturnToPreviousStep`, `ReturnToSpecificStep`,
 `EscalateToDirectSupervisor`, `EscalateToSupervisor` and `EscalateToSpecificEmployee`.
@@ -329,6 +329,11 @@ widgets but have no `nama`, so a button there does nothing. In an HTML widget th
 frame (**HTMLOpenInIFrame** = `true`), buttons reach the helpers as plain `nama` too, but a script that
 runs while the frame is loading has to use `window.parent.nama`.
 :::
+
+The table above is the part of `nama` that acts on approvals and widgets. The rest of it (reading and
+saving records, stock, item prices, the screen's own logic, dialogs and printing), the rules a widget's
+script must follow, and Web Apps for a page that outgrows a widget are in
+[Custom Front-Ends: HTML Widgets and Web Apps](/integration/custom-front-ends-web-apps).
 
 ::: danger Do not put the e-mail approval links in a dashboard
 The approve and reject links in approval e-mails carry a secret that lets anyone holding the link

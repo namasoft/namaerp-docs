@@ -10,6 +10,9 @@ title: التكاملات الخارجية
 
 <LandingGrid>
   <LandingCard icon="🔌" title="واجهة REST البرمجية لنظام نما" link="/ar/integration/nama-erp-api.md" details="اقرأ بيانات نما واكتبها برمجيًا عبر واجهة REST." />
+  <LandingCard icon="🧩" title="واجهات مخصصة: عناصر HTML وتطبيقات الويب" link="/ar/integration/custom-front-ends-web-apps.md" details="ابنِ صفحتك الخاصة داخل نما، كعنصر HTML في لوحة أو كتطبيق ويب: القواعد، ومكتبة window.nama، ونقاط النهاية على الخادم، والنشر والأمان." />
+  <LandingCard icon="📦" title="أمثلة تطبيقات الويب" link="/ar/integration/web-app-examples.md" details="ستة تطبيقات ويب كاملة للنسخ، جُرّبت على خادم حقيقي: لوحة مبيعات، وطلبات إجازة، وطلب بالهاتف، وتأكيد تسليم، وبيع على الكاونتر، وتصدير فواتير." />
+  <LandingCard icon="🛠️" title="واجهة خادم نما لـ Groovy" link="/ar/integration/nama-server-api-for-groovy.md" details="الكائن nama في نقاط نهاية تطبيقات الويب وإجراءات مسارات الكيانات: البحث عن السجلات وإنشاؤها وحفظها وحذفها مع الموافقات، والأسعار، و SQL، والبريد الإلكتروني والإشعارات." />
   <LandingCard icon="🧑‍💼" title="واجهة تقييمات الموظفين" link="/ar/integration/hr-evaluations-api.md" details="اقرأ المشرف المباشر للموظف وآخر تقييم سنوي معتمد له، مقسماً إلى أهداف وجدارات." />
   <LandingCard icon="🔗" title="سيناريوهات الربط" link="/ar/integration/system-integration-scenarios.md" details="أنماط شائعة لربط نظام نما بالأنظمة الأخرى." />
   <LandingCard icon="📧" title="إرسال الفواتير والمستندات" link="/ar/platform/fields-and-entities-settings/fields-settings-integrations.md" details="أسطر استرجاع الفواتير: حوّل نموذج طباعة إلى رابط عام يفتحه العميل دون تسجيل دخول." />

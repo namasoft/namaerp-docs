@@ -11,6 +11,9 @@ Nama ERP rarely lives alone. Sooner or later you'll need it to talk to something
 
 <LandingGrid>
   <LandingCard icon="🔌" title="Nama ERP REST API" link="/integration/nama-erp-api.md" details="Read and write Nama data programmatically over a REST interface." />
+  <LandingCard icon="🧩" title="Custom Front-Ends: HTML Widgets and Web Apps" link="/integration/custom-front-ends-web-apps.md" details="Build your own page inside Nama, as an HTML dashboard widget or a Web App: the rules, the window.nama SDK, server endpoints, deploying and security." />
+  <LandingCard icon="📦" title="Web App Examples" link="/integration/web-app-examples.md" details="Six complete Web Apps to copy, tested on a real server: a sales board, leave requests, phone orders, delivery confirmation, a counter sale and an invoice export." />
+  <LandingCard icon="🛠️" title="Nama Server API for Groovy" link="/integration/nama-server-api-for-groovy.md" details="The nama object in Web App endpoints and entity actions: find, create, save and delete records with approvals, prices, SQL, emails and notifications." />
   <LandingCard icon="🧑‍💼" title="HR Employee Evaluations API" link="/integration/hr-evaluations-api.md" details="Read an employee's direct supervisor and latest committed annual evaluation, split into goals and competencies." />
   <LandingCard icon="🔗" title="Integration Scenarios" link="/integration/system-integration-scenarios.md" details="Common patterns for connecting Nama with other systems." />
   <LandingCard icon="📧" title="Sending Invoices & Documents" link="/platform/fields-and-entities-settings/fields-settings-integrations.md" details="Invoice Retriever lines: turn a printed form into a public link a customer opens without logging in." />

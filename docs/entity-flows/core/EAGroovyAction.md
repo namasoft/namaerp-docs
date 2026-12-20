@@ -56,6 +56,23 @@ Do not combine the two: if **Groovy Script** is filled, it wins.
 - Optionally override `describe()` (the line's description) and `columnNames()` (the titles shown above Parameter 1, 2, ...).
 - `ObjectChecker.isTrue(...)` accepts only `Boolean` and `String`. For yes/no fields such as `l.getB1()` use `BooleanDF.isTrue(...)` / `BooleanDF.isFalse(...)`; passing a yes/no field to `ObjectChecker.isTrue` fails at runtime with `MissingMethodException`.
 
+## The nama Object: No Import Needed
+
+Every script compiled here gets **`nama`**, the [Nama Server API for Groovy](/integration/nama-server-api-for-groovy), with no import. Use it before any internal class: its calls stay the same across Nama releases, while `Persister`, `EntityMediator` and the other classes a script can import may change in any release.
+
+```groovy
+def task = nama.create('WorkTask', [code: "FU-${quotation.code}", actualResponsible: quotation.salesMan, ref1: quotation])
+nama.save(task)                                       // saved with approvals and validations, inside the save of the quotation
+nama.notify(to: 'E-001', title: "Quotation ${quotation.code}", about: quotation)
+```
+
+- **The record of the flow itself** is changed with `nama.set(object, 'field', value)`, on an action that runs before the save, such as **Pre Update Calculated Fields** or **Validate On Save**. `nama.edit`, `nama.save` and `nama.delete` are refused for it, because Nama is already saving it. On a **Manual** action and in a task schedule, nothing is saving the record, so they work.
+- **Other records** created, changed or deleted with `nama` are stored with the flow's record: if its save is refused, they are undone too.
+- `nama.fail('message')` refuses the save with that message.
+- Like the rest of an entity flow, `nama` is not bound by the user's security.
+
+Two complete scripts written this way: [Follow Up a Sales Quotation With a Work Task, and Limit Its Discount](/entity-flows/groovy/EAFollowUpTaskFromQuotation).
+
 ## Complete Example
 
 Refuses to save a record whose remarks are shorter than the number of characters given in **Parameter 1**.
