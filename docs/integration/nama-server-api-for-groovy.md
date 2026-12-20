@@ -13,8 +13,8 @@ entities: [WebApp, EntityFlow]
 | A [Web App endpoint](/integration/custom-front-ends-web-apps#Groovy-endpoints) | `server/<name>.groovy`, called by a page with `nama.app.call` |
 | An [entity action](/entity-flows/core/EAGroovyAction) | The **Groovy Script** of an entity flow line or of a task schedule line |
 
-::: warning Release 20261221 or later
-`nama` exists only on servers from release 20261221 onwards. On an older server a Groovy script that uses it fails with *No such property: nama*: write it with Nama's Java classes instead, like the [Groovy examples](/entity-flows/groovy/) that do not use `nama`. To check a server, call `<prefix>GetAppVersion`: the date in its build stamp (yyyyMMddHHmm) must be 20261221 or later.
+::: warning Release 202612202115 or later
+`nama` exists only on servers from release 202612202115 onwards. On an older server a Groovy script that uses it fails with *No such property: nama*: write it with Nama's Java classes instead, like the [Groovy examples](/entity-flows/groovy/) that do not use `nama`. To check a server, call `<prefix>GetAppVersion`: its build stamp (yyyyMMddHHmm) must be 202612202115 or later.
 :::
 
 **No import is needed for it.** Nama adds it to every script it compiles. A script that has a variable, a field or a parameter of its own named `nama` keeps using its own. Groovy or Java code compiled elsewhere imports it: `import static com.namasoft.scripting.NamaApi.nama`.

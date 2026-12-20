@@ -9,8 +9,8 @@ menu: Administration → DashBoards → Web App
 
 A custom front-end is a page you write yourself (HTML, CSS, JavaScript) that runs inside Nama ERP, in the session of the user who is looking at it. This page is the whole authoring contract: when to use an HTML dashboard widget and when a Web App, the rules both must follow, the `window.nama` SDK, a Web App's server endpoints, how to deploy, and what an administrator must set.
 
-::: warning Release 20261221 or later
-Web Apps, their SQL and Groovy endpoints, and the `window.nama` calls on this page exist only on servers from release 20261221 onwards. An older server has no Web Apps, and its HTML dashboard widgets have only the [buttons that act on records](/platform/bi/bi-reference-more-widget-types#Buttons-that-act-on-records). To check a server, call `<prefix>GetAppVersion`: the date in its build stamp (yyyyMMddHHmm) must be 20261221 or later.
+::: warning Release 202612202115 or later
+Web Apps, their SQL and Groovy endpoints, and the `window.nama` calls on this page exist only on servers from release 202612202115 onwards. An older server has no Web Apps, and its HTML dashboard widgets have only the [buttons that act on records](/platform/bi/bi-reference-more-widget-types#Buttons-that-act-on-records). To check a server, call `<prefix>GetAppVersion`: its build stamp (yyyyMMddHHmm) must be 202612202115 or later.
 :::
 
 The typed signatures of everything under `window.nama` are in `nama.d.ts`, served by every Nama server at `apps/_sdk/nama.d.ts` (for example `https://your-server/erp/apps/_sdk/nama.d.ts`). Read it together with this page. Custom front-ends exist in the new UI only.

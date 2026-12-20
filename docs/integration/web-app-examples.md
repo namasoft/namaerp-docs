@@ -8,8 +8,8 @@ entities: [WebApp]
 
 Six complete Web Apps, each one small enough to read in a few minutes and each one written the way Nama expects. Copy the one closest to what you need into your own repository (Nama keeps no versions of an app) and change it. Every file is under [`/webapp-examples/`](#The-files) and was run against a Nama server, in English and in Arabic, before it was published.
 
-::: warning Release 20261221 or later
-Every app on this page needs a server on release 20261221 or later.
+::: warning Release 202612202115 or later
+Every app on this page needs a server on release 202612202115 or later.
 :::
 
 How the pieces work is explained in [Custom Front-Ends: HTML Widgets and Web Apps](/integration/custom-front-ends-web-apps) (the page side) and [Nama Server API for Groovy](/integration/nama-server-api-for-groovy) (the server side). This page shows them together.

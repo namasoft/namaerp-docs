@@ -12,7 +12,7 @@ description: >
 Build Nama Web Apps the way Nama expects: plain files, `window.nama` in the page, SQL for reading many records, Groovy with
 `nama` for writing. Copy the closest published example and change it; do not start from an empty folder.
 
-**Web Apps need a server on release 20261221 or later.** Check first with `<prefix>GetAppVersion`: the date in its build stamp (yyyyMMddHHmm) must be 20261221 or later. An older server has no
+**Web Apps need a server on release 202612202115 or later.** Check first with `<prefix>GetAppVersion`: its build stamp (yyyyMMddHHmm) must be 202612202115 or later. An older server has no
 Web Apps, so say so instead of building one.
 
 ---

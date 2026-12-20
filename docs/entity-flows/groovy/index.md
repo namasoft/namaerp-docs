@@ -23,7 +23,7 @@ Each page has a **Script** link to a `.groovy` file and shows the same source at
 
 [EAGroovyAction](/entity-flows/core/EAGroovyAction) explains how the system compiles and runs these scripts.
 
-**New scripts should use `nama`** (release 20261221 or later). Every script gets the [Nama Server API for Groovy](/integration/nama-server-api-for-groovy) with no import: `nama.find`, `nama.create`, `nama.save`, `nama.price`, `nama.notify` and the rest. Its calls stay the same across releases, while the internal classes that the older scripts on these pages import can change. [Follow Up a Sales Quotation With a Work Task](/entity-flows/groovy/EAFollowUpTaskFromQuotation.md) is written that way.
+**New scripts should use `nama`** (release 202612202115 or later). Every script gets the [Nama Server API for Groovy](/integration/nama-server-api-for-groovy) with no import: `nama.find`, `nama.create`, `nama.save`, `nama.price`, `nama.notify` and the rest. Its calls stay the same across releases, while the internal classes that the older scripts on these pages import can change. [Follow Up a Sales Quotation With a Work Task](/entity-flows/groovy/EAFollowUpTaskFromQuotation.md) is written that way.
 
 Each page is marked one of two ways:
 

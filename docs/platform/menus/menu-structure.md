@@ -68,7 +68,7 @@ expected to fill in. The others are disabled, so the screen guides you.
 | **All Reports** | *nothing* | Expands into one entry per report group |
 | **Dashboard** | Reference | One dashboard |
 | **Dashboard Group** | Reference | Every dashboard in that group, as separate entries |
-| **Web App** | Reference, and optionally Link | One [Web App](/integration/custom-front-ends-web-apps), opened inside Nama (release 20261221 or later). **Link** names a page of the app and its parameters (`board.html?station=B1`); empty, the app's entry file opens. A user the app's access grid shuts out does not get the entry |
+| **Web App** | Reference, and optionally Link | One [Web App](/integration/custom-front-ends-web-apps), opened inside Nama (release 202612202115 or later). **Link** names a page of the app and its parameters (`board.html?station=B1`); empty, the app's entry file opens. A user the app's access grid shuts out does not get the entry |
 | **Auto Dashboards** | *nothing* | Expands into the automatic dashboard groups |
 | **User Favourites** | *nothing* | The signed-in user's own favourites, injected here |
 | **Link** | Link | An external web address, opened in a new tab |

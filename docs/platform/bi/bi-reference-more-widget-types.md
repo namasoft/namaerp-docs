@@ -332,7 +332,7 @@ runs while the frame is loading has to use `window.parent.nama`.
 
 The table above is the part of `nama` that acts on approvals and widgets. The rest of it (reading and
 saving records, stock, item prices, the screen's own logic, dialogs and printing), the rules a widget's
-script must follow, and Web Apps for a page that outgrows a widget (all of them release 20261221 or later) are in
+script must follow, and Web Apps for a page that outgrows a widget (all of them release 202612202115 or later) are in
 [Custom Front-Ends: HTML Widgets and Web Apps](/integration/custom-front-ends-web-apps).
 
 ::: danger Do not put the e-mail approval links in a dashboard
