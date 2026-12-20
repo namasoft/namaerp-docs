@@ -13,6 +13,10 @@ entities: [WebApp, EntityFlow]
 | [نقطة نهاية تطبيق ويب](/ar/integration/custom-front-ends-web-apps#nqT-nhy-Groovy) | `server/<name>.groovy`، تستدعيه صفحة بـ `nama.app.call` |
 | [إجراء مسار كيان](/entity-flows/core/EAGroovyAction) | **Groovy Script** في سطر مسار كيان أو في سطر **مهمة مجدولة** |
 
+::: warning تتطلب إصدار 20261221 فأحدث
+لا يوجد الكائن `nama` إلا في الخوادم من إصدار 20261221 فصاعداً. أما في الخادم الأقدم فيفشل نص Groovy الذي يستخدمه بالخطأ *No such property: nama*: اكتبه بأصناف Java في نما بدلًا منه، مثل [أمثلة Groovy](/entity-flows/groovy/) التي لا تستخدم `nama`. ولمعرفة إصدار الخادم استدعِ `<prefix>GetAppVersion`: يجب أن يكون التاريخ في رقم بنائه (yyyyMMddHHmm) هو 20261221 أو بعده.
+:::
+
 **لا يحتاج إلى import.** نما يضيفه إلى كل سكربت يترجمه. والسكربت الذي فيه متغير أو حقل أو معامل خاص به اسمه `nama` يبقى يستخدم ما عنده. وكود Groovy أو Java الذي يُترجم في مكان آخر يستورده: `import static com.namasoft.scripting.NamaApi.nama`.
 
 `nama` في الصفحة (`window.nama`) و `nama` على الخادم كائنان مختلفان. وكائن الصفحة موصوف في [الواجهات المخصصة](/ar/integration/custom-front-ends-web-apps).

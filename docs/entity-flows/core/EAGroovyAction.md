@@ -60,6 +60,10 @@ Do not combine the two: if **Groovy Script** is filled, it wins.
 
 Every script compiled here gets **`nama`**, the [Nama Server API for Groovy](/integration/nama-server-api-for-groovy), with no import. Use it before any internal class: its calls stay the same across Nama releases, while `Persister`, `EntityMediator` and the other classes a script can import may change in any release.
 
+::: warning Release 20261221 or later
+`nama` exists only on servers from release 20261221 onwards. On an older server a script that uses it fails with *No such property: nama*.
+:::
+
 ```groovy
 def task = nama.create('WorkTask', [code: "FU-${quotation.code}", actualResponsible: quotation.salesMan, ref1: quotation])
 nama.save(task)                                       // saved with approvals and validations, inside the save of the quotation

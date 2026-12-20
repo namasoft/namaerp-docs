@@ -9,6 +9,10 @@ menu: Administration → DashBoards → Web App
 
 A custom front-end is a page you write yourself (HTML, CSS, JavaScript) that runs inside Nama ERP, in the session of the user who is looking at it. This page is the whole authoring contract: when to use an HTML dashboard widget and when a Web App, the rules both must follow, the `window.nama` SDK, a Web App's server endpoints, how to deploy, and what an administrator must set.
 
+::: warning Release 20261221 or later
+Web Apps, their SQL and Groovy endpoints, and the `window.nama` calls on this page exist only on servers from release 20261221 onwards. An older server has no Web Apps, and its HTML dashboard widgets have only the [buttons that act on records](/platform/bi/bi-reference-more-widget-types#Buttons-that-act-on-records). To check a server, call `<prefix>GetAppVersion`: the date in its build stamp (yyyyMMddHHmm) must be 20261221 or later.
+:::
+
 The typed signatures of everything under `window.nama` are in `nama.d.ts`, served by every Nama server at `apps/_sdk/nama.d.ts` (for example `https://your-server/erp/apps/_sdk/nama.d.ts`). Read it together with this page. Custom front-ends exist in the new UI only.
 
 Complete apps to start from are in [Web App Examples](/integration/web-app-examples). The `nama` object of Groovy endpoints is described in [Nama Server API for Groovy](/integration/nama-server-api-for-groovy). A coding agent building an app should follow the [Web App Builder skill](https://docs.namasoft.com/skills/web-app-builder.md) (raw Markdown; in a local copy of the docs `docs/public/skills/web-app-builder.md`).
@@ -616,6 +620,14 @@ The widget's query is `select format(cast({date} as date), 'dd-MM-yyyy') d, isnu
 
 A Web App is one record (**Administration → DashBoards → Web App**). Its **code** is the app's address, so it cannot be `_sdk` and cannot contain `/`, `\`, `?` or `#`.
 
+::: warning Keep the sources in version control
+Nama keeps no versions of a Web App: a save or a push replaces its files, and the old content cannot be brought back from Nama. The app's repository (git on GitHub, or any other version control the user prefers) is its only history and backup.
+
+- **New app:** create its folder inside a repository. If the user has none, recommend one and offer to run `git init`.
+- **App that exists only on the server:** download it first with `<prefix>DownloadWebAppZip`, unzip it into a repository and commit it as is, then change it.
+- **Every change:** make it in the repository, commit, then push to Nama. Never change a file only on the server.
+:::
+
 | Field | Meaning |
 |---|---|
 | **Entry File** | The page served at `apps/<code>/`. Default `index.html` |
@@ -887,7 +899,7 @@ The status and the content type are those defaults unless `req.response` set the
 
 ## Deploying
 
-**Keep the source in git.** Nama stores only the current files of an app, with no history and no versions. Your repository is the source of truth; Nama is where it runs. Deploying means making the app's files equal to your working folder.
+Deploy from the app's repository, as the version control rules in [Web App: the record and its files](#Web-App-the-record-and-its-files) say: deploying means making the app's files on the server equal to the committed folder.
 
 Both ways below run as the calling user under the security of the **Web App** entity, and a call changes everything it was asked to or nothing.
 

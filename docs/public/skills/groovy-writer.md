@@ -125,7 +125,7 @@ examples' offset.
 
 ### Use `nama` First: No Import Needed
 
-Every entity action script, and every Web App endpoint, gets **`nama`**, the stable server API, with no import. Read its page before writing: https://docs.namasoft.com/integration/nama-server-api-for-groovy (raw Markdown: `https://docs.namasoft.com/integration/nama-server-api-for-groovy.md`; in a local copy `docs/integration/nama-server-api-for-groovy.md`). Its calls stay the same across releases; `Persister`, `EntityMediator`, `CriteriaBuilder` and the other internal classes below may change in any release, so reach for them only when `nama` has no call for the job.
+Every entity action script, and every Web App endpoint, gets **`nama`**, the stable server API, with no import. Read its page before writing: https://docs.namasoft.com/integration/nama-server-api-for-groovy (raw Markdown: `https://docs.namasoft.com/integration/nama-server-api-for-groovy.md`; in a local copy `docs/integration/nama-server-api-for-groovy.md`). `nama` exists only on servers from release 20261221 onwards: check first with `<prefix>GetAppVersion` (the date in its build stamp, yyyyMMddHHmm, must be 20261221 or later), and on an older server write the script with the classes below. Its calls stay the same across releases; `Persister`, `EntityMediator`, `CriteriaBuilder` and the other internal classes below may change in any release, so reach for them only when `nama` has no call for the job.
 
 | Job | With `nama` |
 |---|---|

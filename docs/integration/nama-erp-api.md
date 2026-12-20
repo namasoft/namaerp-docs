@@ -211,7 +211,7 @@ Query parameter authentication should only be used for testing in the API Browse
 
 #### 2. Session-based Authentication
 
-A request that carries the session cookie of a logged-in user (`JSESSIONID`) needs no API key: it runs as that user. This is how a page inside Nama (an HTML dashboard widget or a Web App) calls the API, through `nama.records`; see [Custom Front-Ends: HTML Widgets and Web Apps](/integration/custom-front-ends-web-apps). It also serves browser-based testing. A request that carries both the cookie and an `X-API-Key` header is judged by the key alone.
+A request that carries the session cookie of a logged-in user (`JSESSIONID`) needs no API key: it runs as that user. This is how a page inside Nama (an HTML dashboard widget or a Web App) calls the API, through `nama.records` (release 20261221 or later); see [Custom Front-Ends: HTML Widgets and Web Apps](/integration/custom-front-ends-web-apps). It also serves browser-based testing. A request that carries both the cookie and an `X-API-Key` header is judged by the key alone.
 
 ### How to Generate an API Key
 

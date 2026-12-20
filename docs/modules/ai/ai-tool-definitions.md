@@ -264,6 +264,10 @@ A widget's parameters are the lines of its **inputs** grid. A value sent for an 
 
 These two classes are how a custom page is written and deployed from an MCP client: the HTML of a dashboard widget, and the files of a Web App with its SQL and Groovy server endpoints. What each tool takes, the push loop and the rules a page must follow are in [Custom Front-Ends: HTML Widgets and Web Apps](/integration/custom-front-ends-web-apps).
 
+::: warning Release 20261221 or later
+These tools, and their remote versions, exist only on servers from release 20261221 onwards.
+:::
+
 | Tool Class Name | Generated tool(s) | Purpose |
 |---|---|---|
 | `AITHtmlWidgetTools` | `<prefix>GetHtmlWidget` and `<prefix>PutHtmlWidget` | Read an HTML dashboard widget (its query, **HTML Arabic**, **HTML English**, inputs and frame setting), and change any of those without touching the rest of the widget |

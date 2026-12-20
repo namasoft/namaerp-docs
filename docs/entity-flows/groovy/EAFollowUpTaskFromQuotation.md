@@ -14,6 +14,10 @@ Two short scripts for a sales quotation. The first keeps a **Work Task** for the
 
 Both are written with [`nama`](/integration/nama-server-api-for-groovy), the server API that every Groovy script gets with no import. Read them as models for your own scripts: they find, create, change, save and delete records and send a notification without any of Nama's internal classes.
 
+::: warning Release 20261221 or later
+Both scripts use `nama`, which exists only on servers from release 20261221 onwards.
+:::
+
 ::: tip Recommended pattern
 These scripts are not tied to any customer's setup. You can paste them as they are and control them through their parameters.
 :::

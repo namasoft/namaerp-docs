@@ -12,6 +12,9 @@ description: >
 Build Nama Web Apps the way Nama expects: plain files, `window.nama` in the page, SQL for reading many records, Groovy with
 `nama` for writing. Copy the closest published example and change it; do not start from an empty folder.
 
+**Web Apps need a server on release 20261221 or later.** Check first with `<prefix>GetAppVersion`: the date in its build stamp (yyyyMMddHHmm) must be 20261221 or later. An older server has no
+Web Apps, so say so instead of building one.
+
 ---
 
 ## Step 1 — Read These First
@@ -86,7 +89,11 @@ counter sale (`nama.editor` + print), invoice export (CSV, email, outside servic
 
 ## Step 5 — Deploy and Test
 
-- Keep the source in the user's git folder; Nama keeps no history.
+- Nama keeps no versions of a Web App: a push replaces the files for good. The app's repository (git on GitHub, or the
+  version control the user prefers) is its only history:
+  - New app: create its folder in a repository; if the user has none, recommend one and offer `git init`.
+  - App that exists only on the server: `<prefix>DownloadWebAppZip` first, unzip into a repository, commit as is, then change.
+  - Every change: edit in the repository, commit, then push.
 - Push with the MCP tools (`<prefix>ListWebAppFiles`, then `<prefix>PutWebAppFiles` with `expectedSha256`) or the REST
   operations in `integration/custom-front-ends-web-apps.md` → Deploying. The first push passes `createIfMissing: true`.
 - Give access in the Web App's access control grid, and add a menu entry of type **Web App**.
@@ -98,6 +105,7 @@ counter sale (`nama.editor` + print), invoice export (CSV, email, outside servic
 ## Reminders
 
 - Never put a key, a password or a customer's real data in a file of the app.
+- The repository is the app's only history. Do not change files on the server without the same change in the repository.
 - Never build `criteria` or SQL text from values that came from the page.
 - A price, an employee or a total sent by the page can be changed by its user: recompute on the server.
 - After `nama.delete`, do not use the record again in the same call.
