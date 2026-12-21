@@ -59,14 +59,20 @@ The policy screen mixes two kinds of field, and telling them apart is the whole 
 
 **Typed by you, freely, at any time** — the policy number, the effective date (*تاريخ فعلي*), the expiry date, the **Policy Duration** (*مدة الوثيقة*), the car price, the insurance company, the **Supplier** (*مورد*), the insurance programme, the policy category and the Policy Type. The **Canceled** (*تم الإلغاء*) tick is typed too; a policy with payments recorded against it cannot be ticked, and is refused with *Policy cannot be canceled because it has a paid amount of {0}* — «لا يمكن إلغاء الوثيقة لوجود مبلغ مسدد قدره {0}».
 
-**The policy value.** Saving the policy works out its **Policy Value** from the programme band that covers the car price, or sets it to zero when no band matches. To keep a value you type, tick **Allow Calculating Policy Value Manually** (*السماح بحساب قيمة الوثيقة يدوياٌ*) in the Service Center configuration; a typed value is then kept, and only a zero value is worked out again.
+**The policy value.** Saving the policy works out its **Policy Value Before Discount** (*قيمة الوثيقة قبل التخفيض* - `money.policyValueBeforeDiscount`) as the band's insurance percentage of the car price, from the programme band that covers the car price, or sets it to zero when no band matches. To keep a value you type, tick **Allow Calculating Policy Value Manually** (*السماح بحساب قيمة الوثيقة يدوياٌ*) in the Service Center configuration; a typed value is then kept, and only a zero value is worked out again. Beside it:
+
+| Field | Rule |
+|---|---|
+| **Discount** (*التخفيض* - `money.discount`, percentage + value) | Typed. A percentage fills the value as that % of the value before discount, also on save; a typed value fills the percentage. |
+| **Policy Value** (*قيمة الوثيقة* - `policyValue`) | Read-only: value before discount − discount value. This is the value the payment status, the delivery and the linked sales order use. |
+| **Paid** / **Remaining** (*القيمة المدفوعة* / *المتبقي* - `money.paid`, `money.remaining`) | Read-only: the total of the payments on the **Payment Documents** page (lines ticked *Do Not Affect Remaining* left out), and Policy Value − Paid. Recalculated on save. |
 
 **The two costs.** The **Initial Cost** (*التكلفة المبدئية*) is what you expect the policy to cost before the insurer bills you: type a percentage in the small box beside it and it is worked out as that percentage of the car price, or type the amount directly. The **Actual Cost** is what the purchase invoice says it cost. The receipt and the delivery book the policy's cost from the *Actual Cost* once there is one, and from the *Initial Cost* until then. The supplier you type here is copied onto the receipt, the delivery and the purchase invoice when their own supplier field is empty.
 
 ::: warning The record can quietly disagree with its own documents
-Look at that second list again. **Policy Value, Expiry Date, Effective Date and Policy Number are all typed fields with no lock on them — and they are also written by committed documents.**
+Look at that second list again. **Policy Value Before Discount, Discount, Expiry Date, Effective Date and Policy Number are all typed fields with no lock on them — and they are also written by committed documents.**
 
-A policy receipt writes the policy number, the effective date and the expiry date. A value adjustment writes the policy value. A renewal writes the effective date and the expiry date. A period adjustment writes the expiry date. Once any of those has been committed, a user can still open the policy screen and type over the result, and the committed document keeps its own figures. Saving the policy screen also works its policy value out again from the programme band, unless **Allow Calculating Policy Value Manually** is ticked.
+A policy receipt writes the policy number, the effective date and the expiry date. A value adjustment writes the value before discount and the discount. A renewal writes the effective date and the expiry date. A period adjustment writes the expiry date. Once any of those has been committed, a user can still open the policy screen and type over the result, and the committed document keeps its own figures. Saving the policy screen also works its policy value out again from the programme band, unless **Allow Calculating Policy Value Manually** is ticked.
 
 The practical rules:
 

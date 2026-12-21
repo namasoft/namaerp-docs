@@ -25,6 +25,8 @@ Found at **Payroll > Recruitment > Job Offer**, a **Job Offer** (عرض وظيف
 
 **Employee Details** carries the personal terms — Nationality, Marital Status, Residency ID, Ensured Legal Entity (for social insurance), Calendar, Offer State (**Offered**, **Accepted**, or **Rejected**), Tickets/Classification, and banking details (Bank ID, Bank Account, IBAN).
 
+**Contact Info** (`contactInfo`) holds the same contact fields as the employee file (mobile, email, telephones, fax, address). When **Offer For** is an employee, saving the offer copies its filled values onto that employee, contact info included; a field left empty on the offer keeps the employee's value.
+
 ::: tip A job offer copies the salary structure
 The **Salary Structure** field on a job offer works exactly like it does anywhere else in HR — see [Salary Structures](../payroll/salary-structures.md). Whatever structure is picked here is used only when the offer's own **Salary Components** grid is empty, and — because the offer becomes the new hire's first HR record — that same structure carries forward as the employee's own fallback once they're appointed. When the structure ticks **Copy details when use**, picking it replaces the offer's Salary Components grid with the structure's lines (and a saved offer with an empty grid gets them copied in), and its housing and transportation allowance settings are copied to the offer. Proposing the right structure on the offer is effectively proposing the employee's whole pay package in one move.
 :::

@@ -12,7 +12,8 @@
     "/modules/integrations/alwatania/alwatania-overview.md",
     "/modules/integrations/alwatania/alwatania-setup.md",
     "/modules/integrations/alwatania/alwatania-sending-data.md",
-    "/modules/integrations/alwatania/alwatania-send-logs.md"
+    "/modules/integrations/alwatania/alwatania-send-logs.md",
+    "/modules/integrations/data-mirror.md"
   ],
   "folderTitles": {
     "/modules/integrations": { "ar": "التكاملات", "en": "Integrations" },

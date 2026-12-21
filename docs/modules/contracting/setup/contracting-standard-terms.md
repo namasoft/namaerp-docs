@@ -104,7 +104,9 @@ for example, has no business absorbing a share of the site crane's depreciation.
 This grid is the standard term's answer to "what does one unit of this cost us?". Each row names a
 cost element, the quantity of it consumed, its unit, and its unit and total cost. Picking a cost
 element fills the unit and the cost from the element's own default purchase price, and quantity, unit
-cost and total cost stay in step with each other as you type.
+cost and total cost stay in step with each other as you type. Picking it also sets the row's
+**Standard Item Uom** `standardItems.standardItemUom` to the standard term's own contracting unit, and
+the row's **UOM** list offers only the units of the row's item.
 
 The quantities are not "per unit" unless you say so. The header field **Executed Contract Quantity**
 declares the term quantity that the recipe is expressed *per*, and it is stamped onto every recipe

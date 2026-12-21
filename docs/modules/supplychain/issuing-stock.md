@@ -114,7 +114,9 @@ Choose based on your organization's controls, the time elapsed, and whether down
 
 ## Actions on this screen
 
-The Stock Issue carries one screen action of its own: **Collect Lots**. It fills the batch on every detail line from what the header warehouse and locator actually hold, following the document's term, instead of picking a batch line by line. It asks first whether to clear the batches already entered — answer no and it only fills the blanks.
+**Collect Returns** (`CollectReturns`) and **Collect Sub Items Returns** (`CollectSIReturns`) add the lines of saved Sales Returns (or Car Sales Returns) as issue lines. They ask **Date**, **To Date**, **Return Reason**, **From Return**, **To Return** (by code), **Warehouse** and the dimensions; **Date** or **From Return** is required, otherwise *You Should Specify At Least From Date Or From Return* — «يجب إدخال من تاريخ أو من مردود على الأقل». A return line is skipped when its **Return Reason** differs from the one asked, or when an earlier stock issue already took it. **Collect Returns** is also on the Stock Transfer, Issue Stock Transfer and Receipt Stock Transfer.
+
+**Collect Lots** fills the batch on every detail line from what the header warehouse and locator actually hold, following the document's term, instead of picking a batch line by line. It asks first whether to clear the batches already entered — answer no and it only fills the blanks.
 
 ## Frequently Asked Questions
 

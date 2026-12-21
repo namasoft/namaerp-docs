@@ -397,7 +397,7 @@ There are four ways to take a Geidea payment. The first two take the payment whi
 The sales invoice has a **Pay with Geidea** button beside its payments grid. To use it, create a **Payment Method** and set its **Online Payment Configuration** (`onlinePaymentConfig`) to the Geidea configuration. Then:
 
 1. Press **Pay with Geidea**. Nama uses the payment line you are standing on, or adds one. The amount is that line's value, or the invoice's amount when the line is empty.
-2. The dialog shows the amount and asks for the **Customer Mobile**. Press **Send Link by SMS** to have Geidea text the customer a link, or **Show QR Code** to let the customer scan it from your screen. **Copy Link** copies the link for any other channel.
+2. The dialog shows that amount in an editable **Amount** box; lower it to take only part of the document online and the rest by other payment methods. A larger amount is refused with *The amount can not be more than the due amount* — «لا يمكن أن يكون المبلغ أكبر من المبلغ المستحق», followed by the due amount; zero or empty with *There is no amount to pay* — «لا يوجد مبلغ للدفع». The dialog also asks for the **Customer Mobile**. Press **Send Link by SMS** to have Geidea text the customer a link, or **Show QR Code** to let the customer scan it from your screen. **Copy Link** copies the link for any other channel.
 3. While the dialog shows *Waiting for the customer to pay*, Nama asks Geidea every five seconds.
 4. When the customer has paid, the dialog closes and fills the payment line: the payment method, Geidea's payment id in **Authorization Number** (`paymentLines.authorizationNumber`) and the amount actually paid.
 
@@ -465,7 +465,7 @@ With **Use Recurring Invoicing**, every customer gets a **GoPay Account** (**Bas
 
 A document is sent with **Upload Invoice To GoPay**, which asks for the **GoPay Configuration** and an **Expiry Date**; **Cancel Invoice From GoPay** withdraws it, and **Upload Bulk Invoices To GoPay** in the list view's **More** menu sends several at once. These buttons are on the rent accrual ledger; see [Rent Installment Accrual Ledgers](/modules/realestate/rent/realestate-rent-accrual-ledger). Each bill sent is listed in **Invoices** on the configuration and on the customer's GoPay Account, with its SADAD number, amount, amount paid and remaining.
 
-Every payment GoPay reports is listed in **GoPay Payment Notification** on the configuration, failed ones included with their error. A cash receipt you record in Nama for a GoPay bill can be reported back to GoPay with the [EAPostGoPayOfflinePayment](/entity-flows/core/EAPostGoPayOfflinePayment) entity flow, so the bill does not stay open there.
+Every payment GoPay reports is listed in **GoPay Payment Notification** on the configuration, failed ones included with their error. After fixing the cause, tick the failed rows and run **Retry Failed Payment Notifications** (`retryFailedPaymentNotifications`, the list's **More** menu): Nama processes each stored notification again as if GoPay had just sent it. A selection that includes a row not marked **Failed** is refused with *You must select failed payments only* — «يجب اختيار المدفوعات التي فشل معالجتها فقط». A cash receipt you record in Nama for a GoPay bill can be reported back to GoPay with the [EAPostGoPayOfflinePayment](/entity-flows/core/EAPostGoPayOfflinePayment) entity flow, so the bill does not stay open there.
 
 ## Security Considerations
 

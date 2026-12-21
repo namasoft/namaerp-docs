@@ -51,7 +51,7 @@ Ticking *Update* on the sales invoice means every edit of every invoice sends a 
 
 The screen also shows a **Script** (سيناريو) field. Leave it empty: a definition with anything in it is refused on save with *Entity {0} with code {1} : please do not used the next field {2} as scripts replace them with entity flows*, a message that has no Arabic text. Logic that needs a script belongs in an [entity flow](/platform/entity-flows/introduction-to-entity-flows).
 
-**Skip notification when only critical fields changed** (عدم إرسال التنبيه في حالة تغيير الحقول الحرجة فقط) inverts that last one: the message is sent only when something *other* than the listed fields changed. It is the switch for "tell me about any edit except the remark".
+**Skip notification when only critical fields changed** (عدم إرسال التنبيه في حالة تغيير الحقول الحرجة فقط) `skipIfOnlyCriticalFieldsChanged` inverts that last one: on an update the message is sent only when **none** of the listed fields changed, and an update that changes any listed field is not sent, even if other fields changed with it. It is the switch for "tell me about any edit except the remark".
 
 Five dimension switches — **Sector**, **Legal Entity**, **Branch**, **Department** and **Analysis Set Must Match Record** — restrict the definition to records whose dimension matches the definition's own, which is how one database serving several companies keeps each company's messages to itself.
 
@@ -210,6 +210,8 @@ Because a manual definition never fires on its own, it is also the safe way to b
 ## Housekeeping on the screen
 
 The definition screen carries four actions for the notifications it has already produced: **Delete All Notifications**, **Delete Current User Read Notifications**, **Delete All Users Read Notifications** and **Delete Notifications Until Date**. They clear the in-app notification lists, which on a busy installation grow faster than anyone reads them.
+
+The user's own notification lists (unread and read) carry the same actions in their **More** menu, plus **Delete Selected Notifications**, **Mark All Notifications As Read** (the current user's) and **Mark All Users Notifications As Read**; the read list also shows **Delete Selected Notifications**, **Delete Current User Read Notifications** and **Mark All Notifications As Read** as toolbar buttons. **Delete All Notifications** (every user's, read and unread), **Delete All Users Read Notifications**, **Delete Notifications Until Date** and **Mark All Users Notifications As Read** work only for a user whose Security Profile has **Full Authority**; the current-user actions work for anyone.
 
 ::: warning Changing a definition takes effect immediately
 Definitions are cached, but the cache is dropped the moment any definition is saved — no restart, no waiting. If a changed definition seems not to have taken effect, the cause is in the definition's own filters, in its priority level, or in a recipient the engine dropped — not in a stale cache.

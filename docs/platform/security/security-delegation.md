@@ -40,7 +40,12 @@ The system offers a global setting called **Merge Alternate Security Profiles In
 
 ## Where Can I See a User's Delegations?
 
-Inside the user screen itself, the **Additional Security Profile** page lists the delegation documents that concern this user — so you do not have to hunt through documents to understand why a stand-in suddenly sees screens that were not available to them yesterday.
+Inside the user screen itself, the **Additional security profile** page lists the delegation rows that concern this user — so you do not have to hunt through documents to understand why a stand-in suddenly sees screens that were not available to them yesterday. It has two lists:
+
+- **Granted User**: rows where this user is the stand-in (the permissions this user receives).
+- **User Profile**: rows where this user is the delegator (the people this user's permissions are given to).
+
+The Security Profile screen has a matching **Security Profile Transfer** page: the delegation rows that grant this profile through **Additional Security Profile**.
 
 ## Common Use Cases
 

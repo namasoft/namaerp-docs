@@ -1,6 +1,6 @@
 ---
 description: "The hospital patient file, outpatient reservations and clinic schedules, admitting an inpatient through the Patient Admission form, and recording diagnosis and health status."
-entities: [HMSPatient, HMSPatientAdmission, HMSOutpatientReservation, HMSOutpatientSchedule, HMSPatientDiagnosis, HMSPatientHealthStatus, HMSQuestionnaireTemplate, HMSQuestion]
+entities: [HMSPatient, HMSPatientAdmission, HMSPatientReception, HMSOutpatientReservation, HMSOutpatientSchedule, HMSPatientDiagnosis, HMSPatientHealthStatus, HMSQuestionnaireTemplate, HMSQuestion]
 menu: Hospital Management System → Master Files → Patient
 ---
 # Patients & Admission
@@ -11,6 +11,7 @@ This is where the patient's journey really begins. On this page we cover the pat
 |---|---|---|
 | **Patient** | Hospital Management System → Master Files → Patient | **Create Patient Admission** |
 | **Patient Admission** | Hospital Management System → Documents → Patient Admission | **Update Prices Data On All Invoices** |
+| **Patient Reception** | Hospital Management System → Documents → Patient Reception | None |
 | **Outpatient Schedule** | Hospital Management System → Master Files → Outpatient Schedule | None |
 | **Outpatient Reservation** | Hospital Management System → Documents → Outpatient Reservation | None |
 | **Patient Diagnosis** | Hospital Management System → Documents → Patient Diagnosis | None |
@@ -86,6 +87,15 @@ The admission carries grids for next-of-kin (**Relatives Information**: name, re
 ### After the exit
 
 Once an [Accommodation Exit](./hms-accommodation.md#Exit) is saved for the admission, it shows in **Accommodation Exit Doc** and the admission counts as closed. Closed admissions drop out of the admission lookups of the accommodation documents, the HMS invoices (except the Closing Invoice and the Surgery Package Invoice), and the diagnosis and health-status documents, and **Collect Meals** on the feeding issue skips them. The accommodation, accommodation-invoice, supervision-invoice and transfer lookups go further and list only admissions with **Generate Accommodation Doc** ticked.
+
+## The patient reception
+
+**Patient Reception** (`HMSPatientReception`) logs a patient's arrival at the reception desk and where they are
+sent. Fields: **Patient** (`patient`, required), **Destination Department** (`destinationDepartment`: *Clinics*,
+*Surgeries*, *Laboratory Tests*, *Medical Services*), **Patient Type** (`patientType`: *Hospital Affiliated*,
+*Doctor Affiliated*), **Affiliated Doctor** (`affiliatedDoctor`) and **Medical Insurance Company**
+(`medicalInsuranceCompany`). Nothing is filled in for you, nothing is checked beyond the required patient, and
+it creates no other document and no accounting effect.
 
 ## Outpatient clinics
 

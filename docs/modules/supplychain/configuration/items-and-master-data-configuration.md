@@ -28,7 +28,7 @@ This page documents the **Items & Master Data** tab — settings that affect the
 
 **Show Item Substitute if No Quantity** `value.showItemSubstituteIfNoQty` — When the requested item has no available balance, the system surfaces its defined substitute item(s) so an alternative can be sold/issued.
 
-**Price by Item Class** `value.priceByItemClass` — When set to a specific class level, pricing is resolved at the **item-class** level rather than per individual item — the system reads the chosen class from each item to find the applicable price. Use when a whole class shares a price.
+**Price by Item Class** `value.priceByItemClass` — When set to a specific class level, pricing is resolved at the **item-class** level rather than per individual item — the system reads the chosen class from each item to find the applicable price. Use when a whole class shares a price. Values: Item class 1 to Item class 10. With a value set, the Sales Price List lines get an **Item Class** column (`details.itemClass`, shown after a **Regen UI**); a line fills either the item or an item class of the chosen type, and a class line prices every item carrying that class, on the server and at the POS. The line refusals are listed on [Pricing, Offers & Coupons](/modules/supplychain/pricing-offers-and-coupons).
 
 **Use Size and Color Attachment as Image in POS** `value.useSizeAndColorAttachmentAsImageInPOS` — In POS, uses the attachment defined on the item's size/color combination as the displayed product image, so each variant can show its own picture.
 

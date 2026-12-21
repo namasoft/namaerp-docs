@@ -205,6 +205,12 @@ be attached to an **employee, a customer or a supplier**, and nothing else. It i
 that was dropped. A new task starts at Not Started. Five spare values (*Other 1* to *Other 5*) are
 there for sites that need extra states of their own.
 
+The category is **Work Task Category - workTaskCategory**, a plain code-and-name file under
+**Basic → Master Files → Work Task Category**. It has no rules of its own: use it to group and filter
+tasks in the list and in reports. When a courier creates a work task from the Nama Delivery app, the app
+offers the categories in a list and saves the one picked on the task (see
+[Delivering with the Driver App](/modules/servicecenter/mobile-delivery/servicecenter-mobile-delivery-overview)).
+
 Then the same two dates twice over: **Planned** holds the start and end you intended, **Actual** the
 ones that happened, each with a **Period** beside it that stays in step with the dates — change the
 dates and the period recalculates, set the period and the end date follows. **% Of Finished** on the

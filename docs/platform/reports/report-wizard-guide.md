@@ -130,6 +130,12 @@ This field determines how fields and parameters are laid out inside the resultin
 
 ---
 
+### `Show Zero As Empty Text`
+
+**Show Zero As Empty Text - showZeroAsEmptyText**: when ticked, a numeric value of 0 prints as an empty cell instead of `0` — in the detail rows, the group totals, the report totals and the crosstab measures. The Printing Form Wizard has the same option.
+
+---
+
 ## Parameters — the questions the report asks before it runs
 
 A report covers a range of records, so the first thing it does is ask the reader which range they

@@ -31,6 +31,7 @@ When you create a new register, its replacement conditions, currencies, payment 
 | Subordinate Register For Captain Order | ماكينة فرعية لكابتن أوردر | Marks the record as a sub-register used by Captain Order devices; these are counted against their own licence limit. |
 | Call Center Mode / Read Orders From Call Center | وضع خدمة العملاء / قراءة الطلبات من مركز خدمة العملاء | The two ends of the call-center flow described in [Tables, Reservations & Captain Order](../pos-tables-and-restaurant.md). A register can be one or the other, not both. |
 | Stop Taxes | تعطيل الضرائب | The register calculates no taxes. |
+| Sales Screen Type / Screen At Sign-In / New Screen Opens In / New Screen Browser | نوع شاشة البيع / الشاشة عند تسجيل الدخول / فتح الشاشة الجديدة في / متصفح الشاشة الجديدة | How this register uses the new POS screen — see [The New POS Screen](/modules/pos/pos-new-screen#Register-fields). |
 
 The **Dimensions** group must carry a real legal entity — a register cannot be saved on the "general" one — and the **Accounts** group holds the register's own accounts and currency, used wherever a term takes an account "from the register".
 
@@ -62,7 +63,7 @@ A print form (**Report Definition** of type user form) already carries its own *
 The machine's printer wins over the form's printer, but only for the POS sales invoice and sales return. Kitchen (preparation) forms, forms listed under another form's **Related Forms**, and the forms of other documents keep using the printer written on the form. The name must match the printer's name in Windows exactly. If it is not installed on the machine, nothing prints and the error is written to the POS log.
 
 ::: tip Different full-invoice designs for different machines or invoices
-The full-invoice form is chosen the same way as the small receipt: **Form Criteria**, **Record Category** and **Invoice Classification (Related To POS)** on the form are respected, and the first matching form in order wins. So two full-invoice forms can exist side by side — for example one with the criteria *Register = POS-01* and a general one after it — and each machine prints the one that matches.
+The full-invoice form is chosen [the same way as the small receipt](/modules/pos/pos-payment-and-tender#The-receipt): **Form Criteria**, **Form Doc Category** and **Invoice Classification (Related To POS)** on the form are respected, and the first matching form in order wins. So two full-invoice forms can exist side by side — for example one with the criteria *Register = POS-01* and a general one after it — and each machine prints the one that matches.
 :::
 
 ### Charges added to an invoice

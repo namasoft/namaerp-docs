@@ -12,6 +12,7 @@
   <LandingCard icon="🗺️" title="نقاط البيع (Nama POS) — نظرة عامة" link="/ar/modules/pos/pos-overview.md" details="ما هو النظام، ومكوّناته (الماكينة، كابتن أوردر، الخادم، الملحقات)، ومن يستخدم كلًّا منها." />
   <LandingCard icon="💿" title="تنزيل ماكينة جديدة" link="/ar/modules/pos/pos-installation.md" details="الإعداد لأول مرة: SQL Server، قاعدة البيانات المحلية، المُنصِّب، شاشة الإعدادات، وأول تزامن مع الخادم." />
   <LandingCard icon="🚀" title="البداية على الماكينة" link="/ar/modules/pos/pos-getting-started.md" details="التشغيل، تسجيل الدخول، القائمة المنزلقة، اختصارات لوحة المفاتيح، قفل الشاشة، اعتماد المشرف، اللغة والمظهر." />
+  <LandingCard icon="🖥️" title="شاشة نقطة البيع الجديدة" link="/ar/modules/pos/pos-new-screen.md" details="شاشة البيع الثانية: فتحها عند الدخول أو من القائمة، في تطبيق سطح المكتب أو المتصفح، وتصميما التجزئة والمطاعم، وإعدادات العرض." />
 </LandingGrid>
 
 ### البيع

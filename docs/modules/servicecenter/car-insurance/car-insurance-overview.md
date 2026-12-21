@@ -19,7 +19,7 @@ A customer who has licensed `srvcenter-insurance-and-installments` and nothing e
 
 The **Insurance Company** master file (*شركة تأمين*) — and the **External Agency** file beside it — do not belong to the insurance licence. They sit in **cars → Car Files**, which belongs to [the vehicles sub-module](/modules/servicecenter/cars-setup/servicecenter-cars-overview.md), `srvcenter-subitems`. Without that code the Insurance Company screen is not merely hidden from the menu; the record type does not exist in the installation, so no insurance company can be created.
 
-And an insurance company is required everywhere. The **Insurance Policy Issuance Order** demands one before it can be committed, and so does the **Car Insurance Program** — which is what carries the price bands and the rate. Every programme belongs to one company, and the policy pickers of the order and the receipt are filtered by company.
+And an insurance company is required almost everywhere. The **Car Insurance Program** — which is what carries the price bands and the rate — demands one, and the **Insurance Policy Issuance Order** demands an insurance company or a broker before it can be saved. Every programme belongs to one company, and the policy pickers of the order and the receipt are filtered by company.
 
 The whole `cars` menu root is gated the same way, so both the **Car Insurance** and the **Car Installment** folders disappear from the menu without `srvcenter-subitems` even though the documents inside them are licensed separately.
 
@@ -32,7 +32,7 @@ The Car Insurance Program looks like a rate card, and it is natural to assume th
 | Figure | Where it comes from | Booked by |
 |---|---|---|
 | **Insurance Price** (*سعر التأمين*) on the grid of the order, receipt and renewal | **Typed** on each row. Nothing fills it. | Order, receipt, renewal |
-| **Policy Value** on the policy | Worked out on save from the programme band that covers the car price (zero when no band matches). A typed value is kept only when **Allow Calculating Policy Value Manually** (*السماح بحساب قيمة الوثيقة يدوياٌ*) is ticked in the Service Center configuration and the value is not zero | The delivery, as the price the customer is charged |
+| **Policy Value** on the policy | *Policy Value Before Discount* less the policy's *Discount* ([details](/modules/servicecenter/car-insurance/car-insurance-policy)). The value before discount is worked out on save from the programme band that covers the car price (zero when no band matches). A typed value is kept only when **Allow Calculating Policy Value Manually** (*السماح بحساب قيمة الوثيقة يدوياٌ*) is ticked in the Service Center configuration and the value is not zero | The delivery, as the price the customer is charged |
 | **Initial Cost** on the policy | Car price × the percentage typed beside it, or typed directly when no percentage is given | Receipt and delivery, as the cost — until the policy is bought |
 | **Actual Cost** on the policy | The net value of the policy's line on the purchase invoice | Receipt and delivery, as the cost — once the policy is bought |
 | **Purchase Value** on the purchase invoice | Car sale price × the programme band's percentage, filled when you pick the policy | The purchase invoice |
@@ -68,7 +68,7 @@ Al-Sahra creates one record: `INS-02` **Wafa Insurance** / *وفاء للتأم�
 
 An insurance programme records a deal Al-Sahra has struck with one insurer: *for cars in this price band, of this brand or this model, the policy costs this percentage and the buyer's share is that percentage*. Al-Sahra sets up **`INSP-WAFA-COMP` Wafa Comprehensive** / *وفاء الشامل* against `INS-02`.
 
-The header carries the insurance company (required), a **Priority** (*الأولوية*, also required), a date range, two commission percentages, **Program Details** (*تفاصيل البرنامج*) and five attachment slots for the signed agreement. Of these, only the insurance company affects how the programme is used: the programme picker is filtered by it.
+The header carries the insurance company (required), an **Inactive** tick (*غير نشط* - `inActive`), a **Priority** (*الأولوية*, also required), a date range, two commission percentages, **Program Details** (*تفاصيل البرنامج*) and five attachment slots for the signed agreement. Of these, only the insurance company and *Inactive* affect how the programme is used: the programme picker is filtered by the company and never offers an inactive programme.
 
 The value is in the grid: **one row per price band**.
 
@@ -95,7 +95,7 @@ The programme's only validation is that a band's lower bound may not exceed its 
 
 When you pick a programme on a policy, the picker offers the programmes that match on three things: the **insurance company**, the **car price falling inside a band**, and the **brand and item matching or being left empty**. When more than one band of the chosen programme covers the price, the more specific one wins — a band naming both the brand and the item beats one naming only the brand, which beats one naming neither. On a tie the band listed first in the grid wins. When the policy carries a policy category, only bands of that category count.
 
-To take an old rate card out of circulation, remove its bands or delete the record.
+To take an old rate card out of circulation, tick its **Inactive** box. The pickers on the policy, the installment quotation and the car sales order then hide it, and saving any of those three with it is refused with *Car insurance program {0} is inactive* — «برنامج تأمين السيارة {0} غير نشط» (policy) or *Car insurance program {0} at line {1} is inactive* — «برنامج تأمين السيارة {0} في السطر {1} غير نشط» (quotation and sales order lines).
 
 The commission that reaches accounting is the **Commission Value** column on the [insurance purchase invoice](/modules/servicecenter/car-insurance/car-insurance-purchase-invoice.md), typed line by line.
 

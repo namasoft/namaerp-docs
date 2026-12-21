@@ -1,5 +1,5 @@
 ---
-entities: [FinancialPaper, FPBook, BankPortfolio, BankNotice, OpenningFinancialPaper, FinancialPaperAgio, FinancialPaperCancel, FPTransfer, PostponedBankPortfolio, PostponedPortfolioReturn, FinancialPaperAgioReturn, FPPartialPayment, FPReceiptRequest]
+entities: [FinancialPaper, FPBook, OpenningFinancialPaper, FinancialPaperCancel, FPPartialPayment, FPTransfer, FinancialPaperAgio, FinancialPaperAgioReturn, FPReceiptRequest]
 menu: Banks → Master Files → Commercial Paper
 ---
 
@@ -37,16 +37,30 @@ The paper is rarely created on its own; it's usually generated from a **receipt 
 
 The **Commercial Paper Book** (`Banks > Settings > Commercial Paper Book`) organizes the papers' numbering and custody — just like a physical chequebook — so you know which papers are in which book and with whom. A book can also carry a **Receipt Book**: a pad of numbered receipts handed out against the cheques, described in [Receipt Books](/platform/payments/receipt-books).
 
+| Field | Id | Rule |
+|---|---|---|
+| **Type** | `type` | Required: **Cheque** or **Bill Of Exchange**. |
+| **Bank account** | `bankAccount` | Required for a cheque book, unless **Received Papers Book** is ticked or the Accounting option **Allow Cheque Book Without Bank Account** (`allowChequeBookWithoutBankAccount`) is on. |
+| **Received Papers Book** | `receivedPapersBook` | Ticked: a book for received papers. The **Book** field of a paper offers only received-papers books for a received paper, and only the other books for an issued one. |
+| **Custodian** | `custodian` | The employee holding the book. Informational. |
+| **Receipt Book** | `rbook` | Must have **Used With Commercial Papers Books** ticked; cannot be swapped once one of its receipts is attached to a paper (see the messages). |
+| **Cheques Count** | `chequesCount` | Number of papers **Generate Cheques** creates. |
+| **Automatic Coding**, **Prefix**, **Suffix First Number**, **Suffix Maximum**, **Suffix Length** | `autoCoding.*` | The papers' codes. Cannot be changed once a saved paper uses the book: *Can not change auto coding as the record was used in documents* (no Arabic text). With **Automatic Coding** off and a first/last number set, a paper's code suffix must fall in that range and **Suffix Length** is required. |
+| **Omitted Chars From Prefix** | `omittedCharsNum` | When an issued paper of this book is saved with no cheque number, its **Cheque Number** becomes its code minus this many leading characters. |
+
+An issued paper can move to another book only while it is **Created**: *You can change the book only when paper status is created* — «يمكن تغيير الدفتر فقط إذا كانت حالة الورقة منشئة».
+
 ## The documents that drive the cycle
 
-- **Opening Commercial Paper** (`Banks > Cheques > Openning Commercial Paper`) — to enter existing papers at go-live with their balance and current status.
-- **Bank Portfolio** (`Banks > Cheques > Bank Portfolio`) — deposits received papers at the bank for collection (status moves to "Portfolioed"). There's also the **Postponed Bank Portfolio** and **Postponed Portfolio Return** for deposits before the due date and reversing them.
-- **Bank Notice** (`Banks > Cheques > Bank Notice`) — the bank's notification of the paper's outcome: **collection** (moves to "Collected") or **return** (to "Temporary/Finally Bounced").
-- **Agio** (`Banks > Cheques > Agio`) and **Agio Return** — discounting the paper at the bank before its due date for a commission, and reversing it.
-- **Financial Paper Cancel** — to cancel a paper.
-- **Partial Payment** — to record payment of part of a paper's value.
-- **Financial Paper Transfer** — to move/endorse a paper.
-- **Receipt Request** — to request receiving a paper before recording it.
+- **Opening Commercial Paper** (`Banks > Cheques > Opening Commercial Paper`) — to enter existing papers at go-live with their balance and current status.
+- **Bank Portfolio**, **Postponed Bank Portfolio**, **Postponed Portfolio Return** and **Bank Notice** — deposit received papers at the bank and record their collection or bounce; see [Bank Portfolio and Bank Notice](/modules/accounting/banks-and-cheques/bank-portfolio-and-bank-notice).
+- **Agio** (`Banks > Cheques > Agio`) and **Commercial Paper Agio Return** — discounting the paper at the bank before its due date for a commission, and reversing it.
+- **Commercial Paper Cancel** — to cancel a paper.
+- **Commercial Papers Partial Payment** — to record payment of part of a paper's value.
+- **FP Transfer** — to move a paper to another party or custody.
+- **Commercial Papers Receipt Request** — to request receiving a paper before recording it.
+
+Opening, cancel, partial payment, transfer and agio are described below.
 
 ![The Bank Portfolio screen](../../../ar/modules/accounting/images/cheques/bank-portfolio-en.png)
 
@@ -55,6 +69,77 @@ Receive (receipt voucher) → Received → Deposit (bank portfolio) → Portfoli
 :::
 
 Each of these documents moves the paper's status and records its appropriate accounting effect (moving the value between a "cheques under collection" account and the bank account, for example), and the source of these accounts is each document's term.
+
+### Rules every paper document shares
+
+- Each line writes a status entry on its paper dated with the document's value date; the paper's status is the latest entry's. A paper appears once per document.
+- A paper cannot be used at a date earlier than a later document that already moved it, and cannot get the same status twice in a row from two documents (two portfolios, for example) — see the messages below.
+- Removing a line or deleting the document returns the paper to its previous status. The portfolio documents, Bank Notice, partial payment, opening and agio refuse this once a later document has moved the paper.
+- Changing the value date of a saved document is refused when it would reorder the paper's status history.
+
+## Opening, cancel, partial payment and transfer
+
+The accounts each document books are on [Commercial Paper Document Terms](/modules/accounting/document-terms/acc-terms-commercial-papers).
+
+### Opening Commercial Paper
+
+Loads papers that exist at go-live (`OpenningFinancialPaper`).
+
+- **Status** (`lines.status`), required: **Endorsed**, **Issued**, **Portfolioed**, **Received**, **Temporary Bounced** or **Agio**. On save the paper gets that status and the entry uses the term tab of that status; a line whose tab is empty is refused (*Receiving Account Sides are not Set* and the like).
+- **Bank account** (`lines.bankAccount`) — on save, a paper with no bank account takes it.
+- **Creating the papers from the document:** with the Accounting option **Create Commercial Papers From Opening Document** (`createFinancialPapersFromOpeningDocument`), leave **Paper** empty and fill the creation columns on the line (**Paper Code**, **Book**, **Cheque Number**, **Amount**, **Currency**, **Due Date**, ...). **Due Date** is required, and either **Book** or **Paper Code**: *Commercial paper book can not be empty* — «دفتر الورقة التجارية لا يمكن أن يكون فارغًا». The paper is created as received, or issued when the line status is **Issued**. Deleting the document deletes those papers when **Delete Generated Commercial Paper When Deleting Owner Document** is on. Without the option, **Paper** is required.
+
+### Commercial Paper Cancel
+
+| Term setting | Papers accepted | Status after save | Entry |
+|---|---|---|---|
+| Default | **Issued**, **Endorsed**, **Temporary Bounced**, **Received** | **Cancelled** | Term pair on the paper value |
+| **Partial Cancel** | Also **Collected**, **Partial Cancel**, **Partial Paid** | **Partial Cancel** until the papers' cancelled total reaches its value, then **Cancelled** | Term pair on **Cancel Value** |
+| **Use with created cheaques only** | **Created** only: *Commercial Paper status should be Created* (no Arabic text) | **Cancelled** | None |
+
+Line fields: **Cancel Value** (`lines.cancelValue`; without **Partial Cancel**, or when left empty, it is the paper value), **Rejection Reason** (`lines.rejectionReason`), **Rejection Reference** (`lines.rejectionRef`: Journal Entry, Receipt Voucher or Commercial Paper). A **Finally Bounced** paper cannot be cancelled; settle it with a partial payment.
+
+### Commercial Papers Partial Payment
+
+Records payment of part of a paper (`FPPartialPayment`), typically a bounced cheque settled in instalments.
+
+- Accepts a received paper in **Partial Paid**, **Received**, **Temporary Bounced** or **Finally Bounced** (not Finally Bounced when the term has **Prevent Save If Paper Status Is Finally Bounced**). Issued papers (term **Use Issued Commercial Paper Instead Of Receipt**) are not status-checked.
+- A paper that carries a bank account must carry the header's **Bank account**.
+- **Partial Paid Value** (`lines.partialPaidValue`) — the amount paid now; the entry is booked on it. It cannot exceed what is unpaid.
+- **Unpaid Value** (`lines.unPaidValue`) — calculated: paper value − all partial payments including this line.
+- **Paper Delivered To The Customer** (`lines.paperDeliveredToTheCustomer`) — allowed only when this line leaves nothing unpaid.
+- Status after save: **Partial Paid**; **Collected** once the partial payments reach the paper value.
+
+### FP Transfer
+
+Moves papers to another party or custody (`FPTransfer`) without changing their status. Papers in **Created** or **Cancelled** are refused.
+
+| Field | Id | Rule |
+|---|---|---|
+| **Subsidiary** / **To Subsidiary** | `lines.subsidiary`, `lines.toSubsidiary` | Employee, Bank account or Safe: the custody the paper leaves and the one it goes to. When **Subsidiary** is filled, the paper's subsidiary becomes **To Subsidiary** on save. |
+| **Concerned Party** / **To Concerned Party** | `lines.concernedParty`, `lines.toConcernedParty` | Customer, Supplier, Account or Employee. When **To Concerned Party** is filled, it becomes the paper's concerned party on save. |
+| **To Branch**, **To Department**, **To Analysis Set**, **To Sector** | `toDimensions.*` | Dimensions of the "To" entry lines; empty → the document's. |
+
+The entry books the paper value on the term's From pair and To pair. The To pair uses **To Subsidiary** and **To Concerned Party** (empty → **Subsidiary** and **Concerned Party**) and the To dimensions.
+
+### Agio and Commercial Paper Agio Return
+
+**Agio** (`FinancialPaperAgio`) discounts papers at the bank before their due date; **Commercial Paper Agio Return** (`FinancialPaperAgioReturn`) undoes it.
+
+| Document | Papers accepted | Status after save |
+|---|---|---|
+| **Agio** | **Received** or **Temporary Bounced** | **Agio** |
+| **Commercial Paper Agio Return** | **Agio** | **Received** |
+
+A paper that carries a bank account must carry the header's **Bank account**.
+
+| Field | Id | Rule |
+|---|---|---|
+| **Agio \| Value**, **Agio \| %** | `lines.agioValue`, `lines.agioPercentage` | The bank's discount. Enter either one; a value recalculates the percentage, otherwise the percentage gives the value (percent of the paper value). |
+| **Deduction1 \| Value / %** … **Deduction3 \| Value / %** | `lines.deduction1.value`, `lines.deduction1.percent` … `deduction3` | Three further charges, entered the same way. A non-zero deduction needs its account pair on the term. |
+| **After Agio Value** | `lines.afterChargesValue` | Calculated: paper value − agio − the three deductions. |
+
+The entry books the paper value on the term's **Paper Effect** pair, and the agio value and each deduction on their **Agio Effect** pairs. Deleting the document, or removing a line, is refused once a later document has moved the paper.
 
 ## Driving the cycle from the paper itself
 
@@ -115,5 +200,14 @@ Printing the cheque itself uses **bank-specific templates** (Ahli United, Arab A
 | *The number {0} must be in range {1} - {2}* — «يجب أن يقع الرقم {0} داخل النطاق {1} - {2}» | The paper's number falls outside the **first number — last number** range declared on its commercial-paper book. | Use a number inside the book's range, or widen the range on the book. |
 | *You cannot change receipt book {0} because its receipt paper {1} is used with commercial paper {2}* — «لا يمكنك تغيير دفتر الإيصالات {0} لأن الإيصال {1} منه مستخدم في الورقة التجارية {2}» | The **receipt book** on a commercial-paper book is being swapped while one of its receipts is already attached to a paper. | Detach the receipt from the paper, or keep the book as it is. |
 | *Receipt book {0} cannot be used with commercial paper books* — «دفتر الإيصالات {0} لا يمكن استخدامه مع دفاتر الأوراق التجارية» | The receipt book chosen does not have **used with financial book** ticked. | Tick that flag on the receipt book, or choose one that already has it. |
-| *Commercial Paper status should be portfolioed or agio* — «حالة الورقة التجارية يجب أن تكون في حافظة أو أجيو» | A **Bank Notice** line names a received paper whose status is not Portfolioed, Agio or Endorsed — the notice has nothing to act on. | Put the paper in a portfolio (or discount it) first, then raise the notice. |
-| *Commercial Paper status should be either Temporary Bounced or Received* — «الورقة التجارية لا بد أن تكون مرفوضة مؤقتا أو مستلمة» | A **Financial Paper Cancel** line names a paper whose status is not one of Issued, Endorsed, Temporary Bounced or Received, so it cannot be cancelled outright. | Check the paper's current status; a collected or already-cancelled paper is not cancelled here. |
+| *Commercial Paper status should be either Temporary Bounced or Received* — «الورقة التجارية لا بد أن تكون مرفوضة مؤقتا أو مستلمة» | A **Commercial Paper Cancel** line names a paper whose status is not one of Issued, Endorsed, Temporary Bounced or Received, so it cannot be cancelled outright. | Check the paper's current status; a collected or already-cancelled paper is not cancelled here. |
+| *Commercial Paper status should be either Temporary Bounced or Received or collected or partial cancelled* — «الورقة التجارية لا بد أن تكون مرفوضة مؤقتا أو مستلمة أو محصلة أو ملغاة جزئيا» | The same check when the cancel term has **Partial Cancel**. | As above. |
+| *Cannot use Commercial Paper {0} in this date because there is another process proceeding it* — «لا يمكن استخدام الورقة التجارية {0} في هذا التاريخ لوجودها في مستند بعد هذا التاريخ» | Another document already moved this paper at a later value date. | Date this document after that one, or undo the later document first. |
+| *Cannot use Commercial Paper  {0} in this document because previous step in {1} had the same effect* | The previous document on this paper already set the status this one sets (two portfolios in a row, for example). No Arabic text; it appears in English on Arabic screens. | Check the paper's history; the step is already done. |
+| *Cannot Delete Commercial Paper {0} because another process is made to it* — «لا يمكن حذف الورقة التجارية {0} لكونها مستخدمة في عملية أخرى» | A Bank Notice, partial payment, opening or agio document is being deleted, or one of its papers removed, after a later document moved that paper. | Delete the later document first. |
+| *Commercial Paper {0} status should be partial paid ,received ,temporary bounced or finally bounced* — «حالة الورقة التجارية {0} يجب أن تكون مسددة جزئياً أو مستلمة أو مرفوضة مؤقتا أو مرفوضة نهائياً» | A partial-payment line names a received paper in another status. With **Prevent Save If Paper Status Is Finally Bounced** the message ends at "temporary bounced". | Check the paper's status. |
+| *In commercial paper {0} partial paid {1} must be less than or equal to unPaid value {2}* — «في الورقة التجارية {0} القيمة المسددة {1} يجب أن تكون أقل من أو تساوي القيمة الغير مسددة {2}» | The partial paid value exceeds what earlier partial payments left unpaid. | Reduce **Partial Paid Value** to the unpaid value. |
+| *Commercial Paper {0} is not fully paid, you can not select the field {1}* — «الورقة التجارية {0} غير مسددة بالكامل، لا يمكنك اختيار الحقل {1}» | **Paper Delivered To The Customer** is ticked on a line that leaves part of the paper unpaid. | Untick it until the last payment. |
+| *Commercial Paper {0} status can not be Created or Cancelled* — «لا يمكن أن تكون حالة الورقة التجارية {0} منشأة أو ملغية» | An FP Transfer line names a paper still Created or already Cancelled. | Transfer only papers in circulation. |
+| *Commercial Paper {0} is not {1}* | An Agio line names a paper that is not Received or Temporary Bounced ({1} shows Received), or an Agio Return line names one that is not Agio. No Arabic text; it appears in English on Arabic screens. | Check the paper's status. |
+| *Please enter deduction 1 account sides* — «من فضلك أدخل الجوانب المحاسبية للاستقطاع الأول» | An agio line has deduction 1 and the term has no Subtraction1 pair (2 and 3 likewise). | See [Commercial Paper Document Terms](/modules/accounting/document-terms/acc-terms-commercial-papers). |

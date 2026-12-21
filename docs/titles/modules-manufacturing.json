@@ -6,6 +6,7 @@
     "/modules/manufacturing/manufacturing-bom.md",
     "/modules/manufacturing/manufacturing-routing.md",
     "/modules/manufacturing/manufacturing-work-centers.md",
+    "/modules/manufacturing/manufacturing-resources.md",
     "/modules/manufacturing/production-order-request.md",
     "/modules/manufacturing/production-orders.md",
     "/modules/manufacturing/production-execution.md",

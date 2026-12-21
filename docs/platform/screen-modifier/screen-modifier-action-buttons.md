@@ -32,7 +32,7 @@ A line is defined by *which* of the action columns you fill in. Fill in one — 
 | --- | --- |
 | **Report Definition** | Run a report, with its parameters fed from fields on the record. **Launch Type** decides how it opens. |
 | **URL Template** | Open **any** link, built from the current record — an external address with the record's values in it, a link to another record, or one that **opens a new, pre-filled record**. Covered in detail below. |
-| **Entity Flow** | Run an entity flow against the record. The flow must have at least one *manual* action line, or the modifier will not save. |
+| **Entity Flow** | Run an entity flow against the record. The flow must have at least one *manual* action line, or the modifier will not save. Each record reports whether the flow ran (see [What a manual run reports](/platform/entity-flows/introduction-to-entity-flows#What-a-manual-run-reports)). |
 | **Notification Definition** | Send a notification about the record — the manual counterpart to a notification that normally fires on its own. |
 | **GUI Post Actions** | Run a custom screen behaviour your implementer has written. It has to be defined as manual. |
 | **Bulk Edit Config** | Open a bulk-edit dialog for the rows selected in a list. This one is **list-only** — ticking any of the edit-screen placement boxes on the same line is rejected when you save. |

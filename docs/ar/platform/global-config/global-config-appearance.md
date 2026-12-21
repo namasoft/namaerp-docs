@@ -31,6 +31,8 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 
 **عرض اوبشن طباعة الباركود القديم في قائمة المزيد** `value.info.showOldBarcodeMenu` — يبقي قائمة الباركود القديمة ظاهرة. ولا تلزم إلا حيث ما زال مسار عمل باركود قديم مستعملاً.
 
+**كيانات تفتح دائماً في الGUI الجديد** `value.info.entitiesAlwaysOpenedInNewGUI` — جدول؛ كل سطر فيه **النوع** أو [قائمة الأنواع](/ar/platform/automation-and-rules/entity-type-lists). في الواجهة القديمة، فتح قائمة نوع مدرج أو أحد سجلاته يعيد تحميل الشاشة نفسها في الواجهة الجديدة. محررات النوافذ المنبثقة والقوائم المضمّنة في شاشة قديمة تبقى في الواجهة القديمة، ولا تتأثر تقارير القوائم. استعمله لإيقاف الشاشات القديمة لأنواع محددة بينما **استخدام الGUI الجديد دائماً** غير مفعّل.
+
 **ثيم النظام الافتراضي** `value.info.defaultGUITheme` — الثيم الذي يبدأ به المستخدم إلى أن يختار ثيماً بنفسه. ويمكن أن يكون أي ثيم: أحد ثيمات النظام (وردي، كحلي، فيروزي، أخضر وغيرها) أو ثيماً مخصصاً. يسري على كل المستخدمين وكل متصفح جديد، ولا يتجاوز أبداً ثيماً اختاره أحدهم. ويتقدم عليه الثيم المحدد في ملف المستخدم أو في ملف الصلاحيات الخاص به. وتجد كل ثيمات النظام بالوضعين الفاتح والداكن في صفحة [الثيمات](/ar/platform/everyday-tools/ui-themes).
 
 ## شاشة الدخول والخلفية
@@ -62,6 +64,8 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 **لون الصنف المرتجع** `value.info.returnedItemColor` — الأسطر التي أُرجعت.
 
 **لون السطور المرسلة** / **لون السطور المرسلة بشكل غير صحيح** `value.info.sentLineStyle`, `value.info.inValidSentLineStyle` — الأسطر المرسلة بالفعل إلى نظام خارجي، وتلك التي فشل إرسالها في التحقق. اختر لونين مختلفين بوضوح: فتمييز «مرسل» من «مرسل ومرفوض» بنظرة هو الغاية كلها.
+
+**لون السطور الموقعة** `value.info.signedLineStyle` — سطور مستند الإرسال إلى مصلحة الضرائب الموقَّعة التي لم تُرسل بعد. الافتراضي `#FFD54F` (راجع [دليل الفاتورة الإلكترونية المصرية](/ar/modules/invoicing/egypt-einvoice-guide)).
 
 **السماح بالتفاف النص في الجداول** / **السماح بالتفاف النص في جداول القوائم** `value.info.allowTextWrapInGrids`, `value.info.allowTextWrapInListViews` — يتيح لنص الخلية أن يلتف على أكثر من سطر بدل بتره. أوضح للقراءة، لكن عدد الأسطر التي تسع الشاشة يقل.
 
@@ -106,6 +110,7 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 | طريقة عرض المستندات عند اختيارها من القائمة | Document Files Default Menu Item Behavior | `value.info.docDefaultMenuItemBehavior` | [بدء التشغيل والتنقل](#bd-ltshGyl-wltnql) |
 | الذهاب إلى الشاشة التي تم إنشاء السجل فيها عند فتحه | Go To Screen Where Record Was Created When Opening It | `value.info.shouldRedirectEditView` | [بدء التشغيل والتنقل](#bd-ltshGyl-wltnql) |
 | عرض اوبشن طباعة الباركود القديم في قائمة المزيد | Show Old Print Barcode Option in More Menu | `value.info.showOldBarcodeMenu` | [بدء التشغيل والتنقل](#bd-ltshGyl-wltnql) |
+| كيانات تفتح دائماً في الGUI الجديد | Entities Always Opened In New GUI | `value.info.entitiesAlwaysOpenedInNewGUI` | [بدء التشغيل والتنقل](#bd-ltshGyl-wltnql) |
 | ثيم النظام الافتراضي | Default System Theme | `value.info.defaultGUITheme` | [بدء التشغيل والتنقل](#bd-ltshGyl-wltnql) |
 | اسم الشركة (للعرض عند تسجيل الدخول ) | Company Name For Login Page | `value.info.companyNameForLoginPage` | [شاشة الدخول والخلفية](#shsh-ldkhwl-wlkhlfy) |
 | تعيين خلفية | Use Background Image | `value.info.useBackgroundImage` | [شاشة الدخول والخلفية](#shsh-ldkhwl-wlkhlfy) |
@@ -134,6 +139,7 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 | لون الصنف المرتجع | Returned Item Color | `value.info.returnedItemColor` | [ألوان وأنماط الجداول](#lwn-wnmT-ljdwl) |
 | لون السطور المرسلة | Sent Line Style | `value.info.sentLineStyle` | [ألوان وأنماط الجداول](#lwn-wnmT-ljdwl) |
 | لون السطور المرسلة بشكل غير صحيح | Invalid Sent Line Style | `value.info.inValidSentLineStyle` | [ألوان وأنماط الجداول](#lwn-wnmT-ljdwl) |
+| لون السطور الموقعة | Signed Line Style | `value.info.signedLineStyle` | [ألوان وأنماط الجداول](#lwn-wnmT-ljdwl) |
 | السماح بالتفاف النص في الجداول | Allow Text Wrap In Grids | `value.info.allowTextWrapInGrids` | [ألوان وأنماط الجداول](#lwn-wnmT-ljdwl) |
 | السماح بالتفاف النص في جداول القوائم | Allow Text Wrap In List Views | `value.info.allowTextWrapInListViews` | [ألوان وأنماط الجداول](#lwn-wnmT-ljdwl) |
 | عدد السطور في الجداول | Lines Count In Grids | `value.info.linesCountInGrids` | [ألوان وأنماط الجداول](#lwn-wnmT-ljdwl) |

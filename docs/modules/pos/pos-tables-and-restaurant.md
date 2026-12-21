@@ -107,3 +107,24 @@ A waiter opens a table, adds items — tapping favourites for speed and picking 
 ![Captain Order send](../../ar/modules/pos/images/mobile/pos-mobile-send-en.png)
 
 When Captain Order takes payment itself, its payment screen offers the same **Customer Unused Coupons** button (under **Can Show Customer Unused Coupons**) and **Pay Through Payment Provider** button as the register's tender screen, described in [Payment & Tender](/modules/pos/pos-payment-and-tender#Online-payment-Geidea-and-Tamara). An amount the provider took is refunded to the customer if the payment is cancelled before the invoice is saved.
+
+### Sign-in and permissions
+
+These rules apply to every app that connects to the register (Captain Order, also in [self-checkout kiosk](/modules/pos/pos-self-checkout-kiosk) mode).
+
+- The app signs in on the register with a POS user and sends that sign-in's token with every later call. A sign-in survives a restart of the POS program and a shift close; it ends after 24 hours without use, or when the app signs out.
+- An app version that sends no token is refused: *This POS needs a newer version of the app. Update the Captain Order app, then sign in again* (English on Arabic screens too). Update the app and sign in again.
+- After 5 failed sign-ins in a row, that user name and the device's network address are refused for 5 minutes: *Too many failed sign-ins. Try again in 5 minutes* (English only; the number is the minutes left). Failures from the network do not lock the user out at the register itself, and the other way round.
+- The app checks the permissions of its own signed-in user, granted in any of the ways described in [POS Security Profiles](/modules/pos/erp-setup/pos-security-profiles). Deleting lines needs **Can Delete Sales Line** on that user, not on the cashier signed in at the register.
+- A customer's mobile typed in the app is checked against the **Field Formats** lines for the customer mobile when it is entered, with the same rules as saving the customer ([Input Rules and Limits](/platform/fields-and-entities-settings/fields-settings-input-validation#Field-Formats)).
+- The app saves its orders on the register, so a cashier must be signed in there and the shift open. Otherwise: *No user is logged in to the POS, please log in first* — «لا يوجد مستخدم مسجل الدخول على نقطة البيع، من فضلك سجل الدخول أولاً».
+
+When paying through a payment provider from the app fails, the app shows the register's reason (English only):
+
+| Message | Why | What to do |
+|---|---|---|
+| *The invoice has no currency, set the currency of the register* | The order reached the register without a currency. | Set the currency on the register record and sync. |
+| *The POS server could not read the invoice sent by the app, check the POS log* | The register could not read the order the app sent. | Send the POS log to support. |
+| *The payment provider did not return an order number, the customer may still have received the payment request* | The provider created no order. | Check with the customer before asking again. |
+| *Could not show the QR code of the payment, use the payment link instead* | The QR code could not be drawn; the request was cancelled. | Send the payment link instead. |
+| *The online payment failed on the POS server: {0}* — «فشل الدفع الإلكتروني على خادم نقطة البيع: {0}» | Any other failure; `{0}` is the technical reason. | Send the reason and the POS log to support. |

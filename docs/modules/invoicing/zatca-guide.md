@@ -148,7 +148,7 @@ A standard invoice must name the buyer and identify it. A simplified one needs n
 
 The buyer's name is the customer's Arabic name, its VAT number is the customer's **Tax Registeration NO**, and its address follows the same fields as the seller's. When the country is SA, the **Postal Code** must be 5 digits.
 
-The identity is a scheme plus a value. If **ZATCA Buyer Id Type** is set on the customer's Tax Info, Nama uses that scheme and takes the value from the matching field:
+The identity is a scheme plus a value. If **ZATCA Buyer Id Type** (`zatcaIdType`) is set on the customer's Tax Info, Nama uses that scheme and takes the value from the matching field:
 
 | Code | Identity | Value taken from |
 |---|---|---|
@@ -210,6 +210,8 @@ How the unit price, discounts and service fees are worked out is set by the sett
 **Amount due.** The amount due is sent to two decimals, exactly as the document totals it. Nothing is rounded to a whole riyal and no rounding amount is sent, so the total ZATCA receives, and the total shown when the QR code is scanned, is the document's net.
 
 **Issue date and time.** The issue date sent is the document's **Value Date**, and the issue time is the time of day the document was created. A document dated yesterday but entered today at 10:15 goes out with yesterday's date and 10:15. Saving the document again does not change its time.
+
+**Supply date.** Sales invoices, sales returns and sales replacements send their **Delivery Date** (`deliveryDate`) as the supply date. When it is empty, and on every other document, the issue date is sent as the supply date.
 
 ### Service fees sent as a document charge
 

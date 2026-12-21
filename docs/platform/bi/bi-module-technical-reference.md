@@ -1753,7 +1753,9 @@ The command appears only for users whose security profile grants **Can Import** 
 **Export Dashboard JSON** in an open dashboard's **More** menu produces a file in exactly this
 format — the dashboard together with its widgets, wizards and cross-filters. Exporting an existing
 dashboard is the quickest way to get a working template, and the way to copy a dashboard from one
-installation to another.
+installation to another. **Export Widget JSON**, a button on a saved widget record, writes the same
+format for that one widget, with the wizard, report definition and cross-filters it uses and the widgets
+and dashboards it drills down to.
 :::
 
 ---

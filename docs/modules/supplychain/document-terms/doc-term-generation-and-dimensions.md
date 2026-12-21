@@ -62,7 +62,7 @@ This group controls the downstream documents this document creates when it is co
 
 **Generated Document Type** (`termConfig.generatedDocumentType`) — Target entity type that generation produces, on generation-capable documents.
 
-**Rule Set** (`termConfig.ruleSet`) — A named extra-document-creation rule set that controls which extra documents are spawned and how. Use it when generation logic is more complex than a single fixed target type.
+**Rule Set** (`termConfig.ruleSet`) — The Doc Generation Rule Set whose SC Creation Rules create extra documents each time a document on this term is saved; see [Document Generation Rules](/modules/supplychain/document-generation-rules).
 
 **Save Generated Documents As Draft** (`termConfig.saveGenDocumentsAsDraft`) — Generated documents are saved as drafts rather than committed (New Purchase Forecast).
 

@@ -40,9 +40,13 @@ Now you know what you need. It's time to find out who can supply it and at what 
 
 The **Purchase Quotation Request** is sent to potential suppliers asking: Can you supply these items? At what price? In what delivery timeframe? On what payment terms? It's usually sent to several suppliers (3-5 is common) to get competitive prices, including clear item specifications so everyone quotes on the same thing.
 
+Its **Status** (`status`) is picked by hand: In Progress, Expired, Canceled, Satisfied, Unsatisfied, Received, Other1, Other2. **Status Change Date** (`statusChangeDate`, read-only) is set to the current date and time on every save that changes the status.
+
 ### Receiving Quotations (PurchaseQuotation)
 
 Suppliers reply with their quotes, recorded as **Purchase Quotation** documents. Each captures the offered prices per item, the promised delivery time, payment terms, a validity period, and any notes. The reality is that not all suppliers reply on time, some prices are high, and some quotes have hidden conditions - which is where comparison helps.
+
+Its **Status** (`status`) is picked by hand: Submitted, Expired, Canceled, Disqualified, Qualified, Rejected, Received, Other1, Other2; **Status Change Date** (`statusChangeDate`) is stamped the same way. The status decides whether the price comparison collects the quotation (below).
 
 ### Comparing Quotations (PurchasePriceComparing)
 
@@ -140,7 +144,7 @@ The purchase documents follow the same two habits as the sales side: a **Collect
 
 **On the Purchase Price Comparing:**
 
-- **Collect Quotations Based On Request** — reads the quotation request named on the header and fills the comparison grid with every quotation received against it, so the offers sit side by side.
+- **Collect Quotations Based On Request Or From Doc** — fills the comparison grid with the lines of the purchase quotations whose **Quotation Request** is the one on the header; when the header has no quotation request, it takes the quotations whose **From Document** (`fromDoc`) is the comparing document's **From Document**. With neither filled it refuses with *Select a quotation request or specify the based-on document* — «اختر طلب عرض أسعار أو حدد بناءً على». A quotation is skipped when it was never committed (a draft), when its **Prevent Usage** is ticked, or when its status is in the term option **Quotation Statuses Excluded From Collecting** (`termConfig.excludedQuotationStatuses`; empty = Rejected, Canceled, Disqualified, Expired; see [Purchase Price Comparing options](/modules/supplychain/document-terms/doc-term-document-specific#Purchase-Price-Comparing)).
 - **Generate Purchase Orders For Best Prices** — creates the purchase orders that follow from the comparison, one per supplier holding a best price.
 
 **On the Purchase Return:**

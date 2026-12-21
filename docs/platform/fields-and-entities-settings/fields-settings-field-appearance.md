@@ -89,7 +89,7 @@ Do not confuse this grid with **Field Formats**, which lives on a different grid
 
 Long text fields are drawn as a plain box: whatever the user types arrives exactly as typed, with no headings, no bold, no lists. That is right for an internal note and wrong for text that ends up in a printed document — contract terms, a quotation preamble, a detailed item description that a customer will read.
 
-Listing a long-text field here turns it into a formatted editor. The user gets a small toolbar and can apply bold, italic, lists and similar formatting, and the formatting is preserved when the text is printed.
+Listing a long-text field here turns it into a formatted editor. The user gets a small toolbar and can apply bold, italic, lists, text colour and similar formatting, and the formatting is preserved when the text is printed.
 
 | Column | What it does |
 |---|---|

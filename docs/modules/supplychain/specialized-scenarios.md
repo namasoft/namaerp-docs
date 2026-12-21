@@ -1,6 +1,6 @@
 ---
-description: "Specialized supply chain scenarios: glass job orders and their operations, Service Item BOMs, document automation tools, tenders, and resources and activities."
-entities: [GlassJobOrder, GlassJobOrderReq, GlassOperationMap, ServiceItemBOM, OrderExecution, GlassJobOrderStatusUpdate, OrderDelivery, OrderFinished, OutsourceRequest, OutsourceIssue, OutsourceReceipt, OrderDamage, JOrderExpense, Tender, TenderCondition, DeliveryNumber, GlassOrderList, JobOrderPartialDelivery, SCDocRuleSet, SCExtraDocCreationRule, SCCopierExtraFields, OrderStatusQtyTrackConfig, DeliveryConfiguration, Resource, Activity, MaterialClassification]
+description: "Specialized supply chain scenarios: glass job orders and their operations, Service Item BOMs, document automation tools and tenders."
+entities: [GlassJobOrder, GlassJobOrderReq, GlassOperationMap, ServiceItemBOM, OrderExecution, GlassJobOrderStatusUpdate, OrderDelivery, OrderFinished, OutsourceRequest, OutsourceIssue, OutsourceReceipt, OrderDamage, JOrderExpense, Tender, TenderCondition, DeliveryNumber, GlassOrderList, JobOrderPartialDelivery, OrderStatusQtyTrackConfig, DeliveryConfiguration, MaterialClassification]
 ---
 # Specialized Scenarios
 
@@ -54,9 +54,7 @@ Two rules work together here. Saving a second Service Item BOM for a service tha
 
 Supply chain repeatedly generates one document from another (a receipt from a purchase order, an invoice from a delivery...). The system provides tools that make this generation automatic and controlled:
 
-- **Document Rule Set** (SCDocRuleSet): a central rules engine that triggers automatic document creation from source documents under defined conditions.
-- **Extra Document Creation Rule** (SCExtraDocCreationRule): defines generating an extra document on a particular event.
-- **Copier Extra Fields** (SCCopierExtraFields): determines which fields are copied when a document is derived from another, with entity-type-specific copy scripts.
+- **Doc Generation Rule Set** (SCDocRuleSet), **SC Creation Rule** (SCExtraDocCreationRule) and **Copier Extra Fields** (SCCopierExtraFields): extra documents created on save, and extra fields copied into documents created from others. See [Document Generation Rules](/modules/supplychain/document-generation-rules).
 - **Quantity Tracking Source Config File** (OrderStatusQtyTrackConfig): decides which quantity a document passes back to the document it was created from when quantity tracking is updated. A term points at one in its **Quantity Tracking Source Config File** option (`termConfig.orderStatusQtyTrackConfig`). Its lines (`details`) are tried top to bottom and the first whose **Criteria** (`details.criteriaDefinition`) the document matches applies; **Calculate Tracked Field In From Document From Field** (`details.quantityValueCopyType`) then picks the line's **Quantity**, **Satisfied (System + Manual)**, **Satisfied (System Only)**, the same two for **Satisfied2**, or **Zero**. A document that matches no line passes its plain quantity.
 - **Delivery Configuration File** (DeliveryConfiguration): keeps running totals of what was requested, finished and cancelled against each line of a root document — for five quantities: reservation, delivery, loading, and two spare ones (Other 1, Other 2). A term points at one in **Delivery Configuration File** (`termConfig.deliveryConfiguration`); a document on that term contributes only if it matches the file's **Criteria** (`criteriaDefinition`). Lines are kept apart by item and by the details ticked in the item configuration's **Dimensions For Delivery**.
   - **Affected quantity lines** (`affectedQtyLines`) say what the document adds: **Affect In** (`affectedQtyLines.affectIn`, which of the five quantities), **Quantity Type** (`affectedQtyLines.quantityType`: requested, finished or cancelled), **Source Quantity** (`affectedQtyLines.sourceQuantity`: the reserved quantity, the document quantity, a field or an SQL statement — the last two named in **Source Quantity ID**, `affectedQtyLines.sourceQtyFieldId`), **Component Effect Type** (`affectedQtyLines.effectType`: positive or negative), **Warehouse Source Type** (`affectedQtyLines.warehouseSourceType`, with **Source Warehouse ID**, `affectedQtyLines.sourceWarehouseFieldId`), and the conditions **Apply When** / **Do not Apply When** (`affectedQtyLines.applyWhen`, `affectedQtyLines.doNotApplyWhen`) and their query forms (`affectedQtyLines.applyWhenQuery`, `affectedQtyLines.doNotApplyWhenQuery`).
@@ -71,8 +69,7 @@ When you sell under a tender, for example a supply contract won from a governmen
 ## Resources and Activities
 
 Some specialized paths (such as job orders) rely on shared master files:
-- **Resource** (Resource): defines human and machine resources for job-order and manufacturing operations, with rates, periods, costs, and accounting setup.
-- **Activity** (Activity): a flexible file for tracking various activities and milestones within job orders.
+- **Resource** (Resource) and **Activity** (Activity): machines and crews with their cost rate per activity and date. See [Resources and Activities](/modules/manufacturing/manufacturing-resources).
 - **Material Classification** (MaterialClassification): classifies materials by type, grade, or source for reporting and analysis.
 
 ## Actions on these screens

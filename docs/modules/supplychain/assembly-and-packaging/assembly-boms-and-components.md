@@ -35,6 +35,8 @@ Picking the BOM on an assembly document copies the item, its unit, both warehous
 
 Each line names either an item or a **Component** (see below) in **Item/Component**, and says how much of it goes into how much finished product:
 
+- **Item code column** (`details.compItemCode`) — type or scan any item code of the item, including a code registered for one size, color, revision or unit. It fills **Item/Component** with that item and copies the code's **UOM**, **Color**, **Size** and **Revision ID** onto the line. Picking an item directly fills this column with the item's code; picking a Component clears it.
+
 - **Quantity For Assembly Item | UOM** and **Default Quantity** — how much of the component. The unit must be one of the component's **primary** units.
 - **Assembled Item Quantity | Quantity** and **UOM** — per how much of the finished item. Leave it empty and the system fills **1** of the BOM's Item UOM. The unit must be a primary unit of the finished item.
 

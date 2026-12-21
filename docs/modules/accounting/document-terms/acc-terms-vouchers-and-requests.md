@@ -98,7 +98,7 @@ its source, on screen; changing the grid later does not touch saved vouchers.
 | Option | Field | What it does |
 |---|---|---|
 | **Use From Doc For Debt Ages** | `termConfig.useFromDocForDebtAges` | The voucher settles the document it was created from. Cannot be combined with invoice rows on the same voucher. |
-| **Do Not Use Invoices In Debt Ages** | `termConfig.doNotUseInvoicesInDebtAges` | The invoices grid does not settle debt ages. |
+| **Do Not Use Invoices In Debt Ages** | `termConfig.doNotUseInvoicesInDebtAges` | The invoices grid does not settle debt ages. Its rows then need no invoice and no account, only an amount. |
 | **Do Not Check Invoices Total With Header Amount** | `termConfig.doNotCheckTotalInvoices` | Allows the invoices to add up to more than the voucher. |
 | **Consider Lines Amount When Collecting Invoices** | `termConfig.considerLinesAmountWhenCollectInvoices` | *Collect invoices* spreads the line amounts over the invoices instead of the header amount. |
 | **Fields Map For External Payment Added Lines** | `termConfig.fieldsMapForExternalPaymentAddedLines` | Which invoice fields are copied when an invoice adds itself to the voucher's invoices grid. |

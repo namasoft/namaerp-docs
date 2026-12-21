@@ -38,9 +38,15 @@ The supplier's item price isn't the whole true cost. There's freight, insurance,
 
 ### How It Works
 
-You link the document to the relevant receipt (or purchase order), then enter the charge lines. Each charge line names an **Expense Item**, and the expense item's **Distribution on items** decides how that charge is spread across the items: on value, quantity, weight, volume, length, density or area, on N1, N2 or N3, on the total average sales price (assembly documents), or manually. The result is that each item's cost rises by its fair share of the charges, so inventory value - and therefore cost of sale - reflects the true cost, not the supplier price alone.
+You link the document to the relevant receipt (or purchase order), then enter the charge lines. Each charge line names an **Expense Item**, and the expense item's **Distribution on items** decides how that charge is spread across the items: on value, quantity, weight, volume, length, density or area, on N1, N2 or N3, on the total average sales price (assembly documents), or manually. Free item lines get no share and are left out of the totals unless the expense item has **Distribute On Free Items** (`distributeOnFreeItems`) ticked. The result is that each item's cost rises by its fair share of the charges, so inventory value - and therefore cost of sale - reflects the true cost, not the supplier price alone.
 
 The document supports automatic, manual, and calculated lines, and supports scheduling payment of external charges via scheduling templates, linking charges to their payees over time.
+
+Payments on the Receipt Additional Cost:
+
+- Picking a supplier in **Subsidiary** fills **Payment Template** (`paymentTemplate`) from the supplier's own payment template, and the currency and rate from the supplier's account.
+- On save, the template builds the **Payments** grid (`scheduleLines`: installment code, payment percentage, value, remaining) on **Net Rate in Doc Currency** (`netInDocCurrencyRate`): the lines' total less their discount, plus tax, in the document's currency. The rules are those of [payment schedules](/modules/invoicing/payment-schedules-user-guide).
+- **Total paid** (`totalPaid`) is the sum of the **External Payment Lines** that count towards the balance, so it is zero until a payment is linked. **Remaining** (`remaining`) is the total after taxes in the document's currency less **Total paid**.
 
 ::: tip Additional Costs and Letters of Credit
 In imports via letters of credit, the LC charges (freight, insurance, customs, bank commissions) are accumulated and loaded onto the goods within the LC path. See [Letters of Credit](./letters-of-credit.md).

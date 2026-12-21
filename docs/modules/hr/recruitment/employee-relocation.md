@@ -52,7 +52,7 @@ Found at **Payroll > Main > Update Employee Info**, this document is the general
 | Employee State | Records a state change — **Working**, **Resigned**, **Dismissed**, **Pension**, **Suspended**, and more — effective from Value Date. |
 | Commencement Date / Contract End Date / Contract Period In Months | Employment-term dates. |
 | Group | The employee group this person belongs to. |
-| Salary Payment Method | How the employee is paid. |
+| Salary Payment Method | How the employee is paid (`salaryPaymentMethod`): Cash, Bank, Other, Other 1 to Other 5. |
 
 **Job Details:**
 

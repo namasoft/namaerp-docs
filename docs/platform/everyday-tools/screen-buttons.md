@@ -150,7 +150,8 @@ PDF instead. The rest are the list's own:
 | Export To Excel | Sends the grid as it currently stands — your columns, your sort, your filters — to an Excel file |
 | Revised / Unrevise | Seals or unseals every selected row in one go — see [Revise and unrevise](/platform/governance/revise-and-unrevise) |
 | Sort Direction | Flips between ascending and descending. Right-click it to choose which fields the sort runs on |
-| Filter and Sort | Opens the filter and sort panel |
+| Filter and Sort | Opens the filter and sort panel. Its conditions take the same operators as a [Criteria Definition](/platform/automation-and-rules/criteria-definitions#Building-the-conditions), including Is One Of and Within Period. The **Pin Filters Slider** switch on the panel keeps it open: the list then always opens with the panel shown, and Filter and Sort answers *Filters Group Is Fixed* — «شريط الفلترة والترتيب مثبت». The browser remembers the switch |
+| Tooltips | Lists the tooltips that run in this list; pick one to run it for the focused row. Appears only when a tooltip line has **Run In List View** ticked — see [Field Help and Tooltips](/platform/everyday-tools/field-help-and-tooltips) |
 | Result Columns | Chooses which columns the grid shows |
 | Auto Fit | Two buttons that look alike and do different things: the first stretches the columns to fill the window, the second sizes each column to the widest value in it |
 | Remove Filter | Clears every filter at once and returns the list to its full contents |
@@ -189,6 +190,10 @@ PDF's Arabic-capable font from the internet the first time, so on a computer wit
 Multi Line Copy is the one people miss. It asks how many copies you want and makes them all at once —
 if you are entering twenty lines that differ only in item code, filling in the first and copying it
 nineteen times beats typing the rest from scratch.
+
+The column menu and the right-click menu of every grid — detail grids, list screens and the selector
+pop-up — end with **Copy Header**, which copies the column's title to the clipboard and confirms with
+*Copied*.
 
 Most of these have keyboard equivalents that are quicker once your hands are already on the grid;
 they are listed under *Grid Shortcuts* in [Keyboard shortcuts](/platform/everyday-tools/shortcuts).

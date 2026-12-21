@@ -166,6 +166,8 @@ A timesheet line can also carry an **Expense Item** and a value — the taxi to 
 
 These two columns are not part of the standard Project Times grid; a firm that wants to record spend this way adds them to the grid through a screen layout change first. The alternative, and the more common one, is to raise the expense request directly on its own screen.
 
+**Generate Expense Request** (`genExpenseReq`), a button on the Project Times grid, opens a new, unsaved project expense request for the selected line: customer, employee (the line's, else the sheet's), the sheet's date, the project, and one line with the task, the employee and *Internal Account* ticked. Fill in the expense and save it. With no line selected it refuses *no line selected* — «اختر سطر أولا».
+
 ## Editing a sheet after it has been sent
 
 Once a manager has approved a line, that line is frozen. Its employee, project, task, date, times and remarks may not be changed and the line may not be deleted; the document as a whole cannot be deleted while any line on it is approved. Correcting approved work therefore starts with the approval document, not with the timesheet.

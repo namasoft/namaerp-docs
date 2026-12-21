@@ -50,6 +50,7 @@ Custom filters provide specialized filtering criteria that are pre-configured by
 - Multiple filters can be applied together
 - Filters from different groups work together (AND logic)
 - Filters from the same group work as alternatives (OR logic)
+- The selected filters are kept in the page address (URL): reloading the page or opening a copied link restores them, and next/previous navigation in a record opened from the list stays within them
 
 ### For Administrators and Support Staff
 

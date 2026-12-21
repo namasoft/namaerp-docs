@@ -26,6 +26,8 @@ Not every organization needs the full chain; many start straight from the **vouc
 
 In the header you set the **Document Term**, **Creation Date**, and **Value Date** (which determines the **Period**), the **Collector**, the **Receipt Book** and **Receipt** number (see [Receipt Books](/platform/payments/receipt-books)), and **Based On** if the voucher was generated from a prior document.
 
+When **Based On** fills a detail line for the party, the line's account is the party's **Main Account**; if that is empty, it is the **Main Account** row of the party's **Accounts Bag** whose account currency equals the party's currency.
+
 In the **Debit** block you specify the party the amount concerns: the **Subsidiary** (the party type and value: customer/supplier/employee...), the **Account**, the **Amount**, and the **Currency**. The voucher is organized into tabs:
 
 - **Details** — extra lines to distribute the amount across more than one account/subsidiary.
@@ -34,6 +36,8 @@ In the **Debit** block you specify the party the amount concerns: the **Subsidia
 - **Payments** — payment-method lines (cash, transfer, card...).
 
 The voucher also provides **installments** and **cost allocation** across cost centers.
+
+**Line Cost Must Be Distributed** (`lineCostMustBeDistributed`), a column on the detail lines of vouchers, orders and requests: when the **Cost Allocation** grid has lines, the lines ticked with it must total the cost lines, or saving is refused with *Total amount to be distributed {0} must equal total cost lines {1}* — «إجمالي قيمة السطور التي يجب توزيعها {0} يجب أن يساوي إجمالي قيمة التكاليف {1}». No ticked line, no check.
 
 ## The accounting effect
 
@@ -45,6 +49,8 @@ When many receipt/payment requests for the same party pile up and you want to ex
 
 ![The Consolidated Receipt Request screen](../../../ar/modules/accounting/images/receipts/consolidated-rv-request-en.png)
 
+**Pay Once Regardless Of Value** (`payOnceRegardlessOfValue`), on receipt/payment requests and consolidated requests: once any amount has been paid against the request, its remaining value is set below zero, so the request counts as fully paid even when the payment was smaller than its value.
+
 ## Actions on this screen
 
 The three stages of the chain each carry their own buttons, and knowing them is the difference between typing a voucher line by line and letting the screen fill itself.
@@ -54,6 +60,7 @@ The three stages of the chain each carry their own buttons, and knowing them is 
 - **Collect Vouchers** — the workhorse. It asks for a **from date**, a **to date**, the **document type** to look for (sales invoice, sales return, purchase invoice, purchase return, credit note, debit note, service-centre invoices and returns, or journal entry) and whether to **ignore the amount in the header**; it then fills the **Invoices** tab with that party's outstanding documents in the range, allocating the voucher's amount across them oldest first. Leave "ignore amount in header" off and it stops once the header amount is used up; tick it and it brings everything it finds.
 - **Copy Lines Accounts From Subsidiaries With Term Config** — fills the **account** on each detail line from that line's subsidiary, using the account bag and account type configured on the voucher's term. Use it after entering a batch of lines where only the parties were typed, instead of picking each account by hand.
 - **Create FP Lines From Installments** — turns the instalment lines you have selected into **Financial Papers** lines, one per instalment, each carrying that instalment's value and due date ready for the cheque details. The bridge from "these are the instalments being settled" to "these are the cheques settling them".
+- **Collect Installments By Papers** (`collectInstallmentsByPapers`; receipt voucher, payment voucher, receipt order) — fills **Installment Lines** with the real-estate instalments (sales contracts, opening sales, sales offers, initial sales contracts) whose financial paper is one of the papers in the **Financial Papers** tab, up to the total of those papers.
 - **Invoices System Entry Related To Payment/Receipt Documents** — opens the invoices this voucher was matched against. The quickest answer to "which invoice did this receipt actually settle?".
 
 **On the request:**

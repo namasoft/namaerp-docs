@@ -282,7 +282,7 @@ In **Preferred Email Sender**, select a specific configured email sender to use 
 ## Monitoring & Error Handling
 
 ### Execution Log
-Turn on **Enable Execution Log** to keep a history of every run. Each time the task executes—whether on schedule or via [Run Now](#Running-a-Task-on-Demand)—a new line is recorded in the **Task Schedule Execution Log** grid on the task, capturing:
+Turn on **Enable Execution Log - enableExecutionLog** to keep a history of every run. Each time the task executes—whether on schedule or via [Run Now](#Running-a-Task-on-Demand)—a new line is recorded in the **Task Schedule Execution Log** grid on the task, capturing:
 
 - **Start Time** — when the run began
 - **End Time** — when it finished
@@ -291,7 +291,7 @@ Turn on **Enable Execution Log** to keep a history of every run. Each time the t
 
 This gives you an at-a-glance audit trail: you can confirm a task is actually firing on schedule, see how long each run takes, and spot a run that failed.
 
-To stop the history growing without end — an every-minute job writes more than 1,400 lines a day — fill **Execution Log Retention By Days** on the task header. Each logged run then deletes this task's log lines older than that many days. Leave it at 0 or empty to keep every line.
+To stop the history growing without end — an every-minute job writes more than 1,400 lines a day — fill **Execution Log Retention By Days - logRetentionDays** on the task header. Each logged run then deletes this task's log lines older than that many days. Leave it at 0 or empty to keep every line.
 
 To clear lines by hand, tick them in the **Task Schedule Execution Log** list and use **Delete Selected Lines** (More menu or toolbar). Only the admin and users treated as admin may run it: *Only the admin and users treated as admin can delete the task execution log* — «حذف سجل تشغيل المهمة متاح لمدير النظام ومن يعامل كمدير نظام فقط».
 

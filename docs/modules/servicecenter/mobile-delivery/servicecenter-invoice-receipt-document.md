@@ -51,7 +51,7 @@ Every recalculation sets **every** detail line's warehouse to the header's **Dif
 
 The action **تحديث جدول الكميات الغير متطابقة / Generate Mismatched Quantities Lines** is the pivot of the whole document. Press it after you have entered the received quantities, and it:
 
-- merges duplicate rows for the same item — summing receipt quantities (and quantities too, for an item that is not on the source invoice), joining serial numbers and widening the from/to time window;
+- merges duplicate rows for the same item — summing receipt quantities (and quantities too, for an item that is not on the source invoice), joining serial numbers and widening the from/to time window. By default rows merge on the item alone; each box ticked under **Similar Lines Merge Options** (`termConfig.mergeLinesOptions`) on the توجيه — Consider Lot, Size, Color, Revision, Box, Measures, SubItem, Warehouse, Locator, Active Percentage, Inactive Percentage — adds that dimension to the match, so rows that differ in it stay separate;
 - recomputes every difference;
 - checks that each line's item is either on the source invoice or is a classified **packaging** item, failing with *The item in line {0} does not have specific classification* if it is neither;
 - totals the packaging items into the seven header package counters, according to the classifications configured on the توجيه;

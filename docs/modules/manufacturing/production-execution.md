@@ -1,6 +1,6 @@
 ---
-description: "The Production Execution document: recording each operation step's output as to-move, rejected, scrap or sample quantities, filling lines and time, auto-delivery, the issues, resource vouchers, quality documents and deliveries that committing generates, and common scenarios."
-entities: [ProductionExecution]
+description: "The Production Execution document: recording each operation step's output as to-move, rejected, scrap or sample quantities, filling lines and time, auto-delivery, the issues, resource vouchers, quality documents and deliveries that committing generates, manual and aggregated product deliveries, and common scenarios."
+entities: [ProductionExecution, ProductDelivery, AggregatedProductDelivery]
 menu: Manufacturing → Documents → Production Execution
 ---
 # Production Execution: Recording What Actually Happens
@@ -241,6 +241,30 @@ If **Auto Generate Sample Docs** is ticked on the execution, the lines that move
 As mentioned, with Auto Delivery enabled, completing the final operation triggers automatic receipt of finished goods into inventory.
 
 All of this happens automatically because you configured it in the document term settings. You control what gets auto-generated and what you handle manually.
+
+### Manual Product Delivery
+
+A **Product Delivery** (تسليم منتج) can also be entered by hand: **Manufacturing → Documents → Product Delivery**. It is the same document the execution generates.
+
+| Field | Id | Rule |
+|---|---|---|
+| **Production Order** | `productionOrder` | Required. Picking it fills **Item**, the unit, the warehouse and the other item dimensions, the production, expiry and retest dates from the order, and **Quantity** with the quantity waiting in the order's last operation. |
+| **From Document** | `fromDoc` | Optional. Picking a production execution fills the order from it, prefers the execution's dimensions and dates, and fills the co-product lines. |
+| **Item** | `invItem` | Required. Only the order's item and its co-products can be picked; with an **Expected Delivery Code**, only that planned line's item. |
+| **Expected Delivery Code** | `expectedDeliveryCode` | The order's planned delivery line this delivery counts against ([planned deliveries](/modules/manufacturing/production-orders)). Left empty, it is matched on save. |
+| **Quantity** | `quantity` | Required, not zero. Changing it recalculates each co-product line that has no expected delivery code: quantity × the co-product's rate on the order. |
+| **Details** | `details` | The co-product lines. Every line item must be the order's item or one of its co-products. |
+
+On save:
+
+- The quantity may not exceed what waits in the order's last operation. With **Use Production Movement System Entry** in the manufacturing configuration the refusal is *The document {0} will lead to negative quantity for order {1}, operation {2}* (English only); without it, *Qunatity can not exceed {0}* — «الكمية لا يمكن أن تتخطى {0}». **Do Not Use Production Movement Entries** in the delivery's term skips this check ([Product Delivery term](/modules/manufacturing/document-terms/mfg-terms-execution-and-delivery#Product-Delivery)).
+- *Production order {0} is closed or terminated* — «أمر الإنتاج {0} انتهى أو تم إغلاقه»: the order is closed.
+- *This Item is not in order* — «هذا الصنف ليس في أمر الإنتاج»: a line item is neither the order's item nor a co-product.
+- *Item has not expiry date* — «الصنف ليس له تاريخ انتهاء»: a production or expiry date was entered for an item without expiry.
+- *Must make Quality Assurance Doc For  Production Order* — «لابد من عمل مستند تحكم جودة لأمر الإنتاج الخاص بهذا التسليم»: the order has a **QC Check list** (`qualityCheckList`) and no **Quality Assurance document** has the order as its **From Document**.
+- The delivery creates a **Stock Receipt** for the product and co-products (book and term from the delivery's term), and sets the order's **Actual Completion Date** (`actualCompletionDate`) to the delivery's value date when everything delivered on the order equals the order quantity; otherwise it clears it.
+
+**Aggregated Product Delivery** (تسليم منتج مجمع, **Manufacturing → Documents → Aggregated Product Delivery**) delivers several orders in one document. Picking an **Aggregated Production Order** (`aggregatedProductionOrder`) or a **Carton Material Planning** (`crtnMaterialPlanning`) fills one line per production order with the quantity waiting in its last operation; picking a **Production Order** (`productionOrder`) sets it on every line. Saving creates or updates one Product Delivery per line, with the book and term named in the aggregated delivery's term ([Aggregated Product Delivery term](/modules/manufacturing/document-terms/mfg-terms-production-orders#Aggregated-Product-Delivery-and-Aggregated-Production-Order-Closing)); removing a line, or deleting the document, deletes that line's delivery.
 
 ### Production System Entries Update
 

@@ -12,7 +12,7 @@ A self-checkout kiosk lets shoppers scan their own items and pay by card without
 
 The register program must stay running, and its shift must be open, whenever the kiosk is in use.
 
-**Permissions for the staff who look after it.** Every staff action on the kiosk asks for a user name and password, and checks that user's [POS Security Profile](./erp-setup/pos-security-profiles.md). The kiosk checks the profile's **Capabilities** grid, so add each permission below as a line in the grid.
+**Permissions for the staff who look after it.** Every staff action on the kiosk asks for a user name and password, and checks that user's [POS Security Profile](./erp-setup/pos-security-profiles.md). A permission below counts however the profile grants it: its checkbox, a line in the **Capabilities** grid, or **All Capabilities**.
 
 ## Setting up the kiosk
 
@@ -40,7 +40,7 @@ Press **Login**. From then on the app opens straight into the kiosk's start scre
 
 ## Staff actions
 
-| Action | How | Permission line needed |
+| Action | How | Permission needed |
 |---|---|---|
 | Change a quantity | The + and − buttons on a line (− at one removes the line). Asked once per sale. | Can Edit Qty |
 | Abandon the sale | **Cancel**, or the device's Back button | Can Cancel Invoice Before Save |
@@ -61,6 +61,6 @@ Messages without Arabic text in the product appear in English on Arabic screens 
 |---|---|---|
 | *Please open shift first* — «يرجى فتح الوردية أولاً» | The register has no open shift. | Open it from the register icon, or at the register. |
 | *Register not exists* — «ماكينة غير موجوده» | Login on the settings screen could not find the register: a wrong URL or code, or **Available In Mobile Application** is not ticked. | Correct the URL or code, or tick the field and sync. |
-| *User does not have the capability* followed by the permission's name — «المستخدم ليس لديه هذه الصلاحية» | The user who signed in lacks that line in the Capabilities grid. | Sign in as a user who has it, or add the line. |
+| *User does not have the capability* followed by the permission's name — «المستخدم ليس لديه هذه الصلاحية» | The user who signed in lacks that permission. | Sign in as a user who has it, or grant it on the user's POS Security Profile. |
 | *There is no payment method matched pgw properties* | The card was approved but no row of the terminal's method group matched it. | Add a matching or catch-all row to the method group. |
 | *Open Shift firstly* | A sale was held while the register had no open shift. | Open the shift and hold the sale again. |

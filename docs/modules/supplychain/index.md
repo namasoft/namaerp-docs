@@ -97,6 +97,7 @@ Everything that enters your inventory, leaves it, or moves around inside it.
   <LandingCard icon="📜" title="Letters of Credit" link="/modules/supplychain/letters-of-credit.md" details="The letter-of-credit lifecycle: opening, shipments, costs, and expenses." />
   <LandingCard icon="⚖️" title="Weight Scale" link="/modules/supplychain/weight-scale.md" details="Weight scale configuration and the preparation documents tied to it." />
   <LandingCard icon="🧪" title="Specialized Scenarios" link="/modules/supplychain/specialized-scenarios.md" details="Other cases such as glass job orders, automatic document-generation rules, and tenders." />
+  <LandingCard icon="🔀" title="Document Generation Rules" link="/modules/supplychain/document-generation-rules.md" details="Rule sets that create extra supply chain documents on save, and Copier Extra Fields." />
 </LandingGrid>
 
 ### Setting the Rules

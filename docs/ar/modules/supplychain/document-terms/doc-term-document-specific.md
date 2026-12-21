@@ -81,7 +81,7 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 
 *ينطبق على: التحويل المخزني (Stock Transfer).*
 
-**نوع التحويل (Transfer Type)** `termConfig.transferType` — يصنّف التحويل (مثل داخلي مقابل بين الفروع)، وهو ما يتحكم في آثاره.
+**نوع التحويل (Transfer Type)** `termConfig.transferType` *(إجباري)* — **عادية**: تحويل داخل شركة واحدة. **بين الشركات (عادي)**: تحويل بين شركتين في المجموعة؛ راجع [التحويل بين الشركات](/ar/modules/supplychain/moving-stock). **بين الشركات (مشتريات)**: يجب أن يكون **بناءً على** في التحويل فاتورة مشتريات، ولا تُشترط حسابات المدين والدائن في التوجيه.
 
 **صلاحية التحويل العكسي (Reverse Transfer Capability)** `termConfig.reverseTransferCapability` — الصلاحية الأمنية المطلوبة لعكس/إلغاء التحويل.
 
@@ -277,8 +277,9 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 | دفتر أمر الشراء (Purchase Order Book) | `termConfig.purchaseOrderBook` | دفتر الأوامر المنشأة. إلزامي: يُرفض الإجراء وهو فارغ بالرسالة «الحقل {0} الموجود في التوجية لا يمكن أن يكون فارغاً». |
 | توجيه أمر الشراء (Purchase Order Term) | `termConfig.purchaseOrderTerm` | توجيه الأوامر المنشأة. إلزامي، بالرسالة نفسها. |
 | نسخ تم النسخ من سند بالسطور إلى بناءً على في أمر الشراء المنشأ (Copy Origin Doc From Lines To From Doc In Generated Purchase Order) | `termConfig.copyOriginDocToPurchaseOrderFromDoc` | يجعل **بناءا على** في الأمر المنشأ هو **تم النسخ من سند** في أول سطوره (عادةً عرض سعر المورد) بدلًا من سند المقارنة. |
-| Purchase Order Fields Map | `termConfig.purchaseOrderFieldsMap` | حقول إضافية تُنسخ إلى كل أمر منشأ، مكتوبة على هيئة خريطة حقول. لا يوجد لهذا الحقل عنوان عربي فيظهر بالإنجليزية. |
-| Run Fields Map on First Origin Doc from Details | `termConfig.runFieldsMapOnFirstOriginDocFromDetails` | يقرأ قيم المصدر في خريطة الحقول من **تم النسخ من سند** في أول سطر بدلًا من سند المقارنة. يظهر عنوانه بالإنجليزية كذلك. |
+| خريطة حقول أمر الشراء (Purchase Order Fields Map) | `termConfig.purchaseOrderFieldsMap` | حقول إضافية تُنسخ إلى كل أمر منشأ، مكتوبة على هيئة خريطة حقول. |
+| تشغيل خريطة الحقول على أول مستند أصل من التفاصيل (Run Fields Map on First Origin Doc from Details) | `termConfig.runFieldsMapOnFirstOriginDocFromDetails` | يقرأ قيم المصدر في خريطة الحقول من **تم النسخ من سند** في أول سطر بدلًا من سند المقارنة. |
+| حالات عروض الأسعار المستبعدة من التجميع (Quotation Statuses Excluded From Collecting) | `termConfig.excludedQuotationStatuses` | حالات عروض الأسعار التي يتخطاها إجراء **تجميع عروض الأسعار الخاصة بالطلب أو بناءً على**، مفصولة بفواصل. القيم: `Submitted` و`Expired` و`Canceled` و`Disqualified` و`Qualified` و`Rejected` و`Received` و`Other1` و`Other2`. إذا كان فارغًا = `Rejected,Canceled,Disqualified,Expired`. وأي قيمة أخرى تمنع حفظ التوجيه بالرسالة «حالة عرض السعر {0} غير صحيحة، القيم المسموح بها هي {1}». |
 
 ## بدء الجرد (Start Stock Taking)
 

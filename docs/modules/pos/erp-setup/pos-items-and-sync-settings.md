@@ -20,6 +20,8 @@ Both fields point at the same kind of record, **Pos Items To Send** (**Point of 
 
 Separately, any item with **Do Not Move To POS** (*عدم النقل إلى نقاط البيع*) ticked on the item file never reaches any register, and such an item cannot be put on an items-to-send list.
 
+**Do Not Move Next Save To POS** (`doNotMoveNextSaveToPOS`, *عدم إرسال الحفظ التالي لنقاط البيع*) on the item file skips one save: the save made with it ticked is not queued for the registers, and the option is cleared automatically right after, so later saves travel as usual.
+
 When you save the list, the items that were added to it or removed from it are re-saved in the background, so that the change actually reaches the registers. On a large catalogue that can take a while; tick **Do Not Recommit Items With Save** (*عدم إعادة حفظ الأصناف مع الحفظ*) to skip it.
 
 A sales price list can also maintain the list for you: set its **Add Items To "POS Items To Send"** field, and every time the price list is saved its items replace the lines of that file. A file maintained that way cannot be edited by hand, and two price lists cannot feed the same file.

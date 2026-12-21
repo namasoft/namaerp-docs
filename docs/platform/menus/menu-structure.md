@@ -182,6 +182,9 @@ than assuming the rest do not exist.
 
 Not to be confused with **Ctrl + K**, which searches for *records* rather than menu entries.
 
+**Ctrl + click** or **Alt + click** on a menu entry (or on its new-record button) opens it in a new
+browser tab, in every display mode.
+
 The menu itself can also be displayed three ways — as a tree, as a drill-down, or as a focused tree
 — and the choice is per person and per browser, remembered between visits. Someone whose menu looks
 unfamiliar in a screen-share has usually just picked a different mode.

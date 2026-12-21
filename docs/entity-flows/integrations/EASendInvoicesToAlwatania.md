@@ -47,7 +47,7 @@ select entityType, id from SalesReturn where valueDate >= dateadd(day, -1, getda
 
 - Once a document has been accepted, later edits to it in Nama are not sent. Deleting its successful row from the Alwatania Invoice Log is what makes it eligible to be sent again.
 - Every failure is also written to the server log, because a scheduled run reports its result to nobody who is watching.
-- The run can be stopped from the task monitor; progress reads "Sending documents ... to ... of ... to Alwatania".
+- The run can be stopped from the [task monitor](/platform/background-processing/system-task-monitor); progress reads "Sending documents ... to ... of ... to Alwatania".
 
 **Module:** integrations
 

@@ -18,6 +18,8 @@ A profile does nothing until users are attached to it:
 
 Profiles and users reach the register through the normal data sync, like any other master data (see [How POS Data Syncs with the Server](../pos-data-sync.md)). A user with no profile can sign in but is refused every action that needs a permission.
 
+The `admin` user of a new database is created with **Point Of Sale User** ticked and the POS security profile `default` (*الافتراضي*), which has **All Capabilities**; the profile is created if it does not exist.
+
 ![A POS Security Profile](../../../ar/modules/pos/images/erp-setup/pos-security-profile-en.png)
 
 ## Two ways to grant a permission
@@ -28,6 +30,8 @@ The **main** tab has two places that grant permissions, and the register accepts
 - **The Capabilities grid** (*الصلاحيات*) — each line picks one permission from a list. The list contains every checkbox permission *and* about twenty more that have no checkbox (they are marked "grid only" below). A permission is granted if its checkbox is ticked **or** it has a line in the grid.
 
 **All Capabilities** (*كل الصلاحيات*) at the top grants everything at once. It is meant for managers and support users.
+
+The Captain Order app, also in self-checkout kiosk mode, applies the same rules to the user signed in on it.
 
 ::: warning Restrictions and "All Capabilities"
 Some options *restrict* rather than grant — **Prevent View Notifications**, **Deactivate Shortcuts**, **Show Current Shift Invoices Only** and similar. Ticking **All Capabilities** on the same profile cancels those header restrictions. The grid-only restrictions (**Prevent Payment**, **Prevent Opening Old Invoices**, **Prevent Opening Old Returns**, **Read Item Code Using Scanner Only**, **Read Sales Invoice Code In Returns Using Scanner Only**) are the exception: they apply even to a profile with **All Capabilities**.
@@ -168,6 +172,7 @@ The tables group the permissions by what they control. The **Arabic** column is 
 | Can Use Calculator | إمكانية استعمال الآلة الحاسبة | The on-screen calculator. |
 | Can Use Keyboard | إمكانية استعمال لوحة المفاتيح | The on-screen keyboard. |
 | Can Enroll Fingerprints *(grid only)* | إمكانية تسجيل بصمة إصبع الموظفين | Enrolling users' fingerprints (see [Fingerprint Login](../pos-fingerprint-login.md)). |
+| Can Open New POS Screen *(grid only)* | إمكانية فتح شاشة نقاط البيع الجديدة | The **New POS Screen** entry of the classic slide menu (see [The New POS Screen](/modules/pos/pos-new-screen)). |
 | Prevent View Notifications *(restriction)* | عدم إمكانية الاطلاع على التنبيهات | Hides notifications. |
 | Deactivate Shortcuts *(restriction)* | تعطيل الاختصارات | Keyboard shortcuts do nothing for this user. |
 | Prevent Reorder Columns *(restriction, Advanced group)* | منع تغيير ترتيب أعمدة الجداول | The user cannot drag grid columns into a new order. |

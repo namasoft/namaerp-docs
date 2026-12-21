@@ -181,7 +181,7 @@ Pick a field on the Purchase Invoice to hold the notification number — usually
 
 ### The SFDA RSD Incoming Dispatches list
 
-**SFDA RSD Incoming Dispatches**, under *Administration*, is the worklist of what suppliers have sent you. It has one row per notification, GTIN and batch:
+**SFDA RSD Incoming Dispatches**, under *Administration*, is the worklist of what suppliers have sent you. It has one row per notification, GTIN and batch; when a notification lists the same GTIN and batch more than once, they become one row whose **Quantity** is their total:
 
 | Column | What it tells you |
 |---|---|

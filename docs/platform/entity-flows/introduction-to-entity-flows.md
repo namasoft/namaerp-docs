@@ -364,6 +364,12 @@ The **Manual Run Allowed Users** grid (`manualRunAllowedUsers`) on the Entity Fl
 - The first line matching the user and the record decides.
 - No line matches: refused if the grid has any Allow line, allowed if it has only Disallow lines.
 - A refused run fails with *You are not allowed to run entity flow {0} on {1}* (English only, no Arabic text in the product).
+
+### What a manual run reports
+
+- **Apply When Query** returns 0 for the record: nothing runs, with *Entity flow {0} was not run on {1} because the Apply When Query of the flow did not match the record* — «لم يتم تشغيل مسار الكيان {0} على {1} لأن السجل لا يحقق شرط التطبيق (Apply When Query) في المسار».
+- The flow does not apply to the record for another reason (inactive, criteria, dimensions, book, term): nothing runs, with *Entity flow {0} is not applicable for entity {1}* (English only).
+- From a [Screen Modifier button](/platform/screen-modifier/screen-modifier-action-buttons), each record that ran reports *Entity flow {0} was run successfully on {1}* — «تم تشغيل مسار الكيان {0} على {1} بنجاح», or, when the flow produced another record, *Entity flow {0} was run successfully on {1}, the resulting record: {2} {3}* — «تم تشغيل مسار الكيان {0} على {1} بنجاح، السجل الناتج: {2} {3}». A record that did not run makes the button show its message as an error.
 ---
 
 ## `Automatic` — Automatic

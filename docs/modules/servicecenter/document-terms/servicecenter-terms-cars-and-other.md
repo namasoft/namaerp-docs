@@ -89,7 +89,20 @@ car's Delivery Date field in the Basic Information block
 `termConfig.updateSalesInvoiceInSubItem`, `termConfig.updateTrafficLetterInSubItem`,
 `termConfig.updateTrafficLetterReqInSubItem`, `termConfig.updateSalesmanInSubItem`,
 `termConfig.updateCancelledByDoc`, `termConfig.updateDeliveryDateInSubItem`).
-Cancelling the document clears its own reference stamps again, provided the car still points at it.
+The document reference stamps (all of them except the salesperson and the delivery date) follow these rules:
+
+- A document writes its reference only when the car's field is empty, already holds it, or holds a
+  cancelled document or one that comes earlier (earlier value date; same value date, earlier
+  creation). A field that holds a later document keeps it.
+- Cancelling or deleting a document puts back, in every field that points at it, the latest other
+  document of the same car (value date, then creation) whose term ticks that switch and that is not
+  cancelled; the field is emptied when there is none.
+- Replacing the car (the sub item) on a document's lines and saving does the same for the car that was
+  removed, then stamps the new car.
+- A cancellation document — Car Sales Order Cancel, Car Allocation Cancel, Car Final Delivery Cancel,
+  Car Traffic Letter Cancel, Car Traffic Letter Request Cancel — writes only *Cancelled By Doc*. On
+  commit it also takes the cancelled source document's stamps off the car by the rule above;
+  cancelling or deleting it, or pointing it at another source, writes the source's stamps back.
 
 Alongside them:
 
@@ -324,6 +337,9 @@ credited), *Stock Transfer Book* and *Stock Transfer Term* (`termConfig.stockTra
 (`termConfig.packageItemsClassifications.itemClass`,
 `termConfig.packageItemsClassifications.packageType`) that says which item
 classification marks an item as packaging and which of the seven header counters it totals into.
+*Similar Lines Merge Options* (`termConfig.mergeLinesOptions`) picks the dimensions that keep rows
+apart when [Generate Mismatched Quantities Lines](/modules/servicecenter/mobile-delivery/servicecenter-invoice-receipt-document#Generating-the-mismatched-lines)
+merges them.
 
 ---
 

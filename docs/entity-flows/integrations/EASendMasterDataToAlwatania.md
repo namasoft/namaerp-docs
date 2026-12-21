@@ -48,7 +48,7 @@ select entityType, id from Customer where lastUpdateDate >= '2026-01-01'
 
 - When you combine a query with `All`, list every table you want sent; a table the query does not mention is not sent at all.
 - The id each record is sent under is built from its Nama id, not its code, so master files do not have to be coded with numbers.
-- The run can be stopped from the task monitor; progress reads "Sending {type} ... to ... of ... to Alwatania".
+- The run can be stopped from the [task monitor](/platform/background-processing/system-task-monitor); progress reads "Sending {type} ... to ... of ... to Alwatania".
 
 **Module:** integrations
 

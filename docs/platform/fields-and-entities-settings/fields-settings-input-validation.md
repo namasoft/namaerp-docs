@@ -105,11 +105,20 @@ it — but do not rely on that as a safety net anywhere else. A generic line wit
 Entity List really does apply to every other screen that has a field of that name.
 :::
 
-::: warning One rule per field
-If two lines target the same entity and the same field, only one of them survives — they are not
-combined, and the surviving one is not necessarily the one you expect. Put everything you want to
-enforce for a given field on a single line, and keep that line in a single record. Splitting the
-same field's rules across two records makes the winner unpredictable.
+::: tip Several lines for one field
+A field may have several lines, for example one per country, each with its own **Criteria**. They
+are not combined; the value must fit any one of them:
+
+1. Lines that name the record's type (**For Type** or **Entity List**) are used; lines with neither
+   are used only when no line names the type.
+2. Of those, only the lines whose **Criteria** and **Apply When Query** match the record apply.
+3. When some applying lines have a Criteria or an Apply When Query, the applying lines without
+   either are ignored, so a specific line wins over a general one.
+4. The value is accepted when it matches any remaining line; otherwise the save is refused with the
+   first failing line's message.
+
+The lines may sit in different Fields and Entities Settings records. The point-of-sale terminals
+apply the same rule to customer lines.
 :::
 
 ::: tip It reaches the point-of-sale terminals too
@@ -134,8 +143,9 @@ For help building the criteria and the query, see
 
 Some fields are free text only because nobody ever got round to constraining them. A "Payment
 Reference Type" that people fill with `cheque`, `Cheque`, `chq` and `check` is impossible to report
-on. This grid turns an ordinary text, number, drop-down or entity-type field into a picklist: the
-user gets a list to choose from instead of an empty box.
+on. This grid turns an ordinary text, number, drop-down, entity-type, date or time field into a
+picklist: the user gets a list to choose from instead of an empty box. On a restricted date or time
+field the calendar and clock pickers are switched off, so only the listed values can be picked.
 
 Each line carries up to ten values. If ten is not enough, add a second line for the same entity and
 the same field and list the next ten — the values from all matching lines are merged into one list,

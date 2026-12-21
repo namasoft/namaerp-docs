@@ -1,6 +1,6 @@
 ---
 description: "The Contracting Purchase Request and Purchase Order: where they sit in the menu, how they tie a purchase to a contract term and budget line, what the order does when processed and refuses to save, its link to site consumption, and why there is no contracting purchase invoice."
-entities: [ContractingPurchaseRequest, ContractingPurchaseOrder]
+entities: [ContractingPurchaseRequest, ContractingPurchaseOrder, ContractingMaterialsQuotation]
 ---
 # Contracting Purchase Requests and Orders
 
@@ -25,6 +25,7 @@ spine is the whole point of their existence.
 |---|---|---|
 | Contracting Purchase Request | طلب شراء مقاولات | Contracting > Contractor Contracting |
 | Contracting Purchase Order | أمر شراء مقاولات | Contracting > Contractor Contracting |
+| Contracting Materials Quotation | عرض سعر خامات مقاولات | Contracting > Contractor Contracting |
 
 Both need the `contracting` licence. The menu placement is misleading: these are **owner-side**
 documents about *your* project, filed under the subcontractor menu group. In the English menu the
@@ -88,6 +89,20 @@ all is a setup decision on its document term (توجيه): tick *تطبيق تأ
 Apply Contracting Cost And Quantity Effects* and the request writes to the term lines it names exactly
 as an order does (see [What the order actually does when it is processed](#What-the-order-actually-does-when-it-is-processed)).
 Left alone, it contributes nothing — it is paperwork, and that is usually what you want from a request.
+
+## The materials quotation — a supplier's price before the order
+
+**Contracting Materials Quotation** (`ContractingMaterialsQuotation`) records one supplier's offer for
+the requested material. Header: the project contract (`contract`, required, project contracts only),
+**Requester**, **Supplier** (required on save), warehouse and locator, an **Item** for **Collect
+Analysis Codes**, and the invoice-money block. Lines: the contracting spine (term code, analysis,
+executive and estimated term codes) and the purchase price block with its discounts.
+
+- Created from a Contracting Purchase Request or another materials quotation, it copies the contract,
+  requester and item. A Contracting Purchase Order created from it copies the contract.
+- On save every line's term code must exist in the contract (*Term code {0} does not exist in the contract {1}* — «كود البند {0} غير موجود في العقد {1}»); the executive term code and final-extract checks are the
+  same as on the order ([What it refuses to save](#What-it-refuses-to-save)).
+- It books nothing and writes no cost or quantity to the project.
 
 ## Actions on these screens
 

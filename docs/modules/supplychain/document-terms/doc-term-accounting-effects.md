@@ -62,6 +62,8 @@ The two primary ledger sides of the document. For an invoice the debit is typica
 
 **Credit** `termConfig.config.credit` — The main credit account side, the counterpart to the debit above. On a Letter-of-Credit opening it carries the *Down Payment Credit* title; on a cost revaluation it carries the *Inventory Side* title.
 
+On the Sales Return, Sales Order Return and service-center sales return terms, saving the term requires the account source of both **Debit** and **Credit**. The Sales Return Request and Sales Order Return Request terms may leave both empty.
+
 ::: info Expense / cost documents
 JOrderExpense uses the bare `termConfig.debit` / `termConfig.credit` ids (not under `config`); ReceiptAdditionalCost uses `termConfig.config.debit` / `termConfig.config.credit`.
 :::

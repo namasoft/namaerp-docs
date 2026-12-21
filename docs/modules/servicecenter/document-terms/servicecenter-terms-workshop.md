@@ -26,7 +26,7 @@ Before the individual screens, one block recurs so often that it is worth learni
 
 | Option | Arabic label | Field id | What it does |
 |---|---|---|---|
-| Change Product Status To | تغيير حالة المنتج إلى | `termConfig.changeProductStatusTo` | When the document commits, writes a status entry for the vehicle and recomputes the vehicle's current status |
+| Change Product Status To | تغيير حالة المنتج إلى | `termConfig.changeProductStatusTo` | When the document commits, writes a status entry for the vehicle and recomputes the vehicle's current status; when the status actually changes, the vehicle's **Status Change Date Time** (`statusChangeDateTime`) is set to now |
 | Change Status Only When Criteria Matches | تغيير الحالة فقط عند توافق المعيار | `termConfig.changeStatusOnlyWhenCriteriaMatches` | Guards the above with criteria, so the status only moves for documents that match |
 | Trigger Alert On Status Change | تشغيل التنبيه عند تغير الحالة | `termConfig.notifyOnStatusChange` | Fires a notification for each vehicle whose status actually changed |
 

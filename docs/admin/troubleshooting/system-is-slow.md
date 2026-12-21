@@ -44,10 +44,8 @@ with **Allow Access to Admin Restricted Functionality** ticked; type *Utilities*
 at the top of the screen to open it. Its **Monitoring** group has the entries that matter here (the
 Utilities page shows them in English only):
 
-- **Monitor Current Tasks** — the long-running operations the server is busy with — bulk actions
-  started from a list, imports, reports, reprocessing — with the user who started each one, where
-  from, its progress and how long it has run. The list refreshes every second, and each row has a
-  **kill** button to end it.
+- **Monitor Current Tasks** — every task the server is running now, with its user, progress and
+  duration, and a **Kill** button — see [System Task Monitor](/platform/background-processing/system-task-monitor).
 - **View SQL Statements With Excessive Time** — every database statement that took longer than the
   threshold, listed once each with its longest run time and how many times it was called. Sort it by
   time to find the single worst statement, or by count to find the one that is slow because it runs

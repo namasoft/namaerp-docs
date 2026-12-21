@@ -25,6 +25,7 @@ Most of a site's settings work the same way on every platform, and they are expl
 | Salasa | Salasa | [Salasa integration](/modules/ecommerce/salasa-integration.md) |
 | OTO | OTO Updater | [OTO stock synchronisation](/modules/ecommerce/oto-stock-sync.md) |
 | Juthor | Juthor | [Juthor stock synchronisation](/modules/ecommerce/juthor-stock-sync.md) |
+| noon | noon | [noon integration](/modules/ecommerce/noon-integration) |
 
 Omniful is set up on its own screen rather than on a Magento Site; see [Omniful integration](/modules/ecommerce/omniful-integration.md).
 
@@ -278,7 +279,7 @@ A typical use: a line with a unit price of 200 and a 25% discount 1, with Origin
 
 **Update Ecommerce Prices** sends only the lines not sent yet; the **Request Created** column shows which ones were. Changing a line's item or price makes it eligible again, so you can correct a few lines and press the button once more. **Resend Prices To E-Commerce site - Including Previously Sent** sends every line again. **Clear Lines Discounts** removes all the line discounts from the document. **Update Ecommerce Items** sends the document's items to the shop as products.
 
-The product is found in the shop by SKU, as for stock. A product the shop does not have fails with *Could not find item with sku {0} in ecommerce site {1}*. Price requests are listed in **Items Prices Change Requests** on the site's **Statistics** tab, with the same **Retry Selected Lines** and **Delete Finished Requests** actions. Prices are not sent to OTO, Juthor, Atheer, Salasa or Amazon sites.
+The product is found in the shop by SKU, as for stock. A product the shop does not have fails with *Could not find item with sku {0} in ecommerce site {1}*. Price requests are listed in **Items Prices Change Requests** on the site's **Statistics** tab, with the same **Retry Selected Lines** and **Delete Finished Requests** actions. Prices are not sent to OTO, Juthor, Atheer, Salasa, Amazon or noon sites.
 
 ## Sending items
 
@@ -335,7 +336,8 @@ Nama connects to Magento's REST API as a Magento admin user.
 
 ### Magento-only features
 
-- **Read Returns** reads the orders cancelled in Magento and brings them in as returns. It looks back 30 days, or to **Read Orders From Date** when that date is later, so fill **Read Orders From Date** before using it. To run it on a schedule, use a Task Schedule with **Task Type** = **Read Magento Returns**. On other platforms, returns arrive through the return statuses described in [Which orders are read](#Which-orders-are-read); Amazon has its own returns reading, described on its page.
+- **Read Returns** reads the orders cancelled in Magento and brings them in as returns. It looks back 30 days, or to **Read Orders From Date** when that date is later, so fill **Read Orders From Date** before using it. To run it on a schedule, use a Task Schedule with **Task Type** = **Read Magento Returns**. On other platforms, returns arrive through the return statuses described in [Which orders are read](#Which-orders-are-read); Amazon and noon have their own returns reading, described on their pages.
+- **Reading the returns of chosen orders.** The entity flow action `EAEcommerceReadReturnsById` reads returns like **Read Returns** but keeps only the orders you name, on every site whose platform can read returns. Parameters: 1 = site code (required); 2 = order ids, separated by commas, spaces or new lines; 3 = a template that renders the order ids from the record the action runs on, such as `{remarks}`, used only when 2 is empty; 4 = read-from date `yyyy-MM-dd` (empty = the site's read-from date). Fill exactly one of 2 and 3. Returns already imported are skipped.
 - **Magento invoices and shipments.** Nama can create the invoice and the shipment in Magento from a Nama document. Tick **Create Magento Invoice When Condition Applied** and **Create Magento Invoice Shipping When Condition Applied** on the term of the document that should trigger them, and choose which documents qualify with **Criteria For Magento Invoice Creation** / **Magento Invoice Creation Query** and **Magento Invoice Shipping Creation Criteria** / **Magento Invoice Shipping Creation Query** on the site. The trigger can be the imported document itself or any document made from it, and Nama does it once per document. Leave these settings empty on other platforms.
 - **Ignore Lines With Parent Product** (on the **Magento Site** tab): Magento lists a variant of a configurable product as a parent line plus a child line. Tick it to drop the child lines.
 - **Warehouse Quantities Field** (on the **Magento Site** tab): the code of a product attribute that should receive each warehouse's quantity as text, besides the total.
@@ -373,7 +375,7 @@ Most of these messages have no Arabic translation and appear in English on Arabi
 | *Document term {0} not compatible with {1}* | The term belongs to a different document type from **Import As**. | Pick a term of the Import As type. |
 | *Could not create customer because the code is null or empty* | A new customer was needed, but the order has no phone number to use as its code. | Correct the order in the shop, or adjust the **Mobile Correction Query**. |
 | *No source invoice found for the return of order {0}; the return was skipped. Enable "Create invoice for returns if invoice not found" on the site to auto-create the invoice.* | An order in a return status was read, but its original order was never imported. | Tick **Create Invoice For Returns If Invoice Not Found**, or import the original order first. |
-| *method readReturns not implemented for site of type {0}* | **Read Returns** was pressed on a site that is not a Magento or Amazon site. | Bring returns in through the return statuses. |
+| *method readReturns not implemented for site of type {0}* | **Read Returns** was pressed on a site that is not a Magento, Amazon or noon site. | Bring returns in through the return statuses. |
 | *Could not find matched configuration lines for request with item {0}* (followed by the item's details) | The item changed stock but matches no **Qty Update Configuration** row. | Add or widen a row, or ignore it if the item is not meant for the shop. |
 | *Could not find item with sku {0} in ecommerce site {1}* | A price was sent for a SKU the shop does not have. | Create the product or correct the linker, then **Retry Selected Lines**. |
 | *Magento Site {0} can not used to link Items, please check this option {1} must be true* — «موقع ماجنتو {0} لا يمكن استخدامه لربط الأصناف, الرجاء التأكد من تفعيل الأوبشن {1}» | A linker points at a site whose **Link Items To This Site** is unticked. | Tick the option on the site, or link the items to another site. |

@@ -47,6 +47,22 @@ When **Point Of Sale - Collection Method** (*طريقة تجميع فواتير 
 
 **POS Sales Replacement.** The replacement itself carries no entry: the register sends the returned part as a POS sales return and the new part as a POS sales invoice, and the replacement links the two. If the replacement is cancelled on the server, its linked invoice and return are deleted with it.
 
+**The server checks a return against its invoice.** When a POS sales return from a register (also the returned part of a replacement) names an invoice that is already on the server, the server refuses to save it unless every line fits that invoice:
+
+- the item, with its size, colour, serial, revision, box and the other item dimensions, is on the invoice (warehouse, locator and lot are not compared, nor any dimension ticked in **Do Not Consider … With Replacement Or Return** on [POS Settings](/modules/pos/erp-setup/pos-settings-screen#Returns-and-replacements));
+- the quantity returned is not more than the invoice sold less what earlier returns and replacements took back;
+- the unit net (the line's net divided by its quantity) is not above the item's highest unit net on the invoice, allowing one smallest currency unit per piece for rounding.
+
+The check is skipped while the invoice is not on the server yet, and for a return whose lines come from several invoices. Components of an assembly item are counted apart from the same item sold on its own line. A refused return is not saved on the server: a return the register saves on the server first ([Returns waiting for the server](/modules/pos/pos-returns-and-replacements#Returns-waiting-for-the-server)) shows the message to the cashier; any other stays on the register as a data-transfer error ([How POS Data Syncs with the Server](/modules/pos/pos-data-sync)).
+
+**Which invoice is the source.** The server links a return or replacement to the POS sales invoice with the same POS invoice code on the document's own register. With **Source Invoice From Another Register** (`srcInvoiceFromAnotherRegistr`) ticked, it looks on **Source Invoice Register** (`srcInvoiceRegister`) instead, or on every register when that is empty. A replacement with the box unticked also takes the register of that invoice on save.
+
+| Message | Why | What to do |
+|---|---|---|
+| *Item {0} is not on sales invoice {1}* — «الصنف {0} غير موجود في فاتورة المبيعات {1}» | No line of the invoice has this item with these dimensions. | Correct the return's item or dimensions on the register, or return it without an invoice. |
+| *Item {0}: returned quantity {1} is more than the quantity left to return {2} on sales invoice {3}* — «الصنف {0}: الكمية المرتجعة {1} أكبر من الكمية المتبقية للإرتجاع {2} في فاتورة المبيعات {3}» | Earlier returns already took back part of the quantity. | Lower the quantity to the one left. |
+| *Item {0} is returned at {1} a unit, more than its net price {2} on sales invoice {3}* — «الصنف {0} مرتجع بسعر {1} للوحدة، وهو أكبر من صافي سعره {2} في فاتورة المبيعات {3}» | The refund per piece is higher than the customer paid. | Correct the price or discounts on the return line. |
+
 The return and the replacement, like the invoice, have **Installment Payments** (*سندات سداد الدفعات*) in their **More** menu: it opens, in a pop-up list, the payment documents that have settled the document's instalments.
 
 **Return Period Extension.** A register only accepts a return within **Return Invoices Within (In days)** (*ارتجاع الفواتير في خلال (بالأيام)*) of the invoice date (set on the [register](./pos-register-setup.md)). When the manager agrees to take something back later, create a **Nama POS Return Period Extension** on the server — this one is an ordinary document you create yourself — and add a line per invoice with **Return Period Extension Days** (*عدد أيام تمديد فترة الإرجاع*).
@@ -102,4 +118,6 @@ Some register screens let the cashier pick "any" record — for example, the oth
 - **POS Generic Reference** (*المرجع العام لنقاط البيع*, **Point of sale → Master Files**) — one record per thing to send: give it a code and name and pick the **Reference** (*مرجع*) it stands for.
 - **POS Aggregated Generic Reference** (*المرجع العام المجمع لنقاط البيع*) — the same in bulk: one line per record (code, names, reference and optional dimensions). Saving it creates or updates one POS generic reference per line, and deletes the ones whose lines you removed. Each generated record takes the line's dimensions, or the header's where the line has none.
 
-Both are ordinary master files you maintain on the server.
+Both are ordinary master files you maintain on the server. Picking the **Reference** (`reference`, on the lines `details.reference`) fills an empty code, Name1 and Name2 from the referenced record.
+
+At the register, the **Receipt From** / **Paid To** field of the pay-in and pay-out screens ([Shifts & Cash](/modules/pos/pos-shifts-and-cash)) starts with a type list: Register, Employee, Customer, Vendor, then every record type that at least one POS generic reference points at. Choosing one of those extra types searches the generic references of that type by code and name. The saved document carries the referenced record itself (its type and id), not the generic reference. So to make, for example, safe deposits or banks pickable, create one generic reference per record.

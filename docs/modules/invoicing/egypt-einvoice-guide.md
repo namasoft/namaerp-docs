@@ -361,6 +361,10 @@ The e-seal is a USB token, and Nama talks to it through the **Nama eInvoice Sign
 
 Either way, Nama passes the signer the **E Invoice Signer Type** (`einvoiceSignerType`: E Seal or MCDR) and the token's **E Invoice Signer Pin** (`einvoiceSignerPin`) from the configuration.
 
+The signer signs with the copy of the token's certificate in the Windows certificate store (Current User > Personal): the one whose thumbprint matches a certificate on the token, that has its private key and is valid today; with several, the one expiring last. When none is in the store it answers *The token certificate was not found in the Windows certificate store (Current User > Personal). Unplug the token, plug it in again, or reinstall the token driver*; when all have expired, *The token certificate expired on* followed by the latest expiry date (`yyyy-MM-dd`). Both texts are English only.
+
+Each line that comes back with a signature gets **Signed** (`toSubmitLines.signed`, read-only) ticked. A signed line that is not sent yet is coloured with the Global Config **Signed Line Style** (default `#FFD54F`); once sent it takes the Sent or Invalid Sent Line Style instead (see [Grid colours and styles](/platform/global-config/global-config-appearance#Grid-colours-and-styles)).
+
 ## When the portal does not answer
 
 Nama sends the lines in batches. **Maximum Documents Per Request** (`maxDocumentsPerRequest`) on the configuration sets the batch size; left empty, everything you send goes in one batch. Each batch becomes its own submission on the portal, so 25 lines with a maximum of 10 make three submissions.

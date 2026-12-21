@@ -157,7 +157,9 @@ you have struck with this supplier: the **Payment Strategy** — *Cash*, *Debit*
 — the **Maximum Credit Limit**, the **Payment Period**, **Has Letter Of Credit** and **Has Paper Of Credit**, whether goods
 **Can be Replaced** and **Can be Returned** and within what **Replacing Period** / **Return Period**,
 the **Profit Margin**, **Show Goods Discount Percentage**, and a **Payment Template**. Each period is
-a pair — a number and its unit — so "30 days" and "1 month" are both sayable. Underneath it,
+a pair — a number and its unit — so "30 days" and "1 month" are both sayable. The **Payment Template**
+(`paymentTemplate`) is copied to a purchase document's own Payment Template when the supplier is picked
+there, and to a Receipt Additional Cost when the supplier is picked as its subsidiary. Underneath it,
 **Statistics** keeps the **Annual Target Value**, the **Dealing Start Date** and the dates of the last
 purchase order, invoice and return; and **Service Provider Scope** marks the supplier as a
 **Shipping Line**, **Custom Clearance**, **Trucking**, **Genset** or **Courier** — the ticks the
@@ -244,8 +246,9 @@ an **Allowed Fields For Update** grid: list the field ids there and only those a
 customer, whatever else the request contains. Leave the grid empty and every filled field is copied.
 As with Update Customer Information, an empty value never overwrites a filled one.
 
-Suppliers and contractors have the same thing (*Modify Supplier Info Request*, *Modify Contractor
-Info Request*), and the pending requests for a file are listed on its *Statistics* tab.
+Suppliers and contractors have the same thing (*Modify Supplier Info Request*, with **Update Supplier
+Info** and **Create Supplier**; *Modify Contractor Info Request*), and the pending requests for a file
+are listed on its *Statistics* tab.
 
 The sibling screen, **User Add Request**, is how a new system user is requested rather than created
 directly; it is documented under

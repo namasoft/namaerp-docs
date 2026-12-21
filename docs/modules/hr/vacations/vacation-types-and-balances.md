@@ -22,6 +22,7 @@ A **Vacation Type** (نوع الإجازة) is not just a label like "Annual" or
 | Vacation Classification | تصنيف الإجازة | `Annual Vacation` (إجازة سنوية) is the special class the rest of HR treats as *the* main leave balance (service-period math, dues liquidation, and the balance-range file all key off it); `Other 1/2/3` (أخرى 1/2/3) are free-form additional buckets you define yourself — sick leave, marriage leave, bereavement leave, and so on. |
 | Vacation Calculation Policy | سياسة استحقاق الإجازة | When the year's entitlement is credited: Beginning Of Year Regarding Commencement Date (أول السنة مع الأخذ في الحسبان تاريخ التعيين), With Month Start (مع بداية الشهر), With Month End (مع نهاية الشهر), or Beginning Of Year Regardless of Commencement Date (أول السنة بغض النظر عن تاريخ التعيين). |
 | Applicable After (months) | شهور العمل قبل استحقاق الإجازة | How many months of service must pass before an employee can take this leave at all. |
+| Use Applicable After With Validation Only (`applicableAfterValidationOnly`) | استعمال شهور العمل قبل استحقاق الإجازة مع التحقق فقط | Ticked: **Applicable After** only refuses vacation documents in the first months; the balance still accrues from the commencement date. Unticked (default): the balance also starts accruing only after those months. |
 | Default Vacation Days | أيام الإجازة الافتراضية | The flat day entitlement — used unless a Vacation Balance Range File is attached (see below). |
 | Vacation Balance Range File | ملف أرصدة الإجازات (بناءً على الخبرات) | Reference to a seniority-scaled entitlement table, instead of one flat number. |
 | Vacation Days (Max) | الحد الأقصى للإجازة(يوم) | The longest a single vacation document of this type may run. |
@@ -59,6 +60,8 @@ The two *Exclude Last* flags apply to the balance and to payroll alike.
 | Allowed Days For Balance Exceed | السماح بتعدي رصيد الإجازة بمدة(أيام) | How many days into negative the balance may go. It is used while **No Max Limit** is unticked — with No Max Limit ticked there is no limit to apply. |
 | Without Salary Deducted From Termination | بدون مرتب و يخصم من نهاية الخدمة | Marks this as unpaid leave whose days *do* reduce the end-of-service gratuity calculation. |
 | Without Salary Not Deducted From Termination | بدون مرتب ولا يخصم من نهاية الخدمة | Unpaid leave that does **not** touch the gratuity calculation. |
+| Read Without Salary From Reason (`withoutSalaryFromReason`) | قراءة بدون راتب من سبب الإجازة | Ticked: on a vacation document that has a vacation reason, the two **Without Salary** flags are taken from the [reason](/modules/hr/attendance/leave-permissions-and-missions) instead of from this type. |
+| Consider Open Vacation With No Salary When No Start Document (`considerOpenVacWhenNoStartDoc`) | اعتبار الإجازة لنهاية الشهر عند عدم تسجيل سند مباشرة مع احتساب أيام الإجازة بدون مرتب | Ticked: while a vacation of this type has no [Work Starting Document](/modules/hr/recruitment/work-starting), salary and attendance calculations treat it as running past its return date, up to the start of the employee's next vacation (at most 500 days). Unticked: it ends on its return date. |
 | Deduct Percentage From Salary Components | استقطاع نسبة من المفردات | Instead of an all-or-nothing unpaid day, deduct only a percentage from selected salary components — configured on the **Deduction Percentage Lines** grid. |
 | Discard Components | المفردات الواجب تجاهلها مع الإجازة بدون مرتب | The salary components to simply skip (not deduct, not pay) while this leave type is unpaid. |
 
@@ -67,6 +70,7 @@ The two *Exclude Last* flags apply to the balance and to payroll alike.
 | Field | Arabic | Meaning |
 |---|---|---|
 | Deducted From Work Period | تخصم من مدة العمل | When on, days taken under this vacation type do **not** count as credited service — they shrink the service period used later to compute the end-of-service gratuity. |
+| Deducted From Paid Vacation Period In Dues (`dedFromPaidVacPeriodInDues`) | تخصم من مدة الإجازة مدفوعة الأجر في التصفية | For a paid **Annual Vacation** type: its committed vacation documents count toward the paid-vacation period that [dues liquidation](/modules/hr/end-of-service/dues-liquidation) deducts. **Read deducted From Paid Vacation In Dues From Reason** (`dedFromPaidVacInDuesFromReason`) takes this flag from the document's vacation reason instead, when it has one. |
 
 ::: warning This flag has downstream consequences
 `Deducted From Work Period` is not cosmetic. An employee with several months of this kind of leave over their career will show a shorter *net* service period the day they leave the company, and a shorter service period means a smaller gratuity. Nama's [dues liquidation](../end-of-service/dues-liquidation.md) settlement reads this flag when it works out how many service days the payout is based on — that is the whole reason this field lives on the Vacation Type rather than being decided case-by-case on each document.

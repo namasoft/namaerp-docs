@@ -277,8 +277,8 @@ numbered list (`1) …`, `2) …`); when every line produces the same text, it a
 Instead of (or as well as) naming the line in the text, you can attach the error to a field so the
 screen jumps to it and marks it red:
 
-- **Error Field** — the field ID to highlight, e.g. `details.price.unitPrice`.
-- **Show Error By Line Number** — tick this when the error field lives in a grid. The system then
+- **Error Field - errorField** — the field ID to highlight, e.g. `details.price.unitPrice`.
+- **Show Error By Line Number - showErrorByLineNumber** — tick this when the error field lives in a grid. The system then
   raises one error per failing line, anchored to that line's cell.
 
 ::: warning The two settings travel together

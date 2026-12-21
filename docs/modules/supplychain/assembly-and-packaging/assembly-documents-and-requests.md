@@ -25,7 +25,7 @@ This page walks through the Assembly Document from top to bottom, then the Assem
 1. **Pick the book and Term.** The term decides which documents the assembly generates (see [What saving creates](#What-saving-creates)) and how its quantities and costs behave.
 2. **Pick the Assembly BOM** (*طريقة التجميع*). The header fills from the recipe: **Assembly Item**, its unit, **Issue Warehouse** and **Issue Locator**, **Receipt Warehouse** and **Receipt Locator**, and the variant. The **Issued Items** grid (*الأصناف المسحوبة*) fills with the components, and the BOM's by-products are added to **Receipt Items**. You can also leave the BOM empty and type the components yourself.
 3. **Enter the Quantity** to assemble — 20. Every issued line is recalculated: a line that needs 2 per PC becomes 40. The column pair **Quantity For Assembly Item** shows the per-unit recipe; **Total Qty** is what will actually be issued.
-4. **Check the Issued Items.** Change an item, a quantity, a lot or a box as the work really happened. The issue warehouse on the header is written onto every line when you save.
+4. **Check the Issued Items.** Change an item, a quantity, a lot or a box as the work really happened. The issue warehouse on the header is written onto every line when you save. **Quantity Always Integer** on a line and **Do Not Share Unplanned Items Cost** on a coproduct line come from the BOM; see [the BOM's Details grid](/modules/supplychain/assembly-and-packaging/assembly-boms-and-components#The-Details-grid----the-ingredients).
 5. **Check the Receipt Items tab** (*الأصناف الموردة*) if the assembly gives off more than the main product (below).
 6. **Add expenses** on the **Expense items** tab if you want labour or overhead carried into the cost (below).
 7. **Save.**

@@ -80,7 +80,18 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 `termConfig.updateSalesQuotationReqInSubItem`، `termConfig.updateSalesOrderInSubItem`،
 `termConfig.updateSalesInvoiceInSubItem`، `termConfig.updateTrafficLetterInSubItem`،
 `termConfig.updateTrafficLetterReqInSubItem`، `termConfig.updateSalesmanInSubItem`،
-`termConfig.updateCancelledByDoc`، `termConfig.updateDeliveryDateInSubItem`). وإلغاء المستند يمسح أختام المراجع التي كتبها هو، بشرط أن تكون السيارة ما زالت تشير إليه.
+`termConfig.updateCancelledByDoc`، `termConfig.updateDeliveryDateInSubItem`).
+وتتبع أختام مراجع المستندات (كلها عدا مندوب المبيعات وتاريخ التسليم) هذه القواعد:
+
+- يكتب المستند مرجعه فقط إذا كان حقل السيارة فارغاً، أو يحمله أصلاً، أو يحمل مستنداً ملغى أو مستنداً
+  أسبق (تاريخ قيمة أقدم؛ وعند تساوي تاريخ القيمة، إنشاء أقدم). والحقل الذي يحمل مستنداً لاحقاً يبقى عليه.
+- إلغاء المستند أو حذفه يعيد، في كل حقل يشير إليه، أحدث مستند آخر للسيارة نفسها (بتاريخ القيمة ثم
+  الإنشاء) يؤشّر توجيهه هذا المفتاح وليس ملغى؛ ويُفرَّغ الحقل إن لم يوجد.
+- تغيير السيارة (الصنف الفرعي) في سطور المستند ثم حفظه يفعل الشيء نفسه مع السيارة التي أُزيلت، ثم
+  يختم السيارة الجديدة.
+- مستند الإلغاء — إلغاء أمر بيع سيارة، وإلغاء تخصيص سيارة، وإلغاء تسليم سيارة نهائي، وإلغاء خطاب مرور
+  سيارة، وإلغاء طلب خطاب مرور سيارة — لا يكتب إلا *ملغي من سند*. وعند اعتماده يرفع أيضاً أختام المستند
+  المصدر الملغى عن السيارة بالقاعدة السابقة؛ وإلغاؤه أو حذفه أو توجيهه إلى مصدر آخر يعيد أختام المصدر.
 
 وإلى جانبها:
 
@@ -296,6 +307,8 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 الصنف* و*نوع التغليف* (`termConfig.packageItemsClassifications.itemClass`،
 `termConfig.packageItemsClassifications.packageType`) الذي يحدد أي تصنيف
 يعتبر الصنف مادة تغليف وفي أي عدّاد من العدادات السبعة يُجمَّع.
+و*خيارات دمج السطور المتشابهة* (`termConfig.mergeLinesOptions`) تحدد المحددات التي تُبقي السطور منفصلة
+حين يدمجها إجراء [تحديث جدول الكميات الغير متطابقة](/ar/modules/servicecenter/mobile-delivery/servicecenter-invoice-receipt-document).
 
 ---
 

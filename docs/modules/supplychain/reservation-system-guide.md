@@ -242,6 +242,12 @@ The item's **Item Configurations** record (**Inventory → Settings → Item Con
 
 The item section's **Over Draft Policy** (إمكانية السحب على المكشوف) applies when the item's own policy is **Inherited**.
 
+### Reservation Type
+
+**Reservation Type** `reservationType` (نوع الحجز) is set on the item, on the item section and in Supply Chain Configurations. Values: **Automatic**, **Manual**, **Inherit From Global** (use the configuration's value) and **Inherit From Section** (item only, use the section's value; a section set to it is refused with *Reservation type should not be {0}*, no Arabic text). Empty counts as **Manual**.
+
+When the item's resolved type is **Automatic**, picking it on a line of a sales document (sales order, invoice, quotation, replacement and their requests) sets the line's **Reservation Status** to **Reserved** and fills **Reservation Warehouse** and **Reservation Locator** from the warehouse's and locator's own reservation warehouse and locator, or from the line's warehouse and locator when those are empty. With **Update Reservation Quantity With Prime Quantity Change** on, changing the line quantity also sets its reserved quantity to the same value. **Manual** leaves these fields for the user.
+
 ### Which setting wins
 
 Whether a line may take an item below zero is decided in a fixed order: the item's **Allow Overdraft In Reservation**, then the matching *Dimensions With Allowed Overdraft* row, the item's policy, the item section's policy and finally the company-wide policy. **Prevent Overdraft** on the document term can only make the check stricter, never looser. [Overdraft & Quantity Checking](/modules/supplychain/configuration/overdraft-and-quantity-checking) walks through the order step by step.

@@ -49,6 +49,10 @@ Some organizations want tighter control over transfers, especially when items mo
 
 The **Issue Stock Transfer** documents the sending side: items leave the source warehouse, so stock decreases there and the items become "in transit," and the document records what was sent, when, and by whom.
 
+- **To Warehouse** / **To Locator** (`toWarehouse`, `toLocator`) is where the goods wait in transit; **Send To Warehouse** / **Send To Locator** (`sendToWarehouse`, `sendToLocator`) is their final destination. Both pairs exist on the header and on each line. The header **Send To Warehouse** is required when the term's **Internal Transfer Type** (`internalTransferType`) is **Issue Transfer**.
+- Created from a **Stock Transfer Request**, the issue takes the request's **To Warehouse** / **To Locator** as its **Send To Warehouse** / **Send To Locator**, on the header and on each line, and leaves its own **To Warehouse** empty.
+- The **Receipt Stock Transfer** created from the issue takes the issue's **To Warehouse** / **To Locator** as its source warehouse and locator, and the issue's **Send To Warehouse** / **Send To Locator** as its **To Warehouse** / **To Locator**, on the header and on each line.
+
 ### Receipt Stock Transfer (ReceiptStockTransfer)
 
 The **Receipt Stock Transfer** documents the arrival side: items reach the destination warehouse, so stock increases there and they become "available" in the new location, and the document records what was received, when, and by whom.
@@ -84,7 +88,7 @@ Saving the aggregated request again updates the requests it generated, and cance
 
 ## Transfers between companies
 
-A stock transfer can also move stock from one company of the group to another. What makes it an inter-company transfer is its document term: set the term's **Transfer Type** to **Global (Normal)**. On the transfer, the **From** group of the Details tab names the sending company and the **To** group names the receiving one.
+A stock transfer can also move stock from one company of the group to another. What makes it an inter-company transfer is its document term: set the term's **Transfer Type** to **Global (Normal)**. On the transfer, the **From** group of the Details tab names the sending company and the **To** group names the receiving one. With this transfer type the to-side lookups (**To Warehouse**, **To Locator**) are not limited to the document's company, so they list the receiving company's warehouses.
 
 Processing then creates an entry in each company. The sender takes the stock off its books against the receiving company's **Mediator account**. The receiver puts it on its books against the sender's mediator account. Each company's mediator account comes from its Legal Entity record. The stock moves at its cost.
 
@@ -92,7 +96,7 @@ This route is for companies that keep their books **in the same currency**. A Sa
 
 ## Actions on these screens
 
-**On the Stock Transfer, and on both halves of the two-step transfer (the issue side and the receipt side):** **Collect Lots** — fills the batch on every detail line from what the header warehouse and locator hold, following the document's term. It asks first whether to clear the batches already entered.
+**On the Stock Transfer, and on both halves of the two-step transfer (the issue side and the receipt side):** **Collect Lots** — fills the batch on every detail line from what the header warehouse and locator hold, following the document's term. It asks first whether to clear the batches already entered. **Collect Returns** (`CollectReturns`) adds the lines of saved Sales Returns; see [Issuing Stock: actions](/modules/supplychain/issuing-stock#Actions-on-this-screen).
 
 **On the Stock Transfer Request:**
 

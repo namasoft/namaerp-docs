@@ -109,6 +109,13 @@ Every dimension screen carries a second tab, **System Tables**, holding six list
 
 At the bottom sits **Purge The Dimension Data From The System Tables**. It asks which of the five tables to empty and makes you tick a confirmation before it runs, and it deletes — this is a clean-up tool for a legal entity that was created by mistake or a test branch full of failed requests, not part of anybody's daily work.
 
+- `ActionsHistory` and `UserNotification`: every row of the dimension is deleted.
+- `Ledger Trans Req`, `InvTransReq` and `Business Request Status`: only requests of type **Delete** that are **Processed** are deleted; every other request stays.
+- `EntitySystemEntry` is listed but never purged.
+- Only the `admin` user can run it; anyone else gets *User must be admin* (English only).
+
+The user screen has the same **System Tables** tab with the `ActionsHistory` and `UserNotification` lists of that user and its own purge action for those two tables, under the same rules.
+
 ## When a dimension refuses to change
 
 Two refusals catch people out, and both exist for the same reason: a dimension is referenced by thousands of records, so changing one quietly re-files all of them.

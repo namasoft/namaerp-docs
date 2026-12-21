@@ -36,4 +36,4 @@ Each switch below decides whether that dimension is included when the aging reco
 
 ## Processing
 
-**Stock Ages Processing Times** *(`value.stockAgesProcessingTimes`, table)* — Time windows (start/stop) during which the stock-ages background processor is allowed to run, so the heavy aging work can be confined to off-peak hours.
+**Stock Ages Processing Times** *(`value.stockAgesProcessingTimes`, table)* — Time windows (start/stop) during which the stock-ages background processor is allowed to run, so the heavy aging work can be confined to off-peak hours. Waiting and failed tasks are listed in [Background Task Lists](/platform/background-processing/background-task-lists#Stock-Ages-Tasks).

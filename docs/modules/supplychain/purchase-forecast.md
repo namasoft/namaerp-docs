@@ -76,7 +76,7 @@ The forecast alone tells you "how much" you'll need, but the item's **lead time*
 **On the Purchase Forecast document:**
 
 - **Calculate Data** — the document must be saved; it runs the forecast and fills the detail lines from the quantity sources you chose.
-- **Collect Items** — fills the lines from the item-collection criteria instead of item by item, honouring the header's switches for spreading revisions and spreading sizes and colours. It refuses when the collection lines are empty.
+- **Collect Items** — fills the lines from the item-collection criteria instead of item by item, honouring the header's switches for spreading revisions and spreading sizes and colours. It refuses when the collection lines are empty (*Items collections lines can not be empty* — «سطور تجميع الأصناف لا يمكن أن تكون فارغة»). Each row of the **Items Collection** grid (`itemsCollections`) is one filter: item, brand, section, categories 1–5, item classes 1–10, branch, sector, department, analysis set, **Default Supplier** (the item's default supplier), **Brand Ref1** / **Brand Ref2** (`ref1` / `ref2` on a line of the item's brand). The filled columns of a row must all match; an item matching any row is added.
 - **Spread Selected Line Data** — takes the line you are standing on and expands it across the item's revisions, sizes and colours, again following those switches.
 - **Select All Lines** and **Unselect All Lines** — tick or untick every detail line at once, which is what the two actions below and the document generation work from.
 - **Delete Suggested Order Based On Adjusted Coverage Values From Details For Selected Lines** — clears the adjusted-coverage suggestion on the ticked lines, so you can redo it.

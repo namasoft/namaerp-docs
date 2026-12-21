@@ -162,8 +162,11 @@ For a quick cash sale you often need no named customer at all. When you do:
 - Press `F7` to pick an existing customer by code or name.
 - Press `Shift+F7` to register a **new** customer on the spot without leaving the sale.
 - Press `Ctrl+F7` to clear the customer off the invoice.
+- Type a customer code that does not exist on the register, and the new-customer window opens with that code (with **Can Add Customer**). If the server already has a customer with that code, the register fetches it and says *There is customer with the same code* — «يوجد عميل له هذا الكود بالفعل». The code is also put in the mobile number when it matches the **Field Formats** lines for the customer mobile ([Input Rules and Limits](/platform/fields-and-entities-settings/fields-settings-input-validation#Field-Formats)), or, with no such line, when it is digits only (optionally led by `+`). The [new POS screen](/modules/pos/pos-new-screen) does the same.
 
 The customer brings their own pricing, credit terms and any loyalty along with them.
+
+**Customer delivery addresses.** When the invoice shows **Customer Address** (it is in the **Main Page Fields** or **Other Page Fields** of **Invoice Settings** in [Pos UI Settings](/modules/pos/erp-setup/pos-screen-and-device-settings), or **Add Address In Sales** is ticked), a search button beside it opens **Customer Delivery Addresses** («عناوين توصيل العميل»): the customer's address, the second address line and shipping address of the customer card, and the addresses of the customer's contacts (with the contact's name and mobile). Picking one fills **Customer Address**, and **Address Region** when the address has a region. Choose the customer first.
 
 ![Customer on the invoice](../../ar/modules/pos/images/sales/pos-customer-on-invoice-en.png)
 

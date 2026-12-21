@@ -15,6 +15,7 @@ This guide is a tour of the register, roughly in the order you meet each part.
   <LandingCard icon="🗺️" title="Nama POS — Overview" link="/modules/pos/pos-overview.md" details="What the system is, its pieces (register, Captain Order, server, peripherals), and who uses each." />
   <LandingCard icon="💿" title="Installing a New Register" link="/modules/pos/pos-installation.md" details="First-time setup: SQL Server, the local database, the installer, the settings dialog, and the first sync with the server." />
   <LandingCard icon="🚀" title="Getting Started at the Register" link="/modules/pos/pos-getting-started.md" details="Launching, signing in, the slide menu, keyboard shortcuts, locking the screen, supervisor authorization, language & theme." />
+  <LandingCard icon="🖥️" title="The New POS Screen" link="/modules/pos/pos-new-screen.md" details="The second sales screen: opening it at sign-in or from the menu, in the desktop app or a browser, the Retail and Restaurant layouts, and its display settings." />
 </LandingGrid>
 
 ### Selling

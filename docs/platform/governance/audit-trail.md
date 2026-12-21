@@ -48,7 +48,7 @@ of action. **Sort Direction** on the popup's own toolbar flips the order when yo
 action first, and **Export to Excel** takes the whole trail out for an auditor.
 
 The same list can be read as a **timeline** instead of a grid — the **Timeline** button on the
-toolbar switches between the two. Each event becomes a card with the user as its heading, an icon
+toolbar switches between the two, and the browser remembers the choice for the next time the list opens. Each event becomes a card with the user as its heading, an icon
 coloured by action type, the date, and the version number underneath, which is easier to scan when
 you are telling somebody the story of a document.
 
@@ -90,6 +90,12 @@ stood at that version — every field, every grid line, as of that moment. The a
 row; select two and it asks you to narrow the selection.
 
 This is read-only. You are looking at history, not editing it.
+
+The record's **More** menu also opens old versions without the trail, on a record past version 1:
+
+- **View Version No {0}** items for up to five versions, newest first, around the one on screen: at most two newer than it, the rest older. Stepping back one version at a time therefore walks down to version 1.
+- **Current Version**, while an older version is on screen.
+- **Specific Version**, which asks for the version number.
 
 ## Comparing two versions
 

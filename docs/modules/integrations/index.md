@@ -6,9 +6,9 @@ title: Integrations
 
 # Integrations
 
-The Integrations module is where Nama keeps its ready-made links to outside platforms that a
-customer is *required* to report to. Today it holds two, both Saudi, and they have nothing in
-common beyond sharing a menu:
+The Integrations module is where Nama keeps its ready-made links to outside platforms. Today it
+holds three. Two are links to Saudi platforms that a customer is *required* to report to, and they
+have nothing in common beyond sharing a menu:
 
 - **Eltezam** is for government agencies. The Ministry of Civil Service (MCS) expects every agency
   to report its employees — who they are, their jobs, their monthly payslips, qualifications,
@@ -23,6 +23,9 @@ common beyond sharing a menu:
 Each one has its own licence, its own screens and its own way of being sent, so read only the part
 you need. Neither has a Send button: in both, data leaves Nama when an entity flow or a task
 schedule runs one of the integration's actions.
+
+The third, **Data Mirror**, is not a reporting link: it keeps tables of an outside Supabase
+database in step with Nama records or query rows, and sends by itself whenever the data changes.
 
 ![The Integrations menu in the sidebar](../../ar/modules/integrations/images/integrations-menu-en.png)
 
@@ -58,4 +61,12 @@ Licence `integrations-ksa-watania-samil`. One screen, the config, which also hol
   <LandingCard icon="🔑" title="Setting up the Alwatania Config" link="/modules/integrations/alwatania/alwatania-setup.md" details="The token and API addresses, the client credentials and the batch sizes." />
   <LandingCard icon="📦" title="Sending Master Data and Invoices" link="/modules/integrations/alwatania/alwatania-sending-data.md" details="The three actions, their parameters, and ready-to-copy task schedules and entity flows." />
   <LandingCard icon="🧾" title="Send Logs and Resending" link="/modules/integrations/alwatania/alwatania-send-logs.md" details="Reading the two logs, why something was refused, forcing a resend, and the messages you may see." />
+</LandingGrid>
+
+## Data Mirror — keeping an outside database in step with Nama
+
+Licence `integrations`. Two screens: the target and the table.
+
+<LandingGrid>
+  <LandingCard icon="🪞" title="Data Mirror" link="/modules/integrations/data-mirror.md" details="Targets, tables, key kinds and converters, when rows are sent, the delete guard, the buttons and the messages." />
 </LandingGrid>

@@ -41,7 +41,7 @@ It is also more useful when something goes wrong. The built-in action reports on
 5. **It runs every flow that remains** as a manual run. The flow's **Requires Commit On Manual** setting is respected. If a flow fails, that record is rolled back and the script moves on to the next record.
 6. **It reports at the end.** You get the messages of every record that failed. A record that none of the flows applied to is reported too.
 
-While the script runs, its progress (record *n* of *total*) is listed under **Monitor Current Tasks**. Pressing **Kill** there stops the run before the next record, with the message `Marked for kill`. See [When the System Is Slow](/admin/troubleshooting/system-is-slow#What-the-server-is-doing-right-now).
+While the script runs, its progress (record *n* of *total*) is listed under **Monitor Current Tasks**. Pressing **Kill** there stops the run before the next record, with the message `Marked for kill`. See [System Task Monitor](/platform/background-processing/system-task-monitor).
 
 ::: warning The flows must have a Manual line
 The script runs each flow the way a user would run it manually. A flow with no active element whose target action is **Manual** does nothing, and the run does not count that as a failure.

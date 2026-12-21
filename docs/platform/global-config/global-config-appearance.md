@@ -31,6 +31,8 @@ Both of those settings are read while the menu is being built, not while it is b
 
 **Show Old Print Barcode Option in More Menu** `value.info.showOldBarcodeMenu` — Keeps the legacy barcode menu visible. Only needed where an older barcode workflow is still in use.
 
+**Entities Always Opened In New GUI** `value.info.entitiesAlwaysOpenedInNewGUI` — A grid; each line names an **Entity Type** or an [Entity Type List](/platform/automation-and-rules/entity-type-lists). In the legacy interface, opening the list or a record of a listed type reloads the same screen in the modern interface. Pop-up editors and lists embedded in a legacy screen stay in the legacy interface, and list reports are not affected. Use it to retire the legacy screens of chosen types while **Always Use New GUI** stays off.
+
 **Default System Theme** `value.info.defaultGUITheme` — The theme a user starts on until they pick one of their own. It can be any theme: one of the system themes (Pink, Navy, Teal, Green and so on) or a custom one. It applies to every user and every new browser, and never overrides a theme someone has chosen. A theme set on the user or on the user's security profile takes precedence over it. Every system theme is shown in light and dark mode on [Themes](/platform/everyday-tools/ui-themes).
 
 ## Login page and background
@@ -62,6 +64,8 @@ Nama uses colour to carry meaning inside grids. These settings decide what each 
 **Returned Item Color** `value.info.returnedItemColor` — Lines that have been returned.
 
 **Sent Line Style** / **Invalid Sent Line Style** `value.info.sentLineStyle`, `value.info.inValidSentLineStyle` — Lines already sent to an external system, and those whose send failed validation. Choose two clearly different colours: telling "sent" from "sent but rejected" at a glance is the whole point.
+
+**Signed Line Style** `value.info.signedLineStyle` — Tax Authority Submission Document lines that are signed but not sent yet. Default `#FFD54F` (see [Signing e-invoices](/modules/invoicing/egypt-einvoice-guide#Signing-e-invoices)).
 
 **Allow Text Wrap In Grids** / **Allow Text Wrap In List Views** `value.info.allowTextWrapInGrids`, `value.info.allowTextWrapInListViews` — Lets cell text wrap onto more than one line instead of being cut off. More readable, but fewer rows fit on screen.
 
@@ -106,6 +110,7 @@ Every field on this tab with its exact on-screen label in both languages, so you
 | `value.info.docDefaultMenuItemBehavior` | Document Files Default Menu Item Behavior | طريقة عرض المستندات عند اختيارها من القائمة | [Startup and navigation](#Startup-and-navigation) |
 | `value.info.shouldRedirectEditView` | Go To Screen Where Record Was Created When Opening It | الذهاب إلى الشاشة التي تم إنشاء السجل فيها عند فتحه | [Startup and navigation](#Startup-and-navigation) |
 | `value.info.showOldBarcodeMenu` | Show Old Print Barcode Option in More Menu | عرض اوبشن طباعة الباركود القديم في قائمة المزيد | [Startup and navigation](#Startup-and-navigation) |
+| `value.info.entitiesAlwaysOpenedInNewGUI` | Entities Always Opened In New GUI | كيانات تفتح دائماً في الGUI الجديد | [Startup and navigation](#Startup-and-navigation) |
 | `value.info.defaultGUITheme` | Default System Theme | ثيم النظام الافتراضي | [Startup and navigation](#Startup-and-navigation) |
 | `value.info.companyNameForLoginPage` | Company Name For Login Page | اسم الشركة (للعرض عند تسجيل الدخول ) | [Login page and background](#Login-page-and-background) |
 | `value.info.useBackgroundImage` | Use Background Image | تعيين خلفية | [Login page and background](#Login-page-and-background) |
@@ -134,6 +139,7 @@ Every field on this tab with its exact on-screen label in both languages, so you
 | `value.info.returnedItemColor` | Returned Item Color | لون الصنف المرتجع | [Grid colours and styles](#Grid-colours-and-styles) |
 | `value.info.sentLineStyle` | Sent Line Style | لون السطور المرسلة | [Grid colours and styles](#Grid-colours-and-styles) |
 | `value.info.inValidSentLineStyle` | Invalid Sent Line Style | لون السطور المرسلة بشكل غير صحيح | [Grid colours and styles](#Grid-colours-and-styles) |
+| `value.info.signedLineStyle` | Signed Line Style | لون السطور الموقعة | [Grid colours and styles](#Grid-colours-and-styles) |
 | `value.info.allowTextWrapInGrids` | Allow Text Wrap In Grids | السماح بالتفاف النص في الجداول | [Grid colours and styles](#Grid-colours-and-styles) |
 | `value.info.allowTextWrapInListViews` | Allow Text Wrap In List Views | السماح بالتفاف النص في جداول القوائم | [Grid colours and styles](#Grid-colours-and-styles) |
 | `value.info.linesCountInGrids` | Lines Count In Grids | عدد السطور في الجداول | [Grid colours and styles](#Grid-colours-and-styles) |

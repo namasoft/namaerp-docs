@@ -141,6 +141,9 @@ driver or passenger cover is wanted — and it has no accounting effect.
   it in an Offer Document's **Based On Request** and the offer's grid is built from it, one line per car
   type with the number of cars and their total estimated price. A policy opened on that offer then
   takes its car lines from the request, priced with the offer's percentages for each car type.
+  Picking a car on a request line fills its type, brand, model, colour, serial, plate and chassis numbers,
+  passengers and estimated price from the car file, and the header's maintenance type. A car may appear
+  once per request; a second line is refused with *Found repeated line, car {0}* — «سطر مكرر، السيارة {0}».
 - A **Car Insurance Adding Request** (`طلب إضافة تأمين سيارة`) and a **Car Insurance Removing Request**
   (`طلب حذف سيارات من التأمين`) list the cars to add to or drop from a policy. Pick one in the Adding or
   Removing Document's **Based On Request** to copy its header and cars.
@@ -168,6 +171,47 @@ term; which sides each document's term carries is listed on
 Document** has no ledger effect — it is a quote, not yet a commitment. If that processing fails, retry
 it from the **Business Requests** view.
 :::
+
+### Car Insurance Offer Document
+
+One line per car type, priced by the insurer. Menu: **Human Resources → Cars Insurance → Car Insurance Offer Document**.
+
+| Field (English) | Arabic label | Rule |
+|---|---|---|
+| Based On Request | بناءً على طلب | A Car Insurance Offer Request; picking it copies the request's header and rebuilds the grid. |
+| Offer Validity | صلاحية العرض | How long the quote holds. Recorded only. |
+| Type (grid) | النوع | One line per car type. A second line of the same type is refused with *Found repeated line* (no Arabic text; shown in English on Arabic screens too). |
+| Number Of Cars / Estimated Price | عدد السيارات / السعر | The request's car count and total estimated price for that type. |
+| Insurance Percent / Insurance Value | نسبة التأمين / قيمة التأمين | On save, Insurance Value = Estimated Price × Insurance Percent. **Total Insurance Price** (إجمالي قيمة التأمين) is the sum of the lines. |
+| Minimum Insurance, Driver Insurance Value, Passenger Insurance Value | الحد الأدنى، تأمين السائق، تأمين الراكب | Per car type; a policy opened on this offer copies them, with the insurance percent, onto its car lines. |
+| Endurance Percent / Endurance Limit, Number Of Covered Years, Open File Charges | نسبة التحمل / حد التحمل، عدد السنوات المغطاة، رسوم فتح الملف | The insurer's other terms, recorded for comparison; nothing calculates from them. Open File Charges add up to **Total Open File Charges**. |
+| Installment Details (grid) | تفاصيل القسط | Installment Date and a percentage per line; the value is Total Insurance Price × percentage, and codes are numbered 01, 02… A line without a percentage is refused with *Empty Main Field*. A policy opened on this offer copies these lines as its approved payments. |
+
+### Car Insurance Adding Document
+
+Adds cars to a running **Cars Insurance Policy** (`carInsurancePolicy`, required). Picking the policy copies its **Subsidiary** and its **Add Driver Insurance** / **Add Passengers Insurance** ticks. For each car line, the policy's line of the same car type supplies the **Insurance Percent**, **Tax Percentage**, **Insurance According To Minimum** and driver/passenger values when the line has none.
+
+- **Insurance Value** = the larger of **Insurance According To Minimum** and **Insurance According To Insurance Percent** (Estimated Price × Insurance Percent), plus **Driver Insurance Value** when Add Driver Insurance is ticked and **Passenger Insurance Value** when Add Passengers Insurance is ticked.
+- The cover runs from the document's **Insurance Period** issue date (default: the value date) to its end date (default: the policy line's end date). **Days Count** is the days in that window, both ends counted.
+- **Insurance Added Value** (قيمة التأمين المضافة) = **Day Cost** × Days Count: the part of the yearly premium for the days the car is on the policy. It is the amount the entry carries. How Day Cost is derived, and when Insurance Added Value is typed instead, is on [the car insurance terms](/modules/hr/document-terms/hr-terms-insurance).
+- **Installment Details**: **Added Value** (القيمة المضافة) per installment; **Value After Modifying** (القيمة بعد التعديل) = installment value + Added Value, and must not be negative (*Value After Modifying Can not be negative* — «لا يجب أن تقل القيمة بعد السداد عن الصفر»).
+- Every car must have a car type on its car file, or the line is refused with *The car {0} does not have car type* (no Arabic text). A car listed twice is refused with *Found repeated line, car {0}* — «سطر مكرر، السيارة {0}».
+
+On commit the document adds its installment lines to the policy's installment grid, writes each car's insurance info on its car file (maintenance type, insurance value, start and expiry dates, insurance company, and this document's code as the policy number), and, with the term's proof options, creates the instalment proof documents below. Cancelling or deleting it removes its installment lines from the policy and deletes those proof documents.
+
+### Car Insurance Installment Proof Document
+
+Recognises one month of premium. With **Generate Insurance Installment Proof Document** on the policy or adding term ([the car insurance terms](/modules/hr/document-terms/hr-terms-insurance)), saving that document creates one proof document per month from the insurance issue date to the end date, a partial first or last month included. **From Document** points at the policy or adding document; re-saving it rebuilds the proofs, and cancelling it deletes them.
+
+| Field (English) | Arabic label | Rule |
+|---|---|---|
+| Insurance Document (Number / Issue / End at) | وثيقة التأمين | The source's insurance number; Issue and End are the month covered. |
+| Insurance Company, Subsidiary, Currency | شركة التأمين، الذمة، العملة | Copied from the source document. |
+| Days Count / Day Cost (grid) | عدد الأيام / تكلفة اليوم | Days of the car's cover in that month; Day Cost copied from the source line. |
+| Insurance Added Value (grid) | قيمة التأمين المضافة | Day Cost × Days Count: the month's premium for the car, and the amount the entry carries. |
+| Tax Percentage / Tax value (grid) | الضريبة | Tax Percentage defaults to the term tax plan's first tax; Tax value = Insurance Added Value × Tax Percentage. |
+
+A proof document can also be entered by hand; its lines follow the same calculation on save.
 
 ## Transport: Pickup Plan
 

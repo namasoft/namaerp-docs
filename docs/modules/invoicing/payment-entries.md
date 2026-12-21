@@ -116,6 +116,8 @@ To implement this, enable the following option in the **Sales Invoice توجيه
 
 **Clone System Entries For Payment/Receipt Documents Relationship to Invoices** (`termInfo.clonePayReceiptEntry`) — clones the tracking entries of the "Based On" document. The term refuses this option while the global option above is off, with *You must enable {0} in global config to use the field {1}* — «يجب تفعيل {0} الموجود في الإعدادات العامة لكي تستطيع استعمال الحقل {1}».
 
+**Clone Installment Payments To Invoices** (`termInfo.cloneInstallmentEntry`) — on save, the document also clones the instalment payment entries of its "Based On" document, so instalments already paid against the order show as paid on the invoice. The term refuses it unless the option above is ticked too: *You must enable {0} in Document Term to use the field {1}* — «يجب تفعيل {0} الموجود في التوجيه لكي تستطيع استعمال الحقل {1}».
+
 ### Effect of Enabling This Option:
 
 * When the invoice is saved, the system **clones all receipt vouchers linked to the Sales Order** that the invoice was created from.

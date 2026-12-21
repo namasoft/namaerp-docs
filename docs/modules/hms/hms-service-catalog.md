@@ -81,6 +81,8 @@ Similarly, **Physical Therapy Type** defines a physiotherapy session/procedure, 
 
 It's grouped under a **Surgery Classification** used as a pricing dimension: a surgery price line that names a classification is used only for surgery types of that classification.
 
+**Accommodation Days Before Surgery** (`accommodationDaysBeforeSurgery`) and **Accommodation Days After Surgery** (`accommodationDaysAfterSurgery`) record the planned stay; nothing is calculated from them. The supplies tab is titled **Medical Supplies And Medicines**, and each row adds four limit columns: **Max Quantity** (`maxQuantity`), **Max Cost** (`maxCost`), **Excess Cost Bearing Party** (`excessCostBearingParty`: *Patient*, *Insurance Company*, *Shared Between Patient And Insurance*) and **Medicine Issue Location** (`medicineIssueLocation`: *Surgery Room*, *Accommodation Room*). Only the [Surgery Record](/modules/hms/hms-surgery-lifecycle#The-surgery-record) copies them; the surgery invoice ignores them.
+
 ![Surgery type](../../ar/modules/hms/images/catalog/surgery-type-en.png)
 
 ## Surgery packages

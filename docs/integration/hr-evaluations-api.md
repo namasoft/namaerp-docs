@@ -3,7 +3,7 @@ description: "The HR Employee Evaluations API: a read-only REST endpoint that re
 ---
 # HR Employee Evaluations API
 
-The HR Employee Evaluations API returns, in one JSON object, an employee, the employee's direct supervisor and the latest committed [Employee Evaluation](/modules/hr/performance/employee-evaluation) of an HR year, with its lines split into goals and competencies. It is read-only and is meant for an external system, such as a performance or talent platform.
+The HR Employee Evaluations API returns, in one JSON object, an employee, the employee's direct supervisor and the latest committed [Employee Evaluation](/modules/hr/performance/employee-evaluation) of an HR year, with its goals and competencies. It is read-only and is meant for an external system, such as a performance or talent platform.
 
 ## Giving a User Access
 
@@ -59,7 +59,7 @@ curl -H "X-API-Key: <your-api-key>" \
     "year": "2026",
     "finalScore": 87.5,
     "goals": [
-      { "goalId": "G01", "title": "زيادة المبيعات", "target": 30, "actual": 27 }
+      { "goalId": "زيادة المبيعات", "title": "زيادة المبيعات", "target": 30, "actual": 27 }
     ],
     "competencies": [
       { "competencyId": "C01", "name": "العمل الجماعي", "achievedScore": 8 }
@@ -73,12 +73,12 @@ curl -H "X-API-Key: <your-api-key>" \
 | `employeeId`, `employeeName` | Code and name of the employee. |
 | `directManager` | The employee's **Direct Supervisor**: code, name, and the email of the supervisor's contact information. `null` when the employee has no direct supervisor. |
 | `annualEvaluation` | The latest committed **Employee Evaluation** of that employee in that HR year, by **Value Date**. Drafts and evaluations that are not committed are ignored. `null` when there is none, or when no HR year covers today and `year` was not sent. |
-| `annualEvaluation.year` | Code of the HR year. |
-| `annualEvaluation.finalScore` | **Final Percentage** of the evaluation. |
-| `goals` | One entry per evaluation line whose element has **Element Kind** *Goal*: `goalId` and `title` are the element's code and name, `target` is the line's **Max Weight**, `actual` is its **Points**. |
-| `competencies` | One entry per evaluation line whose element has **Element Kind** *Competency*: `competencyId` and `name` are the element's code and name, `achievedScore` is the line's **Points**. |
+| `annualEvaluation.year` | The calendar year of the evaluation's `date1` field; `null` when `date1` is empty. |
+| `annualEvaluation.finalScore` | The evaluation's `n3` field. |
+| `goals` | One entry per line of the evaluation's details grid whose `description1` is filled: `goalId` and `title` are both that `description1` text, `target` is the line's `n2`, `actual` is its `n3`. |
+| `competencies` | One entry per line of the **Recommendations** grid whose `ref1` is filled: `competencyId` is the code of the record in `ref1`, `name` is its name, `achievedScore` is the line's `n3`. |
 
-A name is the Arabic name of the record, or its English name when the Arabic one is empty. Lines whose evaluation element has no **Element Kind** are left out of both lists, so set the kind on every element the external system should see; see [Evaluation Element](/modules/hr/performance/employee-evaluation#Evaluation-Element----one-scoring-criterion).
+A name is the Arabic name of the record, or its English name when the Arabic one is empty.
 
 ## OpenAPI Specification
 

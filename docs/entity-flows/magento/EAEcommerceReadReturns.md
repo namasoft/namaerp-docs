@@ -38,7 +38,7 @@ Manual execution or a scheduled task that keeps ERP sales returns in sync with t
 - Parameter 2: *(empty)* - Reads returns starting from the site's configured read-from date
 - Parameter 2: `2026-01-01` - Reads returns created on or after 1 January 2026
 
-An unparsable date is rejected during parameter validation with the message "Can not parse date …, expected format is yyyy-MM-dd".
+An unparsable date is rejected during parameter validation with the message *Can not parse date {0}, expected format is yyyy-MM-dd*.
 
 ## Database Tables Affected
 

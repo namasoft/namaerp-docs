@@ -41,6 +41,7 @@ In this setup the merchant installs Namasoft's app from Salla. The Namasoft gate
 
 ::: warning Keep User Name and Password filled
 Salla tokens expire. Nama renews them automatically, and it uses **User Name (Consumer Key)** and **Password (Consumer Secret)** to do it. If those two fields are empty, the site works only until the first token expires. After that, every call fails with "User Name is missing" or "Password is missing".
+When Salla rejects the token (HTTP 401) while Nama reads orders or registers webhooks, Nama renews the token and repeats the call once.
 :::
 
 ![The Salla Site tab with the Redirect URL and the Namasoft gateway fields filled](../../ar/modules/ecommerce/images/salla-site-tab-en.png)
@@ -162,7 +163,7 @@ If an event cannot be saved, it goes to the **Log List** like any other failed o
 
 ## Messages you may see
 
-These messages have no Arabic translation, so they appear in English on Arabic screens too. The one exception is noted in the table.
+Messages shown without Arabic text have no Arabic translation, so they appear in English on Arabic screens too.
 
 | Message | Why | What to do |
 |---|---|---|
@@ -172,5 +173,7 @@ These messages have no Arabic translation, so they appear in English on Arabic s
 | *Please fill field Gateway URL* | **Gateway URL (Server Url)** is empty. | Restore the gateway address, or ask Namasoft support for it. |
 | *Please set Gateway Client Id* / *Please set Gateway Client Secret* | One of the gateway credentials is missing on the Salla Site tab. | Enter the values Namasoft support gave you. |
 | *User Name is missing* / *Password is missing* | Nama tried to renew the Salla token, but **User Name (Consumer Key)** or **Password (Consumer Secret)** is empty. | Fill both fields with the app credentials. |
+| *Salla authorization for site {0} is no longer valid. Re-authorize the Nama app from the Salla store* — «تفويض سلة للموقع {0} لم يعد صالحا. أعد تفويض تطبيق نما من متجر سلة» | Salla refused to renew the token (`invalid_grant`): the stored **Refresh Token** is no longer accepted. | Have the merchant authorise the app again, then press **Read Ecommerce Access Token** (Namasoft app) or **Request Token** (own app). |
+| *Salla did not return an access token for site {0}. Response: {1}* — «لم ترجع سلة رمز وصول للموقع {0}. الاستجابة: {1}» | Salla answered the renewal without a token. `{1}` is Salla's full answer. | Read Salla's answer in the message; re-authorise the app if it says the grant is invalid. |
 | *Please provide webhook url* | **Register Webhooks** was pressed with **Webhook URL** empty. | Enter the value Namasoft support gave you. |
 | *You can use this button only with zid and salla* — «لا يمكن استخدام الزرار الا لمتجر زد وسلة» | **Request Token** was pressed on a site that is not a Salla or Zid site. | Check **Site Type**. |

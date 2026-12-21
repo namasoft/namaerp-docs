@@ -81,6 +81,7 @@ Each row of the **Legal Entity Taxes** grid holds:
 | **Entity Type List** | `entityTypeList` | Multiple document types |
 | **Revision ID** | `revisionId` | Item revision this rate applies to; empty applies to every revision |
 | **Tax Configuration** | `taxConfiguration` | Override configuration for this entity |
+| **Exclude Tax 1 From Cost** / **Exclude Tax 2 From Cost** | `excludeTax1FromCost`, `excludeTax2FromCost` | Keep the row's tax 1 / tax 2 out of the purchase item cost. Read only when **Tax Effect on Cost Type** takes the rule from a tax plan: an item's plan covers taxes 1–2, the document's plan covers taxes 3–4 through these same two flags — see [Costing Method](/modules/supplychain/configuration/costing-configuration#Costing-Method). A tick on the purchase term's own exclude flag also excludes the tax. |
 
 ![A Tax Plan with its legal entity taxes](../../ar/modules/invoicing/images/tax-plan-screen-en.png)
 
@@ -240,6 +241,8 @@ Because the unit price survives while the value drops out of the total, the chec
 When the document term has **Force Price List** on, a free line that no offer produced is rejected on save with *Invalid Free Item {0}* — «الصنف المجاني غير صحيح {0}». The system assumes a free line arrived from a promotion, checks it against the offers engine, and finds nothing that would have generated this one.
 
 The switch that lets it through is **Ignore Force Price List With Free Item** on the [term's pricing page](/modules/supplychain/document-terms/doc-term-pricing-taxes-discounts). With Force Price List off the check never runs at all, which is why the same free line saves happily under one term and is refused under another.
+
+Lines of an item ticked **Always Free** (`alwaysFree`) are free on every save and exempt from this check; see [Understanding Items](/modules/supplychain/understanding-items).
 :::
 
 Two further term settings belong here. **Do Not Calculate Prices, Discounts, and Free Items If Unit Price Exists**, on that same pricing page, stops the pricing engine overwriting a unit price somebody typed by hand. And when a free line ends up at a zero unit price anyway, the [EARecalcFreeLinesUnitPriceIfZero](/entity-flows/supplychain/EARecalcFreeLinesUnitPriceIfZero) entity flow re-runs pricing for just those lines and puts a price back.

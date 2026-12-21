@@ -447,6 +447,9 @@ is not forgiven; it is postponed, and the two components below carry it:
 The three fields go together: once any one of them is filled, the settings do not save until the
 ceiling and both component types are filled.
 
+The month's penalties are the salary-document lines whose component type has **Considered In Postponed
+Penalties**; neither postponed component type may have it ([Salary Components](/modules/hr/payroll/salary-components)).
+
 **Prevent Multi Reward - Penalty Of Same Type On Day**
 `value.preventMultiRewardPenaltyOfSameTypePerDay`, in the big untitled group, is **on by default**
 and stops two penalties (or two rewards) of the same type landing on one day.

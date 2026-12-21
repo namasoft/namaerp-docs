@@ -80,4 +80,5 @@ answered.
 - [Business Requests](/platform/background-processing/business-requests) — the queue for a
   document's accounting and inventory effects
 - [Pending Tasks](/platform/background-processing/pending-tasks) — the outbound message queue
+- [Background Task Lists](/platform/background-processing/background-task-lists) — the stock taking, stock ages, debt ages, estate cost and WebEngage lists
 - [Entity Flows](/platform/entity-flows/) — one of the things that raises outgoing calls

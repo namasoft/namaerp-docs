@@ -95,7 +95,7 @@ Extra Filters are added to lists, searches, and reports built on the type — an
 
 ### Search Extra Filters
 
-Sometimes the filter that suits a list is wrong inside one particular field. A collector whose Extra Filter shows only the customers he collects from still has to pick any customer of his branch in the **Customer** field of a sales invoice. The second grid on the Extra Filters page, **Search Extra Filters (Cancels Normal Extra Filters If Applicable)**, handles that. It sits on the security profile and on the user record.
+Sometimes the filter that suits a list is wrong inside one particular field. A collector whose Extra Filter shows only the customers he collects from still has to pick any customer of his branch in the **Customer** field of a sales invoice. The second grid on the Extra Filters page, **Search Extra Filters (Cancels Normal Extra Filters If Applicable) - searchExtraFilters**, handles that. It sits on the security profile and on the user record.
 
 | Column | Meaning |
 |---|---|

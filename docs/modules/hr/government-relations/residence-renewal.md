@@ -103,6 +103,8 @@ employee, residency, fee-breakdown and Total fields described above, one row eac
 not-earlier-than checks on each line on its own before writing that employee's file. A line can
 also take a **Renewal Duration (Months)** (`مدة التجديد (بالشهر)`): Nama adds that many months to the
 line's residency end date to fill its new end date and its renewal days count.
+Each line also shows the **Employee State** (`حالة الموظف`, `employeeState`), copied from the employee file when the
+employee is chosen, read-only.
 
 You manage the batch, not the individual requests it stands in for: committing the batch creates (or
 updates) one Residence Renew Request per line, with the book and term named on the batch's document

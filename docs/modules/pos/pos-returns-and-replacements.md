@@ -15,11 +15,13 @@ A return sends items back and gives the customer their money (or store credit) i
 
 ### Against the original invoice
 
-The usual case: you have the original receipt. Look up that invoice, and its lines appear for you to choose from. Pick the items and the quantities coming back — partial returns are fine, and any free items that came with a returned item are brought back with it. The register works out the refund.
+The usual case: you have the original receipt. Look up that invoice, and its lines appear for you to choose from. Pick the items and the quantities coming back — partial returns are fine, and any free items that came with a returned item are brought back with it. The register works out the refund. Clearing the invoice code field and leaving it empties the header and lines that were copied from that invoice.
 
 Next to **Quantity**, a read-only **From Doc Quantity** column shows how many of the item the original invoice line
 sold, so the cashier can see at a glance how far each line may go. It is saved with the return and appears in the same
 column on the POS Sales Return screen in the ERP.
+
+A return against an invoice keeps the discounts the invoice was sold with: the offers active today are not applied to it, and it earns no new free items. On a replacement, only the lines going out can earn free items. The server checks every such return against its invoice — see [POS Documents on the Server](/modules/pos/erp-setup/pos-documents-on-the-server#Returns-and-replacements).
 
 #### Full or partial return
 

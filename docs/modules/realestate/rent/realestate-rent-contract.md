@@ -48,6 +48,7 @@ The values block is the input side of the whole document. The schedule generator
 | Commission Collection Value / Percentage | عمولة التحصيل / نسبة عمولة التحصيل | The collection commission. Present on the contract; hidden on offers. |
 | Total Rent Value | إجمالي إيجارات العقد | **Calculated.** The net of the rent lines only — the lines whose type is *Installment*. |
 | Total Contract Value | إجمالي قيمة التعاقد | **Calculated.** The net of *all* lines, so it includes commission, deposit, water, maintenance and expenses. |
+| Total Discount (`totalDiscount`) | إجمالي الخصم | **Calculated.** The sum of the Discount column of the Rents grid. Also on the Opening Rent Contract and the Rent Offer. |
 
 Every percentage and its matching value are kept in step in both directions against the annual base: type 10% into Insurance % on our 120,000 lease and 12,000 appears in the value, and typing 12,000 into the value puts 10% back into the percentage. That applies to commission, insurance, maintenance, water and collection commission alike. On save, a value you typed for commission, insurance, maintenance, water or a yearly increase is kept exactly as typed, with the percentage computed from it rounded to the currency's decimal places; the value is recalculated from the percentage only when the two no longer match.
 

@@ -69,4 +69,5 @@
 - [طلبات الأعمال](/ar/platform/background-processing/business-requests) — طابور الآثار المحاسبية
   والمخزنية للمستند
 - [المهام المعلقة](/ar/platform/background-processing/pending-tasks) — طابور الرسائل الصادرة
+- [قوائم المهام في الخلفية](/ar/platform/background-processing/background-task-lists) — قوائم الجرد وأعمار المخزون وأعمار الديون وتكلفة العقارات وويب إنجيج
 - [مسارات الكيانات](/ar/platform/entity-flows/) — أحد ما يُنشئ المناداة الخارجية

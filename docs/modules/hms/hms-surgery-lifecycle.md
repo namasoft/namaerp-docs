@@ -1,6 +1,6 @@
 ---
-description: "One operation through the HMS surgery screens: Surgery Request, Surgery Reservation, Surgery Approval, Surgery Invoice and the surgery package deal and its settlement invoice."
-entities: [HMSSurgeryReq, HMSSurgeryReservation, HMSSurgeryApproval, HMSSurgeryInvoice, HMSSurgeryPackage, HMSSurgeryPackageInvoice]
+description: "One operation through the HMS surgery screens: Surgery Request, Surgery Reservation, Surgery Approval, Surgery Invoice, Surgery Record and the surgery package deal and its settlement invoice."
+entities: [HMSSurgeryReq, HMSSurgeryReservation, HMSSurgeryApproval, HMSSurgeryInvoice, HMSSurgeryRecord, HMSSurgeryPackage, HMSSurgeryPackageInvoice]
 menu: Hospital Management System → Surgeries → Surgery Request
 ---
 
@@ -20,6 +20,7 @@ The screens are spread over three menu groups, which is the first thing to know 
 | Surgery Invoice | Hospital Management System → Surgeries |
 | Surgery Approval | Hospital Management System → Documents |
 | Surgery Reservation | Hospital Management System → Surgery Package Deal |
+| Surgery Record | Hospital Management System → Surgery Package Deal |
 | Surgery Package Deal | Hospital Management System → Surgery Package Deal |
 | Surgery Package Invoice | Hospital Management System → Surgery Package Deal |
 
@@ -267,6 +268,37 @@ The package invoice has no buttons of its own.
 ![Surgery package invoice](../../ar/modules/hms/images/invoicing/surgery-package-invoice-en.png)
 
 ![A surgery package invoice](../../ar/modules/hms/images/invoicing/hms-surgery-package-invoice-en.png)
+
+## The surgery record
+
+A **Surgery Record** (`HMSSurgeryRecord`) records an operation as it was performed. It creates no accounting
+or stock effect and has no buttons of its own. Header: **From Document** (`fromDoc`), **Patient**
+(`patient`), **Patient Admission** (`patientAdmission`), **Surgery Type** (`surgeryType`), **Room** (`room`),
+**Surgery Start Time** (`surgeryStartTime`), **Surgery End Time** (`surgeryEndTime`), **Accommodation**
+(`accommodation`), **Medical Insurance Company** (`medicalInsuranceCompany`) and an attachment. Two grids:
+
+- **Medical Staff** (`staffLines`) — **Staff Role** (`staffRole`: *Surgeon*, *Assistant Surgeon*,
+  *Anesthesiologist*, *Nurse*, *Technician*, *Other*), **Doctor**, **Employee**, remarks.
+- **Supplies And Medicines Used** (`supplyLines`) — item, quantity, **Actual Cost** (`actualCost`, typed by
+  hand) and four read-only columns taken from the surgery type's
+  [Medical Supplies And Medicines](/modules/hms/hms-service-catalog#Surgeries) row for the same item: **Max
+  Quantity** (`maxQuantity`), **Max Cost** (`maxCost`), **Excess Cost Bearing Party** (`excessCostBearingParty`)
+  and **Medicine Issue Location** (`medicineIssueLocation`).
+
+**From Document** accepts a Surgery Reservation, a Surgery Request or another Surgery Record. Picking one
+replaces the Medical Staff grid, and the Supplies grid unless stated otherwise:
+
+| From Document | Fills in |
+|---|---|
+| Surgery Reservation | Patient, Room, Surgery Type; one *Surgeon* row for the reservation's **Doctor**; the surgery type's supplies |
+| Surgery Request | Patient, Patient Admission, Medical Insurance Company, Surgery Type; one *Surgeon* row for the request's **Doctor**; the surgery type's supplies |
+| Surgery Record (an additional procedure on the same operation) | Patient, Patient Admission, Room, Accommodation, Medical Insurance Company and a copy of its Medical Staff rows; Surgery Type and the Supplies grid are emptied |
+
+When the lookup is set to Surgery Record it lists only other records whose **Surgery Invoice** is empty.
+
+Picking a **Surgery Type** replaces the Supplies grid with the type's supply rows (item, quantity and the four
+limit columns). On every save the four limit columns are set again from the header's surgery type, matched by
+item; a row whose item the surgery type does not list gets them emptied.
 
 ## Messages you may see
 

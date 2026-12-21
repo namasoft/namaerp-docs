@@ -12,7 +12,8 @@
     "/modules/ecommerce/juthor-stock-sync.md",
     "/modules/ecommerce/atheer-integration.md",
     "/modules/ecommerce/omniful-integration.md",
-    "/modules/ecommerce/amazon-order-notifications.md"
+    "/modules/ecommerce/amazon-order-notifications.md",
+    "/modules/ecommerce/noon-integration.md"
   ],
   "folderTitles": {
     "/modules/ecommerce": {

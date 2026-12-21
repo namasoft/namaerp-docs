@@ -84,6 +84,8 @@ A **Delivery Organization File** (DeliveryOrganization) groups driver schedules 
 
 ## Actions on this screen
 
+**On the entries list of a Delivery Queue (and the queue entries list opened from a document):** **Change Order Status** (`changeOrderStatus`) — asks for a status (**Not Delivered**, the default, **In Progress** or **Totally Delivered**) and writes it on every selected entry.
+
 **On the Delivery Document:** **Add Reservation Doc** — asks you to pick a reservation document and pulls its lines into the delivery, so what was reserved is what gets delivered without re-keying it. A reservation line already pulled into the delivery is not added again. If the document's term has **Consider Satisfied Qties In From Doc** ticked, each line comes in with its unsatisfied quantity and fully satisfied lines are skipped, so nothing is delivered twice; and an empty first line with no item on it is dropped rather than left behind.
 
 ## The Full Picture

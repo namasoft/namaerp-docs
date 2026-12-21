@@ -38,6 +38,8 @@ Two more classification files stand outside the numbered slots because they have
 
 **Item Section** (*Inventory → Master Files → Item Section*) is the broadest grouping — the department or division a product belongs to.
 
+**Slug** (`slug`) on Item Section and Item Class 1, and **Logo URL** (`logoUrl`) on Item Section, are plain text with no effect inside Nama; external feeds such as [Data Mirror](/modules/integrations/data-mirror) can send them.
+
 **Item Brand** (*Inventory → Master Files → Item Brand*) records the make. It matters more than it sounds: brand is one of the selectors offered when you write a rule that should apply to a range of products, so "everything by this manufacturer" is a single line rather than a list of items.
 
 ## Colours and Sizes

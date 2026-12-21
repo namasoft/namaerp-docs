@@ -1,5 +1,5 @@
 ---
-entities: [HRLoanDocument, HRLoanRequest, HRLoanPaymentDocument]
+entities: [HRLoanDocument, HRLoanRequest, HRLoanPaymentDocument, AggHRLoanDocument]
 ---
 # Loan Documents & Payments
 
@@ -40,6 +40,30 @@ Each installment line carries its own state — **Not Paid** (غير مُسَد�
 ::: tip Automatic vs. manual recovery
 Unless **Manual Payment** is ticked on the [loan type](hr-loan-types.md#Key-fields) or on this document, the salary engine reads the outstanding installment for the period through the loan type's own salary component and deducts it as part of the ordinary [salary document](../payroll/salary-documents.md) — no separate action needed. With **Manual Payment** ticked (or for an early or off-cycle repayment), someone records a **Loan Payment Document** instead.
 :::
+
+## Aggregated Loan Document
+
+The **Aggregated Loan Document** (سند سلفة مجمعة) grants loans to many employees in one document: each line of its **Loan Documents** grid creates and commits one ordinary Loan Document, with its installment schedule already built. It has no buttons of its own.
+
+**Where to find it:** Payroll > Loans / Installments > Aggregated Loan Document.
+
+| Field | Arabic | Notes |
+|---|---|---|
+| Loan Type, Salary Component, Loan Period Type, Issuance | نوع السلفة، مفرد راتب، نوع فترة القسط، الصرفية | Header defaults: when filled, saving copies the value onto every line. |
+| Loan Amount (amount and currency), Payment start Date, Payment End Date, Installments Count, First / Last Installment Value, Installment Fixed Value | قيمة السلفة، تاريخ بدء السداد، تاريخ نهاية السداد، عدد الأقساط، قيمة أول قسط / قيمة آخر قسط، القيمة المثبتة للقسط | Same: a filled header value overwrites the lines on save. Leave it empty to type a different value per line. |
+| Rounding Type / Rounding Value, HR Calendar | نوع التقريب / قيمة التقريب، تقويم الرواتب | Header only; used for every line's schedule. |
+| Total Loan Amount | إجمالي مبلغ السلف | Sum of the lines' loan amounts, computed on save. |
+| Employee, Loan Type, Salary Component, Loan Amount, Installments Count, Payment start Date (grid) | الموظف، نوع السلفة، مفرد راتب، قيمة السلفة، عدد الأقساط، تاريخ بدء السداد | Required on every line. Picking the employee fills Employee Department and Department Section; picking the loan type fills the salary component. |
+| Manual Payment, Subsidiary (grid) | يدوي، الذمة | Copied to the line's Loan Document. Subsidiary accepts an employee, bank, bank account or account. |
+| Generated HR Loan Document (grid) | سند السلفة المنشأ | The Loan Document the line created. Read-only. |
+
+On save:
+
+1. Each line is checked against its loan type's conditions, as on the Loan Document ([Loan Types](hr-loan-types.md)).
+2. Each line creates (or updates) its Loan Document in the **Generated HR Loan Doc Book / Term** of the aggregated document's [term](../document-terms/hr-terms-loans-rewards-and-penalties.md), with **From Document** pointing at the aggregated document, builds its installments the way **Generate Installments** does, and commits it. That Loan Document runs its own checks; if one fails, the aggregated document is refused with its message.
+3. A removed line deletes its Loan Document. Cancelling or deleting the aggregated document deletes all of them.
+
+**Accounting.** When the aggregated term has both **Payment Amount Debit** and **Payment Amount Credit**, the aggregated document processes one entry with a debit and a credit per line for the line's loan amount, against the line's employee and subsidiary. Each generated Loan Document also processes its own entry from its own term (see below). Put the accounts on one of the two terms only: tick **Without Accounting Effect** on the generated Loan Document term, or leave the aggregated term's two sides empty. With both set, every loan is recorded twice.
 
 ## Loan Payment Document
 

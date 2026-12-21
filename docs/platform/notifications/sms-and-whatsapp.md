@@ -252,6 +252,28 @@ WasenderAPI can also be used as an SMS provider through the SMS Settings grid (S
 
 ---
 
+## WhatsApp Integration Using respond.io
+
+Sends WhatsApp messages through a WhatsApp channel connected to a [respond.io](https://respond.io) workspace.
+
+**WhatsApp Message Configuration:**
+
+* **Service Provider**: `respond.io`
+* **Public Id / API Endpoint**: the numeric **Channel ID** of the WhatsApp channel in respond.io
+* **Secret / Access Token**: the workspace API access token
+
+**WhatsApp Message** — fill the **respond.io** page:
+
+| Field | Rule |
+|---|---|
+| **Message Type** | `Template` sends the approved WhatsApp template named in **Template Name** (with **Language Code** when filled); `Media` sends the file at **Media URL** as the **Media Type** (a file when Media Type is empty); `Text` sends **Text Message**. `Media` with an empty **Media URL** is sent as text. |
+| **Parameters** | Template values in order. **Parameter Type** `Body` fills the template's body variables; `URL Button` fills the suffix of the template's URL button. A parameter that renders empty is skipped. |
+| **Contact Name Template** | Tempo for the contact's first name. When the recipient's phone number is not yet a contact in respond.io, Nama creates the contact first, named by this template, or by the phone number when it is empty. |
+
+When respond.io refuses the message, the task fails with *Could not send whatsapp message, errors: {0}* — «لا يمكن إرسال رسالة الواتس أب، الخطأ {0}», where `{0}` is respond.io's own reason.
+
+---
+
 ## WhatsApp Integration Through a Yeastar PBX
 
 Some companies already run their WhatsApp Business number through a Yeastar P-Series PBX, so that agents answer customers from their extensions. Nama can send its template messages through that same number, and each message can be attributed to the extension of the employee responsible for the record: a quotation sent to a customer shows up in the PBX under the sales representative who owns it.
@@ -349,6 +371,8 @@ In the **WhatsApp Message Configuration** screen, there is a **Public IDs by Sen
 ::: tip
 If the **Secret / Access Token** column is left empty in any row, the system will use the value in the **Secret / Access Token** field in the screen header.
 :::
+
+While the **Public IDs by Sender - publicIdsBySender** table has at least one row, the header **Public Id / API Endpoint - publicId** may be left empty; each row then needs its own **Public Id / API Endpoint**, or saving answers *Public Id is required in line {0} with {1} Provider* (English only — the product has no Arabic for it). With the header empty, a message whose preferred sender matches no row is sent with no instance identifier, so fill the header too unless every message names a listed sender.
 
 ---
 

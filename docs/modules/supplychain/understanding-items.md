@@ -133,6 +133,8 @@ For perishable items, the system tracks expiry dates and can:
 
 For items with warranty coverage, the system tracks warranty periods and can alert you as they approach expiry.
 
+**Has Warranty Code** (`hasWarrantyCode`): every sales document line of the item must have a **Warranty Code**, or the save is refused as a required column. **Allow Empty Warranty Code** in [items and master data configuration](/modules/supplychain/configuration/items-and-master-data-configuration) lifts the check.
+
 ## Physical Properties
 
 The system can track physical attributes that affect storage, shipping, and handling:
@@ -158,7 +160,7 @@ Do you create 40 separate items? No! You create a single item with size and colo
 - Track inventory separately for "red-large" vs. "blue-small"
 - Report at the style level ("total shirt sales") or the variant level ("red-large sales")
 
-A row of the **Sizes and Colors** grid with **Not Used In POS - doNotUseInPOS** ticked is not sent to Point of Sale, so that colour/size and its code cannot be used there.
+A row of the **Sizes and Colors** grid with **Not Used In POS - doNotUseInPOS** ticked is not sent to Point of Sale, so that colour/size and its code cannot be used there. **Do Not Move To POS** (`doNotMoveToPOS`) on the item keeps the whole item off every register; see [what a register receives](/modules/pos/erp-setup/pos-items-and-sync-settings#Which-items-a-register-gets).
 
 ## Item Types: What Can You Do with This Item?
 
@@ -169,6 +171,7 @@ Every item has flags that determine how it can be used:
 - **Manufacturable**: this item can be produced, so the system allows creating production orders for it.
 - **Returnable**: customers can return it after purchase; otherwise the system prevents sales returns.
 - **Replaceable**: replacement is allowed - useful for warranty swaps or size exchanges.
+- **Always Free** (`alwaysFree`): every line of this item in a sales document (quotation, order, invoice, return) and at Point of Sale is ticked **Free Item** on save, priced at zero, and gets no discounts. Under a term with **Force Price List**, such a line is neither price-checked nor refused as a free item no offer produced.
 
 These flags give you precise control. You might have:
 - Raw materials (purchasable but not sellable)
@@ -205,6 +208,8 @@ The system can **reserve** items for a specific purpose:
 - At which stage does reservation happen? (order entry, order approval, just before delivery?)
 
 Reservations are powerful because they ensure commitments are met without physically moving stock until the last moment. For full details, see the [Comprehensive Reservation System Guide](./reservation-system-guide.md).
+
+The item's **Reservation Type** (`reservationType`) decides whether sales lines of the item are marked reserved automatically; see [Reservation Type](/modules/supplychain/reservation-system-guide#Reservation-Type).
 
 ## Pricing: What Does It Cost? What Do We Charge?
 
@@ -272,6 +277,11 @@ When a product changes design but the old version is still in stock, switch **Ha
 
 - **Add Item To Sales Price List**, **Add Item To Purchase Price List**, **Add Item To Item Voting File** and **Add Item To Price Voting File** — each asks which list or file to add to, then puts this item on it. They save the round trip of opening the price list and hunting for the item.
 - **Reverse Delete Case** — on the keywords grid, flips the delete flag on every keyword line, so a whole set can be marked for removal or spared in one press. Keywords and the templates that fill them are explained in [Keywords and Keyword Templates](/platform/shared-master-files/keyword-templates).
+
+**On the Item list (selected rows, More menu):**
+
+- **Recalculate Standard Cost** (`recalcStandardCost`) — sets each item's **Standard Cost** to its **Net Value**: today's purchase price of one base unit from the item's default supplier after the four purchase discounts. Items whose net value is zero keep their standard cost.
+- **Update Selected Items Classifications** (`updateSelectedItemsClassifications`) — asks for **Item Section**, **Class 1**–**10** and **Item Brand**, then saves every selected item with the values you filled; empty answers leave that field unchanged.
 
 **On the Item Update document:** **Copy To Item** — writes the changes the document carries onto the items it targets. Nothing moves onto the items until this is run.
 

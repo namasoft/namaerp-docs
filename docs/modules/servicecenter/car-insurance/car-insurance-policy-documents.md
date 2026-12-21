@@ -63,17 +63,17 @@ Because the check is re-run on every commit against the whole history, back-dati
 
 ### Insurance Policy Issuance Order — أمر إصدار وثيقة تأمين
 
-The first document in the chain. The header carries the currency, the **insurance company** (required), a **Policy Type** (*Issuance* or *Renew*) and a calculated total; the grid carries the policies, each row with its sales order date and, once the policy is handed over, the **Policy Delivery Document** (*مستند تسليم الوثيقة*) and its date.
+The first document in the chain. The header carries the currency, the **insurance company**, a **Broker** (*وسيط* - `broker`, a supplier), a **Policy Type** (*Issuance* or *Renew*), **From Creation Date** / **To Creation Date** (*من تاريخ إنشاء* / *إلى تاريخ إنشاء*) and a calculated total. An order with neither an insurance company nor a broker is refused with *Insurance company or broker must be entered* — «يجب إدخال شركة التأمين أو الوسيط». The grid carries the policies, each row with its sales order date and, once the policy is handed over, the **Policy Delivery Document** (*مستند تسليم الوثيقة*) and its date.
 
 ![The Insurance Policy Issuance Order screen](../../../ar/modules/servicecenter/images/car-insurance/sc-car-insurance-policy-order-en.png)
 
 On commit it stamps each policy with **Processed By** pointing at itself and — only if the policy has not already been received — sets *Physical Status* to **Requested From Supplier**, works out its *Payment Status* from the customer's payments (see [the policy record page](/modules/servicecenter/car-insurance/car-insurance-policy.md)) and sets *Policy Status* to **First Time**. Cancelling or deleting the document clears all four, dropping the physical status back to *Initial* and the payment status to *Unpaid*.
 
-Its policy picker offers only policies with no *Processed By* — that is, policies not yet ordered — of the header's insurance company. With the Policy Type set to *Issuance* it offers only policies whose own Policy Type is *Issuance* or *External Issuance*; with *Renew*, only *Renewal* or *External Renewal*. A row whose policy has another type is refused with *Policy {0} type {1} does not match order policy type {2}* — «نوع الوثيقة {0} ({1}) لا يطابق نوع أمر الوثائق {2}».
+Its policy picker offers only policies with no *Processed By* — that is, policies not yet ordered — whose *Physical Status* is empty or *Initial* and whose *Policy Status* is not *Cancelled*; of the header's insurance company, of the broker (the policy's **Supplier**), or of either when both are filled; and created between From and To Creation Date when those are filled. With the Policy Type set to *Issuance* it offers only policies whose own Policy Type is *Issuance* or *External Issuance*; with *Renew*, only *Renewal* or *External Renewal*. A row whose policy has another type is refused with *Policy {0} type {1} does not match order policy type {2}* — «نوع الوثيقة {0} ({1}) لا يطابق نوع أمر الوثائق {2}».
 
 **Accounting:** yes. One journal line pair per grid row, using the **Total Insurance Price Debit / Credit** (*مدين / دائن قيمة التأمين*) accounts on its term, for the amount in the row's **Insurance Price** column. See the danger box below.
 
-Selecting an insurance company in the header, or changing the Policy Type, fills the grid with one row for every policy of that insurer, of the matching type, that has not been ordered yet. To order only some of them, pick the policies through the grid's own picker instead.
+The **Collect Policies** (*تجميع الوثائق*) button adds one row for every policy the picker would offer that is not already in the grid; rows already there are kept, and rows with no policy are dropped. It is refused with the same *Insurance company or broker must be entered* message when both header fields are empty. To order only some of them, pick the policies through the grid's own picker instead.
 
 ### Car Insurance Policy Receipt — استلام وثيقة تأمين سيارة
 
@@ -147,11 +147,11 @@ On commit it writes the cancellation date onto each policy, sets *Policy Status*
 
 ### The two adjustments
 
-**Car Insurance Policy Value Adjustment** (*تعديل قيمة وثيقة تأمين سيارة*) changes what the policy is worth. Type a **New Value** on the header; on commit each policy's value is overwritten with it, its payment status is worked out again against the new value, and the *Policy Status* becomes **Value Adjustment**. Saving copies the header value onto every row's *New Value*, so every policy on the document gets the same value. A header value left empty or zero is refused with *New policy value must be filled* — «يجب إدخال القيمة الجديدة للبوليصة».
+**Car Insurance Policy Value Adjustment** (*تعديل قيمة وثيقة تأمين سيارة*) changes what the policy is worth. Type a **New Value** on the header and, optionally, a **New Policy Discount** (*تخفيض الوثيقة الجديد* - `newPolicyDiscount`, percentage + value; a percentage fills the value as that % of the new value). The header **Policy Value** is New Value − discount value. On commit each policy's *Policy Value Before Discount* is overwritten with the new value and its *Discount* with the new discount (the policy's earlier pair is kept on the row as *Old Value* / *Old Policy Discount*), its payment status is worked out again against the new value, and the *Policy Status* becomes **Value Adjustment**. Saving copies the header value onto every row's *New Value*, so every policy on the document gets the same value. A header value left empty or zero is refused with *New policy value must be filled* — «يجب إدخال القيمة الجديدة للبوليصة».
 
 **Car Insurance Policy Period Adjustment** (*تعديل فترة وثيقة تأمين سيارة*) changes when the policy ends. Type a **New Expiry Date** on the header (saving copies it onto every row); on commit each policy's expiry date is overwritten with its row's date and the *Policy Status* becomes **Period Adjustment**.
 
-Neither adjustment recalculates anything — no premium, no pro-rata figure — and neither books anything. Extending a policy or changing its value produces no journal entry and no change to what the insurer is owed; record the money side as a separate accounting document. Cancelling or deleting a value adjustment restores the policy value stored on its rows.
+Neither adjustment recalculates anything — no premium, no pro-rata figure — and neither books anything. Extending a policy or changing its value produces no journal entry and no change to what the insurer is owed; record the money side as a separate accounting document. Cancelling or deleting a value adjustment (or removing a row from it) restores the old value before discount and old discount stored on its rows — but only on a policy whose value before discount and policy value still equal what the adjustment set; a policy changed by hand since keeps the hand-entered values.
 
 ### Linking the new policy
 

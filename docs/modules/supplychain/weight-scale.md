@@ -31,7 +31,7 @@ The **Weight Scale Configuration** holds the barcode specifications the station 
 
 ## Issue Preparation Document (WeightScalePreparationDoc)
 
-The **Weight Scale Preparation Document** records what was weighed for the lines of an issue request. Each of its lines carries the request line's **Line Code**, the weighed quantity, the **Empty Weight** (the package), the **Gross Weight** (quantity plus empty weight), a status, the **Measurer** and the **Packaging Date And Time**. The station creates the document from the request the first time one of its lines is weighed; the **Weight Scale Preparation Documents Generator** (WeightScalePrepGenerator) creates them ahead of time, in batches, for the requests waiting to be weighed.
+The **Weight Scale Preparation Document** records what was weighed for the lines of an issue request. Each of its lines carries the request line's **Line Code**, the weighed quantity, the **Empty Weight** (the package), the **Gross Weight** (quantity plus empty weight), a status, the **Measurer** and the **Packaging Date And Time**. Each save stamps the current time into the line's **Last Update Date** (`lastUpdateDate`) on new lines and on lines whose item, quantity, empty weight, gross weight, status, measurer or packaging date and time changed. The station creates the document from the request the first time one of its lines is weighed; the **Weight Scale Preparation Documents Generator** (WeightScalePrepGenerator) creates them ahead of time, in batches, for the requests waiting to be weighed.
 
 ## How the Process Works
 

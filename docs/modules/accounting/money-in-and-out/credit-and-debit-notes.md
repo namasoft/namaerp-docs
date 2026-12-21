@@ -54,6 +54,8 @@ If a note has no total after taxes (no tax was applied), the Amount is used anyw
 
 The counter-side to the party's account — as well as the two tax sides — comes from the **document term** (see the [Document terms](../support/accounting-document-terms.md) reference). A credit note makes the party credit and the counter-side (revenue/return/discount) debit; a debit note reverses them.
 
+When the **Details** grid has rows and the term's **Calculate Ledger Value From Header Amount Not Lines** (`termConfig.calculateLedgerValueFromHeaderAmountNotLines`) is off, the party side and its counter-side are booked as one pair per row: the row's amount, currency and rate, and the row's dimensions (legal entity, branch, sector, department, analysis set), each empty row dimension falling back to the header's. The two tax sides stay one pair each, for the header tax. When the term ticks **Do Not Use Invoices In Debt Ages** (`termConfig.doNotUseInvoicesInDebtAges`), a row needs only its amount (no invoice, no account), so the grid can split the note's value over dimensions without settling any invoice.
+
 ## Actions on this screen
 
 Both notes carry the same three buttons — they are identical screens, so what is said of one holds for the other.

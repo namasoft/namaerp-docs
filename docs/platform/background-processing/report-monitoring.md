@@ -29,7 +29,8 @@ answers "what has been run recently". If a run appears on the second and not the
 finished.
 
 Each row tells you which report, who started it, when, how long it has been going, and — once it
-finishes — how long it took.
+finishes — how long it took. Opening a Dashboard-type report definition adds a row too, with the
+dashboard's code and name in its information.
 
 ::: warning These two screens remember only the last couple of days, and forget everything on restart
 The list behind them is held in memory rather than stored, and it is trimmed on a timer: runs older

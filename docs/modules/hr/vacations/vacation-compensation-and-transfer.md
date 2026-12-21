@@ -1,6 +1,6 @@
 ---
 description: "The Vacation Compensation, Vacation Transfer, Vacation Changing and Holidays And Rest Days Balance Compensation documents: cashing out, carrying forward, correcting and earning vacation balance."
-entities: [VacationCompensation, VacationTransferDocument, VacationChangingDocument, HolidaysRestBalanceDoc]
+entities: [VacationCompensation, VacationTransferDocument, VacationChangingDocument, HolidaysRestBalanceDoc, AggregatedVacationCompensation]
 ---
 # Vacation Compensation & Transfer
 
@@ -123,7 +123,9 @@ The single **Vacation Compensation** has no buttons of its own. The batch screen
 
 **On the Aggregated Vacation Compensation** (*Payroll > Vacations > Aggregated Vacation Compensation*, the many-employees version of Vacation Compensation):
 
-- **Collect Employees** — lists every employee in the **Working** state who matches the employee range, optionally narrowed to a **From/To Hiring Date** window and a **From/To Last Compensation Date** window. The grid is rebuilt each time; you then enter the days and the per-day value on each line.
+- **Collect Employees** — lists every employee in the **Working** state who matches the employee range, optionally narrowed to a **From/To Hiring Date** window and a **From/To Last Compensation Date** window. The grid is rebuilt each time; you then enter the days and the per-day value on each line. The Last Compensation Date window keeps employees whose latest committed Vacation Compensation is dated inside it, and employees who have none.
+
+Each line needs an **Employee** and a **Vacation Type**. Typing **Compensated Days** (أيام البدل) or **Compensation Value** fills **Total Compensation** (days × value); the header **Currency** fills every line's currency. **Subsidiary** (الذمة) accepts a safe deposit or an account. On save, each line creates (or updates) one Vacation Compensation in the **Vacation Compensation Book / Term** named on the aggregated document's term, dated the aggregated document's value date, with the line's employee, vacation type, compensated days as **Vacation Period**, compensation value, total, subsidiary and attachments. That document applies every rule of the Vacation Compensation above, and its recalculated value and total are written back to the line. With the term's book or term empty, saving creates nothing. Cancelling or deleting the aggregated document deletes the generated documents.
 
 **On the Vacation Transfer Document:**
 

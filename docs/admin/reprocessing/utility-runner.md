@@ -83,7 +83,7 @@ The top line says who started the run, from which address, when, and for how lon
 
 You do not have to stay. The run belongs to the server, not to your tab: close the page, come back an hour later, and it is in the **Runs** panel with its progress or its result.
 
-Not every utility has been taught to report this much. An older one shows a moving bar instead of a percent and whatever progress line it writes for the task monitor, and its result when it ends.
+Not every utility has been taught to report this much. An older one shows a moving bar instead of a percent and whatever progress line it writes for the [task monitor](/platform/background-processing/system-task-monitor), and its result when it ends.
 
 ### Stopping a run
 

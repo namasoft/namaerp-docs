@@ -51,7 +51,8 @@ amount you typed. Turn it on when you quote a fixed deposit amount; leave it off
 percentage. See [Real Estate Module Configuration](/modules/realestate/realestate-configuration)
 for where the setting lives.
 
-There is also a switch on the price block itself that decides whether the deposit is calculated
+There is also a switch on the price block itself, **Maintenance Deposit After Discount**
+(`maintenanceDepositAfterDiscount`, off by default), that decides whether the deposit is calculated
 from the full price or from the price **after** the header discount has been taken off. On a
 1,200,000 villa sold with a 50,000 header discount, that is the difference between a 24,000 deposit
 and a 23,000 one.

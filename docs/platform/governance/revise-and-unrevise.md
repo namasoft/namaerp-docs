@@ -160,6 +160,7 @@ Revising and unrevising are proper events in the system, and other features can 
 - **Notifications** can be raised on the revise and unrevise events, which is the usual way to tell the next step's owner that something is waiting for them.
 - **Criteria-based validations** can be written to run specifically at revise and unrevise time, letting you block a sign-off on a record that fails a last-minute check.
 - **The action history** keeps its own permanent record of every revise and unrevise with the level involved — independent of the revision case, and available even for entities with no detailed revision rule.
+- **The Ledger Transaction list view** (`LedgerTrans`, see [admin-only list views](/platform/security/field-page-listview-security)) has the hidden columns and filters **Revised** and **Revise Level** of the document that created each journal entry, so unrevised source documents can be listed from the ledger side.
 
 ## Messages you may see
 

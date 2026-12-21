@@ -91,7 +91,7 @@ The statement reports are in the report group `Acc-FNS` (codes `SYSR-FNS*`). Onl
 - **Income statement** — by accounts (`SYSR-FNS001`), monthly (`SYSR-FNS002`), by balances (`SYSR-FNS006`), and grouped by dimension (`SYSR-FNS009`).
 - **Balance sheet** — by accounts (`SYSR-FNS003`), monthly (`SYSR-FNS004`), by balances (`SYSR-FNS007`) and by account category (`SYSR-FNS008`).
 - **Cash-flow statement** (`SYSR-FNS005`).
-- **Issue-driven statements** that print from a saved issue: monthly income statement one/two years (`SYSR-FNS010`/`SYSR-FNS011`), yearly income statement one/two years (`SYSR-FNS012`/`SYSR-FNS013`), yearly balance sheet one/two years (`SYSR-FNS014`/`SYSR-FNS015`), and the FS trial balances (`SYSR-FNS016`, and `SYSR-FNS017` with grouping).
+- **Issue-driven statements** that print from a saved issue: monthly income statement one/two years (`SYSR-FNS010`/`SYSR-FNS011`), yearly income statement one/two years (`SYSR-FNS012`/`SYSR-FNS013`), yearly balance sheet one/two years (`SYSR-FNS014`/`SYSR-FNS015`), and the FS trial balances (`SYSR-FNS016`, and `SYSR-FNS017` with grouping). These print a zero value as an empty cell, as a wizard report does with [Show Zero As Empty Text](/platform/reports/report-wizard-guide#Show-Zero-As-Empty-Text).
 
 The consolidated group statements `SYSR-FNS018` to `SYSR-FNS020` are described on [Consolidated Statements](/modules/accounting/financial-reporting/consolidated-statements).
 

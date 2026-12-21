@@ -74,6 +74,7 @@ decides *how* its value is worked out and *where* it lands in the ledger.
 | Used Automatic with Compulsory Vacation | يستعمل آليا مع تصفيات الإجازات الاضطرارية | Auto-add it to compulsory-leave cash-outs. |
 | Used With Vacations Liquidation / Used With Termination Liquidation | يستخدم مع تصفية الإجازات / يستخدم مع تصفية نهاية الخدمة | Allow the component to be added by hand on that page of a settlement. |
 | Component Order | ترتيب المكون | The sequence lines are evaluated in (later lines can depend on earlier ones). |
+| `factorQuery` | `factorQuery` | Optional SQL query run against the settlement document. When set, every save puts its result into the component line's **Measures Factor** (`components.factor`, المعامل) and recalculates **Final Result \| Addition** (`finalAddedValue`) = Value \| Addition × factor and **Final Result \| Deducted** (`finalDeductedValue`) = Value \| Deduction × factor. A factor typed by hand is overwritten. |
 
 The **Formulas** grid turns the component into a banded calculation — each row is a service-length
 range (**Range | From / Range | To**, `المدى | من / المدى | إلى`) with a **Multiply By** (`مضروب في`) and
@@ -123,6 +124,11 @@ Manual one-off lines (an ex-gratia bonus, a disputed deduction) go straight into
 grid, and up to ten **Subsidiary Amounts** (`مبلغ بالذمة`) let you net off tracked receivables the
 employee still carries. The **Ticket Allowance** block (`بيانات بدل التذاكر`) computes the Gulf
 air-ticket entitlement — number of tickets × ticket value × entitlement ratio — as its own addition.
+**Ticket Price Calculation Method** (`ticketPriceType`) picks the ticket value: **Manual** or empty
+uses the typed value (else the employee's ticket value) per ticket; **Price 1** or **Price 2** totals
+that column of the employee's lines on the document's **Vacation Plan Document**
+([vacation plans](/modules/hr/vacations/vacation-documents#Planning-leave-ahead-of-time-Vacation-Plan-Document))
+as the whole value, not multiplied by the number of tickets.
 
 Everything rolls up into the **Totals** block: **Net Salary Component Value / Liquidation Net**
 (`صافي المفردات (صافي التصفية)`), the ticket total, deducted subsidiary amounts, and finally the

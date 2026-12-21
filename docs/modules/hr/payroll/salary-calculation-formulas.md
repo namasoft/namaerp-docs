@@ -74,7 +74,7 @@ If the customer complains that a deduction ignores how long the employee was lat
 
 With **Sections**, the formula's **calculation lines** define the brackets, and each line can combine several kinds of gate at once:
 
-- **Range** — a from/to band on the base value (or a SQL query for a computed range), plus a separate **Experience Days** from/to band for seniority-based brackets.
+- **Range** — a from/to band on the base value (or a SQL query for a computed range), plus a separate **Experience Days** from/to band for seniority-based brackets. Tick **Range In Minutes** (`rangeInMinutes`) to type the range (monthly and annual, or its query result) in minutes: it is divided by 60 before it is compared, so it matches a figure counted in hours.
 - **Rate** — multiply-by / divide-on factors (their quotient is shown, read-only, as the line's **Rate**), and an **Added Value** that is added to the figure before it is compared and multiplied. One Percentage refuses an Added Value.
 - **Criteria** (المعايير) — an optional filter (on the employee file, the HR information record, or the salary document itself) that must match for the bracket to apply at all.
 - **Occurrence Count** — from/to bounds on how many times this bracket has already fired this period, or in the year/aggregated-period, useful for rules like "the first two occurrences are free, the third onward is penalized."

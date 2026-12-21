@@ -263,6 +263,7 @@ The system includes several pre-built rules for sales and purchasing scenarios:
 
 **Purchase Price Rules:**
 - **AboveLastPricePurchasesApprovalRule**: Triggers when purchase price exceeds last purchase price
+:::
 
 
 #### Configuring Approval Rules
@@ -485,7 +486,7 @@ the update case a separate definition.
 | **Allow Edit After Usage** | Lets you change this definition while records based on it are still waiting for approval; without it that save is refused |
 | **Request Comment In Approval Links** | An approver who decides from the links in an approval e-mail is asked for a comment |
 | **Ignore Usage Capability When Approving** | When an approver's decision saves the record, the approver's usage permissions on the records it refers to are not checked |
-| **Remove Other Employees From approval When Escalate** | When an approver escalates the step to a specific employee, the step's other candidates are dropped, so only the escalated-to employee decides |
+| **Remove Other Employees From approval When Escalate - removeOtherEmployeesWhenEscalate** | When an approver escalates the step to a specific employee, the step's other candidates are dropped, so only the escalated-to employee decides |
 | **WhatsApp Message**, **WhatsApp Preferred Sender**, **Telegram Message** | Also send each approver the request over [WhatsApp](/platform/notifications/sms-and-whatsapp) or [Telegram](/platform/notifications/telegram) |
 | **Fallback Employee** | Employee to handle system errors (required) |
 | **Alternate Employee** | Employee who can approve any step |
@@ -523,8 +524,8 @@ Not every approval step has to run for every record. Sometimes you want a step t
 
 Each approval step can carry its own condition through two fields:
 
-- **Step Criteria** (معايير الخطوة): a saved Criteria Definition built with the visual criteria builder.
-- **Step Apply When Query** (استعلام تطبيق الخطوة): an SQL query that returns whether the step applies to the record.
+- **Step Criteria - stepCriteria** (معايير الخطوة): a saved Criteria Definition built with the visual criteria builder.
+- **Step Apply When Query - stepApplyWhenQuery** (استعلام تطبيق الخطوة): an SQL query that returns whether the step applies to the record.
 
 The rule is simple:
 
@@ -588,6 +589,8 @@ Approval reasons flagged **Used With Escalation** (تستخدم مع التصع�
 Returning works the same way. **Return To A Specific Step** has its own step columns, **Comment Required With Returning To Specific Step** and **Reason Required With Returning To Specific Step**, and offers the approval reasons flagged **Used With Returning To Specific Step**.
 :::
 
+**Reasons and comments per decision.** Each step has a pair of columns for every decision: **Comment Required With Approving** / **Reason Required With Approving** (`commentRequiredWithApproving`, `reasonRequiredWithApproving`), and the same for **Rejecting**, **Returning**, **Escalation**, **Returning To Previous Step** and **Returning To Specific Step**. Ticked, that decision is refused without a comment — *Comment is required* «يجب إدخال ملحوظة» — or without an **Approval Reason** — *Approval reason is required* «يجب إدخال السبب». Each **Approval Reason** record has **Used With Approving** (`usedWithApproving`), **Used With Rejecting** (`usedWithRejecting`), **Used With Returning**, **Used With Escalation**, **Used With Returning To Previous Step** (`usedWithReturningToPreviousStep`) and **Used With Returning To Specific Step**, all ticked on a new reason. The decision dialog (web, and the ESS app) offers only the reasons ticked for the chosen decision whose **Approval Entity** is the document's type or empty.
+
 ##### Configuration Impact
 
 **When Decision Options are Disabled:**
@@ -616,6 +619,8 @@ The messages sent to each step's approvers are set on the **Advanced** tab:
 - The **Mobile Apps Notifications Templates** group holds the push **Notification Title Template (Optional)** and **Notification Body Template**, plus **Do Not Send Notifications To Mobile Apps**.
 
 To copy a step's approval e-mail to addresses outside the approver list, fill **Send Emails To Addresses** on that row of the **Steps** grid.
+
+**Send Notifications, SMS, and Emails To Fields** (`notifyFields`) on a step row names fields of the approved record; the employees in them also get the step's e-mail, SMS, WhatsApp and Telegram messages. Tick **Notify Fields Only Exclude Responsible** (`notifyFieldsOnlyExcludeResponsible`) on the same row to leave the approver out of those messages: they go only to the fields' employees (and the e-mail also to **Send Emails To Addresses**). When the fields hold no employee, SMS, WhatsApp and Telegram still go to the approver. The in-app notification always goes to the approver.
 
 ### Step 4: Advanced Features
 
@@ -1035,6 +1040,7 @@ Refusals raised while a record is in an approval cycle:
 | *Record {0} is being approved* — «السجل {0} خاضع لموافقة حاليا» | Revising or a similar operation was attempted mid-cycle. | Wait for the approval to finish. |
 | *Current user can not delete {0} after approval* — «لا يمكن للمستخدم الحالي حذف {0} بعد الموافقة» | The record is approved and your security profile does not allow deleting approved records. | Ask someone whose profile permits it, or cancel the record instead of deleting it. |
 | *Reject can be used only with documents and requests - use Return with master files* — «يمكن استعمال الرفض مع المستندات و الطلبات فقط - في الملفات قم باستعمال قرار الإرجاع» | **Reject** was pressed on a master file. | Use **Return** — master files are handed back, not rejected. |
+| *Can not reject a saved document* — «لا يمكن رفض مستند تم حفظه مسبقاً» | **Reject** was pressed on a document that had already been saved (committed) before this approval started; rejecting would discard a saved document. | Use **Return**: the document goes back to its saved state. |
 
 Refusals raised while saving the Approval Definition itself:
 

@@ -24,7 +24,7 @@ These files have no buttons of their own.
 
 ## The doctor
 
-**Doctor** is one of the richest files. It records the physician's details, specialty and degree, can be linked to an HR **Employee** record, and — crucially — it acts as an **accounting party**, with its own ledger account so the doctor's share/commission can be paid out. Its **Main** tab holds the Basic Information group (employee, job title, specialty, degree, attachment), the Personal Information group (gender, birth date and place, marital status, religion, first and last name, national ID, remarks), and the Accounts and Taxes groups; two more tabs hold Contact Info and Tax Information.
+**Doctor** is one of the richest files. It records the physician's details, specialty and degree, can be linked to an HR **Employee** record, and — crucially — it acts as an **accounting party**, with its own ledger account so the doctor's share/commission can be paid out. Its **Main** tab holds the Basic Information group (employee, job title, specialty, degree, **External Doctor** (`externalDoctor`) — a tick for a doctor from outside the hospital that no calculation reads — attachment), the Personal Information group (gender, birth date and place, marital status, religion, first and last name, national ID, remarks), and the Accounts and Taxes groups; two more tabs hold Contact Info and Tax Information.
 
 Two fields on the doctor decide prices:
 

@@ -74,6 +74,8 @@ You will find it at **Contracting > Project Contracting > Contracting Job Order*
 
 The header names the project, the customer, the responsible engineer and sales responsible, the start and end dates, and — the important field — **the contract** the order is issued under. Below it, a terms grid that looks exactly like the contract's own: term code, standard term, work area, unit, the physical dimensions, and the quantity to be executed.
 
+Picking the **contract** copies its customer and project and, unless **Do Not Copy Details** (`dontCopyDetails`) is ticked, all its term lines. A **From Document** that is a project contract does the same and also fills the contract; one that is a project fills the project and that project's customer.
+
 Two behaviours are worth knowing:
 
 - **Every line's term code must already exist on the line's contract.** Each line has its own **Contract** column, filled from the header contract when you leave it empty. If you type a term code that contract does not carry, the commit is refused with *Term code is not found in project contract* — «كود البند غير موجود بعقد المشروع». The message does not tell you which line, so on a long job order you check the codes yourself against the contract. When the header contract is an addendum, a line's contract must be that addendum or one of the contracts above it, otherwise the line is refused with *Project contract {0} is not found in {1}* — «عقد المشروع {0} غير موجود بالعقود الملحقة بالعقد {1}».

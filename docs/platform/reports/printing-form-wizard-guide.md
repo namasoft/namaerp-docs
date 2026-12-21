@@ -179,7 +179,10 @@ detail rows and summary.
 Two things there are worth knowing about. **What To Do When No Data** decides what a form does when
 the document has nothing to print — a blank page, or nothing at all. And the **Header Components**
 grid is the six-row furniture from step 1, which is where you go to remove the logo, move the page
-number, or drop the legal entity name from the top of the page.
+number, or drop the legal entity name from the top of the page. Each row's **Evaluation Time**
+`headerComponents.evaluationTime` (Now, Report, Page, Column, Group, Band, Master, Auto) sets when the
+value is filled in. Empty means Now, except the "from N" half of the page number, which defaults to
+Report so it shows the total page count. The Report Wizard's Header Components grid has the same column.
 
 ![The Page Format Page tab with the band-specification groups collapsed: A4 portrait, page size and margins at the top, and below them the Header Components grid holding its six seeded rows — user name, logo, date and time, page number, report title and login legal entity](../../ar/platform/reports/images/pfw-page-format-en.png)
 

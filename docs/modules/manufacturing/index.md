@@ -30,6 +30,7 @@ Set these up once and every production order you create reads from them.
   <LandingCard icon="🧩" title="Bill of Materials (BOM)" link="/modules/manufacturing/manufacturing-bom.md" details="The recipe: what components go into one unit of a finished product." />
   <LandingCard icon="🛤️" title="Routings" link="/modules/manufacturing/manufacturing-routing.md" details="The method: the sequence of operations a product travels through." />
   <LandingCard icon="🏗️" title="Work Centers & Standard Operations" link="/modules/manufacturing/manufacturing-work-centers.md" details="Where work happens, and what each step consumes in machines and people." />
+  <LandingCard icon="👷" title="Resources & Activities" link="/modules/manufacturing/manufacturing-resources.md" details="Machines and crews, their cost rate per activity and date, tax plan and accounts." />
   <LandingCard icon="🔧" title="Manufacturing Molds" link="/modules/manufacturing/manufacturing-molds.md" details="Tooling that wears out: receipts, consumption, disposal and value." />
 </LandingGrid>
 

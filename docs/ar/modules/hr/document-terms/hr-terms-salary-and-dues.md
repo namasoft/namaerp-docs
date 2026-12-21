@@ -215,7 +215,7 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 
 **سند إعادة احتساب مخصصات موظف** يضيف الجزء المهم: جدولًا عنوانه **شرائح** `termConfig.details` من شرائح الأيام،
 في كل سطر *عدد الأيام | من* `termConfig.details.fromDay` و*عدد الأيام | إلى* `termConfig.details.toDay` و*مضروب في*
-`termConfig.details.multiplyBy` و*مقسوما على* `termConfig.details.divideOn`. وهذا هو سلّم الاستحقاق — «من اليوم ١ إلى ٣٦٥: نصف شهر عن السنة؛ ومن اليوم ٣٦٦ فصاعدًا: شهر عن السنة» يُكتب سطرين. وإلى جانبه *عدد الكسور لقيمة
+`termConfig.details.multiplyBy` و*مقسوما على* `termConfig.details.divideOn`. وهذا هو سلّم الاستحقاق — «من اليوم ١ إلى ٣٦٥: نصف شهر عن السنة؛ ومن اليوم ٣٦٦ فصاعدًا: شهر عن السنة» يُكتب سطرين. ولا تُطبَّق الشرائح إلا على سطور المخصصات التي في نوع مفردها **استخدام الشرائح عند إعادة احتساب مخصصات موظف** ([مفردات الراتب](/ar/modules/hr/payroll/salary-components)). وإلى جانبه *عدد الكسور لقيمة
 اليوم الحالي* `termConfig.currentDayValFracPlaces` لتقريب قيمة اليوم، و*بدون تأثير محاسبي*
 `termConfig.withoutAccountingEffect` لمنع القيد، وتعود حقول تكلفة المقاولات (`termConfig.useAsSourceCostDoc`
 و `termConfig.contractingCostDebit` و `termConfig.contractingCostCredit`) للتركيبات التي تحمل المخصصات إلى

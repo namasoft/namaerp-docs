@@ -1,5 +1,5 @@
 ---
-entities: [GlassJobOrder, GlassJobOrderReq, GlassOperationMap, ServiceItemBOM, OrderExecution, GlassJobOrderStatusUpdate, OrderDelivery, OrderFinished, OutsourceRequest, OutsourceIssue, OutsourceReceipt, OrderDamage, JOrderExpense, Tender, TenderCondition, DeliveryNumber, GlassOrderList, JobOrderPartialDelivery, SCDocRuleSet, SCExtraDocCreationRule, SCCopierExtraFields, OrderStatusQtyTrackConfig, DeliveryConfiguration, Resource, Activity, MaterialClassification]
+entities: [GlassJobOrder, GlassJobOrderReq, GlassOperationMap, ServiceItemBOM, OrderExecution, GlassJobOrderStatusUpdate, OrderDelivery, OrderFinished, OutsourceRequest, OutsourceIssue, OutsourceReceipt, OrderDamage, JOrderExpense, Tender, TenderCondition, DeliveryNumber, GlassOrderList, JobOrderPartialDelivery, OrderStatusQtyTrackConfig, DeliveryConfiguration, MaterialClassification]
 ---
 
 # سيناريوهات متخصصة (Specialized Scenarios)
@@ -54,9 +54,7 @@ entities: [GlassJobOrder, GlassJobOrderReq, GlassOperationMap, ServiceItemBOM, O
 
 تتكرر في سلسلة التوريد عمليات توليد مستند من آخر (توريد من أمر شراء، فاتورة من تسليم...). يوفّر النظام أدوات تجعل هذا التوليد آليًا ومنضبطًا:
 
-- **مجموعة قواعد المستندات** (SCDocRuleSet): محرّك قواعد مركزي يُطلق إنشاء مستندات تلقائيًا من مستندات مصدر وفق شروط محددة.
-- **قاعدة إنشاء مستند إضافي** (SCExtraDocCreationRule): تعرّف توليد مستند إضافي عند حدث معيّن.
-- **حقول النسخ الإضافية** (SCCopierExtraFields): تحدّد الحقول التي تُنسخ عند اشتقاق مستند من آخر، مع نصوص نسخ خاصة بنوع الكيان.
+- **قائمة قواعد** (SCDocRuleSet) و**قاعدة إنشاء مستندات مخزنية** (SCExtraDocCreationRule) و**الحقول الإضافية لإنشاء المستندات** (SCCopierExtraFields): مستندات إضافية تُنشأ عند الحفظ، وحقول إضافية تُنسخ إلى المستندات المنشأة من غيرها. انظر [قواعد توليد المستندات](/ar/modules/supplychain/document-generation-rules).
 - **إعدادات مصدر متابعة الكميات** (OrderStatusQtyTrackConfig): يحدد الكمية التي يعيدها المستند إلى المستند الذي أُنشئ منه عند تحديث متابعة الكميات. ويشير إليه التوجيه في خيار **إعدادات مصدر متابعة الكميات** (`termConfig.orderStatusQtyTrackConfig`). وتُجرَّب سطوره (`details`) من الأعلى إلى الأسفل، وينطبق أول سطر يطابق المستند **معاييره** (`details.criteriaDefinition`)؛ ثم يختار **احتساب الكمية المستعملة في متابعة الكميات في بناءا على من الحقل** (`details.quantityValueCopyType`) من السطر: **الكمية**، أو **منفذه (نظامي + يدوي)**، أو **منفذه (نظامي فقط)**، أو نظيريهما في **منفذه 2**، أو **صفر**. والمستند الذي لا يطابق أي سطر يعيد كميته العادية.
 - **ملف إعدادات التوصيل** (DeliveryConfiguration): يحتفظ بإجماليات جارية لما طُلب ونُفّذ وأُلغي مقابل كل سطر في المستند الجذر — لخمس كميات: الحجز، والتوصيل، والتحميل، وكميتين احتياطيتين (أخرى 1، أخرى 2). ويشير إليه التوجيه في خيار **ملف إعدادات التوصيل** (`termConfig.deliveryConfiguration`)؛ ولا يُسهم المستند على هذا التوجيه إلا إذا طابق **معايير** الملف (`criteriaDefinition`). وتُفصل السطور حسب الصنف وحسب التفاصيل المفعّلة في **محددات متابعة التوصيل** في إعدادات الصنف.
   - **سطور الكميات المتأثرة** (`affectedQtyLines`) تحدد ما يضيفه المستند: **التأثير في الكمية** (`affectedQtyLines.affectIn`، أي الكميات الخمس)، و**نوع الكمية** (`affectedQtyLines.quantityType`: مطلوبة أو منفذة أو ملغاة)، و**مصدر الكمية** (`affectedQtyLines.sourceQuantity`: الكمية المحجوزة، أو كمية المستند، أو حقل، أو جملة SQL — والأخيران يُذكران في **حقل الكمية**، `affectedQtyLines.sourceQtyFieldId`)، و**نوع التأثير** (`affectedQtyLines.effectType`: موجب أو سالب)، و**نوع مصدر المخزن** (`affectedQtyLines.warehouseSourceType`، مع **حقل المخزن**، `affectedQtyLines.sourceWarehouseFieldId`)، والشرطان **تطبيق عندما** / **عدم التطبيق عندما** (`affectedQtyLines.applyWhen`, `affectedQtyLines.doNotApplyWhen`) وصيغتاهما بالاستعلام (`affectedQtyLines.applyWhenQuery`, `affectedQtyLines.doNotApplyWhenQuery`).
@@ -71,8 +69,7 @@ entities: [GlassJobOrder, GlassJobOrderReq, GlassOperationMap, ServiceItemBOM, O
 ## الموارد والأنشطة
 
 تستند بعض المسارات المتخصصة (كأوامر العمل) إلى ملفات أساسية مشتركة:
-- **المورد** (Resource): يعرّف الموارد البشرية والآلية لعمليات أوامر العمل والتصنيع، بمعدّلات وفترات وتكاليف وإعداد محاسبي.
-- **النشاط** (Activity): ملف مرن لتتبع أنشطة ومراحل متنوّعة ضمن أوامر العمل.
+- **مورد تشغيل** (Resource) و**نشاط** (Activity): الماكينات والأطقم بمعدل تكلفتها لكل نشاط وتاريخ. انظر [موارد التشغيل والأنشطة](/ar/modules/manufacturing/manufacturing-resources).
 - **تصنيف المواد** (MaterialClassification): تصنيف للمواد حسب النوع أو الدرجة أو المصدر لأغراض التقارير والتحليل.
 
 ## الإجراءات في هذه الشاشات

@@ -96,6 +96,7 @@ description: "نظرة عامة على وحدة سلسلة التوريد: كي�
   <LandingCard icon="📜" title="الاعتمادات المستندية" link="/ar/modules/supplychain/letters-of-credit.md" details="دورة حياة الاعتماد المستندي: الفتح، والشحنات، والتكاليف والمصروفات." />
   <LandingCard icon="⚖️" title="موازين الوزن" link="/ar/modules/supplychain/weight-scale.md" details="إعداد موازين الوزن ومستندات تحضير الصرف المرتبطة بها." />
   <LandingCard icon="🧪" title="سيناريوهات متخصصة" link="/ar/modules/supplychain/specialized-scenarios.md" details="حالات أخرى مثل أوامر عمل الزجاج، وقواعد توليد المستندات تلقائيًا، والمناقصات." />
+  <LandingCard icon="🔀" title="قواعد توليد المستندات" link="/ar/modules/supplychain/document-generation-rules.md" details="قوائم قواعد تُنشئ مستندات مخزنية إضافية عند الحفظ، والحقول الإضافية لإنشاء المستندات." />
 </LandingGrid>
 
 ### ضبط القواعد

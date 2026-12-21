@@ -27,6 +27,8 @@ Above the list sit two buttons:
 - **Add** *(record type)* — switches the window to a blank new record. It appears only for users allowed to create that kind of record.
 - **Edit** *(the chosen record)* — switches to the record already in the field. It appears only when the field has a value and the user is allowed to edit that kind of record.
 
+By default a click on a row chooses it and closes the window; **Ctrl** + click selects a row without choosing it. The **Select On Double Click** switch beside the filters changes that: a click only highlights the row, and a double click chooses it — so you can press **F9** on a row to read its tooltip first. The browser remembers the switch. The **Tooltips** button next to it lists the tooltips that run in this window; it appears only when a tooltip line has **Run In Searcher** ticked (see [Field Help and Tooltips](/platform/everyday-tools/field-help-and-tooltips)).
+
 ![The search page of the window, opened with F4 on the Customer field of a sales invoice](../../ar/platform/images/everyday-tools/quick-create-search-window-en.png)
 
 ## Quick Create: a new record in the window

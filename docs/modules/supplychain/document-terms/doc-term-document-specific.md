@@ -77,7 +77,7 @@ Saving an aggregated request generates ordinary stock transfer requests from its
 
 *Applies to: Stock Transfer (تحويل مخزني).*
 
-**Transfer Type** `termConfig.transferType` — Classifies the transfer (e.g. internal vs. inter-branch), which controls its effects.
+**Transfer Type** `termConfig.transferType` *(required)* — **Normal**: a transfer inside one company. **Global (Normal)**: a transfer between two companies of the group; see [Transfers between companies](/modules/supplychain/moving-stock#Transfers-between-companies). **Global (Purchase)**: the transfer's **From Document** must be a Purchase Invoice, and the term's debit and credit accounts are not required.
 
 **Reverse Transfer Capability** `termConfig.reverseTransferCapability` — The security capability required to reverse/undo a transfer.
 
@@ -275,6 +275,7 @@ The **Purchase Orders** group drives the **Generate Purchase Orders For Best Pri
 | Copy Origin Doc From Lines To From Doc In Generated Purchase Order | `termConfig.copyOriginDocToPurchaseOrderFromDoc` | Sets the generated order's **From Document** to the **Copied From Doc** of its first line (usually the supplier's quotation) instead of the comparing document. |
 | Purchase Order Fields Map | `termConfig.purchaseOrderFieldsMap` | Extra fields to copy into each generated order, written as a field map. |
 | Run Fields Map on First Origin Doc from Details | `termConfig.runFieldsMapOnFirstOriginDocFromDetails` | Reads the field map's source values from the first line's **Copied From Doc** instead of the comparing document. |
+| Quotation Statuses Excluded From Collecting | `termConfig.excludedQuotationStatuses` | Comma-separated quotation statuses that **Collect Quotations Based On Request Or From Doc** skips. Values: `Submitted`, `Expired`, `Canceled`, `Disqualified`, `Qualified`, `Rejected`, `Received`, `Other1`, `Other2`. Empty = `Rejected,Canceled,Disqualified,Expired`. Any other value refuses the term with *Invalid quotation status {0}, allowed values are {1}* — «حالة عرض السعر {0} غير صحيحة، القيم المسموح بها هي {1}». |
 
 ## Start Stock Taking
 

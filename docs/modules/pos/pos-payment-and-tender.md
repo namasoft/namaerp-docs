@@ -27,7 +27,7 @@ Most buttons on this screen are icons; hover over one to see its name. The row b
 
 | Button | Arabic caption | What pressing it does |
 |---|---|---|
-| **Load Remaining To Method** (hand-and-coin icon, on every method row) | «تحويل المبلغ لطريقة الدفع» | Empties every amount on the screen and puts the whole invoice value on this method — the one-tap way to say "all of it by card". From the keyboard, `Alt+1` does the same for the first method row, `Alt+2` for the second, and so on up to `Alt+0` for the tenth; a method can also have its own key, set with the register's payment methods. |
+| **Load Remaining To Method** (hand-and-coin icon, on every method row) | «تحويل المبلغ لطريقة الدفع» | Empties every amount on the screen and puts the whole invoice value on this method — the one-tap way to say "all of it by card". From the keyboard, `Alt+1` does the same for the first method row, `Alt+2` for the second, and so on up to `Alt+0` for the tenth; a method can also have its own key, set in **Keyboard Shortcut** (`shortCut`) on the **Payment Method** record. |
 | **Add** (`+`, on every row except cash) | «إضافه» | Adds a second row for the same method, so two cards of the same type can be taken on one invoice, each with its own process number. |
 | **Remove** (on a row added with **Add**) | «حذف» | Removes that extra row and recalculates the remaining. |
 | Card-terminal icon (only on methods linked to a payment terminal) | — | Sends the amount typed on that row to the terminal and records the terminal's answer on the row — see [Card / payment terminal](#Card--payment-terminal) below. |
@@ -120,6 +120,6 @@ A few rules keep the till honest:
 
 Once payment is confirmed the **receipt prints**. There are tick boxes at the bottom of the tender screen: **Print Full Invoice** («طباعه الفاتورة الكاملة»), which needs **Can Print Full Invoice** and starts ticked when the register has **Always Print Full Invoice**, and **Do Not Print The Invoice** («عدم طباعة الفاتورة»), which needs **Can Prevent Printing Invoices**. Receipts can be reprinted later from the sales screen with `Alt+P`. On an empty sales screen `Alt+P` reprints the last invoice only when the POS setting **Print Last Document If No Current Open Document** is on.
 
-What the receipt shows is up to your print form: a **Report Definition** whose **Report Type** is **Form**, for the **POS Sales Invoice**, with **Used In POS** ticked. The receipt below comes from a simple form of that kind.
+What the receipt shows is up to your print form: a **Report Definition** whose **Report Type** is **Form**, for the **POS Sales Invoice**, with **Used In POS** ticked. With several such forms, the register prints the first one, by **Report Order**, whose **Form Doc Category**, **Invoice Classification (Related To POS)** and **Form Criteria** all match the invoice, so a form with criteria can print the tax invoice and a later form without criteria the simplified one. A form whose criteria cannot be evaluated counts as not matching. The receipt below comes from a simple form of that kind.
 
 ![Printed receipt](../../ar/modules/pos/images/payment/pos-payment-receipt-en.png)

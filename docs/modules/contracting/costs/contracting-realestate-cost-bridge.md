@@ -59,8 +59,9 @@ and run.
 
 It is **not a scheduled job**. Nobody has to set up a nightly run, and turning a schedule on will not
 make it happen sooner or more often — the trigger is always a document being processed. The task has its
-own view where a support user can see what is queued and what has failed, and it retries up to five
-times before it gives up and marks itself failed.
+own view where a support user can see what is queued and what has failed; a run that returns an error
+marks the task failed, and it is not retried by itself. See
+[Background Task Lists](/platform/background-processing/background-task-lists#Distribute-Contracting-Cost-On-Real-Estate-Tasks).
 
 Cancelling a cost document works the other way round: its estate cost rows are removed **immediately**,
 along with the cost slices themselves.

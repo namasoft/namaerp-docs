@@ -1,7 +1,7 @@
 ---
-entities: [CustomerPortalConfiguration]
+entities: [CustomerPortalConfiguration, CustomerPortalAssociation]
 menu: Basic → Documents → Customer Portal Configuration
-description: "The Customer Portal: a separate mobile-friendly site where a customer signs in with their mobile number and a one-time code to see invoices and returns, the account statement and loyalty points, and to chat with support; installing it, the setup page and cp-admin, and every Customer Portal Configuration field."
+description: "The Customer Portal: a separate mobile-friendly site where a customer signs in with their mobile number and a one-time code to see invoices and returns, the account statement and loyalty points, and to chat with support; installing it, the setup page and cp-admin, every Customer Portal Configuration field, and Customer Portal Association (a primary customer also sees its associated customers)."
 ---
 # Customer Portal
 
@@ -35,7 +35,25 @@ The PDF button opens the invoice link straight on the ERP, so the ERP's `/r/` ad
 | **Hide Payment State** | `hidePaymentState` | Shows invoices without marking them paid, due or overdue. |
 | **Show Item Images** | `showItemImages` | Shows each line's item picture. Needs [Allow Downloading Attachment Without Authentication](/platform/documents-and-records/attachments) in the Global Config. |
 | **Show Invoice Branch** | `showInvoiceBranch` | Shows the invoice's branch under its code in the invoice list and details. An empty or public branch is not shown. |
+| **Allow Multiple Primary Customers For Associated Customer In Same Period** | `allowMultiplePrimaryCustomers` | Lets one associated customer be linked to several primary customers (see [Customer Portal Association](#Customer-Portal-Association)). Default off. |
 | **Support Groups** | `supportGroups` | Who answers the support chat (see [Support chat](#Support-chat)). Required. |
+
+## Customer Portal Association
+
+Menu: Basic → Documents → Customer Portal Association. When a **primary customer** signs in, the portal also shows the invoices, statement and points of its **associated customers**. An associated customer who signs in sees only their own records. Associated customers with **Customer Deleted (No Portal Access)** ticked are left out.
+
+| Field | Field id | Rule |
+|---|---|---|
+| **Customer Portal Configuration** | `customerPortalConfiguration` | Required. The association applies only on the portal that runs with this configuration. |
+| **Primary Customer** | `primaryCustomer` | Optional. When filled, it is copied to every line on save. Empty: each line names its own primary customer. |
+| **Details**: **Primary Customer**, **Associated Customer**, **Remarks** | `details.primaryCustomer`, `details.associatedCustomer`, `details.remarks` | Both customers are required on each line. |
+
+Rules checked on save, against the other saved associations of the same configuration:
+
+- A customer cannot be a primary customer and an associated customer in the same record, and a primary/associated pair may appear once.
+- A primary customer cannot be an associated customer in another association, and an associated customer cannot be a primary customer in another association. Links are one level deep.
+- With **Allow Multiple Primary Customers For Associated Customer In Same Period** off, an associated customer has one primary customer, in this record and across the other associations. On: several primary customers can each see it.
+- The customer lists on the screen leave out the customers these rules would refuse.
 
 ## Signing in
 
@@ -49,6 +67,10 @@ The PDF button opens the invoice link straight on the ERP, so the ERP's `/r/` ad
 - **Invoices**: the customer's saved, not cancelled documents of the configured types, newest first. Status: paid when the remaining amount is at or below **Paid Tolerance**, otherwise overdue when the due date has passed, otherwise due. Returns and point-of-sale documents have no due date; returns have no status. Each line shows the item, quantity, unit price and total, the barcode when the code typed on the line differs from the item code, and the item picture with **Show Item Images**.
 - **Account statement**: this month, the last 3 months, the year to date, or two dates of the customer's choice, both days included. The opening balance is everything before the from date; amounts are the ledger's local-currency amounts, over the accounts in **Accounts Shown in Account Statement**. Downloadable as PDF.
 - **Points**: the available points and their value, and the 20 latest earn and redeem entries. Points are set up on [Setting Up Nama Reward Points](/modules/invoicing/reward-points-setup).
+- **With associated customers** (see [Customer Portal Association](#Customer-Portal-Association)), each page covers the signed-in customer and its associated customers, every invoice, statement line and points entry is marked with its customer, and a customer picker (**All customers** or one customer) narrows the page:
+  - Invoices: all their invoices in one list; the picker filters the loaded list.
+  - Account statement: **All customers** is one statement over all their ledger lines, so the opening, running and closing balances are the group's; one customer reloads the statement for that customer alone.
+  - Points: **All customers** shows the summed balance and value with a **By customer** breakdown, and the 20 latest entries across them. Each customer's points stay its own; the sum is only shown.
 
 ## Support chat
 
@@ -65,3 +87,9 @@ The customer's first message opens a group chat in Nama's chats with the custome
 | *Default Mobile Country must be a two-letter country code such as SA or EG* — «يجب أن تكون دولة رقم الجوال الافتراضية رمز دولة من حرفين مثل SA أو EG» | **Default Mobile Country** is not a known country code. | Type a two-letter code. |
 | *Invoice type {0} is repeated at lines {1} and {2}* — «نوع الفاتورة {0} مكرر في السطرين {1} و {2}» | The same type is twice in **Invoice Types**. | Remove one line. |
 | *Customer Portal Configuration {0} was not found* — «إعدادات بوابة العملاء {0} غير موجودة» | The code entered on the portal's setup page or cp-admin names no configuration. | Correct the code in cp-admin. |
+| *Primary customer {0} at line {1} can not also be an associated customer in this record* — «العميل الرئيسي {0} في السطر {1} لا يمكن أن يكون أيضًا عميلًا مرتبطًا في هذا المستند» | The customer is a primary customer on one line and an associated customer on another. | Remove one of the two lines. |
+| *Line {0} repeats line {1}* — «السطر {0} مكرر مع السطر {1}» | The same primary/associated pair is on two lines. | Delete one line. |
+| *Primary customer {0} at line {1} is associated in another association {2}* — «العميل الرئيسي {0} في السطر {1} مرتبط في ربط آخر {2}» | The primary customer is an associated customer in the association named. | Choose another primary customer, or remove it from that association. |
+| *Associated customer {0} at line {1} is a primary customer in another association {2}* — «العميل المرتبط {0} في السطر {1} عميل رئيسي في ربط آخر {2}» | The associated customer is a primary customer in the association named. | Add its customers to that association instead, or remove the line. |
+| *Associated customer {0} is linked to primary customer {1} at line {2} and to primary customer {3} at line {4}* — «العميل المرتبط {0} مرتبط بالعميل الرئيسي {1} في السطر {2} وبالعميل الرئيسي {3} في السطر {4}» | Two primary customers in this record share an associated customer while **Allow Multiple Primary Customers For Associated Customer In Same Period** is off. | Keep one line, or tick the option on the configuration. |
+| *Associated customer {0} is already linked to primary customer {1} in Customer Portal Association {2}* — «العميل المرتبط {0} مرتبط بالفعل بالعميل الرئيسي {1} في ربط عملاء بوابة العملاء {2}» | The associated customer already has a primary customer in another association while the option is off. | Remove it from one association, or tick the option. |

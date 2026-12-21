@@ -165,7 +165,9 @@
     "/platform/background-processing/pending-tasks.md",
     "/platform/background-processing/system-actions.md",
     "/platform/background-processing/report-monitoring.md",
-    "/platform/background-processing/task-queues.md"
+    "/platform/background-processing/system-task-monitor.md",
+    "/platform/background-processing/task-queues.md",
+    "/platform/background-processing/background-task-lists.md"
   ],
   "folderTitles": {
     "/platform": {

@@ -252,6 +252,28 @@ https://api.example.com/send?user={user}&pass={password}&from={sender}&to={to}&t
 
 ---
 
+## تكامل WhatsApp عبر respond.io
+
+يرسل رسائل WhatsApp عبر قناة WhatsApp مربوطة بمساحة عمل في [respond.io](https://respond.io).
+
+**WhatsApp Message Configuration:**
+
+* **Service Provider**: `respond.io`
+* **Public Id / API Endpoint**: رقم **Channel ID** لقناة WhatsApp في respond.io
+* **Secret / Access Token**: رمز الوصول (API access token) لمساحة العمل
+
+**رسالة WhatsApp** — املأ صفحة **respond.io**:
+
+| الحقل | القاعدة |
+|---|---|
+| **Message Type** | `Template` يرسل قالب WhatsApp المعتمد المسمّى في **Template Name** (مع **Language Code** إذا مُلئ)؛ `Media` يرسل الملف الموجود في **Media URL** بحسب **Media Type** (ملفًا إذا كان Media Type فارغًا)؛ `Text` يرسل **Text Message**. وتُرسَل `Media` مع **Media URL** فارغ نصًا. |
+| **المدخلات (Parameters)** | قيم القالب بالترتيب. **نوع المدخل** `نص الرسالة (Body)` يملأ متغيرات نص القالب، و`رابط الزر (URL Button)` يملأ لاحقة زر الرابط في القالب. ويُتخطّى المدخل الذي يُنتج قيمة فارغة. |
+| **قالب اسم جهة الاتصال (Contact Name Template)** | صيغة Tempo للاسم الأول لجهة الاتصال. إذا لم يكن رقم المستلم جهة اتصال في respond.io بعد، ينشئها «نما» أولًا باسم من هذا القالب، أو برقم الهاتف إذا كان فارغًا. |
+
+إذا رفض respond.io الرسالة تفشل المهمة بالرسالة «لا يمكن إرسال رسالة الواتس أب، الخطأ {0}»، حيث `{0}` هو سبب الرفض من respond.io نفسه.
+
+---
+
 ## تكامل WhatsApp عبر Yeastar
 
 بعض الشركات تُشغّل رقم WhatsApp Business الخاص بها من خلال سنترال Yeastar P-Series، فيرد الموظفون على العملاء من تحويلاتهم الداخلية. يستطيع نما إرسال رسائل القوالب من نفس الرقم، مع نسبة كل رسالة إلى تحويلة الموظف المسؤول عن السجل: عرض السعر المرسل إلى العميل يظهر في السنترال باسم مندوب المبيعات صاحب العرض.
@@ -349,6 +371,8 @@ https://api.example.com/send?user={user}&pass={password}&from={sender}&to={to}&t
 ::: tip
 إذا تُرك عمود **Secret / Access Token** فارغاً في أي سطر، سيستخدم النظام القيمة الموجودة في حقل **Secret / Access Token** في رأس الشاشة.
 :::
+
+ما دام في جدول **المعرفات العامة حسب المرسل (publicIdsBySender)** سطر واحد على الأقل، يجوز ترك حقل **Public Id / API Endpoint (publicId)** في الرأس فارغًا؛ وعندها يحتاج كل سطر إلى **Public Id / API Endpoint** خاص به، وإلا رفض الحفظ بالرسالة *Public Id is required in line {0} with {1} Provider* (بالإنجليزية فقط، فلا نص عربيًا لها في المنتج). ومع رأس فارغ تُرسَل الرسالة التي لا يطابق مرسلها المفضل أي سطر بلا معرّف Instance، فاملأ الرأس أيضًا ما لم تكن كل رسالة تسمّي مرسلًا مدرجًا.
 
 ---
 

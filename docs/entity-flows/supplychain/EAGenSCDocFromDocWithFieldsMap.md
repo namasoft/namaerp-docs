@@ -49,7 +49,7 @@ ref5=$this
 
 **Parameter 4:** After Copy Lines Fields Map (Optional) - Field map applied after the lines are copied. Both sides of each mapping refer to the generated document
 
-**Parameter 5:** Inverse Copy (Optional) - Copy fields from generated back to source
+**Parameter 5:** Inverse Copy (Optional) - Copy fields from generated back to source. Applied only when a document is actually saved: when no source line matches Parameters 9/10, Parameter 8 gives zero, or the generated document ends with no lines, nothing is written back to the source
 
 ```fieldmap
 ref5=$this

@@ -243,7 +243,8 @@ without an entry.
 `termConfig.details` of day bands, each row carrying *Number Of Days | From* `termConfig.details.fromDay`,
 *Number Of Days | To* `termConfig.details.toDay`, *Multiply By* `termConfig.details.multiplyBy` and *Divide On*
 `termConfig.details.divideOn`. This is the accrual scale — "from day 1 to day 365, one half month per year; from day
-366 onward, one month per year" is expressed as two rows. Alongside it, *Current Day Value
+366 onward, one month per year" is expressed as two rows. The bands apply only to provision lines whose
+salary component type has **Use section in employee provision recalculation** ([Salary Components](/modules/hr/payroll/salary-components)). Alongside it, *Current Day Value
 Fractional Places* `termConfig.currentDayValFracPlaces` controls rounding of the per-day value,
 *Without Accounting Effect* `termConfig.withoutAccountingEffect` stops the entry, and the Contracting
 cost fields (`termConfig.useAsSourceCostDoc`, `termConfig.contractingCostDebit`,

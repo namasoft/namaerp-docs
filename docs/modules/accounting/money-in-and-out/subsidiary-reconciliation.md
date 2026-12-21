@@ -48,5 +48,5 @@ The buttons behave as they do on bank reconciliation, and the same rule applies:
 
 - **"The reconciliation didn't change the party's balance"** — correct; it creates no journal entry. Record any true difference with the appropriate document (note/voucher) afterwards.
 - **"Lines that clearly match aren't matching"** — review the **value tolerance**, the **date-difference tolerance**, and the **narration match sequence**.
-- **"I can't edit an old reconciliation"** — it's chained to a later document that locks it, preserving the reconciliation sequence; this is expected.
+- **"I can't edit an old reconciliation"** — it's chained to a later document that locks it, preserving the reconciliation sequence; this is expected. The lock is **Restrict Edit** (`restrictEdit`), with the same rule and message as on [bank reconciliation](/modules/accounting/banks-and-cheques/bank-reconciliation).
 - **"Which side is which?"** — **system lines** are your books; **subsidiary lines** are the party's external statement.

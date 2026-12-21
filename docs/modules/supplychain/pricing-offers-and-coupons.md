@@ -25,6 +25,8 @@ The **Pricing Range** enables tiered prices by quantity: 1-10 pieces at one pric
 
 Instead of setting the sales price manually, **Automatic Pricing** computes it from cost plus a profit margin (default, minimum, and maximum). When cost changes, the price is recalculated while respecting the margin policy. Its global behavior is configured via the **Auto Sales Pricing Setting** (AutoSalesPricingSetting).
 
+The base price comes from **Source 1**–**3** (`source1`–`source3`); sources that give zero or nothing are dropped, and the required **Source Selection Method** (`sourceSelectionMethod`) picks from the rest: **Sources Avg**, **Sources Max**, **Sources Min** or **First Not Zero Source** (the first of 1, 2, 3 that gives a value). The default, minimum and maximum profit percentages are then added to that base.
+
 ### Pricing in Points (SalesPriceInPoints)
 
 For loyalty programs, the **Sales Price in Points** lets you price items in points redeemable instead of (or alongside) money.
@@ -35,9 +37,29 @@ For loyalty programs, the **Sales Price in Points** lets you price items in poin
 
 ![Sales offers screen in NaMa ERP](../../ar/modules/supplychain/images/pricing/sales-offers-en.png)
 
-And the **Free Item Group** (FreeItemGroup) lets you offer several free items as a single bundle within the offer, with repeat rules and policies configured.
+The offer-line switches that decide which lines count and which offers exclude one another — **Applied On**, **Discount Basis From Total Of Only Matched Lines**, **Sales In Other Invoices Policy**, **Consider Stop Other Discounts When Applying Coupon**, **Ignore Item Offers** and the stop-other-discounts switches — and the order in which competing offers are settled are on [Offer Apply Rules](/modules/supplychain/offer-apply-rules#Where-a-rule-gets-attached).
+
+A **Free Group** (مجموعة مجانية, FreeItemGroup) is a list of items used by offers:
+
+| Field | Id | Rule |
+|---|---|---|
+| **Selection Policy** | `groupPolicy` | **One Item** (default) or **All Items**. With All Items, **Standard Price** is set to zero on save. |
+| **Standard Price** | `standardPrice` | One Item only: the value of the free item when the user replaces it on the invoice with an item outside the group; the replacing line is priced at the positive difference. |
+| **Details** | `details` | Required. **Item**, its dimensions, **Qty** (`details.qty`, empty → 1 in the item's base unit), **Standard Values \| Price** / **Cost** (`details.statndardPrice` / `details.statndardCost`; an empty cost → the item's standard cost is used as the free line's cost) and **Default** (`details.defaultItem`; lines with it ticked are moved to the top on save). |
+
+Where a group is picked:
+
+- **Free Item** of an offer's free-item line: the free quantity of an item = the offer's free quantity × the item's group **Qty**. With **All Items**, every group item gets a free line. With **One Item**, one free line is added, for the group's first item (a **Default** line comes first); replacing it with another group item sets the quantity to free quantity ÷ the first item's group Qty × the new item's group Qty, still free.
+- **Free Item Group** (`freeItemGroup`) of an item-count offer line, with **Free Item Classification** = **Item From Free Item Group**: the free item is the group's **Default** line, else its first line.
+- **Apply On Items** (`applyOnItems`) on a price list or an offer line: the line applies only to items listed in the group.
+- **Apply Only If Item In Invoice** (`applyOnlyIfItemInInvoice`) on an offer line: the line applies only when the invoice holds every item of the group.
+
+The point of sale handles groups as described in [Free Item Groups](/modules/pos/pos-free-items-claim-and-reconciliation#Free-Item-Groups).
 
 **Time of day:** the header and every line of the six offer grids (item discounts, free items, invoice discounts, invoice offers, item-count offers, coupons) have **From-Time** / **To-Time** (`fromTime`, `toTime`), shown when **Use From Time To Time In Offers** (`value.useFromTimeToTimeInOffers`, [Supply Chain settings](/modules/supplychain/configuration/sales-and-offers-configuration)) is ticked. A line applies when the document's date is within its dates and the document's time, to the minute, is within its times, both ends included; an empty time means all day. Nama and the point of sale apply the same rule. On save, a line whose time is empty takes the header's. **To-Time** must be after **From-Time**, otherwise *To Time should be after From Time* — «إلى وقت يجب أن يكون بعد من وقت».
+
+**Start and end moment:** the header's **Start Time (First Day Only)** (`fromDateStartTime`) and **End Time (Last Day Only)** (`toDateEndTime`) are always shown. The offer starts at the start time on **From Date** and ends at the end time on **To Date**, both included; empty means 00:00:00 and 23:59:59. They are not a daily window (that is **From-Time** / **To-Time**) and apply together with it. The document's date and its creation time are checked against them. A line with its own dates takes the start time on its first day and the end time on its last day. When **From Date** equals **To Date**, the start time must be before the end time, otherwise save is refused with:
+*Start Time should be before End Time when From Date equals To Date* — «وقت البدء يجب أن يكون قبل وقت الانتهاء عندما يكون من تاريخ مساوياً لإلى تاريخ». Nama and the point of sale apply the same rule.
 
 ## Trading Seasons (Season)
 
@@ -94,6 +116,8 @@ The **Discount Coupon** is a targeted promotion tool: a discount value, item sco
 - **Coupon coding method**: the code format, its generation algorithm, and uniqueness validation.
 
 At the point of sale, the coupon is applied via the **Coupons Sales Order**, and its reversal on a return is handled via the **Coupons Sales Order Return**.
+
+A coupon with a **Reward Points Configuration** (`rewardPointsConfig`) of an outside provider is redeemed from its own screen, once saved: **Request Customer Token** (`requestCustomerToken`) has the provider send the customer a one-time password for the coupon value; **Redeem Amount** (`redeemAmount`) asks for that **One Time Password (OTP)** and redeems the coupon value; **Redeem With Amount** (`redeemWithAmount`) asks for the OTP and the amount. A coupon already redeemed is refused with *You can not use coupon twice to redeem* — «لا يمكنك استعمال الكوبون مرة أخرى في برنامج المكافآت». Provider settings: [Outside providers](/modules/invoicing/reward-points#Outside-providers-connection-settings).
 
 ### Coupon book settings
 

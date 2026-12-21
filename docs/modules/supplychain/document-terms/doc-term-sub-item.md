@@ -26,7 +26,7 @@ These toggles control how many sub-item records a line produces and where their 
 
 ## Copying Document References into the Sub-Item
 
-Each toggle below stamps the **current document's reference** into the matching field of the sub-item record when the document is applied (and clears it on cancel / un-apply). This builds the back-links that let you trace which documents created or touched each sub-item.
+Each toggle below stamps the **current document's reference** into the matching field of the sub-item record when the document is applied. A later document is never overwritten, and cancelling a document puts back the previous one; the exact rules are in [Document Terms for cars](/modules/servicecenter/document-terms/servicecenter-terms-cars-and-other). This builds the back-links that let you trace which documents created or touched each sub-item.
 
 | Option | Field ID |
 |---|---|

@@ -1,3 +1,7 @@
+---
+entities: [MobileAppSalesPriceList]
+---
+
 # Sales, Inventory & Item Inquiry
 
 Nama Mobile turns the phone into a mobile point of sale and inventory tool: the rep writes sales orders and invoices at the customer's site, the warehouse keeper pulls items by barcode, and stock transfers and counts are done from inside the warehouse directly. These screens appear under the **Sales** and **Warehouse Management** groups depending on the licensed modules.
@@ -16,7 +20,9 @@ The sales documents share the same screen layout, which makes moving between the
 - Choosing the **customer** — with a **scan QR** icon for quick access, and an **add new customer** icon if they don't exist yet.
 - **Warehouse**, **locator** and **item** — all supporting search and barcode/QR scanning to add items quickly.
 - **Total price** and **delivery date**. On the Sales Invoice and Sales Order, the line price is fetched for the line's size and colour too, so a price set for a size or colour applies.
+- Without a connection, the line price comes from the **Mobile Sales Price List** (`MobileAppSalesPriceList`, *Inventory → Mobile Apps - Supply Chain*), which the app downloads when it syncs. Each list has a **Priority** (`priority`, required) and lines of **Item** (`details.item`) with **Sales Price 1** … **Sales Price 10** (`details.salesPrice1` … `details.salesPrice10`). The app takes **Sales Price 1** from the item's line in the list with the lowest Priority number; an item on no list gets price 0. Online, the normal sales price lists apply.
 - A **(+)** button to add a new item line, **attach file**, and **customer signature** and **rep signature**, then **Save**. After saving you can **print** the document to the configured printer.
+- On the Sales Invoice and Sales Order, a [Mobile App Screen Modifier](/modules/mobile/mobile-screen-customisation) can add two more attachment boxes: **Attachment 2** (`attachment2`) and **Attachment 3** (`attachment3`).
 
 ![Sales invoice](../../ar/modules/mobile/images/sales-inventory/sales-invoice.jpg)
 

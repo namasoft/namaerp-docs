@@ -1,6 +1,6 @@
 ---
 description: "The Reward / Penalty catalog and the (Reward / Penalty) Document in Payroll: defining one-off bonuses and deductions, applying one to an employee on a date, and how it reaches the salary or the ledger."
-entities: [RewardAndPenaltieDocument, RewardAndPenalty]
+entities: [RewardAndPenaltieDocument, RewardAndPenalty, AggrRewardAndPenaltieDoc]
 ---
 # Rewards & Penalties
 
@@ -52,6 +52,7 @@ This is where a specific occurrence gets recorded against one employee.
 | Reward/Penalty Value | القيمة المعرفة بنوع المكافأة/الجزاء | The per-unit value pulled from the type. It is the type's **Value**, except for a Variable type on an `Issued Immediately` term, where it is computed from a simulated salary of the employee on the document's value date. |
 | Final Value | القيمة النهائية | Calculation Factor × Reward/Penalty Value — the bottom line. |
 | Subsidiary | الذمة | The settlement party/account this document is booked against. |
+| Currency / Currency Rate | العملة / المعدل | `currency` defaults to the legal entity's currency; `currencyRate`, when empty or zero, is filled from the exchange rate of that currency on the document's date. The document's own journal entry books the Final Value in this currency at this rate. |
 | Reward And Penalty Issue Method | طريقة صرف المكافأة / الجزاء | `Issued Immediately` (تصرف الآن) or `Issued With Salary` (تصرف مع الراتب), copied from the document term on save (`Issued With Salary` when the term sets none) — see below. |
 
 For example, a "Late Arrival" penalty type worth 50 (one day's basic pay) applied three times in a month produces a Reward/Penalty Calculation Factor of 3, a Reward/Penalty Value of 50, and a Final Value of 150.
@@ -85,6 +86,12 @@ The Reward / Penalty catalog and the single (Reward / Penalty) Document have no 
 
 - **Collect Employees** — adds a line for every employee who matches the employee range and is **working** on the document's value date. Employees already on the grid are kept and not added twice.
 - **Recalculate Reward Values** — recomputes every line from its reward/penalty type: the type's value for that employee on the line's date, multiplied by the line's calculation factor, then the remaining amount and the document totals. Press it after changing types, factors or dates; it works on the document as it is on screen, without saving.
+
+Rules of the Aggregated Reward And Penalty Document:
+
+- Saving it creates one (Reward / Penalty) Document per line, in the book and term set in its document term's generation settings. Its **Currency** / **Currency Rate** are copied to every generated document.
+- A line's **Reward/Penalty Value** follows the single-document rule, with the issue method of the generation term: a Variable type on an `Issued Immediately` generation term gets a value computed separately for each employee from that employee's simulated salary on the line's value date. On save, the value of the generated document is copied back to the line.
+- **Issued Value** (ما تم صرفه, `issuedValue`) and **Remaining Value** (المتبقي, `remainingValue`) on each line, and **Total Issued Value** / **Total Remaining Value** on the header, track what was paid. A Payment Voucher whose From Document is this document gets one line per line that has a generated document and a Remaining Value above zero, for that remaining amount. Saving the voucher adds each employee's paid amount to that employee's lines in proportion to their Final Value; editing or deleting the voucher takes it back off.
 
 ## Messages you may see
 

@@ -2,7 +2,7 @@
 # Handcrafted landing — GenNamaDocsIndex skips this file because of the .custom-index
 # marker in this folder (see hasHandcraftedHomePage in GenNamaDocsIndex.java)
 title: e-commerce Integration
-description: "Guides for connecting Nama ERP to online storefronts and fulfilment platforms: the shared e-commerce integration settings, then Salla, Zid, Shopify, WooCommerce, BigCommerce, Atheer, Salasa, OTO, Juthor, Amazon and Omniful, and what moves in each direction."
+description: "Guides for connecting Nama ERP to online storefronts and fulfilment platforms: the shared e-commerce integration settings, then Salla, Zid, Shopify, WooCommerce, BigCommerce, Atheer, Salasa, OTO, Juthor, Amazon, noon and Omniful, and what moves in each direction."
 ---
 
 # e-commerce Integration
@@ -39,5 +39,6 @@ One page per platform: how to connect the store, and what moves in each directio
   <LandingCard icon="📊" title="OTO Stock Synchronisation" link="/modules/ecommerce/oto-stock-sync.md" details="Send each Nama warehouse's stock to its OTO fulfilment location whenever it changes." />
   <LandingCard icon="🔔" title="Juthor Stock Synchronisation" link="/modules/ecommerce/juthor-stock-sync.md" details="Send each Nama warehouse's stock to Juthor's stock.changed webhook whenever it changes." />
   <LandingCard icon="📦" title="Amazon Order Notifications" link="/modules/ecommerce/amazon-order-notifications.md" details="Turn Amazon SP-API order-change notifications into sales documents automatically, for every status or only the ones you choose, via an SQS queue." />
+  <LandingCard icon="🌙" title="noon Integration" link="/modules/ecommerce/noon-integration.md" details="Read noon's invoices and credit notes report as sales documents and sales returns, on demand or on a schedule." />
   <LandingCard icon="🚛" title="Omniful Integration" link="/modules/ecommerce/omniful-integration.md" details="Two-way integration with the Omniful supply-chain platform for warehouse management and order fulfillment." />
 </LandingGrid>

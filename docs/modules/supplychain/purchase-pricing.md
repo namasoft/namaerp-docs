@@ -123,7 +123,7 @@ Each row of the **Details** grid describes one discount:
 | **Discount \| Type** | **Composite Percentage**, **Fixed Percentage**, or **Value** for a flat amount off the unit price. |
 | **Discount \| Value** | The percentage or the amount. A **Composite Percentage** above 100 is refused. |
 | **Discount \| In** | Which of the eight slots the result is written into — **Discount 1** through **Discount 8**. |
-| **Discount \| Calc. From** | What the percentage is taken of: **Automatic** (the running price after everything applied so far), **Total** (the original unit price), **Ref1 Price**, or **Net After Discount 1** to **Net After Discount 7**. It is read for **Composite Percentage** only: a **Fixed Percentage** row always takes its percentage of the running price, and the column is disabled when the type is **Value**, which needs no base. |
+| **Discount \| Calc. From** | What the percentage is taken of: **Automatic** (the running price after everything applied so far), **Total** (the original unit price), **Ref1 Price**, or **Net After Discount 1** to **Net After Discount 7**. It is read for **Composite Percentage** only: a **Fixed Percentage** row always takes its percentage of the running price, and the column is disabled when the type is **Value**, which needs no base. Field id `details.applyType`. **Net After Discount 1** or **2** with **In** = **Discount 1**, and **Net After Discount 2** with **In** other than **Discount 3**, are refused with *Incompatible apply type and discount location ({0},{1})* (no Arabic text). |
 | **Active** | The row's on/off switch. A row that is not ticked is ignored. The screen ticks it for you as soon as you pick an item or a category. |
 | **Department**, **From Date**, **To Date** | Narrow the row further. |
 

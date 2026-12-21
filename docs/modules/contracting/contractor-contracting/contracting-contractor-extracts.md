@@ -273,6 +273,10 @@ itself rather than from the document term, so if a retention clause is meant to 
 where you set it up. The term option **Add Conditions Tax To Statement Value** additionally adds
 condition taxes to the Tax 1 accounts of the document term.
 
+Whatever that option says, each condition line's tax value counts in the extract's totals on every
+save: it is added to the **Net value** and to the **Tax 1 Total** on an addition line, and subtracted
+from both on a deduction line.
+
 The condition record also decides the condition line's tax percentage. On every save, a line whose
 condition does not have **Taxable** ticked gets a tax percentage of 0, and an empty percentage on a
 taxable condition is filled from the condition's **Tax Percentage**. If a retention line's tax keeps

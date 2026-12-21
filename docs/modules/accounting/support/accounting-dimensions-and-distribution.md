@@ -39,6 +39,8 @@ A distribution rule sets, **for each dimension** (account, analysis set, branch,
 - an **order** (which dimension is distributed first), a **minimum undistributed value** (below which it won't bother splitting), and a **keep-and-invert** option,
 - and for advanced cases, a **query** or **script** that computes the split dynamically.
 
+Each dimension's distribution lines give a target value and a **Percentage**; the percentages must total 100. A line with **Use Same As Origin** (`useSameAsOrigin`) ticked takes its share with the source entry line's own value for that dimension instead of a fixed target. Its target value must then stay empty, or saving is refused with *You can not specify both {0} and {1} at the same time* (English only — the product has no Arabic for it).
+
 The **distribution type** is either **Normal** or **Composite** (a distribution built up from other distributions). When several rule lines could apply, the **Multi Distribution Type** setting decides which fire: **First Matching Only**, **All Matching Consecutively**, or **All Matching Consecutively Consider Order**.
 
 Finally, a distribution can be driven by the **other side** of the entry — "distribute based on the other side's branch / department / sector / subsidiary…" — and narrowed with **other-side criteria**, so the split mirrors how the opposite side of the transaction was analyzed.

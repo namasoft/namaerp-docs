@@ -13,7 +13,7 @@ For writing and running reports, see the [Reports guide](/platform/reports/repor
 
 ## Viewing and printing
 
-**Viewing Format** `value.info.viewingFormat` *(default HTML)* — Whether a report opens as **HTML**, **PDF** or **XLSX**. HTML renders faster and reflows on screen; PDF is what people want when the report is going to be printed or emailed as-is; XLSX hands the reader a spreadsheet to work in. A report definition and a user's own settings can each override this.
+**Viewing Format** `value.info.viewingFormat` *(default HTML)* — Whether a report opens as **HTML**, **PDF** or **XLSX**. HTML renders faster and reflows on screen; PDF is what people want when the report is going to be printed or emailed as-is; XLSX downloads the result as an Excel file without showing it on screen (a dashboard-type report still opens on screen). The format used is the first one set among: the report definition's own viewing format, the user's own setting, then this one.
 
 **Use Ledger Calendar For Year Start And End In Reports** `value.info.useLedgerCalendarForYearStartAndEndInReports` — Points at a ledger whose fiscal calendar defines what "start of year" and "end of year" mean in report parameters. Essential where the financial year doesn't run January to December.
 

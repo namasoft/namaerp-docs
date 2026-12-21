@@ -35,11 +35,11 @@ You will see this choice on display columns, criteria, sorting and the search-fo
 | **Default Sort Type** | Whether the default sort is **Ascending** or **Descending**. |
 | **Quick Filter** | One-click filters shown above the list so users can narrow it without building a filter by hand. Each line either generates value buttons automatically from a chosen column's most common values, or links to a separately defined custom criteria; the buttons can render as chips or as a dropdown. |
 | **Template Columns** | **Computed columns** — extra columns whose values are calculated from a template rather than read straight from a single field. |
-| **List View Default Page Size** | How many rows the list loads per page by default — one of the fixed choices **25, 50, 75, 100 or All**. |
+| **List View Default Page Size** `listViewDefaultPageSize` | How many rows the list loads per page by default — one of the fixed choices **25, 50, 75, 100 or All**. |
 | **List View Width** | The default width of the list grid. |
 | **List View Default Criteria** | A criteria definition applied automatically whenever the list opens, so users start from a pre-filtered view. |
-| **List View Always Apply Default Criteria** | Re-applies the **List View Default Criteria** every time the list is opened, discarding whatever filter the user last left behind. Only meaningful when a default criteria is set — it stops users from getting stuck on a stale filter from a previous visit. |
-| **List View Prevent Auto Load** | Stops the list from loading automatically when it opens. The grid stays empty — with a reminder to add a filter — until the user types a filter and searches (or presses Refresh). Useful for very large lists where an unfiltered load would be slow. |
+| **List View Always Apply Default Criteria** `listViewAlwaysApplyDefaultCriteria` | Re-applies the **List View Default Criteria** every time the list is opened, discarding whatever filter the user last left behind. Only meaningful when a default criteria is set — it stops users from getting stuck on a stale filter from a previous visit. |
+| **List View Prevent Auto Load** `listViewPreventAutoLoad` | Stops the list from loading automatically when it opens. The grid stays empty — with a reminder to add a filter — until the user types a filter and searches (or presses Refresh). Useful for very large lists where an unfiltered load would be slow. |
 
 **Always Visible** `alwaysVisible` on a **Displayed Columns** line shows the column to every user whatever columns they chose, and users cannot hide it from the column menu. The same column exists in a [Custom List View](/platform/list-views/custom-list-views). A line with both **Hidden** and **Always Visible** ticked is refused on save with *A column cannot be both hidden and always visible* (no Arabic translation; shown in English). A list shown inside an edit screen is changed the same way, by a modifier on the list's own type with the list's id in **Modified Layout Id (can be empty)** `modifiedLayoutId` — for the **Related From Documents** grid: **For Type** = Document Book, `modifiedLayoutId` = `relatedFromDocs`.
 
@@ -58,10 +58,15 @@ These mirror the list-view settings, but apply to the pop-up used to pick a refe
 | **Criteria Fields (Used For Search For)** + *Effect On Criteria Fields (Used For Search For)* | The fields covered by the pop-up's single free-text **Search For** box — i.e. which columns a typed search term is matched against. A bare reference field id (such as `customer`) is matched on the referenced record's code and both names, or its code only when it points to a document. |
 | **Search Quick Filter** | The same quick filters, for the selector pop-up. |
 | **Searcher Template Columns** | Computed columns for the selector pop-up. |
-| **Searcher Default Page Size** | Rows per page in the pop-up — the same fixed choices **25, 50, 75, 100 or All**. |
+| **Searcher Default Page Size** `searchDefaultPageSize` | Rows per page in the pop-up — the same fixed choices **25, 50, 75, 100 or All**. |
 | **Search View Width** | The default width of the selector pop-up. |
 | **Search View Default Criteria** | A criteria definition applied automatically every time the pop-up opens. |
-| **Searcher Prevent Auto Load** | Stops the selector pop-up from listing anything when it first opens; no rows appear until the user types a search term or filter and searches. Handy for reference types with very many records, where an immediate unfiltered load would be slow. |
+| **Searcher Prevent Auto Load** `searchPreventAutoLoad` | Stops the selector pop-up from listing anything when it first opens; no rows appear until the user types a search term or filter and searches. Handy for reference types with very many records, where an immediate unfiltered load would be slow. |
+
+**Page size order.** When **List View Default Page Size** / **Searcher Default Page Size** is empty, the
+user's own setting on the User record applies: **Default Records Per Page** `settings.defaultPageSize` for
+lists, **Default Searcher Page Size** `settings.defaultSearchPageSize` for the selector pop-up. When that is
+empty too, the page size is 25.
 
 ### Showing a pop-up column only for some lookups
 

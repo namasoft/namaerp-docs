@@ -105,6 +105,8 @@ The related-documents panel answers the other recurring question: what came out 
 | Add To Page | The name of the tab the panel is added to. Leaving it empty adds the panel to every tab. |
 | Insert At | The panel's position among the blocks of that tab, as on the discussion grid. Left empty, it puts the panel last. |
 
+On a screen whose layout was built in the Screen Modifier's [visual layout editor](/platform/screen-modifier/screen-modifier-visual-editor), this panel and the discussion panel are added only when that Screen Modifier has **Allow System Modifiers** `allowSystemModifiers` ticked.
+
 ::: warning These two grids need a server restart
 The discussion and related-documents panels are the exception to everything else on this screen. They are not read fresh each time; they are cached together with the screen layouts, and that cache is **not** refreshed automatically. After you add or change a line in either grid, the panel will not appear — no matter how many times the user signs out and back in — until the **server is restarted**. Plan the change for a restart window, and do not spend an afternoon debugging a line that is perfectly correct.
 :::

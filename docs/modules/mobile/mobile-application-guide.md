@@ -88,7 +88,10 @@ The administrator can completely redefine the structure of menus and groups on t
 
 ## Approvals, notifications and messages
 
-- **Approvals**: the list of documents awaiting your approval (vacations, permissions, requests…). You can review each document's summary and approve or reject it from the device directly.
+- **Approvals**: the list of documents awaiting your approval (vacations, permissions, requests…). You can review each document's summary and decide on it from the device directly:
+  - **Approval Decision** offers Approve, Reject, Return, Escalate To Supervisor and Return To Previous Step, minus the decisions the user's security profile denies for that document type.
+  - **Approval Reason** lists the approval reasons whose Approval Entity is empty or is the document's type and that are flagged for the chosen decision. It is marked `*` and required when the case's current step ticks Reason Required With that decision (see [Configure approval steps](/platform/approvals/approvals-system#Step-2-Configure-Approval-Steps)).
+  - **OTP** and **Comment** follow.
 - **Notifications** (the bell at the top): a list of alerts from the system, with the ability to open the document linked to an alert directly, mark all as read, or delete them.
 - **Messages**: internal chat between system users supporting text, images, video and voice messages, working in real time over a persistent connection to the server.
 

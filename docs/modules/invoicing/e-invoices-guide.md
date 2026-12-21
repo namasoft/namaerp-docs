@@ -158,6 +158,22 @@ Each line carries a status that answers "where is this document now?":
 
 From the invoice itself, **View Invoice At E Invoice Site** opens the document on the authority's own portal — the fastest way to answer a customer who says they cannot see it.
 
+### Other actions
+
+"Ticked lines" are the lines with the **Select** column ticked on the submission document.
+
+| Action | Where | What it does |
+|---|---|---|
+| **Change Value Date For Selected Lines** (`changeValueDateForSelectedLines`) | Submission document, main page | Asks for a **New Value Date**, then re-saves and commits the source document of every ticked line with that value date (fiscal year and period re-guessed), then re-saves the submission document. Runs as a task with progress. Without a date: *Please select a date* — «من فضلك اختر تاريخ». |
+| **Link E Invoice With Nama Invoice** (`linkEInvoiceWithNamaInvoice`) | Submission document, main page; only when **e-Invoice Page To Show** is **Egypt Page** or **All Pages** | Asks for a **UUID Or Submission ID** and a **Tax Configuration**, reads that submission or document from the Egyptian portal, and writes the portal's submission UUID, UUID, long id and status onto the submission lines and documents whose code matches the portal's internal id. Use it when a document reached the portal but Nama did not record the answer. Without a configuration: *Tax Payer Configuration is required* — «إعدادات مصلة الضرائب مطلوبة». |
+| **Export Current E Invoice Data For Selected Lines** (`exportCurrentEInvoiceDataForSelectedLines`) | Submission document, More menu | Downloads a ZIP with the e-invoice data each ticked line's document produces now. |
+| **Export Last Sent Data For Selected Lines** (`exportLastSentDataForSelectedLines`) | Submission document, More menu | Downloads a ZIP with the data stored as sent for each ticked line. Lines never sent are left out. |
+| **Recalculate E Invoice JSON For Selected Lines** (`recalculateEInvoiceJsonForSelectedLines`) | Submission document, More menu | For each ticked line whose document has status **Sent**: replaces the stored sent data with the data the document produces now. Nothing is sent to the authority. After it, **Export Last Sent Data** returns the recalculated data. |
+| **Recalculate E Invoice JSON** (`recalculateEInvoiceJson`) | Submission document and its list view, More menu | Same as the row above for every line of the open or selected submission documents. |
+| **Recalculate Related e-Documents** (`RecalculateRelatedEInvoiceDocs`) | Electronic Tax Authority Configuration, main page | Rebuilds the data to send for every document of this configuration still at **Not Sent** or **Not Sent Correctly**, in batches of 500; removes the entries of documents that no longer exist. Run it after changing the configuration, so documents not yet sent pick up the change. |
+
+These labels have no Arabic text except **Change Value Date For Selected Lines** and **Link E Invoice With Nama Invoice**; the others show in English on Arabic screens.
+
 ## Keeping it running without anyone watching
 
 Collecting and sending by hand is fine while you are settling in, and unsustainable afterwards. Scheduled flows take it over:

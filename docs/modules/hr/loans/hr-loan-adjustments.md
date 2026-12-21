@@ -1,5 +1,5 @@
 ---
-entities: [HRLoanReliefDocument, HRLoanInstallReschedule, HRLoanDisableDocument]
+entities: [HRLoanReliefDocument, HRLoanInstallReschedule, HRLoanDisableDocument, AggHRLoanInstallReschedule]
 ---
 # Loan Adjustments
 
@@ -40,6 +40,12 @@ The **Loan Installment Reschedule** document (سند إعاده جدوله اق�
 :::
 
 In **Reschedule Installment** mode, a **To Schedule Over Lines** row with no added value of its own takes an equal share of whatever the rows with a value leave over.
+
+### Aggregated Loan Installment Reschedule
+
+The **Aggregated Loan Installment Reschedule** (سند إعادة جدولة أقساط سلفة مجمع) postpones several loans in one document. Each line names a **Loan Document** (required; picking it fills **Employee**, **Loan Amount**, **Remaining Installments Count** and **Remaining of Loan Amount**), a **From Date** / **To Date** window and a **Postponed Period** (required: a value and a unit). On save each line creates (or updates) one Loan Installment Reschedule in **Postpone Installment** mode, with the line's remarks, in the **Loan Installment Reschedule Book / Term** named on the aggregated document's term; that document applies the rules and messages above. A removed line deletes its document; cancelling or deleting the aggregated document deletes all of them. A [vacation document](../vacations/vacation-documents.md#Postponing-loans-during-the-vacation) with **Postpone Loans During Vacation** ticked creates this document itself.
+
+**Where to find it:** Payroll > Loans / Installments > Aggregated Loan Installment Reschedule.
 
 ## Pausing a loan: Loan Disable Document
 

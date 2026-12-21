@@ -30,6 +30,7 @@ title: التصنيع
   <LandingCard icon="🧩" title="مكونات المنتج (BOM)" link="/ar/modules/manufacturing/manufacturing-bom.md" details="الوصفة: ما المكونات التي تدخل في وحدة واحدة من المنتج التام." />
   <LandingCard icon="🛤️" title="مسارات التشغيل" link="/ar/modules/manufacturing/manufacturing-routing.md" details="الطريقة: تسلسل العمليات التي يمر بها المنتج." />
   <LandingCard icon="🏗️" title="صالات الإنتاج والعمليات القياسية" link="/ar/modules/manufacturing/manufacturing-work-centers.md" details="أين يقع العمل، وما تستهلكه كل خطوة من ماكينات وبشر." />
+  <LandingCard icon="👷" title="موارد التشغيل والأنشطة" link="/ar/modules/manufacturing/manufacturing-resources.md" details="الماكينات والأطقم، ومعدل تكلفتها لكل نشاط وتاريخ، وسياسة الضريبة والحسابات." />
   <LandingCard icon="🔧" title="قوالب التصنيع" link="/ar/modules/manufacturing/manufacturing-molds.md" details="عُدَد تبلى: التوريد والاستهلاك والتخريد والقيمة." />
 </LandingGrid>
 

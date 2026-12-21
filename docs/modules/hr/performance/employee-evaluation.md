@@ -29,7 +29,7 @@ An **Evaluation Element** (عنصر تقييم) is a single named criterion — 
 
 The same element record also carries three more angles reused by the training module — **Course Evaluation**, **Student Evaluation**, and **Instructor Evaluation** — each with its own used-in flag and rate, so the same catalog of criteria can back both a periodic staff appraisal and a post-course evaluation (see [Course Evaluation](../training/hr-course-evaluation.md)).
 
-**Element Kind - evaluationElementKind** (نوع العنصر) marks the element as a *Goal* (هدف) or a *Competency* (جدارة). It is optional and changes nothing in the evaluation itself; the [HR Employee Evaluations API](/integration/hr-evaluations-api) uses it to return each evaluation line under goals or competencies, and leaves out lines whose element has no kind.
+**Element Kind - evaluationElementKind** (نوع العنصر) marks the element as a *Goal* (هدف) or a *Competency* (جدارة). It is optional and record only: nothing in the evaluation or in the [HR Employee Evaluations API](/integration/hr-evaluations-api) reads it.
 
 An element carries its own **Ranges** grid that turns a raw score into a qualitative label. The bands are compared with the **points** scored on the element, not with its percentage:
 

@@ -25,9 +25,11 @@ row key is Insert with a modifier.
 - **Arrow Down** (while editing a cell): Move to the next row; if you are on the last row, a new row is created automatically
 - **Arrow Up** (while editing a cell): Move to the previous row
 - **Shift + Enter** (while editing a cell, several cells selected): Put the typed value in every selected cell
+- **Ctrl + Enter** / **Alt + Enter** (while editing a long-text cell): Start a new line inside the cell
 - **F9**: Show the tooltip / help for the focused grid cell's field
 - **Alt + F**: Toggle the find (search) bar for the grid
 - **Ctrl + C**: Copy the selected cells. A reference cell is copied as its code by default; **Grid Settings** (side panel of the grid) → **Cell Content Copy Method** `cellCopyMethod` switches to **Name** or **JSON**. The browser remembers the choice.
+- The same **Grid Settings** panel has two switches: **Enable Text Selection** (`enableCellTextSelection`) lets the mouse select the text inside a cell; **Show Row Count** (`showTotalRowCount`, on by default) shows the row count in the grid's status bar, and is not offered on lists that load their rows page by page from the server. The browser remembers them separately for list screens and for grids on record screens.
 
 ::: tip Adding a row while the grid is filtered
 If a column filter is active, adding a row asks first — *"The grid currently has filters, the line you want to add may not be displayed even though it will be added. Are you sure?"* — «الجدول يوجد به فلاتر حاليا. السطر المراد إضافته قد لا يظهر مع السطور الحالية بالرغم من إضافته فعليا. هل أنت متأكد؟». The row is added either way; it is the filter that hides it.
@@ -56,6 +58,7 @@ Available when a reference (lookup) field is focused, both on edit screens and i
 ## Field Navigation
 - **Enter**: Move to the next field (unless the field is configured to keep focus on Enter)
 - **Shift + Enter**: Move back to the previous field
+- **Ctrl + Enter** / **Alt + Enter** (in a long-text field): Start a new line inside the field
 
 ## Criteria / Expression Editor Shortcuts
 Available in the criteria expression editor.

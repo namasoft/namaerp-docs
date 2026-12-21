@@ -119,7 +119,10 @@ The **Basic Information** group also holds these fields:
 | **Car Delivery** (*تسليم السيارة* - `carDeliveryMethod`) | Trust Receipt / Bank Letter. Record only. |
 | **Cheques Status** (*موقف الشيكات* - `chequesStatus`) | Available / Not Available. Record only. |
 | **Administrative Fees Type** / **Value** / **Amount** (*نوع / قيمة / مبلغ المصاريف الإدارية* - `adminFeesType`, `adminFeesValue`, `adminFeesAmount`) | Type *Value*: Amount = Value. Type *Percentage*: Amount = Value % of the **Loan Amount**. Amount is read-only and recalculated on save. |
-| **Other Administrative Fees**, **Deposit Certificate Value**, **Deposit Financing Value**, **Certificate Linked** (*مصاريف إدارية أخرى*، *قيمة شهادة الوديعة*، *قيمة تمويل الوديعة*، *ربط الشهادة*) | Typed. Record only. |
+| **Other Administrative Fees**, **Deposit Certificate Value**, **Certificate Linked** (*مصاريف إدارية أخرى*، *قيمة شهادة الوديعة*، *ربط الشهادة*) | Typed. Record only. |
+| **Deposit Financing Type** / **Deposit Financing Percentage / Value** / **Deposit Financing Value** (*نوع قيمة تمويل الوديعة* / *نسبة / قيمة تمويل الوديعة* / *قيمة تمويل الوديعة* - `depositFinancingType`, `depositFinancingTypeValue`, `depositFinancingValue`) | Type empty: Deposit Financing Value is typed. Type *Value*: it equals the Percentage / Value field. Type *Percentage*: it is that % of the **Deposit Certificate Value**. With a type chosen the value is read-only and recalculated on save. |
+| **Deposit Administrative Fees Type** / **Value** / **Amount** (*نوع / قيمة / مبلغ المصاريف الإدارية للوديعة* - `depositAdminFeesType`, `depositAdminFeesValue`, `depositAdminFeesAmount`) | Type *Value*: Amount = Value. Type *Percentage*: Amount = Value % of the **Deposit Certificate Value**. No type: Amount is zero. Amount is read-only and recalculated on save. |
+| **Bank Financing Down Payment**, **Other Deposit Administrative Fees**, **Deposit Down Payment**, **Salesman Incentive Percentage**, **Salesman Incentive Commission** (*الدفعة المقدمة للتمويل البنكي*، *مصاريف إدارية أخرى للوديعة*، *الدفعة المقدمة للوديعة*، *نسبة حافز البياع*، *عمولة حافز البياع*) | Typed. Record only; the commission is not calculated from the percentage. |
 
 None of these fields is booked.
 

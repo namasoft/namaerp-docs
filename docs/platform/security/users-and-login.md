@@ -17,10 +17,11 @@ The most important parts of the main page:
 
 - **Login Id** — The name typed at login. If left blank it takes the value of the record code. Must be unique system-wide.
 - **Password** — Stored encrypted with a hash function (see *Passwords* below).
-- **Employee** — Links the user to an employee record in HR; mandatory for POS users, and is the source of contact data and many behaviors. When set, it is automatically used as the related entity if none is specified.
+- **Employee** — Links the user to an employee record in HR; mandatory for POS users, and is the source of contact data and many behaviors. When set, it is automatically used as the related entity if none is specified. Saving the employee copies its **E-mail** and **Mobile**, when filled, to every user linked to that employee; saving a user with an **E-mail** copies it back to the employee.
 - **Related Entity Type / Related Entity** — Who this user *is* in business terms: employee, customer, supplier, salesman… This reference powers additional filters ("show me only my records") — see [Record-Level Security](/platform/security/record-level-security.md).
 - **Security Profile** — The role template this user inherits. See [Security Profiles](/platform/security/security-profiles.md).
-- **Default Settings** — Default company, default menu, shortcuts, preferred language, dashboard, reading theme, plus personal preferences such as fonts and notification sounds.
+- **Default Settings** — Default company, default menu, shortcuts, preferred language, dashboard, reading theme, plus personal preferences such as fonts and notification sounds. It also has five free ticks, **Boolean 1** to **Boolean 5** (`settings.b1` … `settings.b5`), with no built-in effect, for criteria, entity flows and templates to read.
+- **System Tables** tab — The user's action history and notifications, with a purge action for Nama technical support; see [The System Tables tab](/platform/shared-master-files/dimensions-and-composite-dimensions#The-System-Tables-tab).
 
 ### User Dimensions and Login Dimensions
 
@@ -98,7 +99,7 @@ Two settings in Global Configuration drive that lock: **Max Failed Login Attempt
 ## Passwords
 
 - Passwords are stored **hash-encrypted** (irreversible) unless the organization explicitly operates in legacy plaintext mode.
-- The **Password Must Be Changed** flag forces a new password on next login; the system tracks **Last Password Change Date** for auditing and policy enforcement.
+- The **Password Must Be Changed** flag forces a new password on next login; the system tracks **Last Password Change Date** for auditing and policy enforcement. To force a password change every N days, schedule the entity flow [EAForceUsersToChangePassword](/entity-flows/core/EAForceUsersToChangePassword): it ticks **Password Must Be Changed** on every saved user without **Prevent Login** whose last change is older than N days (default 45) or who never changed it.
 - The **Change Password** action on the user screen is the administrative reset path; users change their own passwords from the user menu on the top bar — see [The Top Bar and Your User Menu](/platform/everyday-tools/top-bar-and-user-menu#Settings). There they must type their **Current Password** first, and a wrong or empty one is refused with *The current password is incorrect* — «كلمة المرور الحالية غير صحيحة». An administrator resetting someone else's password from the User record is not asked for it.
 
 ## Actions on this screen

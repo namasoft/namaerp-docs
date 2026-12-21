@@ -72,7 +72,7 @@ A column left empty matches anything. Lines are tried from the top and the first
 | **Branch ID** | `branchID` | The location code sent when no line of the grid above matches. |
 | **Certificate** / **Private Key** / **Public Key** | `certificate`, `privateKey`, `publicKey` | The key pair Nama signs its Al Rajhi requests with. |
 
-**Generate Certificate And Keys** creates a fresh key pair and certificate and stores them in those three fields. It works only on an Al Rajhi configuration. Download the public side from its field and send it to Al Rajhi as they instruct; never send the private key. The **Loyalty Points Reward Entries** list on the same page shows every earn and update sent to the provider.
+**Generate Certificate And Keys** creates a fresh key pair and certificate and stores them in those three fields. It works only on an Al Rajhi configuration. Download the public side from its field and send it to Al Rajhi as they instruct; never send the private key. The **Loyalty Points Reward Entries** list on the same page shows every earn and update sent to the provider. The same list is on the STC Rewards page. Its **More** menu has **Update Request Status** (`updateRequestStatus`): for each selected entry that is not an **Update Request**, Nama asks the provider for the request's current status and stores it in **Request Status**.
 
 ### STC Rewards page
 

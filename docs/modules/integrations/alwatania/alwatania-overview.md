@@ -57,7 +57,9 @@ it belongs to — and Nama sends them in that order automatically.
 For each customer Nama sends its Arabic and English names, its legal entity (as the city), its
 Customer Class 5, its tax registration number, its commercial registration number, a phone number (the
 mobile, or Phone 1 when the mobile is empty), its group (as the branch), its salesman, its address
-(the **Address 1** field, or the **Building Number** field when Address 1 is empty), and the dates it was created and last changed.
+(the **Address 1** field, or the **Building Number** field when Address 1 is empty), its latitude and longitude
+(read from the address's **Map Location** - `mapLocation`, stored as `latitude,longitude`; sent empty when that field is
+empty or not a number pair), and the dates it was created and last changed.
 
 ### What an invoice carries
 

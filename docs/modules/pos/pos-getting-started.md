@@ -25,6 +25,7 @@ The title and picture on the other half of the screen come from the register's *
 | Button | Arabic caption | What pressing it does |
 |---|---|---|
 | **Login** | «دخول» | Signs in with the user name and password typed above (Enter does the same). |
+| **New Screen** / **Classic Screen** | «الشاشة الجديدة» / «الشاشة الكلاسيكية» | Signs in and opens the other sales screen than the register's **Screen At Sign-In**. Shown only once the new screen has been downloaded to this machine — see [The New POS Screen](/modules/pos/pos-new-screen). |
 | **QR Code** | «QR Code» | Shows a QR code holding this register's address, for the register's mobile apps (such as Captain Order) to scan and connect. If the computer has several network cards you pick one first. |
 | **Arabic** / **English** (icon, top corner) | «العربية» / «الإنجليزية» | Switches the register's language. The button is named after the language it switches to. |
 | **Keyboard** (icon, top corner) | «لوحة المفاتيح» | Opens the Windows on-screen keyboard, for touch screens. |
@@ -51,6 +52,7 @@ An entry whose permission the user lacks is hidden, unless the POS settings say 
 
 | Group | Entry | Arabic caption | What pressing it does |
 |---|---|---|---|
+| *(first level, above the groups)* | **New POS Screen** | «شاشة نقطة البيع الجديدة» | Opens the [new POS screen](/modules/pos/pos-new-screen) and hands it the invoice in progress. Shown once the new screen has been downloaded to this machine, and only to users with **Can Open New POS Screen**. |
 | **Documents** «مستندات» | **Sales Screen** | «شاشة المبيعات» | Opens a new sales invoice. |
 | | **Sales Return** / **Sales Replacement** | «مردودات مبيعات» / «استبدال مبيعات» | Opens a new return or exchange — see [Returns & replacements](./pos-returns-and-replacements.md). |
 | | **Stock Transfer Request**, **Stock Receipt**, **Stock Taking Details**, **Shortfalls Documents**, **Scrap Documents** | «طلب تحويل مخزني»، «توريد مخزني»، «لجنة جرد مخزني»، «مستندات النواقص»، «مستندات الهوالك» | Opens that stock document — see [Inventory operations](./pos-inventory-operations.md). |

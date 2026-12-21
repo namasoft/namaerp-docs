@@ -80,6 +80,7 @@ All of these are on **POS Settings**. Where a register has its own field with th
 | Setting (English) | On screen (Arabic) | Field id | What it does |
 |---|---|---|---|
 | Shift Close Reset Cash | تصفير النقدية مع غلق الوردية | `value.shiftCloseResetCash` | Clears the cash balance at every close (above). |
+| Resend Unsent Documents Automatically On Shift Closing | إعادة إرسال المستندات غير المرسلة تلقائياً عند غلق الوردية | `value.resendUnsentDocsOnShiftClosing` | After a successful close, on a machine with **Write Data** on ([installation](/modules/pos/pos-installation)), resets the failed-attempt counter of documents that hit the retry limit and sends every unsent document in the background; if some still fail, the register lists them in an error box. See [when a document will not go up](/modules/pos/pos-data-sync#When-a-document-will-not-go-up). |
 | Delete Held Invoices On Shift Closing | مسح الفواتير المعلقة مع غلق الوردية | `value.deleteHeldOnShiftClosing` | Deletes held invoices, returns and replacements on the register when the shift closes. |
 | Send Held Invoices On Shift Closing and On Deleting Held Invoices | إرسال الفواتير المعلقة عند غلق الوردية أو حذف الفاتورة المعلقة | `value.sendHeldInvoicesOnShiftClosing` | Sends held invoices up to the server (as **Held Invoice** records) when the shift closes, so they are not lost. |
 | Prevent Close If Hold Documents Exist | منع الإغلاق في وجود مستندات معلقة | `value.preventCloseOnHoldDocExist` | Refuses the close while any invoice, return or replacement is held. |
@@ -104,7 +105,7 @@ Three options on the **Payment Method** screen change how that method's line beh
 
 - **Hide In Shifts** (*إخفاء في شاشة الورديات*) — the method does not appear on the shift screen at all.
 - **Disable Actual Balance In POS** (*تعطيل الرصيد الفعلي في نقطة البيع*) — the cashier cannot type an actual figure for it.
-- **Actual Balance Is Required In POS** (*الرصيد الفعلي في نقطة البيع إجباري*) — the close is refused if the method has a system balance and the cashier left its actual figure empty.
+- **Actual Balance Is Required In POS** (*الرصيد الفعلي في نقطة البيع إجباري*) — the close is refused if the method has a system balance and the cashier left its actual figure empty or zero. A method with **Disable Actual Balance In POS** is not checked.
 
 ## Messages you may see
 
@@ -117,7 +118,7 @@ The register raises these when a cashier tries to close a shift or sell.
 | *You can not close shift if there is any unused credit notes* — «لا يمكن غلق الوردية و هناك إشعارات دائنة غير مستخدمة» | **Prevent Shift Close On Unused Credit Notes** is on and a credit note from this shift still has a balance. | Use the credit note, or ask the manager whether the setting should stay on. |
 | *You can not close shift if there is any delayed payment invoices* — «لا يمكن غلق الورديه في وجود فواتير مؤجلة الدفع» | An invoice in this register is waiting for payment. | Take the payment for it first. |
 | *You cannot close the shift while these returns are not confirmed by the server: {0}. Open them from the held documents to confirm or complete them, or delete them* — «لا يمكن غلق الوردية و هناك مردودات لم يؤكد السيرفر استلامها: {0}. افتحها من المستندات المعلقة لتأكيدها أو استكمالها، أو احذفها» | The listed returns were sent to the server, but the register never got the server's answer. | On the return screen, open each one from the held documents and confirm, complete or delete it as described in [Returns waiting for the server](../pos-returns-and-replacements.md#Returns-waiting-for-the-server). Never refund the customer a second time. |
-| *Actual balance is required for payment method {0}* — «الرصيد الفعلي إجباري لطريقة الدفع {0}» | The method is marked **Actual Balance Is Required In POS** and its count is empty. | Enter the counted amount. |
+| *Actual balance is required for payment method {0}* — «الرصيد الفعلي إجباري لطريقة الدفع {0}» | The method is marked **Actual Balance Is Required In POS** and its count is empty or zero. | Enter the counted amount. |
 | *Negative actual value* — «قيمه فعليه سالبه» | A negative amount was typed as the counted cash. | Correct the count. |
 | *You should close current shift, And open new one* — «يجب إغلاق الوردية الحالية لتخطى وقت الوردية المسموح به وفتح وردية جديدة» | The shift has passed its **Work Shift Time**. | Close the shift and open a new one. |
 | *Another user has an open shift, you cannot login* | **Prevent Login Except For Shift Opener…** is on and someone else opened the current shift. The message has no Arabic translation and appears in English on Arabic screens too. | Sign in as the shift's user, close the shift, or give the user **Can Use Another User Shift**. |

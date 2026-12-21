@@ -50,6 +50,6 @@ Leave is often entered after the visits are already booked. The system does not 
 
 `{0}` is the appointment and `{1}` the technician. The document is still committed. Cancelled appointments are not listed. Use the list as a to-do: open each appointment on the booking calendar and move it, give the job to another crew, or cancel it.
 
-::: tip No Arabic text for these messages
-The three messages on this page have no Arabic translation yet, so they appear in English on the Arabic screens too.
+::: tip No Arabic text for this warning
+The warning *"Appointment {0} is already booked for {1} during the blocked period"* has no Arabic translation, so it appears in English on the Arabic screens too. The other two messages on this page are «وقت النهاية يجب أن يكون بعد وقت البداية» and «الفني {0} غير متاح خلال هذه الفترة» on Arabic screens.
 :::

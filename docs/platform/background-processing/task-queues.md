@@ -139,8 +139,8 @@ Two grids on the queue's own screen, and one list for the whole system.
 **Queued Entity Flows** — on the queue screen — shows the flow entries waiting in this queue, each
 with its **Status**, **Submission Date**, **Trials** and **Process After**, plus the record it is
 going to run against. An empty grid is the healthy state: it means the worker is keeping up. Rows
-that sit there with a rising **Trials** count are the ones to look at. The grid's **More** menu can
-delete selected entries outright, which is the way to abandon work that will never succeed.
+that sit there with a rising **Trials** count are the ones to look at. The grid's **More** menu has
+**Delete Selected Pending Entity Flows** (`deleteSelectedPendingEntityFlows`), which deletes the selected entries outright: the way to abandon work that will never succeed.
 
 **Queued Task Schedules** — also on the queue screen — shows the schedules assigned to this queue
 with their **Expected Next Run** and whether each is **Currently Running**. This is the quickest

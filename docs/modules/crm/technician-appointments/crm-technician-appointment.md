@@ -36,6 +36,8 @@ The remaining values, *Cancelled* (*ملغي*) and *No Show* (*لم يحضر*), 
 
 **Technician Procedure** (*إجراء فني*) — required. The job being booked. It also governs which services can later be reported against the visit, because a service distribution only accepts services listed on this procedure.
 
+**Attachment 1** … **Attachment 5** (*مرفق 1* … *مرفق 5* - `attachment1` … `attachment5`) — five file slots for photos or papers from the visit.
+
 ::: tip The book fills itself in
 Save an appointment that is missing its book or its term, and the system looks up the department section's booking settings. It takes the first row for that section in **Appointment Books And Terms Per Section** and applies **both** its book and its term, then numbers the document and copies the book's dimensions. That is why an appointment created by the calendar, which never asks for a book, still comes out as a properly numbered `APP…` document.
 
@@ -156,9 +158,7 @@ The list view shows Status, Department Section and Technician Procedure as colum
 |---|---|---|
 | *All Lines must have same Crew* — «يجب أن تكون جميع السطور لنفس الفريق» | Two rows name different crews | Put the same crew on every row, or raise a second appointment |
 | *Cannot book a period that starts before the current time* — «لا يمكن حجز فترة تبدأ قبل الوقت الحالي» | A new or changed row starts in the past | Move the row to a future time |
-| *To-Time must be after From-Time* | The row ends before, or when, it starts | Correct the times, or empty To-Time to run to the end of the day |
-| *This period overlaps another period of the same appointment* | Two rows of this appointment share time | Merge the rows or move one |
-| *The crew is already booked in appointment {0} during this period* | The crew has another visit then | Pick another time, or move the other appointment first |
-| *Technician {0} is unavailable during this period* | A committed Technician Unavailability blocks a crew member | Pick another time, or another crew |
-
-The last four messages have no Arabic translation yet, so they appear in English on the Arabic screens too.
+| *To-Time must be after From-Time* — «وقت النهاية يجب أن يكون بعد وقت البداية» | The row ends before, or when, it starts | Correct the times, or empty To-Time to run to the end of the day |
+| *This period overlaps another period of the same appointment* — «هذه الفترة تتداخل مع فترة أخرى في نفس الموعد» | Two rows of this appointment share time | Merge the rows or move one |
+| *The crew is already booked in appointment {0} during this period* — «الفريق محجوز بالفعل في الموعد الفني {0} خلال هذه الفترة» | The crew has another visit then | Pick another time, or move the other appointment first |
+| *Technician {0} is unavailable during this period* — «الفني {0} غير متاح خلال هذه الفترة» | A committed Technician Unavailability blocks a crew member | Pick another time, or another crew |

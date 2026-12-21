@@ -13,6 +13,8 @@ entities: [EntityFlow]
 
 An older entity flow for checking a record with an SQL query. It has been replaced by the **Criteria Based Validation** screen: to refuse saving a record when a query or a condition is not met, define the rule there. See [Criteria Based Validation](/platform/governance/criteria-based-validation).
 
+The flow still works: when the query's first value is 0 (or false) for the record, the action fails with Parameter 2 as the Arabic message and Parameter 3 as the English one (Parameter 2 when Parameter 3 is empty), both rendered as Tempo on the record.
+
 ## Parameters
 
 The flow line shows these titles above its parameters:

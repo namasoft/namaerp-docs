@@ -36,7 +36,7 @@ These options decide how the note settles the party's open debts.
 | Option | Field | What it does |
 |---|---|---|
 | **Use From Doc For Debt Ages** | `termConfig.useFromDocForDebitAges` | The note settles the document it was created from. It cannot be combined with invoice lines on the same note — see the messages below. |
-| **Do Not Use Invoices In Debt Ages** | `termConfig.doNotUseInvoicesInDebtAges` | The invoices grid is kept for reference only and does not settle those invoices' debt ages. |
+| **Do Not Use Invoices In Debt Ages** | `termConfig.doNotUseInvoicesInDebtAges` | The invoices grid is kept for reference only and does not settle those invoices' debt ages. Its rows then need no invoice and no account, only an amount. |
 | **Add Taxes To Value Of Generated Debt Ages Line Whether From Header Or Lines** | `termConfig.addTaxesToDebtAgesValue` | The settled amount includes each line's share of tax 1 and tax 2. |
 | **Calculate Ledger Value From Header Amount Not Lines** | `termConfig.calculateLedgerValueFromHeaderAmountNotLines` | The entry is one line for the header amount, even when the invoices grid has rows. |
 | **Use Installment Lines For Debit Ages** | `termConfig.useInstallmentLinesForDebitAges` | Debt ages are settled from the note's instalment lines. |

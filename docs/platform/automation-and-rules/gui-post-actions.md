@@ -33,7 +33,7 @@ Users pick up a new or changed post action the next time they log in.
 | **Entity List** | An [entity type list](/platform/automation-and-rules/entity-type-lists) instead of one type, so the same lines serve a family of screens. Also copied onto every line. |
 | **Manual** | Turns the record into a button instead of a reaction to a field — see [Manual post actions](#Manual-post-actions-buttons-and-follow-ups) below. |
 | **Perform Action As Field** | Required for a manual post action that has no **Run With System Action**. Type anything; on save it is replaced by an internal name for the button. |
-| **Run With System Action** | Runs the lines after one of the screen's standard actions succeeds — see below. Filling it in ticks **Manual** for you. |
+| **Run With System Action - runWithSystemAction** | Runs the lines after one of the screen's standard actions succeeds — see below. Filling it in ticks **Manual** for you. |
 | **Inactive** | Switches the whole record off. Saving it inactive also marks every line inactive. |
 
 ::: warning Reactivating a record does not reactivate its lines

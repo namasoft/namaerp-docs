@@ -40,4 +40,4 @@ This page documents the **Stock Taking Configuration** tab — settings that gov
 
 **Ignore the difference between the number of DB serials and the actual stock quantity** `value.ignoreDifferenceBetweenNumberOfDBSerialsAndActualStockQuantity` — For serial-tracked items, the count normally checks that the number of recorded serials matches the actual quantity and separates mismatches onto their own lines. When on, this validation is skipped.
 
-**Stock Taking Actions Processing Times** `value.stockTakingActionsTime` *(table)* — Time windows (start/stop) during which the scheduled stock-taking actions are allowed to run. Used with *Schedule Stock Taking Actions* to confine the heavy processing to off-peak hours.
+**Stock Taking Actions Processing Times** `value.stockTakingActionsTime` *(table)* — Time windows (start/stop) during which the scheduled stock-taking actions are allowed to run. Used with *Schedule Stock Taking Actions* to confine the heavy processing to off-peak hours. Waiting and failed tasks are listed in [Background Task Lists](/platform/background-processing/background-task-lists#End-Stock-Taking-Tasks).

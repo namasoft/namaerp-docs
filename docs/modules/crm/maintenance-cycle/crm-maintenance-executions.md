@@ -65,7 +65,8 @@ maintenance contract, trouble level, trouble description, response time and two 
 attachments per line. **Make All Lines Done** ticks the lot in one press.
 
 **Dysfunctions grid.** Faults found while working, with the same old-warranty / new-warranty blocks
-as the order.
+as the order. Picking the maintenance order in **From Document** replaces the grid with the order's
+dysfunction lines.
 
 **Spare parts and services page.** Two grids — the parts fitted and the services performed — each
 with item, machine, quantity, unit of measure, unit price, discount, net value and the item

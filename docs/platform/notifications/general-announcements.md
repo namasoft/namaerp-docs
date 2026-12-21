@@ -35,6 +35,8 @@ Each line of the grid is a separate slide. One announcement about the new year c
 
 Tick **Inactive** to withdraw an announcement before its **To Date** without deleting it.
 
+**Attachment 1** to **Attachment 10** (`attachment1` … `attachment10`) keep files on the record. Readers do not see them: the announcement shows only its text.
+
 ## What the reader sees
 
 Announcements live beside notifications, in the two places a user already looks.
@@ -86,7 +88,7 @@ If the announcement is refused at save time instead, it is one of these two mess
 
 | Message | Why | What to do |
 |---|---|---|
-| *To date must be greater than or equal from date* — «إلى تاريخ يجب أن يكون أكبر من أو يساوي من تاريخ» | **To Date** is earlier than **From Date**. | Correct the period. |
+| *To date {0} must be greater than or equal from date {1}* — «إلى تاريخ {0} يجب أن يكون أكبر من أو يساوي من تاريخ {1}» | **To Date** is earlier than **From Date**. | Correct the period. |
 | *Arabic text or English text must be entered* | A line in the **Texts** grid has neither text. This message has no Arabic version, so it appears in English on Arabic screens too. | Fill one of the two texts on that line, or delete the line. |
 
 When the news is about a specific record or event — an invoice above a limit, an approval that is waiting — use a [notification definition](/platform/notifications/notifications-system) instead; that is what reaches the right person at the right moment, by e-mail and SMS as well.

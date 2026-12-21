@@ -71,9 +71,15 @@ For each warehouse you set the **Locator Usage** field:
 
 Each locator can also be linked to a specific supplier or customer when needed, and carries the same two prevent-receipt and prevent-issue options as the warehouse (same labels), which work on that locator exactly as they work on the warehouse. A "damaged" locator, for instance, can accept a Stock Receipt while a Stock Issue from it is refused.
 
+**Ignore Location When Collecting Quantities** (`ignoreLocatorWithQtyCollection`) on the locator: **Collect Lots** and the other actions that fill lines from stock on hand, and the `EACollectLot` entity flow, skip the quantities held in this locator.
+
 ### Location Classes
 
-When locators multiply, **location classes** help you group them by nature: refrigerated, frozen, high-value, quarantine... then apply rules to a whole class rather than a single locator. An item requiring refrigeration can be routed automatically to locators of the "refrigerated" class.
+A **Ware location class** (تصنيف الموقع المخزني, *Inventory → Master Files → Ware location class*) is a code-and-name list that groups locators by nature: refrigerated, frozen, high-value, quarantine. It is used in three places:
+
+- **On the locator**: **Ware location class** (`wareLocationClass`) on the Locator file and on the warehouse's **Locators** lines.
+- **Locator suggestion on a document line.** **Default location class** (`defaultLocationClass`) is set on the item, an item class 1–10 or an item category. When an item is entered on a line that has a warehouse, the line's locator is filled with the item's default locator for that warehouse; if the item has none, with the first locator of that warehouse whose class equals the item's default location class. The class is taken from the item, else Item class 10 down to Item class 1, else Item Category 5 down to 1.
+- **Item Storage Allocation**: a line that names a class and no locator covers every locator of that class ([Item Storage Allocation](/modules/supplychain/item-maintenance)).
 
 ### Rack Quantities
 
@@ -125,19 +131,25 @@ Each line answers four questions: *which warehouse, in which documents, for whom
 | --- | --- |
 | **For Type** (للنوع) | The document type the line applies to - e.g. a stock issue, stock receipt, or stock transfer. |
 | **Entity List** (قائمة الأنواع) | A reusable list of several document types, for when one line should cover more than a single type. |
-| **Applicable For** (مطبق على) | Who the line targets: a specific user, a user group, a security profile, or a criteria definition. Leave it empty to apply the line to everyone. |
-| **Warehouse** (المخزن) | The warehouse - or a whole warehouse group - the line names. This is required. |
+| **Applicable For** (مطبق على) | Who the line targets: a specific user, a user group, a security profile, a criteria definition, or an employee group (matches a user whose employee is in the group). Leave it empty to apply the line to everyone. |
+| **Warehouse** (المخزن) | The warehouse, a whole warehouse group, or a single locator the line names. This is required. |
 | **From Date / To Date** | The period during which the line is active. Leave both empty for an open-ended line. |
 
-A line only ever affects the document types named in its **For Type** or **Entity List**, so always fill one of the two.
+A line affects the document types named in its **For Type** or **Entity List**; a line with both empty applies to every supply chain document.
+
+**Locator lines.** A line that names a locator works on the locator of the header and of each line:
+- In an *Allow All … Except* policy it blocks only that locator; the rest of its warehouse stays usable.
+- In a *Prevent All … Except* policy it allows the locator's warehouse with that locator or with no locator; any other locator of that warehouse is blocked. A line naming the warehouse itself allows all its locators.
+
+A blocked locator is refused with *Locator {0} is prevented from being used on this date {1} for user {2}* — «الموقع {0} ممنوع استخدامه في تاريخ {1} للمستخدم {2}». The locator is checked only when its warehouse is not blocked.
 
 ### How a rule kicks in
 
 The check happens the moment you save a supply chain document - not buried in a report you read later. The system looks at the document's type, the user entering it, and the document's value date, then inspects both the header warehouse and the warehouse on every line. A policy line *matches* when:
 
-- its **For Type** (or entity list) includes the document's type,
+- its **For Type** (or entity list) includes the document's type, or both are empty,
 - the document date falls inside the **From/To** window (an empty window always matches),
-- and **Applicable For** matches the current user - directly, through their group or security profile, or through a matching criteria definition - or is left empty.
+- and **Applicable For** matches the current user - directly, through their group or security profile, through a matching criteria definition, or through an employee group that holds their employee - or is left empty.
 
 A warehouse is then blocked when a matching line of an *Allow All … Except* policy names it (directly or through its warehouse group), or when the user has at least one matching line of a *Prevent All … Except* policy and none of those lines names that warehouse. The save is rejected with a message naming the blocked warehouse, the date, and the user:
 
@@ -219,6 +231,7 @@ This spatial structure is the foundation on which all the stock movements we'll 
 | *Reservation warehouse {0} in reservation locator {1} must equal to reservation warehouse {2}* — «مخزن الحجز {0} في موقع الحجز {1} يجب أن يساوي مخزن الحجز {2}» | The warehouse names both a **Reservation Warehouse** and a **Reservation Locator**, and that locator belongs to a third warehouse. | Pick a locator that belongs to the reservation warehouse you named. |
 | *Reservation warehouse {0} in reservation locator {1} must equal to current warehouse {2}* — «مخزن الحجز {0} في موقع الحجز {1} يجب أن يساوي المخزن الحالي {2}» | A **Reservation Locator** was named without a reservation warehouse, so reservations stay in this warehouse — but the locator belongs to another one. | Use a locator of this warehouse, or name the reservation warehouse the locator really belongs to. |
 | *Warehouse {0} is prevented from being used on this date {1} for user {2}* — «المخزن {0} ممنوع استخدامه في تاريخ {1} للمستخدم {2}» | A **Warehouse Usage Policy** blocks this warehouse for this document type, this date and this user — either a block-list line names it, or the user has an allow list that does not. It is raised for the header warehouse and, separately, for a warehouse typed on a line. | Use a warehouse the policy allows, change the document date, or have the policy amended. The message names the user, which is what tells you the block is user-specific. |
+| *Locator {0} is prevented from being used on this date {1} for user {2}* — «الموقع {0} ممنوع استخدامه في تاريخ {1} للمستخدم {2}» | A **Warehouse Usage Policy** line names a locator and blocks it here: a block-list line names this locator, or the user's allow list names another locator of the same warehouse and not this one. See *Locator lines* above. | Use an allowed locator (or none, under an allow list), change the document date, or have the policy amended. |
 | *You must enable (Apply Warehouse Usage Policies) in supply chain configurations before using this screen* | A Warehouse Usage Policy is being saved while the company-wide switch is off. No Arabic translation exists, so it shows in English on Arabic screens too. | Tick **Apply Warehouse Usage Policies** in supply chain configuration (Documents & Details tab), then save the policy. |
 | *The locator {0} does not belong to warehouse {1}* — «الموقع {0} لا ينتمي إلى المخزن {1}» | A **Prevent Using Batch** line names a warehouse and a locator that sits in a different warehouse. | Either clear the warehouse and let the locator speak for itself, or use a locator of the warehouse you named. |
 | *You must activate validate item warehouse relation in the SupplyChain Configurations* — «لا بد أولاً من تفعيل خيار ربط الأصناف بالمخزن في إعدادات المخازن» | An **Item Warehouse Relation** record is being saved while the switch that makes those records mean anything is still off. | Switch **Activate Item Warehouse Relation** on in supply chain configuration, then save the record. |

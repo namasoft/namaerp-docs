@@ -24,7 +24,7 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 
 | الخيار | التسمية بالإنجليزية | معرّف الحقل | ماذا يفعل |
 |---|---|---|---|
-| تغيير حالة المنتج إلى | Change Product Status To | `termConfig.changeProductStatusTo` | يكتب عند الاعتماد قيدًا لحالة السيارة ثم يعيد احتساب حالتها الحالية |
+| تغيير حالة المنتج إلى | Change Product Status To | `termConfig.changeProductStatusTo` | يكتب عند الاعتماد قيدًا لحالة السيارة ثم يعيد احتساب حالتها الحالية؛ وإذا تغيرت الحالة فعلًا يُضبط حقل السيارة **تاريخ ووقت تغيير الحالة** (`statusChangeDateTime`) على الوقت الحالي |
 | تغيير الحالة فقط عند توافق المعيار | Change Status Only When Criteria Matches | `termConfig.changeStatusOnlyWhenCriteriaMatches` | يقيّد ما سبق بالمعايير، فلا تتحرك الحالة إلا للمستندات المطابقة |
 | تشغيل التنبيه عند تغير الحالة | Trigger Alert On Status Change | `termConfig.notifyOnStatusChange` | يطلق تنبيهًا لكل سيارة تغيرت حالتها فعلًا |
 
