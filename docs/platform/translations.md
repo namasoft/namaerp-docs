@@ -1,6 +1,6 @@
 ---
-description: "How to change Arabic and English labels of screens, fields and actions with a Translation Overrider record, edit them from the screen with Alt + Ctrl + T, and use the Export Translations window."
-entities: [TranslationOverRider]
+description: "How to change Arabic and English labels of screens, fields and actions with a Translation Overrider record, give a label different names per menu item, screen or company with a Translation Context, edit labels from the screen with Alt + Ctrl + T, and use the Export Translations window."
+entities: [TranslationOverRider, TranslationContext]
 menu: Basic → Settings → Translation Overrider
 ---
 # Modifying Translations
@@ -27,6 +27,34 @@ A field is identified by its field ID, and how widely a new label applies depend
 * **Everywhere the field appears**: enter the field ID in **Id** and fill in **Arabic** and **English**.
 * **On one screen only**: also choose that screen in **For Type**.
 * **On several screens**: create an **Entity Type List** record holding those screens and choose it in the line's **Entity Type List** field.
+
+## Different names per menu item, screen or company (Translation Context)
+
+A **Translation Context** (**Basic → Settings → Translation Context**) limits a Translation Overrider to part of the system, so one field or screen carries a different name in each part: *Item Section* reads *Car Brand* for the cars company and stays *Item Section* for the others.
+
+1. Create a Translation Context record. A code and a name are enough.
+2. In the Translation Overrider, choose it in **Translation Context - translationContext**. The lines and the **Replacements** of that record then apply only where the context is active. A record with the field empty applies everywhere.
+3. Choose the same context in one or more of these places:
+
+| Screen | Field | The context is active on |
+|---|---|---|
+| **Menu Definition**, **Items** grid, and **Menu Update**, **Added / Modified Items** grid | **Translation Context** column | The menu item's own title, and the list and edit screens opened from that menu item |
+| **Screen Modifier** | **Translation Context** | The list and edit screens that Screen Modifier changes. Ignored when **Use In Mobile and Tablet Devices** or **For Quick Creator View** is ticked |
+| **Legal Entity** | **Translation Context** | Every screen of a user logged in to that company, and the messages the server writes for that user |
+
+The system looks a label up in this order and takes the first text it finds:
+
+1. The menu item's context.
+2. The Screen Modifier's context.
+3. The login company's context.
+4. The records with no Translation Context.
+
+Inside a context a label gets the text of a line of that context's records, matched by **For Type**, **Entity Type List** and **Id** as described above. A label with no such line gets the text it has outside the context with the context's **Replacements** applied: a replacement of `Item Section` by `Car Brand` renames every label containing *Item Section*, inside the context only.
+
+* A screen reached without a menu item (a link in another record, a notification) has no menu item context: it uses the Screen Modifier's context, then the company's.
+* A window opened over a screen uses the context of that screen.
+* A user sees a change of the company's **Translation Context** at the next login.
+* Menu item and Screen Modifier contexts apply in the web interface. Nama POS and the weight scale screens ignore every Translation Overrider that has a Translation Context.
 
 ## Editing translations from the screen itself (Alt + Ctrl + T)
 
