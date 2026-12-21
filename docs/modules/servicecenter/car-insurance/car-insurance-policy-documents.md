@@ -26,14 +26,18 @@ Every time you commit one of these documents other than the renewal, the system 
 
 The legal sequence is:
 
-```
-Order  →  Receipt  →  Delivery  →  { Renewal | Value adjustment | Period adjustment }*
-                                     (repeatable, in any order)
-
-Receipt   →  Receipt cancellation   →  a new Receipt
-Delivery  →  Delivery cancellation  →  a new Delivery, or a Receipt cancellation
-
-Cancellation — allowed after any document
+```mermaid
+flowchart LR
+    O[Order] --> R[Receipt]
+    R --> D[Delivery]
+    D --> RN[Renewal]
+    D --> VA[Value Adjustment]
+    D --> PA[Period Adjustment]
+    R --> RC[Receipt Cancellation]
+    RC --> R
+    D --> DC[Delivery Cancellation]
+    DC --> D
+    DC --> RC
 ```
 
 In words:

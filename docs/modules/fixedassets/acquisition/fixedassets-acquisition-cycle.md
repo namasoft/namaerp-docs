@@ -13,28 +13,19 @@ wondering why an approved purchase order never showed up in the general ledger.
 
 ## The chain, in one picture
 
-```text
-  Fixed Asset Purchase Request        paperwork — what we need
-             │
-             ├──────────────►  Fixed Asset Offer          paperwork — what it costs
-             │                          │
-             ├──────────────►  Fixed Asset Purchase Order paperwork — what we committed to
-             │                          │
-             └──────────────►  Fixed Asset Initial Receipt paperwork — it arrived, no invoice yet
-                                        │
-                                        ▼
-                        Fixed Asset Purchase Document      ★ money and the asset register
-                                        │
-                                        ▼
-                        Fixed Asset Receipt Document       who took it, where it went
-
-
-  Separate entry point, for assets you already own:
-
-                        Fixed Asset Opening Document       cost + depreciation already taken
-                                        │
-                        Fixed Asset Opening Document Update  corrections to the above
+```mermaid
+flowchart LR
+    PR[Fixed Asset Purchase Request] --> OF[Fixed Asset Offer]
+    PR --> PO[Fixed Asset Purchase Order]
+    PR --> IR[Fixed Asset Initial Receipt]
+    OF --> PO
+    PO --> IR
+    IR --> PD[Fixed Asset Purchase Document]
+    PD --> RD[Fixed Asset Receipt Document]
+    style PD stroke-width:3px
 ```
+
+The **Fixed Asset Purchase Document**, drawn with a thick border, books the money and creates the asset register entry. The **Fixed Asset Receipt Document** records who took the asset and where it went. A separate entry point serves assets you already own: the **Fixed Asset Opening Document** records the cost and the depreciation already taken, and the **Fixed Asset Opening Document Update** corrects it.
 
 Read from the top, each document is built on the one before it by picking it in the **From Document**
 (بناءً على) field. Nothing is compulsory: a small company can go straight to the purchase document

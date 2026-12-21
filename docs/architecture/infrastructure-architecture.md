@@ -11,30 +11,16 @@ The short version is reassuringly small. Nama ERP needs one Windows server runni
 
 For the great majority of customers, the application server and the database server are the same machine. Keeping them together removes a network hop from every database call, which is the single largest influence on how fast the system feels.
 
-```text
-                             Internet
-                                 │
-                          ports 80, 443
-                        ┌────────▼────────┐
-                        │ Router/firewall │
-                        └────────┬────────┘
-                                 │
-        Office LAN ──────────────┼──────────────────────────┐
-                                 │                          │
-                    ┌────────────▼─────────────┐   ┌────────▼────────┐
-                    │   Windows Server         │   │  Client devices │
-                    │                          │   │                 │
-                    │  Apache Tomcat + Java 21 │   │  browsers       │
-                    │  Nama ERP application    │   │  POS terminals  │
-                    │  SQL Server + database   │   │  phones/tablets │
-                    │  Attachments folder      │   └─────────────────┘
-                    │  Local backup folder     │
-                    └────────────┬─────────────┘
-                                 │ scheduled upload
-                        ┌────────▼────────┐
-                        │  Cloud storage  │
-                        │  (off-site copy)│
-                        └─────────────────┘
+```mermaid
+flowchart LR
+    NET[Internet] -->|ports 80, 443| FW[Router / firewall]
+    subgraph LAN[Office LAN]
+        SRV["Windows Server: Apache Tomcat + Java 21, Nama ERP application, SQL Server + database, attachments folder, local backup folder"]
+        CL["Client devices: browsers, POS terminals, phones and tablets"]
+    end
+    FW --> SRV
+    CL --> SRV
+    SRV -->|scheduled upload| CS["Cloud storage (off-site copy)"]
 ```
 
 Two variations on this are common and both are supported:

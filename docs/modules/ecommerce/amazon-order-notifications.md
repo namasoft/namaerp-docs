@@ -14,13 +14,14 @@ It uses Amazon's SP-API `ORDER_CHANGE` notifications — Amazon's way of telling
 
 Here's the one thing that shapes the whole setup: **Amazon will not push notifications directly to your ERP.** The only place Amazon agrees to deliver order notifications is an **Amazon SQS queue** — a message inbox that lives in *your* AWS account. So the flow looks like this:
 
+```mermaid
+flowchart LR
+    A[Amazon changes an order] -->|ORDER_CHANGE| Q["SQS queue in your AWS account"]
+    Q -->|scheduled poll| N[Nama reads the order]
+    N -->|generation lines| D["Document, normally a Sales Order"]
 ```
-Amazon changes an order (for example, ships it)
-   → an ORDER_CHANGE notification lands in your SQS queue (in your AWS account)
-   → Nama polls that queue on a schedule
-   → for every order whose status changed, Nama reads it fresh and creates the document your site's
-     generation lines call for (normally a Sales Order)
-```
+
+For every order whose status changed, Nama reads the order fresh and creates the document your site's generation lines call for, normally a **Sales Order**.
 
 You set the queue up once, hand Nama three values so it can read the queue, and schedule a small task to do the polling. After that it just runs.
 

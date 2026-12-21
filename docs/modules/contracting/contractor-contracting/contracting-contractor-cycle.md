@@ -27,19 +27,20 @@ Throughout these pages we follow one package: on the **Tower A** project for **A
 
 ## The chain, step by step
 
+```mermaid
+flowchart LR
+    C[Contractor] -.-> O[Subcontractor Offer]
+    O -.->|Convert To Contract| S[Subcontract]
+    C --> S
+    S -.->|variation| U[Subcontract Update]
+    S -.-> E[Subcontractor Execution]
+    E -.-> X[Subcontractor Extract]
+    S --> X
+    X --> P[Payment Voucher]
+    style X stroke-width:3px
 ```
-Contractor  (master file — who you subcontract to)
-        ↓
-Subcontractor Offer   (master file — his quotation. Optional)
-        ↓  Convert To Contract
-Subcontract           (master file — books nothing; mints his cheques)
-        ↓                    ↘  Subcontract Update  — the variation order
-Subcontractor Execution  (optional — what he actually built)
-        ↓
-Subcontractor Extract  ← THE money document: cost, payable, retention,
-        ↓                 advance recovery, fines, material charge-back
-Payment vouchers
-```
+
+A dotted arrow touches an optional step. The **Subcontractor Extract**, drawn with a thick border, is the money document: cost, payable, retention, advance recovery, fines and material charge-back.
 
 **1. Register the subcontractor.** The [subcontractor record](/modules/contracting/setup/contracting-contractors-and-consultants.md) is a party master file with its own accounting subsidiary (الذمة), and it may optionally point at a **supplier**. That link is worth thinking about once, up front: link him and his contracting balance lands on the supplier's accounts, so contracting and purchasing show one balance for one firm; leave it empty and the contractor's own accounts group is used and the balance lives only in contracting.
 

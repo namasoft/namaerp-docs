@@ -12,21 +12,26 @@ Every screen on this page needs the licence code `crm-maintenance-services`. The
 
 ## The Chain, and Which Arrows Are Automatic
 
+```mermaid
+flowchart LR
+    Q[Maintenance Service Sales Quotation] --> O[Maintenance Service Sales Order]
+    O --> C[Maintenance Service Contract]
+    C -->|button| W[Maintenance Service Work Plan]
+    W -->|button| SO[Maintenance Service Order]
+    N[Maintenance Service Notice] -->|From Document| SO
+    SO -->|button| E[Maintenance Service Order Execution]
+    E -.->|status on save| SO
 ```
-Sales Quotation ──manual──▶ Sales Order ──manual──▶ Contract
-                                                      │
-                                                      │ button: Generate Services Work Plans
-                                                      ▼
-                                                  Work Plans
-                                                      │
-                                                      │ button: Generate Service Orders
-                                                      ▼
-   Notice ──manual (From Document)──────────────▶ Service Order
-                                                      │
-                                                      │ button: Create Service Execution For All Lines
-                                                      ▼
-                                                  Execution ──▶ status back onto the order
-```
+
+| From | To | How |
+|---|---|---|
+| Maintenance Service Sales Quotation | Maintenance Service Sales Order | Manually |
+| Maintenance Service Sales Order | Maintenance Service Contract | Manually |
+| Maintenance Service Contract | Maintenance Service Work Plans | **Generate Services Work Plans** button |
+| Maintenance Service Work Plan | Maintenance Service Orders | **Generate Service Orders** button |
+| Maintenance Service Notice | Maintenance Service Order | Manually, with the notice as *From Document* |
+| Maintenance Service Order | Maintenance Service Order Execution | **Create Service Execution For All Lines** button |
+| Maintenance Service Order Execution | The line status on the order | Automatically on save |
 
 Every arrow in that diagram is a **button somebody presses**. Nothing in this folder happens on a timer. There is no scheduler, no reminder, no alarm and no notification anywhere in the CRM module, so a contract that nobody opens produces no work plans, and a work plan that nobody opens produces no orders.
 

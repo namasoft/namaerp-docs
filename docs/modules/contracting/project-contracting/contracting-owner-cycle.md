@@ -17,21 +17,22 @@ Throughout the owner-side pages we build the same job: the **Tower A** project f
 
 ## The chain, step by step
 
+```mermaid
+flowchart LR
+    MR[Measurements Request] -.-> OF[Contracting Offer]
+    MR -.-> AS[Contracting Assay]
+    OF -.->|Convert Contract| PC[Project Contract]
+    AS -.->|Convert Contract| PC
+    PC -.-> JO[Contracting Job Order]
+    JO -.-> PE[Project Execution]
+    PC -.-> PE
+    PE -.-> PX[Project Extract]
+    PC --> PX
+    PX --> RV[Receipt Voucher]
+    style PX stroke-width:3px
 ```
-Measurements Request  (optional — someone goes and measures the site)
-        ↓
-Contracting Offer  or  Contracting Assay      the priced bill of quantities
-        ↓  Convert Contract
-Project Contract  (master file — books nothing)
-        ↓
-Contracting Job Order  (optional — "go and build these terms")
-        ↓
-Project Execution  (optional — how much work was actually done)
-        ↓
-Project Extract  ← THE money document: revenue, tax, retention, advance recovery
-        ↓
-Receipt vouchers / collection
-```
+
+A dotted arrow touches an optional step. The **Project Extract**, drawn with a thick border, is the money document: revenue, tax, retention, advance recovery.
 
 **1. Measure the site, if you need to.** For fit-out and finishing work you cannot price a bill of quantities until a supervisor has been out and measured real openings, walls and floors. That is what a [measurements request](/modules/contracting/project-contracting/contracting-measurements-and-approvals.md) is for: it asks a named supervisor to visit, and promises the results back by a date. It is entirely optional, and if your work is priced from drawings you will never open it. Note the click-path — the menu files it under **Contracting > Contractor Contracting**, even though it is a customer-facing document.
 

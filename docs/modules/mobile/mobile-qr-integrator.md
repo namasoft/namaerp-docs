@@ -16,9 +16,9 @@ The Mobile QR Integrator is a powerful feature that enables Nama ERP to respond 
 4. **Entity Flow Integration**: Executes custom business logic on QR scan
 
 ### Data Flow
-```
-QR Generation (Report) → QR Print → Mobile Scan → 
-Server Processing → Entity Creation/Update → Response Display
+```mermaid
+flowchart LR
+    G["QR generation (report)"] --> P[QR print] --> S[Mobile scan] --> SP[Server processing] --> EN["Entity creation or update"] --> R[Response display]
 ```
 
 ## Configuration

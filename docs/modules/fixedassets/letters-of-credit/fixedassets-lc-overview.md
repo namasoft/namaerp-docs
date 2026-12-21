@@ -35,23 +35,20 @@ instead, with landed cost worked out by hand.
 
 ## The four documents, in order
 
+```mermaid
+flowchart LR
+    LC[Fixed asset Letter of Credit] --> PI[Fixed Asset Proforma Invoice]
+    PI --> EX[Fixed Asset Expense Document]
+    EX --> CD[Fixed Asset Letter of Credit cost]
+    style CD stroke-width:3px
 ```
-Fixed asset Letter of Credit          the file card for one import deal
-        │                              (a master file — it is never committed)
-        │  exactly one
-        ▼
-Fixed Asset Proforma Invoice          the machines and their supplier prices
-        │                              = the distribution base. Creates no entry.
-        │  as many as you need
-        ▼
-Fixed Asset Expense Document          every cost that lands on the shipment
-        │                              goods value, freight, customs, clearance…
-        │                              spreads each cost over the machines. Creates an entry.
-        ▼
-Fixed Asset Letter of Credit cost     sums each machine's share, writes it as the
-                                       asset's cost, starts depreciation, closes
-                                       the credit. Creates an entry.
-```
+
+| # | Document | Per credit | What it carries | Effect |
+|---|---|---|---|---|
+| 1 | **Fixed asset Letter of Credit** | One | The import deal's card: supplier, bank, currency, clearing and insurance parties | Master file: never committed, books nothing |
+| 2 | **Fixed Asset Proforma Invoice** | Exactly one | The machines, their supplier prices and their measures | The distribution base. Books nothing |
+| 3 | **Fixed Asset Expense Document** | As many as you need | Every cost that lands on the shipment: goods value, freight, customs, clearance… | Spreads each cost over the machines. Creates an entry |
+| 4 | **Fixed Asset Letter of Credit cost** | One | Each machine's summed share, and its depreciation parameters | Writes the cost onto the asset, starts depreciation, closes the credit. Creates an entry |
 
 The credit itself is a **master file**, not a document — it has no book, no term and no accounting
 effect. It is the peg all the paperwork hangs on, and it is also the thing that tells you, at any

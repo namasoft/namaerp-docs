@@ -27,21 +27,17 @@ description: "أمان نظام نما للمراجعين: ضوابط الدخو
 
 الصلاحيات مبنية على طبقات، وتُفحص هذه الطبقات بترتيب ثابت، وعلى المستخدم أن يجتازها جميعًا:
 
-```text
-   1.  Authentication          can this person log in at all?
-              │
-   2.  Menus                   which menu items are even visible?
-              │
-   3.  Type permissions        for this kind of record — view? edit?
-              │                delete? print?
-   4.  Record visibility       which of those records specifically —
-              │                by branch, by dimension, by "created by
-              │                me", by extra filter
-   5.  Field / page / list     inside a record they may open, which
-              │                fields are hidden or locked, which tabs
-              │                and list views are allowed
-   6.  Actions & capabilities  may they trigger this particular button?
+```mermaid
+flowchart LR
+    A[تسجيل الدخول] --> M[القوائم] --> T[صلاحيات النوع] --> R[رؤية السجلات] --> F["الحقول والصفحات وقوائم العرض"] --> X[الإجراءات والإمكانات]
 ```
+
+1. **تسجيل الدخول (Authentication)**: هل يستطيع هذا الشخص الدخول أصلًا؟
+2. **القوائم (Menus)**: أي عناصر القائمة تظهر له؟
+3. **صلاحيات النوع (Type permissions)**: لهذا النوع من السجلات: هل يعرض، يعدّل، يحذف، يطبع؟
+4. **رؤية السجلات (Record visibility)**: أي هذه السجلات تحديدًا: بحسب الفرع، أو المحددات، أو «ما أنشأتُه أنا»، أو فلتر إضافي.
+5. **الحقول والصفحات وقوائم العرض (Field / page / list)**: داخل السجل المسموح له بفتحه، أي الحقول مخفية أو مقفلة، وأي التبويبات وقوائم العرض مسموحة.
+6. **الإجراءات والإمكانات (Actions & capabilities)**: هل يحق له تشغيل هذا الزر تحديدًا؟
 
 والركيزتان الأساسيتان هما **ملف الصلاحيات (Security Profile)** و**المستخدم**. فملف الصلاحيات قالب صلاحيات قابل لإعادة الاستخدام، يُكتب عادةً مرة واحدة لكل دور وظيفي — محاسب، أمين مخزن، مشرف مبيعات — ثم يُسند إلى عدة مستخدمين. أما سجل المستخدم فيحمل نسخته الخاصة من جداول الصلاحيات نفسها، وكل ما يُعرَّف فيه يتجاوز ملف الصلاحيات لنوع السجل المطابق. وبهذا تمنح شخصًا واحدًا استثناءً منفردًا دون أن تُرخي القيود عن كل من يشترك معه في الدور.
 

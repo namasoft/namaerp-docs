@@ -55,23 +55,19 @@ movement table. Two consequences worth knowing on day one:
 
 ## The chain, step by step
 
+```mermaid
+flowchart LR
+    QR[Car Sales Quotation Request] --> Q[Car Sales Quotation]
+    Q --> A[Car Sales Approval]
+    A --> O[Car Sales Order]
+    O --> AL[Car Allocation]
+    AL --> PF[Car Proforma Sales Invoice]
+    PF --> SI[Car Sales Invoice]
+    SI --> FD[Car Final Delivery]
+    style SI stroke-width:3px
 ```
-Car Sales Quotation Request     optional   the customer asks for a price
-        ↓
-Car Sales Quotation             optional   the showroom answers with a price
-        ↓
-Car Sales Approval              optional   internal sign-off on the deal and the money plan
-        ↓
-Car Sales Order                 in practice yes   the commercial commitment, the payment plan
-        ↓
-Car Allocation                  optional   pins one chassis to this customer
-        ↓
-Car Proforma Sales Invoice      optional   a full-looking invoice with no fiscal footprint
-        ↓
-Car Sales Invoice               ← the point of no return: revenue, tax, cost of sales, stock out
-        ↓
-Car Final Delivery              optional   the hand-over record
-```
+
+Only the **Car Sales Invoice**, drawn with a thick border, is required: it is the point of no return, booking revenue, tax, cost of sales and the stock issue. The table below says which of the other steps you may skip.
 
 | Step | What it contributes | Must you use it? |
 |---|---|---|

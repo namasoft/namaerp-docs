@@ -21,10 +21,12 @@ The worked example runs throughout: **Palm Compound**, a development split into 
 
 Each level carries an action that generates the level below it. They chain in one direction:
 
-```
-RE Project  ──Generate Square──►  Square  ──Generate Blocks──►  Block
-                                                                 ├──Generate Lands──►  RE Land
-                                                                 └──generate buildings──►  RE Building
+```mermaid
+flowchart LR
+    P[RE Project] -->|Generate Square| S[Square]
+    S -->|Generate Blocks| B[Block]
+    B -->|Generate Lands| L[RE Land]
+    B -->|generate buildings| BL[RE Building]
 ```
 
 All of the generators ask the same four questions, so learning one is learning all of them:

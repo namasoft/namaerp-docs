@@ -72,6 +72,14 @@ watch(isDark, render)
   unicode-bidi: plaintext;
 }
 
+/* mermaid sizes each label box with its own line height (1.5) before the SVG reaches the page; the
+   `.vp-doc p` line height (28px) would then make every wrapped label taller than its box and cut off
+   its last line. */
+.mermaid-diagram-svg :deep(foreignObject p) {
+  line-height: inherit;
+  margin: 0;
+}
+
 .mermaid-diagram-error {
   text-align: left;
   color: var(--vp-c-danger-1);

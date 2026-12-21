@@ -40,15 +40,13 @@ The complaint validates nothing at all, and its **Status** field is never change
 
 ## The chain that actually exists
 
-```
-Complaint - Suggestion
-        │ Convert To Ticket
-        ▼
-   Trouble Ticket ─────► Ticket Execution   (hours worked, completion %)
-        │        └─────► Ticket Follow Up   (what the customer said, and the ticket's new status)
-        │
-        ├─ Convert To FAQ ──► CRM FAQ entry
-        └─ development request ──► CRM Development Request
+```mermaid
+flowchart LR
+    CS["Complaint - Suggestion"] -->|Convert To Ticket| TT[Trouble Ticket]
+    TT --> TE["Ticket Execution (hours worked, completion %)"]
+    TT --> TF["Ticket Follow Up (customer feedback, new status)"]
+    TT -->|Convert To FAQ| FAQ[CRM FAQ]
+    TT --> DR[CRM Development Request]
 ```
 
 Every arrow on that diagram is a button somebody presses. Nothing on it happens on a timer, and each generated document opens **unsaved** — you still have to fill in what is missing and save it.

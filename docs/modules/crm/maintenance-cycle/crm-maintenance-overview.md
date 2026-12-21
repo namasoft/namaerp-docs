@@ -26,64 +26,47 @@ There is a third, smaller product in the same family: the **service** documents,
 
 ## The Real Chain
 
-Here is the whole cycle in one picture. Every arrow is marked, and the marking is the point of the diagram.
+Here is the whole cycle in two diagrams and a list. Every arrow is marked, and the marking is the point of the diagrams.
 
 **AUTO** means the system does it by itself the moment a document is saved — nobody presses anything.
 **MANUAL** means a person does it: either by pressing a button on the screen, or by creating the next document by hand and pointing it back at its predecessor in the **From document** field.
 
-```text
-  Maintenance Sales Quotation
-        |
-        |  MANUAL - you create the sales order and pick the quotation in From document
-        v
-  Maintenance Sales Order --MANUAL (button: Generate Machine)-->  Machine files (shells only)
-        |
-        |  MANUAL - you create the contract and pick the sales order in From document
-        v
-  Maintenance Contract
-        |
-        |  MANUAL (button: Generate Work Plans)            <-- press 1 of 2
-        v
-  Maintenance Work Plans   (one document per group - 12 of them in our example)
-        |
-        |  MANUAL (button: Generate Mn Orders, on each work plan)   <-- press 2 of 2
-        v
-  Maintenance Order <--MANUAL (From document)-- Maintenance Notice
-        |            <--MANUAL (From document)-- Maintenance Order Request
-        |            <--MANUAL (From document)-- Maintenance Contract
-        |
-        +--MANUAL (button: Create execution for all / for selected lines)
-        |        v
-        |   Maintenance Order Executions   (one per machine line)
-        |        |
-        |        |  MANUAL (button: Create maintenance invoice - opens a draft you must save)
-        |        v
-        +--MANUAL (button: Create maintenance invoice - opens a draft you must save)
-                 v
-           Maintenance Invoice --AUTO on save--> a supply-chain Stock Issue
-                 |              --AUTO on save--> the accounting entry
-                 |
-                 |  MANUAL (From document)
-                 v
-           Maintenance Invoice Return --AUTO on save--> Stock Receipt + accounting entry
-
-
-  Maintenance Order with Order Type = Installation
-                 +--AUTO on save--> a warranty Maintenance Contract
-
-  Maintenance Estimation <--MANUAL (button: Copy All From MnOrders)-- Maintenance Orders
-                 +--MANUAL (From document)--> a Maintenance Order or Maintenance Invoice that names it
-
-  Maintenance Visit - typed by hand, nothing ever creates one
-                 +--AUTO on save--> raises the contract's performed-visit counter
-
-  CRM Maintenance Plan --AUTO on save--> stamps technician, route and planned visit date
-                                         onto the notices listed on it
-
-  Pre-Installation Preview ---------------> nothing at all
+```mermaid
+flowchart LR
+    Q[Maintenance Sales Quotation] -->|From document| SO[Maintenance Sales Order]
+    SO -->|Generate Machine| MF["Machine files (shells only)"]
+    SO -->|From document| C[Maintenance Contract]
+    C -->|Generate Work Plans| WP["Maintenance Work Plans (one per group)"]
+    WP -->|Generate Mn Orders| MO[Maintenance Order]
+    N[Maintenance Notice] -->|From document| MO
+    R[Maintenance Order Request] -->|From document| MO
+    C -->|From document| MO
 ```
 
-Count the AUTO arrows: there are six, and each one is a consequence of saving a document that a person had already decided to save. Nothing in the diagram starts by itself.
+From the maintenance order to the invoice. A thick arrow is AUTO:
+
+```mermaid
+flowchart LR
+    MO[Maintenance Order] -->|Create execution| EX["Maintenance Order Executions (one per machine line)"]
+    EX -->|Create invoice| INV[Maintenance Invoice]
+    MO -->|Create invoice| INV
+    INV ==>|AUTO| SI[Stock Issue]
+    INV ==>|AUTO| JE[Accounting entry]
+    INV -->|From document| RT[Maintenance Invoice Return]
+    RT ==>|AUTO| SR["Stock Receipt and accounting entry"]
+```
+
+**Create execution for all lines** / **for selected lines** makes one execution per machine line. Both **Create maintenance invoice** buttons, on the order and on an execution, open a draft invoice that you must save.
+
+The documents outside the chain:
+
+- **Maintenance Order** with **Order Type** = Installation: AUTO on save, creates a warranty Maintenance Contract.
+- **Maintenance Estimation**: MANUAL, the **Copy All From MnOrders** button copies in the lines of Maintenance Orders. A Maintenance Order or Maintenance Invoice can name the estimation in **From document**.
+- **Maintenance Visit**: typed by hand, nothing ever creates one. AUTO on save, raises the contract's performed-visit counter.
+- **CRM Maintenance Plan**: AUTO on save, stamps technician, route and planned visit date onto the notices listed on it.
+- **Pre-Installation Preview**: creates nothing at all.
+
+Count the AUTO steps: three thick arrows and three in the list, six in all, and each one is a consequence of saving a document that a person had already decided to save. Nothing here starts by itself.
 
 ## Nothing Here Runs on a Timer
 

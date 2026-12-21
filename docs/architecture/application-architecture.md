@@ -11,29 +11,22 @@ One server also shapes the questions reviewers ask next: what happens when it fa
 
 ## The picture from outside
 
-```text
-      Browsers            POS terminals        Phones / tablets      Branch devices
-    (Chrome, Edge…)       (Nama POS app)        (Nama Mobile)      (attendance, scales)
-          │                      │                     │                    │
-          └──────────────────────┴──────────┬──────────┴────────────────────┘
-                                            │  HTTP / HTTPS
-                                 ┌──────────▼───────────┐
-                                 │    Apache Tomcat     │
-                                 │  ┌────────────────┐  │
-                                 │  │  erp           │  │  user interface
-                                 │  ├────────────────┤  │
-                                 │  │ basic-services │  │  business logic,
-                                 │  └────────────────┘  │  services, jobs
-                                 └──────────┬───────────┘
-                                            │ JDBC
-                    ┌───────────────────────┼───────────────────────┐
-                    │                       │                       │
-          ┌─────────▼─────────┐   ┌─────────▼─────────┐   ┌─────────▼─────────┐
-          │  SQL Server       │   │  Attachments      │   │ External systems  │
-          │  (one database,   │   │  folder           │   │ mail, SMS, tax    │
-          │   all modules)    │   │  (documents,      │   │ authority,        │
-          └───────────────────┘   │   images)         │   │ e-commerce…       │
-                                  └───────────────────┘   └───────────────────┘
+```mermaid
+flowchart LR
+    subgraph C[Clients]
+        B[Browsers]
+        P["POS terminals (Nama POS)"]
+        M["Phones and tablets (Nama Mobile)"]
+        D["Branch devices (attendance, scales)"]
+    end
+    subgraph T[Apache Tomcat]
+        UI["erp: user interface"]
+        S["basic-services: business logic, services, jobs"]
+    end
+    C -->|HTTP / HTTPS| T
+    T -->|JDBC| DB[("SQL Server: one database, all modules")]
+    T --> A[Attachments folder]
+    T --> X["External systems: mail, SMS, tax authority, e-commerce"]
 ```
 
 Everything a user does — opening a screen, saving an invoice, running a report — is an HTTP request to that Tomcat instance. There is no separate application tier to size, no message broker to operate, and no second database to keep in step.
@@ -57,18 +50,16 @@ Microsoft SQL Server is the only supported database for production installations
 
 Internally the application is organised in the conventional way — a presentation layer, a business layer and a data-access layer — with one addition that matters a great deal in practice: a **configuration layer** that cuts across all three.
 
-```text
-   ┌───────────────────────────────────────────────┐    ┌─────────────────────┐
-   │ Presentation                                  │    │  Configuration      │
-   │ screens, list views, dashboards, printed docs │◄───┤                     │
-   ├───────────────────────────────────────────────┤    │  screen layouts     │
-   │ Business logic                                │    │  document terms     │
-   │ document rules, accounting and inventory      │◄───┤  entity flows       │
-   │ effects, pricing, payroll, costing            │    │  approval cycles    │
-   ├───────────────────────────────────────────────┤    │  security profiles  │
-   │ Data access                                   │◄───┤  scheduled tasks    │
-   │ one data model, one database                  │    │  field settings     │
-   └───────────────────────────────────────────────┘    └─────────────────────┘
+```mermaid
+flowchart LR
+    subgraph APP[Application layers]
+        direction TB
+        P["Presentation: screens, list views, dashboards, printed documents"]
+        BL["Business logic: document rules, accounting and inventory effects, pricing, payroll, costing"]
+        D["Data access: one data model, one database"]
+        P --- BL --- D
+    end
+    CFG["Configuration: screen layouts, document terms, entity flows, approval cycles, security profiles, scheduled tasks, field settings"] -->|shapes| APP
 ```
 
 That configuration layer is the reason two customers running the identical build can behave very differently. Screen layouts, validation rules, numbering schemes, approval cycles, document behaviour, calculated fields and automated actions are all stored as data and edited by administrators from inside the system. A typical implementation involves a great deal of configuration and no changes to the shipped application at all.
@@ -96,21 +87,15 @@ Because there is a single data model, an item sold in Point of Sale, costed by S
 
 One piece of the design surprises reviewers often enough to be worth spelling out. When a user saves a document, the document is stored immediately — but its downstream effects are not calculated in that same instant. They are queued as **business requests** and processed in the background.
 
-```text
-   User saves a sales invoice
-             │
-             ▼
-   Document stored  ──────►  Business requests queued
-   (user carries on)                    │
-                          ┌─────────────┴──────────────┐
-                          ▼                            ▼
-              Accounting effect               Inventory effect
-           (the ledger transaction)      (quantities, cost of goods)
-                          └─────────────┬──────────────┘
-                                        ▼
-                            Processing status on the document
-                     (failures are visible and retryable in the
-                              Business Requests view)
+```mermaid
+flowchart LR
+    U[User saves a sales invoice] --> S["Document stored, user carries on"]
+    S --> Q[Business requests queued]
+    Q --> A["Accounting effect (ledger transaction)"]
+    Q --> I["Inventory effect (quantities, cost of goods)"]
+    A --> ST[Processing status on the document]
+    I --> ST
+    ST -.->|failed| R["Business Requests view: fix and reprocess"]
 ```
 
 This is what keeps saving fast under load, and it is what makes recovery possible: if an effect fails — a closed period, a missing account, a configuration gap — the document is not lost and the user is not blocked. An administrator sees the failure, fixes the cause, and reprocesses. For the operational side of this, see [Scheduled Tasks](../platform/automation-and-rules/scheduled-tasks.md) and the [Reprocessing](../admin/reprocessing/index.md) section.

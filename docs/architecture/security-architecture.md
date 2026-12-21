@@ -27,21 +27,17 @@ All of these settings live together on the security tab of the global configurat
 
 Authorisation is layered, and the layers are checked in a fixed order. A user must pass through all of them:
 
-```text
-   1.  Authentication          can this person log in at all?
-              │
-   2.  Menus                   which menu items are even visible?
-              │
-   3.  Type permissions        for this kind of record — view? edit?
-              │                delete? print?
-   4.  Record visibility       which of those records specifically —
-              │                by branch, by dimension, by "created by
-              │                me", by extra filter
-   5.  Field / page / list     inside a record they may open, which
-              │                fields are hidden or locked, which tabs
-              │                and list views are allowed
-   6.  Actions & capabilities  may they trigger this particular button?
+```mermaid
+flowchart LR
+    A[Authentication] --> M[Menus] --> T[Type permissions] --> R[Record visibility] --> F["Field, page and list"] --> X[Actions and capabilities]
 ```
+
+1. **Authentication**: can this person log in at all?
+2. **Menus**: which menu items are visible?
+3. **Type permissions**: for this kind of record, may they view, edit, delete, print?
+4. **Record visibility**: which of those records specifically: by branch, by dimension, by "created by me", by extra filter.
+5. **Field, page and list**: inside a record they may open, which fields are hidden or locked, which tabs and list views are allowed.
+6. **Actions and capabilities**: may they trigger this particular button?
 
 The two cornerstones are the **security profile** and the **user**. A profile is a reusable permissions template, normally written once per job role — accountant, warehouse keeper, sales supervisor — and assigned to many users. The user record carries its own copy of the same permission tables, and anything defined there overrides the profile for the matching record type. That is how you grant one person a single exception without loosening the role for everybody who shares it.
 

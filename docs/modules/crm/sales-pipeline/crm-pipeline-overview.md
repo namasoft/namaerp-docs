@@ -30,44 +30,24 @@ Lead, Potential, Offer and Analysis are filed under **Marketing**. Project and D
 
 Here is the whole of it. Every arrow below is a **button that exists on a screen** and that a person presses.
 
-```text
-   CRM Lead                          the prospect you are working on
-   خيط بيع
-       |
-       |  Convert To Potential   (تحويل إلى فرصة)
-       |  opens a new, unsaved Potential - you complete it and save it
-       v
-   CRM Potential                     the same prospect, promoted
-   فرصة
-       |
-       |  Convert To Customer   (تحويل إلى عميل)
-       |  opens a new, unsaved Customer - the lead is only flagged
-       |  "converted" once that Customer is actually SAVED
-       v
-   Customer                          the only "won" record the pipeline produces
-   (Basic module)
-       |
-       |  Create Sales Quotation   (إنشاء عرض أسعار)
-       |  refused until the record has been converted to a customer
-       v
-   Sales Quotation                   arrives with ONLY the customer filled in:
-   (Supply Chain)                    no products, no quantities, no amounts,
-                                     and no link back to the lead
+```mermaid
+flowchart LR
+    L[CRM Lead] -->|Convert To Potential| P[CRM Potential]
+    P -->|Convert To Customer| C[Customer]
+    L -.->|Convert To Customer| C
+    P -->|Create Sales Quotation| Q[Sales Quotation]
+    L -.-> Q
 ```
+
+1. **CRM Lead** (خيط بيع): the prospect you are working on. **Convert To Potential** (تحويل إلى فرصة) opens a new, unsaved Potential; you complete it and save it.
+2. **CRM Potential** (فرصة): the same prospect, promoted. **Convert To Customer** (تحويل إلى عميل) opens a new, unsaved Customer. The lead is flagged "converted" only once that Customer is actually SAVED.
+3. **Customer** (Basic module): the only "won" record the pipeline produces.
+4. **Sales Quotation** (Supply Chain): **Create Sales Quotation** (إنشاء عرض أسعار), on the Lead or the Potential, is refused until the record has been converted to a customer. The quotation arrives with ONLY the customer filled in: no products, no quantities, no amounts, and no link back to the lead.
 
 Two side exits leave the same two screens:
 
-```text
-   CRM Lead / CRM Potential  --->  Convert To REOwner   (تحويل إلى مشتري)
-                                   a Real Estate owner record, same pattern as
-                                   Convert To Customer - only offered when the
-                                   Real Estate feature is installed
-
-   CRM Lead / CRM Potential  --->  Create Contact, create CRM Call,
-                                   create CRM Task, Create CRM Visit
-                                   each opens a new, unsaved record linked
-                                   back to this lead or potential
-```
+- **Convert To REOwner** (تحويل إلى مشتري) on a CRM Lead or CRM Potential opens a Real Estate owner record, the same way as Convert To Customer. It is offered only when the Real Estate feature is installed.
+- **Create Contact**, **create CRM Call**, **create CRM Task** and **Create CRM Visit** each open a new, unsaved record linked back to this lead or potential.
 
 **Convert To Customer may be pressed on the Lead directly.** Promoting to a Potential first is a convention, not a requirement, and a conversion does not depend on the sales stage.
 

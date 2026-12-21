@@ -12,15 +12,13 @@ So the whole setup is really about building and maintaining a little address boo
 
 ## The big picture
 
-```
-BotFather → Bot Token → Telegram Bot Configuration → Register Webhook
-                                                          │
-        Customer opens the bot, taps “Share my phone number”
-                                                          │
-                                          Nama creates a Registered Chat
-                                          and links it to the customer
-                                                          │
-   Notification / Approval fires → Nama finds the customer’s linked chat → message delivered
+```mermaid
+flowchart LR
+    BF[BotFather] -->|Bot Token| TB[Telegram Bot Configuration]
+    TB -->|Register Webhook| SH["Customer opens the bot and shares the phone number"]
+    SH --> RC["Registered Chat, linked to the customer"]
+    NT["Notification or Approval fires"] -->|linked chat| RC
+    RC --> MSG[Message delivered]
 ```
 
 Everything below follows that flow in order.

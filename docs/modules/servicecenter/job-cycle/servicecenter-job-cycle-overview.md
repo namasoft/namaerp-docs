@@ -11,20 +11,18 @@ two moments sits a chain of documents, and this folder is about that chain.
 The chain is short and it is worth learning in one go, because every other page in this folder is a
 close-up of one link in it:
 
-```
-Service Request  →  Job Estimation  →  Estimation Update
-        │                  │                   │
-        └──────────────────┴───────────────────┘
-                           ↓
-                      Job Order  ←  Add Task To Job Order
-                           ↓
-             (work recorded on the shop floor)
-                           ↓
-                   Job Order Closing  →  stock issue + journal entry
-                           ↓
-        Customer / Insurance / Warranty invoices
-                           ↓
-                       Gate Pass
+```mermaid
+flowchart LR
+    SR[Service Request] --> JE[Job Estimation]
+    JE --> EU[Estimation Update]
+    SR --> JO[Job Order]
+    JE --> JO
+    EU --> JO
+    AT[Add Task To Job Order] --> JO
+    JO -->|shop floor work| JC[Job Order Closing]
+    JC -->|generates| SI["Stock Issue and journal entry"]
+    JC --> INV["Customer, Insurance and Warranty invoices"]
+    INV --> GP[Gate Pass]
 ```
 
 ::: info Required licence
