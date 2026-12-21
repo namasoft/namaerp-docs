@@ -157,6 +157,9 @@ is due.
   resent. A refused batch is resent row by row, so one bad row does not hold back the others.
 - Target inactive or not authorized for this database: the reason is written to **Last Compare Result** and the
   table pauses for 2 minutes.
+- Query mode, the query can not be read (refused as not read-only, an SQL error, a key returned twice or a row
+  without a key): nothing is sent, the reason is written to **Last Compare Result**, and the next compare runs after
+  the compare interval or when the table is saved.
 
 ## Delete guard
 
@@ -211,7 +214,7 @@ All need a saved record.
 | *Data Mirror target {0} is inactive* — «وجهة مرآة البيانات {0} غير نشطة» | Target Inactive ticked | Untick it |
 | *Test the connection of Data Mirror target {0} before it sends anything* — «اختبر الاتصال بوجهة مرآة البيانات {0} قبل أن ترسل أي شيء» | No Authorized Nama Database | Press Test Connection |
 | *Data Mirror target {0} may only send from database {1}, and this database is {2}* — «وجهة مرآة البيانات {0} مسموح لها بالإرسال من قاعدة البيانات {1} فقط، وقاعدة البيانات الحالية هي {2}» | Another database is authorized | On the database that must send, press Send From This Database |
-| *Data Mirror table {0} would delete {1} rows from the target, more than the limit of {2}. Nothing is sent for it until the deletes are confirmed* — «جدول مرآة البيانات {0} سيحذف {1} صفًا من الوجهة، وهذا أكثر من الحد المسموح {2}. لن يُرسل له شيء حتى يتم تأكيد الحذف» | Delete guard | See [Delete guard](#Delete-guard) |
+| *Data Mirror table {0} would delete {1} rows from the target, more than the limit of {2}. Its compare sends nothing until the deletes are confirmed; changes to single records are still sent* — «جدول مرآة البيانات {0} سيحذف {1} صفًا من الوجهة، وهذا أكثر من الحد المسموح {2}. لن ترسل المقارنة شيئًا حتى يتم تأكيد الحذف، أما تغييرات السجلات المفردة فتُرسل كالمعتاد» | Delete guard | See [Delete guard](#Delete-guard) |
 | *The target {0} can not be reached: {1}* — «لا يمكن الوصول إلى الوجهة {0}: {1}» | Network or URL problem | Check Target URL and the network |
 | *The target {0} did not answer in time* — «لم ترد الوجهة {0} في الوقت المحدد» | Read timeout | Retried by itself; raise Read Timeout Seconds if it repeats |
 | *The target refused the service key: {0}* — «رفضت الوجهة مفتاح الخدمة: {0}» | HTTP 401/403 | Enter the project's secret key |
@@ -221,6 +224,7 @@ All need a saved record.
 | *Could not build the row of {0}: {1}* — «تعذر تكوين صف {0}: {1}» | A Field Path, Template or Groovy failed on that record | Fix the column; the row is retried |
 | *The query returns the key {0} more than once* — «الاستعلام يرجع المفتاح {0} أكثر من مرة» | Duplicate key in Query mode | Make the key unique |
 | *A row of the query has no value in the key column {0}* — «أحد صفوف الاستعلام ليس له قيمة في عمود المفتاح {0}» | Null or missing key column | Return the Key Column in every row |
+| *The query of Data Mirror table {0} could not be read: {1}* — «تعذّرت قراءة استعلام جدول مرآة البيانات {0}: {1}» | The query was refused as not read-only, or SQL Server returned an error | Fix the Query and save the table |
 | *The target table {0} has no column named: {1}* — «لا يوجد في جدول الوجهة {0} عمود باسم: {1}» | Verify Columns found missing columns | Add them in the target |
 | *The query of table {0} returns no rows, so its columns can not be checked* — «استعلام الجدول {0} لا يعيد أي صفوف، لذلك لا يمكن التحقق من أعمدته» | Verify Columns in Query mode with an empty result | Check the query |
 | *Table {0} has never been compared. Wait for its first compare before the parity check* — «لم تتم مقارنة الجدول {0} من قبل. انتظر أول مقارنة له قبل مطابقة الصفوف مع الوجهة» | Parity check before the first compare | Press Compare Now and wait |
