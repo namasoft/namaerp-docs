@@ -18,6 +18,7 @@ The pipeline screens are not all in one menu folder, and that is a useful clue a
 | Screen | Menu path |
 |---|---|
 | CRM Lead (خيط بيع) | Customer Relationship Management → Marketing → CRM Lead |
+| Lead Stage (مرحلة العميل المرتقب) | Customer Relationship Management → Support → Lead Stage |
 | CRM Potential (فرصة) | Customer Relationship Management → Marketing → CRM Potential |
 | Offer (CRM عرض) | Customer Relationship Management → Marketing → Offer |
 | Analysis (تحليل) | Customer Relationship Management → Marketing → Analysis |
@@ -70,6 +71,8 @@ The only place an Analysis and an Offer are ever shown together is a read-only *
 The honest summary is that the pipeline half of CRM (Lead → Potential → Customer) and the delivery half (Analysis → Offer → Project) are two separate collections of screens that share a menu. Read [Offers](/modules/crm/sales-pipeline/crm-offers) and [Projects, Analysis and Development Requests](/modules/crm/sales-pipeline/crm-projects-and-analysis) with that in mind — and note in particular that an **Offer is a work package, not a price offer**: there is no quantity, price, discount, tax, total, validity date or currency anywhere on it.
 
 ## Sales Stage and Probability Are Labels
+
+For stages you define yourself, with rules, due dates and a history, use [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages) on the Lead. The rest of this section is about the separate **Sales Stage** field.
 
 The Lead and the Potential both carry a **Sales Stage** (مرحلة البيع) with twelve values — Prospecting, Qualification, Needs Analysis, Value Proposition, Decision Makers, Perception Analysis, Price Quote, Review, Closed Won, Closed Lost, Contract Preparation and Price Negotiation — and a **Probability(%)** (الاحتمالية (%)) box beside it.
 

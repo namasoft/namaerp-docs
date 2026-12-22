@@ -61,6 +61,10 @@ The **Legal Entity (الشركة)** in the header group is free text naming the 
 The *Currency* group shows a currency and a rate only — the amount that goes with them is not displayed. The **Budget** box is free text, so it cannot be summed or sorted. A lead's worth cannot be recorded here out of the box, and there is therefore no pipeline value, no weighted forecast and nothing to report on. See [The Sales Pipeline](/modules/crm/sales-pipeline/crm-pipeline-overview).
 :::
 
+### The stage group
+
+Below the header, a separate group holds **Lead Stage** (مرحلة العميل المرتقب), **Stage Change Reason**, and the read-only **Entered Stage On** and **Stage Due Date**. Saving a different stage moves the lead, subject to the rules you define — see [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages).
+
 ### The statuses
 
 **Status** has twelve values and no transition rules — any status can follow any other, and nothing is set automatically except by a Call or a Visit.
@@ -123,7 +127,7 @@ Assigning a lead raises no e-mail, no alert, no task and no reminder. The assign
 
 ## The Related Records Tab
 
-The third tab is entirely read-only: the **Contacts** generated from this lead, the **CRM Tasks**, **CRM Calls** and **Visits** that point at it, and the **Assigning History** described above. Nothing on this tab can be edited; it is the "what has happened to this lead" view.
+The third tab is entirely read-only: the **Contacts** generated from this lead, the **CRM Tasks**, **CRM Calls** and **Visits** that point at it, the **Assigning History** described above, and the [Stage History](/modules/crm/sales-pipeline/crm-lead-stages#Stage-history). Nothing on this tab can be edited; it is the "what has happened to this lead" view.
 
 ## The Actions Tab
 
@@ -145,7 +149,7 @@ All of them open a **new, unsaved screen**. Nothing is created until you save wh
 
 ## The List Screen
 
-The Lead list carries quick-filter chips on **Status** and **Sales Stage**, and criteria for mediator, campaign, status, probability, potential, customer, lead type, area and budget. Two mass actions sit in its toolbar:
+The Lead list carries quick-filter chips on **Status**, **Sales Stage** and **Lead Stage**, and criteria for lead stage, stage due date, mediator, campaign, status, probability, potential, customer, lead type, area and budget. Two mass actions sit in its toolbar:
 
 - **Change Records Status** (تغيير الحالة) — asks for a status and writes it onto every selected lead.
 - **Assign Records To** (إسناد السجلات إلى) — asks for one employee and applies it to every selected lead.
@@ -158,11 +162,12 @@ To add an employee without losing the existing ones, open the lead and add a row
 
 ## What the System Actually Refuses
 
-Only three rules are enforced on this screen, and it is worth knowing that the list is that short:
+Only these rules are enforced on this screen:
 
 - **The Salesman must be flagged as a salesman.** Anything else is refused with *"Must be sales man"*.
 - **A converted lead cannot be edited.** Once *Converted To Customer* is ticked, saving the lead fails with *"Cannot be updated as it is converted to customer"* — unless *Allow Editing CRM Lead After Connection* is switched on in [CRM Settings](/modules/crm/crm-configuration).
 - **Generated contacts need a code source.** With *Create Contact For Every Line* ticked, a Contacts row with no contacts group (on the row or above the grid) and no contact code is refused with *"You should choose contacts group or fill contact code field"* (see above).
+- **Stage moves follow the stage rules.** This applies only if you defined stages — see [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages#Messages-you-may-see).
 
 Everything else — a probability of 900, a Closed Won lead with no customer, an empty Assigned To grid — saves without complaint.
 
