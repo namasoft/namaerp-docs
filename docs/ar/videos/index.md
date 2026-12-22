@@ -2,58 +2,57 @@
 # Handcrafted landing — GenNamaDocsIndex skips this file because of the .custom-index
 # marker in this folder (see hasHandcraftedHomePage in GenNamaDocsIndex.java)
 title: شروحات الفيديو
+description: "فيديوهات شرح نما: الفيديوهات الحالية للمقاولات والأصول الثابتة والذكاء الاصطناعي والواجهة الجديدة، ثم تسجيلات أقدم لأداة إنشاء التقارير والرواتب والتنصيب والتصنيع وتكلفة المخزون."
 ---
 
 # شروحات الفيديو
 
-أحيانًا تكون المشاهدة أيسر من القراءة. هذه هي صفحة فيديوهات الشرح لنظام نما، ويصاحب كلًّا منها ملخّص مكتوب بأوقات زمنية حتى تنتقل مباشرة إلى الجزء الذي تحتاجه. ابدأ بالشروحات المستقلة، ثم انتقل إلى المجموعات الموضوعية حول تكاليف سلسلة التوريد، وأداة إنشاء التقارير، ورواتب الموارد البشرية.
+ابدأ بالفيديوهات الحالية. التسجيلات الأقدم أسفلها ما زالت مفيدة في شرح الأفكار، لكن بعض الشاشات والإعدادات تغيّرت بعدها، ولذلك تجد في كل صفحة منها رابطًا إلى الصفحة المكتوبة المحدّثة.
 
-## شروحات مميّزة
-
-فيديوهات قائمة بذاتها.
+## الفيديوهات الحالية
 
 <LandingGrid>
-  <LandingCard icon="🤖" title="ربط نما بالذكاء الاصطناعي واستخدامه من Claude" link="/ar/modules/ai/ai-assisted-support.md" details="دليل خطوة بخطوة: تعريف الأدوات لكل دور، ومفتاح API لكل مستخدم، وربط Claude Desktop أو Claude Code، ثم جلسة حيّة بصفة مدير النظام ومدير المبيعات." />
-  <LandingCard icon="🏢" title="الأصول الثابتة في نما ERP" link="/ar/modules/fixedassets/" details="عرض سريع في أقل من ثلاث دقائق، ثم سلسلة من ثلاثة أجزاء: دورة حياة الأصل، والعمليات المتقدمة، ثم العهد واعتمادات الأصول والصيانة." />
   <LandingCard icon="🏗️" title="المقاولات في نما ERP" link="/ar/modules/contracting/" details="عرض سريع في ثلاث دقائق، ثم سلسلة من أربعة أجزاء: جانب المالك حتى المستخلص، ومقاولو الباطن، وتكلفة المشروع ومتابعته، وما قبل العقد." />
+  <LandingCard icon="🏢" title="الأصول الثابتة في نما ERP" link="/ar/modules/fixedassets/" details="عرض سريع في أقل من ثلاث دقائق، ثم سلسلة من ثلاثة أجزاء: دورة حياة الأصل، والعمليات المتقدمة، ثم العهد واعتمادات الأصول والصيانة." />
+  <LandingCard icon="🤖" title="ربط نما بالذكاء الاصطناعي واستخدامه من Claude" link="/ar/modules/ai/ai-assisted-support.md" details="دليل خطوة بخطوة: تعريف الأدوات لكل دور، ومفتاح API لكل مستخدم، وربط Claude Desktop أو Claude Code، ثم جلسة حيّة بصفة مدير النظام ومدير المبيعات." />
   <LandingCard icon="✨" title="واجهة نما الجديدة وربط الذكاء الاصطناعي عبر MCP" link="/ar/videos/new-ui-and-mcp-webinar.md" details="جولة في تحسينات الواجهة ولوحات المعلومات، وتجربة عملية لربط نما بوكلاء الذكاء الاصطناعي مع ضبط الصلاحيات." />
-  <LandingCard icon="💿" title="فيديو التنصيب" link="/ar/videos/installation-video.md" details="تجهيز خادم جديد بعدة نسخ Tomcat وقواعد بيانات، ثم تنصيب نظام نما من البداية." />
-  <LandingCard icon="🏭" title="التكاليف الفعلية وغير المباشرة في التصنيع" link="/ar/videos/manufacturing-actual-overhead.md" details="كيفية تعريف ومعالجة التكاليف غير المباشرة والفعلية داخل نظام التصنيع." />
 </LandingGrid>
 
-## فيديوهات سلسلة التوريد
+## تسجيلات أقدم
 
-سلسلة من ثلاثة أجزاء تشرح طريقة عمل تكاليف المخزون في نظام نما.
+في كل صفحة الفيديو وفصوله.
+
+### أداة إنشاء التقارير (2023 و2024)
 
 <LandingGrid>
-  <LandingCard icon="📦" title="فيديوهات سلسلة التوريد" link="/ar/videos/supply-chain-videos/" details="سلسلة فيديوهات تكاليف المخزون كاملة، مشروحة خطوة بخطوة." />
-  <LandingCard icon="1️⃣" title="طريقة عمل التكاليف - 1" link="/ar/videos/supply-chain-videos/cost-video-1.md" details="مقدمة في طريقة عمل تكاليف المخزون." />
-  <LandingCard icon="2️⃣" title="طريقة عمل التكاليف - 2" link="/ar/videos/supply-chain-videos/cost-video-2.md" details="نظرة أعمق على طرق احتساب التكاليف المتاحة." />
-  <LandingCard icon="3️⃣" title="طريقة عمل التكاليف - 3" link="/ar/videos/supply-chain-videos/cost-video-3.md" details="الجزء الختامي من سلسلة شرح التكاليف." />
+  <LandingCard icon="🛠️" title="أول تقرير والمدخلات والترتيب" link="/ar/videos/report-wizard-videos/report-wizard-webinar-1.md" details="مكونات التقرير واختيار الحقول والمدخلات والترتيب." />
+  <LandingCard icon="🗂️" title="التجميع ومصادر البيانات" link="/ar/videos/report-wizard-videos/report-wizard-webinar-2.md" details="المجموعات والمجاميع ومصادر البيانات وكشف الحساب." />
+  <LandingCard icon="🔀" title="الكروس تاب وكشف الحساب ونموذج الطباعة" link="/ar/videos/report-wizard-videos/report-wizard-webinar-3.md" details="إنشاء الكروس تاب وتقييد البيانات بالصلاحيات وكشوف الحساب." />
+  <LandingCard icon="🔗" title="الروابط ودمج العناوين والتنسيق الشرطي" link="/ar/videos/report-wizard-videos/report-wizard-webinar-4.md" details="تقرير فواتير مبيعات مرتبط بكشف الحساب." />
+  <LandingCard icon="🖨️" title="نموذج طباعة لمستند تصفية" link="/ar/videos/report-wizard-videos/report-wizard-webinar-5.md" details="توزيع نموذج طباعة يحتوي على أكثر من جدول." />
+  <LandingCard icon="🔐" title="الصلاحيات ومصادر البيانات" link="/ar/videos/report-wizard-videos/report-wizard-webinar-6.md" details="إظهار بيانات فرع المستخدم فقط، وإجماليات كل عميل." />
 </LandingGrid>
 
-## فيديوهات أداة إنشاء التقارير
-
-سلسلة ندوات حول بناء تقاريرك بنفسك باستخدام أداة إنشاء التقارير.
+### دورة الرواتب (2023)
 
 <LandingGrid>
-  <LandingCard icon="🧙" title="فيديوهات أداة إنشاء التقارير" link="/ar/videos/report-wizard-videos/" details="مجموعة ندوات أداة إنشاء التقارير كاملة." />
-  <LandingCard icon="🛠️" title="شرح أداة إنشاء التقارير" link="/ar/videos/report-wizard-videos/report-wizard-webinar-1.md" details="جولة موجَّهة في أداة تصميم التقارير." />
-  <LandingCard icon="🗂️" title="الجروبنج ومصادر البيانات والترتيب" link="/ar/videos/report-wizard-videos/report-wizard-webinar-2.md" details="شرح تفصيلي للجروبنج (Grouping) ومصادر البيانات وترتيب التقارير." />
-  <LandingCard icon="🔀" title="تقارير الكروس تاب وكشف الحساب وحركة المخزون" link="/ar/videos/report-wizard-videos/report-wizard-webinar-3.md" details="توثيق كامل لإنشاء تقارير الكروس تاب وكشف الحساب وحركة المخزون." />
-  <LandingCard icon="🧾" title="تقرير فاتورة المبيعات وميزات الجيو" link="/ar/videos/report-wizard-videos/report-wizard-webinar-4.md" details="توثيق فيديو تدريب تقرير فاتورة المبيعات وميزات الجيو الجديدة." />
-  <LandingCard icon="🖨️" title="نموذج طباعة لشاشة مستند تصفية" link="/ar/videos/report-wizard-videos/report-wizard-webinar-5.md" details="شرح إنشاء نموذج طباعة لشاشة مستند تصفية." />
-  <LandingCard icon="📚" title="ملخّص التقارير وإدارة الصلاحيات" link="/ar/videos/report-wizard-videos/report-wizard-webinar-6.md" details="توثيق شامل لمحتوى الفيديو حول إعداد التقارير وإدارة الصلاحيات." />
+  <LandingCard icon="1️⃣" title="مفردات الراتب" link="/ar/videos/hr/hr-course-1.md" details="أنواع المفردات والسلف والتقريب والأولوية والتأثير المحاسبي." />
+  <LandingCard icon="2️⃣" title="المعادلات ومؤشرات الأداء" link="/ar/videos/hr/hr-course-2.md" details="معادلات التأمينات والضرائب والمؤشرات والورديات ونسيان البصمة." />
+  <LandingCard icon="3️⃣" title="مرات التكرار والمدى والضرائب" link="/ar/videos/hr/hr-course-3.md" details="لوائح التأخير والوقت الإضافي والقيمة المضافة والصرفيات." />
+  <LandingCard icon="4️⃣" title="الحضور والانصراف" link="/ar/videos/hr/hr-course-4.md" details="الورديات وتطبيق الجوال واستيراد ملفات أجهزة البصمة." />
 </LandingGrid>
 
-## فيديوهات الموارد البشرية
-
-دورة من أربعة أجزاء حول نظام إدارة الرواتب.
+### التنصيب والتصنيع (2024)
 
 <LandingGrid>
-  <LandingCard icon="👥" title="فيديوهات الموارد البشرية" link="/ar/videos/hr/" details="دورة شرح نظام إدارة الرواتب كاملة." />
-  <LandingCard icon="1️⃣" title="نظام إدارة الرواتب - 1" link="/ar/videos/hr/hr-course-1.md" details="شرح مفصل لنظام إدارة الرواتب في نظام نما." />
-  <LandingCard icon="2️⃣" title="نظام إدارة الرواتب - 2" link="/ar/videos/hr/hr-course-2.md" details="استكمال الدورة بمزيد من تفاصيل الرواتب." />
-  <LandingCard icon="3️⃣" title="نظام إدارة الرواتب - 3" link="/ar/videos/hr/hr-course-3.md" details="المزيد حول إعداد الرواتب وتشغيلها." />
-  <LandingCard icon="4️⃣" title="نظام إدارة الرواتب - 4" link="/ar/videos/hr/hr-course-4.md" details="الجزء الختامي من دورة الرواتب." />
+  <LandingCard icon="💿" title="عدة نسخ Tomcat على خادم واحد" link="/ar/videos/installation-video.md" details="تثبيت SQL Server وTomcat ونما، مع شهادة SSL ونسخ احتياطي مجدول." />
+  <LandingCard icon="🏭" title="التكاليف غير المباشرة الفعلية في التصنيع" link="/ar/videos/manufacturing-actual-overhead.md" details="توزيع التكاليف الفعلية من الحسابات على أوامر الإنتاج." />
+</LandingGrid>
+
+### تكلفة المخزون (2020)
+
+<LandingGrid>
+  <LandingCard icon="1️⃣" title="متوسط التكلفة ومحدداتها وFIFO" link="/ar/videos/supply-chain-videos/cost-video-1.md" details="التكلفة حسب المخزن والفرع وفروق التقريب وFIFO." />
+  <LandingCard icon="2️⃣" title="المكشوف والمردودات والضريبة" link="/ar/videos/supply-chain-videos/cost-video-2.md" details="كمية المكشوف وتكلفته، والضريبة، وتكلفة المردودات." />
+  <LandingCard icon="3️⃣" title="التكاليف الإضافية والاعتمادات والتجميع" link="/ar/videos/supply-chain-videos/cost-video-3.md" details="التوريد غير المكلف وتكلفة النقل والاعتمادات والتجميع." />
 </LandingGrid>
