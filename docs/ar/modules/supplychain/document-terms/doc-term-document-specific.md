@@ -348,7 +348,7 @@ menu: الأساسيات ← الإعدادات ← توجيه مستند
 
 ## تكاليف الإستلام الإضافية ومصروفات الاعتماد (Receipt Additional Cost and LC Expense)
 
-*ينطبق على: تكاليف إستلام إضافية (Receipt Additional Cost) وسند مصروفات الاعتماد المستندي (Expense Document).*
+*ينطبق على: تكاليف إستلام إضافية (Receipt Additional Cost) وسند مصروفات الاعتماد المستندي (Expense Document) و[تكاليف مبيعات إضافية](../sales-additional-costs.md).*
 
 **عدم نسخ المعدل من رأس المستند الي السطور (Do Not Copy Rate From Header To Lines)** `termConfig.doNotCopyRateFromHeaderToLines` — تأخذ السطور التي بعملة رأس المستند معدل العملة من الرأس في كل حفظ عادةً. وعند تفعيل الخيار يحتفظ السطر الذي له معدل خاص بمعدله، ولا يأخذ معدل الرأس إلا السطر الخالي من المعدل.
 

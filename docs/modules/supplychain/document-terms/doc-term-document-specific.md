@@ -344,7 +344,7 @@ The weighing chain has its own book and term options on three terms. [Weight Sca
 
 ## Receipt Additional Cost and LC Expense
 
-*Applies to: Receipt Additional Cost (تكاليف إستلام إضافية) and the letter-of-credit Expense Document (سند مصروفات).*
+*Applies to: Receipt Additional Cost (تكاليف إستلام إضافية), the letter-of-credit Expense Document (سند مصروفات) and [Sales Additional Cost](../sales-additional-costs.md).*
 
 **Do Not Copy Rate From Header To Lines** `termConfig.doNotCopyRateFromHeaderToLines` — Lines in the header's currency normally take the header currency rate every time the document is saved. With this on, a line that already has its own rate keeps it, and only lines with no rate take the header's.
 

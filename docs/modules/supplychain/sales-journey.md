@@ -198,4 +198,5 @@ Across Nama installations about 4 in 5 companies issue sales invoices, and nearl
 - [Pricing, Offers & Coupons](./pricing-offers-and-coupons.md) - how prices and discounts are computed
 - [Reservation System Guide](./reservation-system-guide.md) - reserving stock for customers
 - [Delivery & Loading](./delivery-and-loading.md) - fulfilling and delivering orders
+- [Sales Additional Costs](./sales-additional-costs.md) - selling expenses on a quotation, order or invoice
 - [The Purchasing Journey](./purchasing-journey.md) - the mirror process

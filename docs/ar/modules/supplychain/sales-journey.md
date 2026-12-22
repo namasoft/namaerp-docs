@@ -197,4 +197,5 @@ entities: [SalesInvoice, SalesOrder, SalesQuotation, SalesQuotationRequest, Prof
 - [التسعير والعروض والكوبونات](./pricing-offers-and-coupons.md) - كيف تُحسب الأسعار والخصومات
 - [دليل نظام الحجوزات](./reservation-system-guide.md) - حجز المخزون للعملاء
 - [التسليم والتحميل](./delivery-and-loading.md) - تنفيذ الأوامر وتسليمها
+- [تكاليف المبيعات الإضافية](./sales-additional-costs.md) - مصاريف البيع على عرض الأسعار أو أمر البيع أو الفاتورة
 - [رحلة الشراء](./purchasing-journey.md) - العملية المعاكسة

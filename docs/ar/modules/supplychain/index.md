@@ -80,6 +80,7 @@ description: "نظرة عامة على وحدة سلسلة التوريد: كي�
 <LandingGrid>
   <LandingCard icon="🤝" title="رحلة المبيعات" link="/ar/modules/supplychain/sales-journey.md" details="من عرض السعر إلى أمر البيع إلى التسليم إلى الفاتورة، ثم المرتجعات والاستبدال." />
   <LandingCard icon="🗂️" title="مستندات العمليات في المبيعات والمشتريات" link="/ar/modules/supplychain/sales-operations-documents.md" details="المستندات الصغيرة المحيطة بدورة البيع: النقص، وطلبات الاستبدال، وإلغاء الحجز، وتغيير المندوب وحالة أمر الشراء، وحدود البيع وتحديث الخصومات." />
+  <LandingCard icon="💸" title="تكاليف المبيعات الإضافية" link="/ar/modules/supplychain/sales-additional-costs.md" details="تسجيل مصاريف البيع مثل النقل والتركيب والعمولة على عرض الأسعار أو أمر البيع أو الفاتورة، وسدادها." />
   <LandingCard icon="🎟️" title="التسعير والعروض والكوبونات" link="/ar/modules/supplychain/pricing-offers-and-coupons.md" details="قوائم أسعار البيع، والعروض والأصناف المجانية، وعروض ما بعد البيع، والكوبونات، والتسعير التلقائي." />
   <LandingCard icon="🎯" title="قواعد تطبيق العروض" link="/ar/modules/supplychain/offer-apply-rules.md" details="الفلتر القابل لإعادة الاستخدام الذي يحدد أي سطور المستند يُقاس عليها العرض أو الكوبون، وماذا يحدث حين لا يطابق شيئًا." />
   <LandingCard icon="🔖" title="محددات أسعار المبيعات" link="/ar/modules/supplychain/sales-price-classifiers.md" details="خمسة أبعاد إضافية للسعر — التجهيز أو الوردية أو القناة — تطابق عليها قوائم الأسعار والعروض والخصومات، والأسعار الإضافية المؤرخة التي تضيفها قوائم أسعار المقاولات." />
