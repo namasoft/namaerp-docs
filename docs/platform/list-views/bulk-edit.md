@@ -21,6 +21,9 @@ activated, no bulk edit button appears on any screen.
 
 This is deliberate. Bulk edit rewrites committed records without opening them, so which screens
 offer it, and which fields it may touch, are decisions someone makes on purpose.
+
+The one built-in exception is **Change Stage** on the CRM Lead list, which needs no setup — see
+[Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages#Move-several-leads-at-once).
 :::
 
 ## Saying what may be changed
@@ -146,7 +149,7 @@ save and the same commit as if someone had opened the record, typed the values a
 button. So every validation runs, every entity flow and notification fires, approvals apply, and
 the audit trail records the change as an ordinary edit.
 
-Four consequences follow from that, and all four surprise people:
+Four consequences follow from that:
 
 ::: warning A run that fails part-way is not undone
 Records are processed one at a time, each committing on its own. If the twentieth record of fifty
@@ -166,11 +169,10 @@ side effect. If the drafts were unfinished, that is not what anyone intended.
 Filtering the list to committed records before selecting is the way to avoid it.
 :::
 
-::: info The list keeps showing the old values
-When the run succeeds the dialog closes and a single **Done successfully** appears — no count, no
-per-record summary, the same message however many records were changed. The grid behind it is not
-reloaded, so it still shows what it showed before. The records really have changed; refresh
-the list to see it. Users regularly report this as "it said it worked but nothing happened".
+::: info The list refreshes, the message has no details
+When the run ends the list reloads, so it shows the new values. If the run stopped at a refused
+record, the list shows which records were changed before it. A successful run shows a single
+**Done successfully** — no count and no per-record summary, however many records were changed.
 :::
 
 **A long run holds up the browser.** Unlike the built-in

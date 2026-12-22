@@ -149,9 +149,10 @@ All of them open a **new, unsaved screen**. Nothing is created until you save wh
 
 ## The List Screen
 
-The Lead list carries quick-filter chips on **Status**, **Sales Stage** and **Lead Stage**, and criteria for lead stage, stage due date, mediator, campaign, status, probability, potential, customer, lead type, area and budget. Two mass actions sit in its toolbar:
+The Lead list carries quick-filter chips on **Status**, **Sales Stage** and **Lead Stage**, and criteria for lead stage, stage due date, mediator, campaign, status, probability, potential, customer, lead type, area and budget. Three mass actions sit in its toolbar:
 
 - **Change Records Status** (تغيير الحالة) — asks for a status and writes it onto every selected lead.
+- **Change Stage** (تغيير المرحلة), also in the More menu — moves every selected lead to another [Lead Stage](/modules/crm/sales-pipeline/crm-lead-stages#Move-several-leads-at-once), with a reason.
 - **Assign Records To** (إسناد السجلات إلى) — asks for one employee and applies it to every selected lead.
 
 ::: danger "Assign Records To" replaces the assignees — it does not add one

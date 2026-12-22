@@ -71,7 +71,7 @@ A move is checked twice: *Move From Stage* on the current stage and *Move To Sta
 
 ## Move a lead to another stage
 
-There is no separate button. Change **Lead Stage** - `leadStage` on the lead, write the **Stage Change Reason** - `stageChangeReason` if you want one, and save. Any save that changes the stage is a move and is checked the same way, including imports, the REST API and the AI tools.
+To move one lead, change **Lead Stage** - `leadStage` on the lead, write the **Stage Change Reason** - `stageChangeReason` if you want one, and save. Any save that changes the stage is a move and is checked the same way, including imports, the REST API and the AI tools.
 
 On a successful move the system:
 
@@ -85,6 +85,18 @@ Changing **Maximum Days In Stage** updates the due date of a lead only when that
 Leads that existed before you defined the stages stay without a stage until someone sets one. Once a lead has a stage, it cannot be emptied.
 
 A lead that was converted to a customer cannot be saved, so its stage cannot change, unless *Allow Editing CRM Lead After Connection* is on in [CRM Settings](/modules/crm/crm-configuration).
+
+## Move several leads at once
+
+1. On the CRM Lead list, tick the leads.
+2. Press **Change Stage** - `changeLeadStage` on the toolbar or in the **More** menu.
+3. Choose the **Lead Stage**, write the **Stage Change Reason** if you want one, and press OK.
+
+This is the standard [Bulk Edit](/platform/list-views/bulk-edit) dialog with these two fields, built into the lead list, so it needs no Bulk Edit Config or Screen Modifier. Its rules apply:
+
+- Both fields open with the values of the first ticked lead, and both are written to every ticked lead.
+- Each lead is checked against its own current stage. The run stops at the first lead that is refused; the leads before it are already moved, and the leads after it are not.
+- The list refreshes when the run ends, so it shows which leads moved.
 
 ## Stage history
 
