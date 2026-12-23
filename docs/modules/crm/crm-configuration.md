@@ -5,7 +5,7 @@ menu: Administration → Settings → System Settings
 
 # CRM Settings
 
-The CRM module has its own settings screen, reached from the configuration area rather than from the CRM menu itself: open **Administration → Settings → System Settings** and pick the **CRM Settings** record. It is refreshingly short — six options and one grid.
+The CRM module has its own settings screen, reached from the configuration area rather than from the CRM menu itself: open **Administration → Settings → System Settings** and pick the **CRM Settings** record. It is refreshingly short — six options and three grids.
 
 Two of the options change how staff enter data every day, so it is worth setting them deliberately rather than leaving the defaults.
 
@@ -14,12 +14,14 @@ Two of the options change how staff enter data every day, so it is worth setting
 | Setting | Arabic label | Field id | What it does |
 |---|---|---|---|
 | **Complaint Source** | مصدر الشكوى | `value.compliantSource` | Pre-fills the *Source* field on a new complaint. Default is Sales Invoice. Set it to whatever your support desk sees most often. |
-| **fill Responsible Employee With Current Employee** | السماح بجعل القيمة الافتراضية للموظف بالمسئول بالحالي | `value.fillResponsibleEmployeeWithCurrentEmployee` | On a new lead, defaults the responsible employee to the employee linked to the logged-in user. On by default. |
+| **fill Responsible Employee With Current Employee** | السماح بجعل القيمة الافتراضية للموظف بالمسئول بالحالي | `value.fillResponsibleEmployeeWithCurrentEmployee` | On a new lead, defaults the responsible employee to the employee linked to the logged-in user. On by default. With active [Lead Assignment Rules](/modules/crm/sales-pipeline/crm-lead-assignment#When-a-lead-is-assigned), it applies only to leads that match no rule. |
 | **Number Of Result Sources Of Complaint** | عدد مصادر الشكوى | `value.numberOfRows` | Caps how many source documents (sales invoices or service contracts) the complaint screen's search action reads when it looks up a customer's source documents. Empty or zero means 10. |
 | **Allow Creating Maintenance Invoice With Customer Different From Machine Customer** | إنشاء فاتورة الصيانة بعميل مختلف عن العميل الموجود في الآلة | `value.createInvoiceWithDifferentCustomer` | Without it, saving a Maintenance Order Request, Maintenance Order, Maintenance Notice, Maintenance Contract, Maintenance Visit, Pre-Installation Preview, Maintenance Sales Quotation or Maintenance Sales Order that names a machine overwrites the document's Customer and Contact with the machine's. With it, the machine's customer and contact are filled only when the document's own boxes are empty, so you can keep a different customer — a landlord, a head office or an insurer paying for work on someone else's machine. |
 | **Allow Editing CRM Lead After Connection** | السماح بتعديل خيط البيع بعد ربطه | `value.allowEditingLeadAfterConnection` | Lets a lead stay editable after it has been converted to a customer. Without it, saving a lead that has been converted to a customer is refused with *Cannot be updated as it is converted to customer* — «لا يمكن التعديل - تم تحويله لعميل». |
 | **Do Not Filter Machine By Customer** | عدم الفلترة على الآلة بالعميل | `value.doNotFilterMachineByCustomer` | Removes the customer filter from the machine picker on maintenance documents, so any machine can be selected regardless of who owns it. |
 | **Add Questionnaires Page To** (grid) | إضافة صفحة الاستبيانات إلى | `value.addQuestionairsPageTo` | Lists the screens that should gain a related-questionnaires page. Add an entity type here and its edit screen grows a page showing questionnaires linked to that record. |
+| **Lead Working Hours** (grid) | ساعات العمل لمتابعة العملاء المرتقبين | `value.leadWorkingHours` | The hours counted in the time limit for acting on a lead. Empty means all hours. See [Working hours](/modules/crm/sales-pipeline/crm-lead-assignment#Working-hours). |
+| **Who Can Change The Lead Responsible Employee** (grid) | من يغير الموظف المسئول عن العميل المرتقب | `value.leadOwnerChangeUsers` | Allow or prevent changing a lead's owner directly. Empty means everyone can. See [Who can change the owner directly](/modules/crm/sales-pipeline/crm-lead-assignment#Who-can-change-the-owner-directly). |
 
 ![The Settings tab of CRM Settings](../../ar/modules/crm/images/config/crm-settings-tab-en.png)
 

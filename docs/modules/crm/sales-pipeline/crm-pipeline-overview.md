@@ -19,6 +19,8 @@ The pipeline screens are not all in one menu folder, and that is a useful clue a
 |---|---|
 | CRM Lead (خيط بيع) | Customer Relationship Management → Marketing → CRM Lead |
 | Lead Stage (مرحلة العميل المرتقب) | Customer Relationship Management → Support → Lead Stage |
+| [Lead Assignment Rule](/modules/crm/sales-pipeline/crm-lead-assignment) (قاعدة توزيع العملاء المرتقبين) | Customer Relationship Management → Support → Lead Assignment Rule |
+| [Lead Assignment Request](/modules/crm/sales-pipeline/crm-lead-assignment) (طلب إسناد عميل مرتقب) | Customer Relationship Management → Support → Lead Assignment Request |
 | CRM Potential (فرصة) | Customer Relationship Management → Marketing → CRM Potential |
 | Offer (CRM عرض) | Customer Relationship Management → Marketing → Offer |
 | Analysis (تحليل) | Customer Relationship Management → Marketing → Analysis |

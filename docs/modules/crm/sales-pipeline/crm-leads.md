@@ -113,16 +113,16 @@ Picking a competitor item fills in the competitor company for you, and the compe
 
 The screen offers three ways to put a name on a lead, and they do not talk to each other.
 
-1. **Responsible Employee** — one employee. When a lead is created it is filled with the employee attached to the logged-in user, but only if *fill Responsible Employee With Current Employee* is ticked in [CRM Settings](/modules/crm/crm-configuration); otherwise it starts empty. This is the only CRM screen where that auto-fill is governed by a setting.
+1. **Responsible Employee** — one employee. When a lead is created it is filled with the employee attached to the logged-in user, but only if *fill Responsible Employee With Current Employee* is ticked in [CRM Settings](/modules/crm/crm-configuration); otherwise it starts empty. If you defined [Lead Assignment Rules](/modules/crm/sales-pipeline/crm-lead-assignment), they choose it instead, and can later transfer the lead. This is the only CRM screen where that auto-fill is governed by a setting.
 2. **Salesman and Sales Manager** — free employee references. The Salesman picker offers only employees flagged as salesmen, and saving with anybody else is refused with *"Must be sales man"*. There is no territory, no quota and no commission logic anywhere in the module.
-3. **The Assigned To grid** (مسند إلى) — the real assignment, one row per employee. On `LD-00417` it holds `EMP-1042` and `EMP-1001`.
+3. **The Assigned To grid** (مسند إلى) — the helpers on the lead, one row per employee. On `LD-00417` it holds `EMP-1042` and `EMP-1001`.
 
-Every save compares the grid with what was there before and writes the difference into **Assigning History** (سجل التصعيدات), the read-only list on the Related Records tab: a row per employee added, stamped with the date, time and the user who assigned, and a closing date written onto the rows of employees who were removed. It is a genuine audit trail and it is maintained for you.
+Every save compares the grid with what was there before and writes the difference into **Assigning History** (سجل التصعيدات), the read-only list on the Related Records tab: a row per employee added, stamped with the date, time and the user who assigned, and a closing date written onto the rows of employees who were removed. Changes of the Responsible Employee are written there too, with **Is Responsible Employee** ticked. It is a genuine audit trail and it is maintained for you.
 
 Picking a **Campaign** appends that campaign's own assigned employees to the grid — the one thing that fills it automatically. On `LD-00417` that is how `EMP-1042` arrived there.
 
 ::: warning Nobody is notified, ever
-Assigning a lead raises no e-mail, no alert, no task and no reminder. The assigned employee finds out by opening the list screen and filtering on their own name. Nothing validates that a lead has an assignee at all.
+Assigning a lead raises no e-mail, no alert, no task and no reminder. The assigned employee finds out by opening the list screen and filtering on their own name. Nothing validates that a lead has an assignee at all. The nearest thing to a safety net is the [automatic transfer](/modules/crm/sales-pipeline/crm-lead-assignment#Automatic-transfer-after-a-time-limit) of leads nobody acted on in time.
 :::
 
 ## The Related Records Tab
@@ -144,16 +144,18 @@ The fourth tab, **Actions** (*الحركات*), is the same story told as a time
 | Create Contact (إنشاء جهة اتصال) | A new Contact linked back to this lead, with the header contact details copied |
 | create CRM Call (إنشاء اتصال) | A new Call with this lead's current status, classification, activity type and rejection reason already loaded into its "current…" fields |
 | create CRM Task (إنشاء مهمة خدمة العملاء) | A new CRM Task linked back to this lead |
+| Request Assignment (طلب إسناد) | A new [Lead Assignment Request](/modules/crm/sales-pipeline/crm-lead-assignment#Request-an-assignment-or-a-transfer) for this lead |
 
 All of them open a **new, unsaved screen**. Nothing is created until you save what opens.
 
 ## The List Screen
 
-The Lead list carries quick-filter chips on **Status**, **Sales Stage** and **Lead Stage**, and criteria for lead stage, stage due date, mediator, campaign, status, probability, potential, customer, lead type, area and budget. Three mass actions sit in its toolbar:
+The Lead list carries quick-filter chips on **Status**, **Sales Stage** and **Lead Stage**, and criteria for lead stage, stage due date, responsible employee, action due, assignment rule, mediator, campaign, status, probability, potential, customer, lead type, area and budget. Four mass actions sit in its toolbar:
 
 - **Change Records Status** (تغيير الحالة) — asks for a status and writes it onto every selected lead.
 - **Change Stage** (تغيير المرحلة), also in the More menu — moves every selected lead to another [Lead Stage](/modules/crm/sales-pipeline/crm-lead-stages#Move-several-leads-at-once), with a reason.
-- **Assign Records To** (إسناد السجلات إلى) — asks for one employee and applies it to every selected lead.
+- **Auto-Assign** (توزيع تلقائي), also in the More menu — gives each selected lead a Responsible Employee from the [assignment rules](/modules/crm/sales-pipeline/crm-lead-assignment#Auto-Assign-selected-leads).
+- **Assign Records To** (إسناد السجلات إلى) — asks for one employee and applies it to the Assigned To grid of every selected lead. It does not change the Responsible Employee.
 
 ::: danger "Assign Records To" replaces the assignees — it does not add one
 This action **clears the whole Assigned To grid** on each selected lead and leaves a single row for the employee you chose. A supervisor who uses it to put a second salesman onto a batch of leads silently removes the first one from all of them. The Assigning History will faithfully record what happened — the earlier employee's row is closed — but the grid is gone.
@@ -169,6 +171,7 @@ Only these rules are enforced on this screen:
 - **A converted lead cannot be edited.** Once *Converted To Customer* is ticked, saving the lead fails with *"Cannot be updated as it is converted to customer"* — unless *Allow Editing CRM Lead After Connection* is switched on in [CRM Settings](/modules/crm/crm-configuration).
 - **Generated contacts need a code source.** With *Create Contact For Every Line* ticked, a Contacts row with no contacts group (on the row or above the grid) and no contact code is refused with *"You should choose contacts group or fill contact code field"* (see above).
 - **Stage moves follow the stage rules.** This applies only if you defined stages — see [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages#Messages-you-may-see).
+- **Only allowed users change the Responsible Employee.** This applies only if you filled the grid in CRM Settings — see [Lead Assignment](/modules/crm/sales-pipeline/crm-lead-assignment#Who-can-change-the-owner-directly).
 
 Everything else — a probability of 900, a Closed Won lead with no customer, an empty Assigned To grid — saves without complaint.
 
