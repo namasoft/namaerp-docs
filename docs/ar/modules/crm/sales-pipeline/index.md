@@ -4,6 +4,7 @@
   - [نظرة عامة على مسار البيع](/ar/modules/crm/sales-pipeline/crm-pipeline-overview.md)
   - [خيوط البيع](/ar/modules/crm/sales-pipeline/crm-leads.md)
   - [مراحل العميل المرتقب (Lead Stages)](/ar/modules/crm/sales-pipeline/crm-lead-stages.md)
+  - [لوحة خيوط البيع (Pipeline Board)](/ar/modules/crm/sales-pipeline/crm-lead-board.md)
   - [توزيع العملاء المرتقبين وإسنادهم (Lead Assignment)](/ar/modules/crm/sales-pipeline/crm-lead-assignment.md)
   - [إعلانات فيسبوك لجمع العملاء المحتملين (Facebook Lead Ads)](/ar/modules/crm/sales-pipeline/crm-facebook-lead-ads.md)
   - [الفرص](/ar/modules/crm/sales-pipeline/crm-potentials.md)

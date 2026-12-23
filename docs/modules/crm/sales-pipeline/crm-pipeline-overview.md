@@ -74,7 +74,7 @@ The honest summary is that the pipeline half of CRM (Lead → Potential → Cust
 
 ## Sales Stage and Probability Are Labels
 
-For stages you define yourself, with rules, due dates and a history, use [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages) on the Lead. The rest of this section is about the separate **Sales Stage** field.
+For stages you define yourself, with rules, due dates and a history, use [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages) on the Lead, and work through them on the [pipeline board](/modules/crm/sales-pipeline/crm-lead-board). The rest of this section is about the separate **Sales Stage** field.
 
 The Lead and the Potential both carry a **Sales Stage** (مرحلة البيع) with twelve values — Prospecting, Qualification, Needs Analysis, Value Proposition, Decision Makers, Perception Analysis, Price Quote, Review, Closed Won, Closed Lost, Contract Preparation and Price Negotiation — and a **Probability(%)** (الاحتمالية (%)) box beside it.
 
@@ -96,15 +96,15 @@ The **Budget** (الميزانية) box on the Lead is free text, so `about EGP 
 Out of the box, therefore, **a NaMa pipeline carries no value**. There is nothing to total, nothing to weight by probability and nothing to forecast. Sites that need a money figure per lead have it added to the screen by their implementer.
 :::
 
-## Nothing Here Is Scheduled, and Nobody Is Notified
+## Almost Nothing Here Is Scheduled, and Nobody Is Notified
 
 This is worth stating once, plainly, because every part of the pipeline invites the opposite assumption.
 
 - Putting an employee in the **Assigned To** grid notifies nobody. There is no e-mail, no alert, no task and no inbox item.
 - The **Planned Re Call Date** (التاريخ المخطط لمعاودة الاتصال) on a lead is a date you read with your eyes. Nothing reminds anyone when it arrives.
-- There is no scheduler anywhere in the CRM module — no task schedule, no reminder, no alarm, no escalation. Everything that looks scheduled happens because somebody pressed a button.
+- There is no reminder and no alarm. The only scheduled work on a lead is the [automatic transfer of leads nobody acted on](/modules/crm/sales-pipeline/crm-lead-assignment), and it runs only if you create its task schedule.
 
-The one thing that does move by itself is the **status**: a committed [CRM Call](/modules/crm/activities/crm-calls) or [Visit](/modules/crm/activities/crm-visits) writes its *Change Status To*, *Update Lead Classification To*, *Next Activity Type*, *New Rejection Reason* and *Planned Re Call Date* onto the lead or potential it points at. That is the real state machine of the pipeline, and it lives on the activity documents rather than on the lead itself.
+What an activity document does move is the **status**: a committed [CRM Call](/modules/crm/activities/crm-calls) or [Visit](/modules/crm/activities/crm-visits) writes its *Change Status To*, *Update Lead Classification To*, *Next Activity Type*, *New Rejection Reason* and *Planned Re Call Date* onto the lead or potential it points at. That is the real state machine of the pipeline, and it lives on the activity documents rather than on the lead itself.
 
 ## Books, Terms and Effects
 

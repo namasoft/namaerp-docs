@@ -23,10 +23,11 @@ If you define no stages, nothing changes on the lead.
 | Field | What it does |
 |---|---|
 | Stage Order - `stageOrder` | The position of the stage in the process. It does not restrict moves; **Allowed Next Stages** does |
-| Stage Type - `stageType` | Required: Open, On Hold, Won or Lost. A classification for filters and reports; it triggers nothing |
+| Stage Type - `stageType` | Required: Open, On Hold, Won or Lost. A classification for filters, reports and the [pipeline board](/modules/crm/sales-pipeline/crm-lead-board); it does not restrict moves |
 | Color Code - `colorCode` | The colour of the stage |
 | Maximum Days In Stage - `maxDaysInStage` | Sets the lead's **Stage Due Date**. Empty or 0 means no due date |
 | Default Stage For New Leads - `defaultForNewLeads` | A new lead saved without a stage gets this one. Only one stage can have it |
+| Requires Change Reason - `changeReasonRequired` | A lead cannot move to this stage without a **Stage Change Reason**. Checked on every save that moves an existing lead; a new lead created in this stage needs no reason |
 
 3. In **Allowed Next Stages** - `allowedNextStages`, list the stages a lead can move to from this one. Leave the grid empty to allow any stage.
 4. Add **Movement Rules** and **Who Can Move Leads** lines where you need them (below).
@@ -71,7 +72,7 @@ A move is checked twice: *Move From Stage* on the current stage and *Move To Sta
 
 ## Move a lead to another stage
 
-To move one lead, change **Lead Stage** - `leadStage` on the lead, write the **Stage Change Reason** - `stageChangeReason` if you want one, and save. Any save that changes the stage is a move and is checked the same way, including imports, the REST API and the AI tools.
+To move one lead, change **Lead Stage** - `leadStage` on the lead, write the **Stage Change Reason** - `stageChangeReason` (optional unless the new stage has *Requires Change Reason*), and save. Any save that changes the stage is a move and is checked the same way, including imports, the REST API and the AI tools.
 
 On a successful move the system:
 
@@ -85,6 +86,8 @@ Changing **Maximum Days In Stage** updates the due date of a lead only when that
 Leads that existed before you defined the stages stay without a stage until someone sets one. Once a lead has a stage, it cannot be emptied.
 
 A lead that was converted to a customer cannot be saved, so its stage cannot change, unless *Allow Editing CRM Lead After Connection* is on in [CRM Settings](/modules/crm/crm-configuration).
+
+To move leads by dragging cards between stages, use the [pipeline board](/modules/crm/sales-pipeline/crm-lead-board).
 
 ## Move several leads at once
 
@@ -111,6 +114,7 @@ The **Stage History** list on the lead's **Related Records** tab shows one line 
 | *You are not allowed to move leads from stage {0}* — «غير مسموح لك بنقل العملاء المرتقبين من المرحلة {0}» | Who Can Move Leads of the current stage refuses the user | Ask an allowed user, or change the lines |
 | *The lead does not meet the conditions to move to stage {0}* — «العميل المرتقب لا يستوفي شروط الانتقال إلى المرحلة {0}» | A *Move To Stage* rule of the new stage refused the move | Complete the lead's data as the rule requires |
 | *The lead does not meet the conditions to move from stage {0}* — «العميل المرتقب لا يستوفي شروط الانتقال من المرحلة {0}» | A *Move From Stage* rule of the current stage refused the move | Complete the lead's data as the rule requires |
+| *You must enter the change reason to move leads to stage {0}* — «يجب إدخال سبب تغيير المرحلة لنقل العملاء المرتقبين إلى المرحلة {0}» | The new stage has Requires Change Reason and the reason is empty | Fill Stage Change Reason and save again |
 | *The lead stage can not be cleared* — «لا يمكن إفراغ مرحلة العميل المرتقب» | The stage was emptied on a lead that had one | Choose a stage |
 | *Stage {0} is already the default stage for new leads* — «المرحلة {0} هي بالفعل المرحلة الافتراضية للعملاء المرتقبين الجدد» | Another stage has Default Stage For New Leads | Untick it there first |
 | *A stage can not be its own next stage* — «لا يمكن أن تكون المرحلة هي المرحلة التالية لنفسها» | The stage is listed in its own Allowed Next Stages | Remove the line |
