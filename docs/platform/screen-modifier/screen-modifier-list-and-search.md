@@ -34,6 +34,7 @@ You will see this choice on display columns, criteria, sorting and the search-fo
 | **Sort Fields** + *Effect on Sort Fields* | The fields the list is sorted by. |
 | **Default Sort Type** | Whether the default sort is **Ascending** or **Descending**. |
 | **Quick Filter** | One-click filters shown above the list so users can narrow it without building a filter by hand. Each line either generates value buttons automatically from a chosen column's most common values, or links to a separately defined custom criteria; the buttons can render as chips or as a dropdown. |
+| **List Boards** `listBoards` | The boards users can open on the list. See [List Boards](/platform/list-views/list-boards). |
 | **Template Columns** | **Computed columns** — extra columns whose values are calculated from a template rather than read straight from a single field. |
 | **List View Default Page Size** `listViewDefaultPageSize` | How many rows the list loads per page by default — one of the fixed choices **25, 50, 75, 100 or All**. |
 | **List View Width** | The default width of the list grid. |

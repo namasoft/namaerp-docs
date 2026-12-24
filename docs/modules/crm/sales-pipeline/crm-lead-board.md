@@ -12,12 +12,12 @@ The pipeline board shows the [CRM Lead](/modules/crm/sales-pipeline/crm-leads) l
 1. Define the [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages#Set-up-the-stages).
 2. Open the CRM Lead list and press **Board View** on the toolbar. The same button, now **List View**, returns to the list.
 
-The choice is remembered in the user's browser, so the list opens the same way next time.
+If more boards were added to the list, the button opens a menu; choose **Lead Stage**. To add boards, for example leads by status, see [List Boards](/platform/list-views/list-boards). That page also covers links to a board and the remembered choice.
 
 The board shows the same leads as the list: the same criteria, quick filters, sorting and permissions apply. Print, export, delete, the **More** menu and the actions on ticked records, such as **Change Stage** and **Auto-Assign**, are hidden on the board. Return to the list to use them.
 
 ::: warning Board View is missing after an update
-On a database that existed before this feature, regenerate the default screens of `CRMLead` and `CRMLeadStage`.
+On a database that existed before this feature, regenerate the default screens of `CRMLead` and `CRMLeadStage`. The update that added support for several boards needs `CRMLead` regenerated again.
 :::
 
 ## Columns
