@@ -5,6 +5,7 @@
   - [Leads](/modules/crm/sales-pipeline/crm-leads.md)
   - [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages.md)
   - [Lead Pipeline Board](/modules/crm/sales-pipeline/crm-lead-board.md)
+  - [Lead Deal Details](/modules/crm/sales-pipeline/crm-lead-deal-details.md)
   - [Lead Assignment](/modules/crm/sales-pipeline/crm-lead-assignment.md)
   - [Facebook Lead Ads](/modules/crm/sales-pipeline/crm-facebook-lead-ads.md)
   - [Potentials](/modules/crm/sales-pipeline/crm-potentials.md)

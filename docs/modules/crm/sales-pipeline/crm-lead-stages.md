@@ -26,6 +26,7 @@ If you define no stages, nothing changes on the lead.
 | Stage Type - `stageType` | Required: Open, On Hold, Won or Lost. A classification for filters, reports and the [pipeline board](/modules/crm/sales-pipeline/crm-lead-board); it does not restrict moves |
 | Color Code - `colorCode` | The colour of the stage |
 | Maximum Days In Stage - `maxDaysInStage` | Sets the lead's **Stage Due Date**. Empty or 0 means no due date |
+| Maximum Days In Stage For Finance Leads - `financeMaxDaysInStage` | Used instead of the previous field when the lead's [Payment Type](/modules/crm/sales-pipeline/crm-lead-deal-details) is Finance. Empty or 0 means finance leads use the previous field |
 | Default Stage For New Leads - `defaultForNewLeads` | A new lead saved without a stage gets this one. Only one stage can have it |
 | Requires Change Reason - `changeReasonRequired` | A lead cannot move to this stage without a **Stage Change Reason**. Checked on every save that moves an existing lead; a new lead created in this stage needs no reason |
 

@@ -80,21 +80,15 @@ The Lead and the Potential both carry a **Sales Stage** (مرحلة البيع) 
 
 Both are pure record-keeping. Nothing in the product calculates from either one:
 
-- there is no weighted pipeline value and no forecast;
+- there is no pipeline value weighted by probability and no forecast;
 - *Closed Won* and *Closed Lost* are labels too — they do not lock the record, do not create anything, and are not required before a conversion;
 - no rule stops a stage moving backwards, and nothing sets a stage automatically.
 
 They earn their keep on the list screen, where **Status** and **Sales Stage** are the two quick-filter chips, and as criteria you can filter and export by.
 
-## A Pipeline With No Value
+## What the Pipeline Is Worth
 
-::: warning You cannot record what a deal is worth
-The Lead screen shows a group labelled *Currency* holding a **currency** and an **exchange rate**, and neither the Lead nor the Potential screen has an amount box.
-
-The **Budget** (الميزانية) box on the Lead is free text, so `about EGP 4.5 million` is a note, not a number: it cannot be summed, averaged or sorted numerically.
-
-Out of the box, therefore, **a NaMa pipeline carries no value**. There is nothing to total, nothing to weight by probability and nothing to forecast. Sites that need a money figure per lead have it added to the screen by their implementer.
-:::
+The Lead has a **Deal Value**, filled from its products or typed — see [Lead Deal Details](/modules/crm/sales-pipeline/crm-lead-deal-details). The [pipeline board](/modules/crm/sales-pipeline/crm-lead-board) shows the total of each stage. The Potential screen has no amount box, and nothing weights the value by probability.
 
 ## Almost Nothing Here Is Scheduled, and Nobody Is Notified
 

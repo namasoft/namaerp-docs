@@ -17,19 +17,20 @@ If more boards were added to the list, the button opens a menu; choose **Lead St
 The board shows the same leads as the list: the same criteria, quick filters, sorting and permissions apply. Print, export, delete, the **More** menu and the actions on ticked records, such as **Change Stage** and **Auto-Assign**, are hidden on the board. Return to the list to use them.
 
 ::: warning Board View is missing after an update
-On a database that existed before this feature, regenerate the default screens of `CRMLead` and `CRMLeadStage`. The update that added support for several boards needs `CRMLead` regenerated again.
+On a database that existed before this feature, regenerate the default screens of `CRMLead` and `CRMLeadStage`. The update that added support for several boards needs `CRMLead` regenerated again, and so does the one that added the column totals.
 :::
 
 ## Columns
 
 - Columns follow **Stage Order** and use the stage's **Color Code**. The number in the header is the count of all matching leads in the stage.
+- Under the header is the total [Deal Value](/modules/crm/sales-pipeline/crm-lead-deal-details) of all matching leads in the stage, not only the cards loaded. Each currency has its own total. It is hidden when no lead has a deal value, when the column is collapsed, and from users who cannot see the field.
 - Each column loads 25 leads. **Show more** loads the next 25.
 - Press a column header to collapse or expand it. Stages of type *Won* and *Lost* start collapsed. The browser remembers the choice.
 - An **Other** column appears first when some leads have no stage, or have a stage the user cannot see. Leads can be moved out of it, not into it.
 
 ## Cards
 
-A card shows the lead's name, code, mobile, responsible employee, days in the current stage and **Stage Due Date**. Press it to open the lead.
+A card shows the lead's name, code, mobile, responsible employee, main product, deal value, days in the current stage and **Stage Due Date**. Press it to open the lead.
 
 The colour of the card's edge:
 

@@ -48,7 +48,6 @@ The first tab holds one large group of header fields, then the contact-informati
 | Project (المشروع), Area (المساحة) | Real-estate fields: a Real Estate project reference and a free-text area | — |
 | Budget (الميزانية) | **Free text** | `about EGP 4.5 million` |
 | Remarks and six attachments | Free text and files | — |
-| Currency group (العملة) | Currency and exchange rate | EGP |
 | Dimensions (محددات) | Legal entity, sector, branch, department, analysis set | `NOK`, `SEC-SRV`, `BR-ALX`, `DPT-SLS` |
 
 Five more fields sit on the screen read-only and are maintained by the conversion buttons: *Converted To Potential* (تم تحويله إلى فرصة), *Potential* (الفرصة), *Converted To Customer* (تم تحويله إلى عميل), *Customer* (العميل) and *Generated Record* (السجل المنشأ). You never type in them — see [Converting a Lead](/modules/crm/sales-pipeline/crm-lead-conversion).
@@ -57,9 +56,9 @@ Five more fields sit on the screen read-only and are maintained by the conversio
 The **Legal Entity (الشركة)** in the header group is free text naming the *prospect's* company — and if you leave it empty it is filled with the lead's Arabic name every time you save. The **Legal Entity (الشركة)** in the Dimensions group is *your own* company dimension. They are unrelated fields with the same label; read the group heading to tell them apart.
 :::
 
-::: warning The deal value is not on this screen
-The *Currency* group shows a currency and a rate only — the amount that goes with them is not displayed. The **Budget** box is free text, so it cannot be summed or sorted. A lead's worth cannot be recorded here out of the box, and there is therefore no pipeline value, no weighted forecast and nothing to report on. See [The Sales Pipeline](/modules/crm/sales-pipeline/crm-pipeline-overview).
-:::
+### The Deal and Affordability groups
+
+The **Deal** group holds the payment type, deal value, currency, down payment and main product. The **Affordability** group, shown only when it is turned on in CRM Settings, grades finance leads by the highest price the customer can afford. See [Lead Deal Details](/modules/crm/sales-pipeline/crm-lead-deal-details). The **Budget** box above is free text and is not part of either.
 
 ### The stage group
 
@@ -103,11 +102,11 @@ If you tick the box without a contacts group or a contact code on the line, the 
 
 ## The Products Tab
 
-The **Products** grid (المنتجات) records what the prospect is interested in and who else is bidding: **Product** (an inventory item, or a rental unit in a real-estate installation), **Competitor Company**, **Competitor Company Item** and remarks.
+The **Products** grid (المنتجات) records what the prospect is interested in and who else is bidding: **Product** (an inventory item, or a rental unit in a real-estate installation), **Competitor Company**, **Competitor Company Item** and remarks. Each line also has a **Selected Product** tick, color, quantity, unit price and total, which fill the lead's deal value — see [Products and prices](/modules/crm/sales-pipeline/crm-lead-deal-details#Products-and-prices).
 
 On `LD-00417` there are two rows: the central chiller `AC-CHL-300`, against `COMP-03` Ufuq Air Conditioning Co. and their `CITM-011` Ufuq Chiller 300 TR; and the air-handling unit `AC-AHU-12` with no competitor named.
 
-Picking a competitor item fills in the competitor company for you, and the competitor-item picker is filtered by the product and company already on the row. There are no quantities and no prices in this grid — it is an interest list, not a quotation.
+Picking a competitor item fills in the competitor company for you, and the competitor-item picker is filtered by the product and company already on the row.
 
 ## Assignment: Three Separate Things
 
@@ -150,7 +149,7 @@ All of them open a **new, unsaved screen**. Nothing is created until you save wh
 
 ## The List Screen
 
-The Lead list carries quick-filter chips on **Status**, **Sales Stage** and **Lead Stage**, and criteria for lead stage, stage due date, responsible employee, action due, assignment rule, mediator, campaign, status, probability, potential, customer, lead type, area and budget. **Board View** on the toolbar shows the same leads as cards by stage — see [Lead Pipeline Board](/modules/crm/sales-pipeline/crm-lead-board). Four mass actions sit in its toolbar:
+The Lead list carries quick-filter chips on **Status**, **Sales Stage** and **Lead Stage**, and criteria for lead stage, stage due date, responsible employee, action due, assignment rule, mediator, campaign, status, probability, potential, customer, lead type, area, budget, payment type, deal value, affordability grade and main product. **Board View** on the toolbar shows the same leads as cards by stage — see [Lead Pipeline Board](/modules/crm/sales-pipeline/crm-lead-board). Four mass actions sit in its toolbar:
 
 - **Change Records Status** (تغيير الحالة) — asks for a status and writes it onto every selected lead.
 - **Change Stage** (تغيير المرحلة), also in the More menu — moves every selected lead to another [Lead Stage](/modules/crm/sales-pipeline/crm-lead-stages#Move-several-leads-at-once), with a reason.

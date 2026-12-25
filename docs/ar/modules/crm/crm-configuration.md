@@ -22,6 +22,9 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 | **إضافة صفحة الاستبيانات إلى** (جدول) | Add Questionnaires Page To | `value.addQuestionairsPageTo` | يسرد الشاشات التي ينبغي أن تكتسب صفحة استبيانات مرتبطة. أضف نوع كيان هنا فتنمو شاشة تحريره بصفحة تعرض الاستبيانات المرتبطة بذلك السجل. |
 | **ساعات العمل لمتابعة العملاء المرتقبين** (جدول) | Lead Working Hours | `value.leadWorkingHours` | الساعات التي تُحسب من مهلة اتخاذ إجراء في خيط البيع. وإذا كان فارغاً فتُحسب كل الساعات. راجع [توزيع العملاء المرتقبين وإسنادهم](/ar/modules/crm/sales-pipeline/crm-lead-assignment). |
 | **من يغير الموظف المسئول عن العميل المرتقب** (جدول) | Who Can Change The Lead Responsible Employee | `value.leadOwnerChangeUsers` | السماح بتغيير الموظف المسئول عن خيط البيع مباشرة أو منعه. وإذا كان فارغاً فيُسمح للجميع. راجع [توزيع العملاء المرتقبين وإسنادهم](/ar/modules/crm/sales-pipeline/crm-lead-assignment). |
+| **حساب القدرة الشرائية لعملاء التمويل** | Calculate Affordability Of Finance Leads | `value.calculateAffordability` | يحسب أعلى سعر يتحمله عميل التمويل وتصنيف قدرته. غير مفعّل افتراضياً. وأعد توليد الشاشات الافتراضية لـ `CRMLead` بعد تغييره. راجع [تفاصيل الصفقة في خيط البيع](/ar/modules/crm/sales-pipeline/crm-lead-deal-details). |
+| **نسبة الزيادة المقبولة للقدرة المتوسطة** | Medium Affordability Excess Percentage | `value.mediumAffordabilityPercent` | مقدار ما يمكن أن تزيد به قيمة الصفقة على ذلك السعر ويبقى التصنيف متوسطاً. والفارغ أو 0 يعني 35%. |
+| **استعلام أعلى سعر يتحمله العميل** / **كود Groovy لأعلى سعر يتحمله العميل** | Affordability Query / Affordability Script | `value.affordabilityQuery`، `value.affordabilityScript` | معادلتك الخاصة بـ SQL أو Groovy. املأ واحداً على الأكثر؛ وإذا كان الاثنان فارغين تُستخدم المعادلة الافتراضية. راجع [تفاصيل الصفقة في خيط البيع](/ar/modules/crm/sales-pipeline/crm-lead-deal-details). |
 
 ![تبويب الإعدادات في إعدادات خدمة العملاء](images/config/crm-settings-tab-ar.png)
 

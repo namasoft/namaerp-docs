@@ -35,12 +35,10 @@ Activity Type, Lead Classification, Rejection Reason and Planned Re Call Date ar
 On the Potential screen the **Mediator** (الوسيط) box appears twice in the same group. Both are the same field — fill either one.
 :::
 
-## The Deal Value Problem Is Worse Here
+## No Deal Value on the Potential
 
-::: danger A potential has no visible value at all
-The Potential screen has no amount box. Its currency group shows a currency and an exchange rate with no amount, exactly as on the Lead, and the Lead's free-text **Budget** box is not on the Potential screen at all.
-
-The practical effect: the record that is supposed to represent a deal you expect to win cannot tell you what that deal is worth. There is no pipeline total, no weighted value and no forecast anywhere in the module. If a site needs a value per potential, its implementer has to add one.
+::: danger A potential has no visible value
+The Potential screen has no amount box: its currency group shows a currency and an exchange rate only. The [Deal Value](/modules/crm/sales-pipeline/crm-lead-deal-details) of the lead is not copied to it. To follow deals by value, keep working on the lead. A site that needs a value on the potential must have it added to the screen by its implementer.
 :::
 
 ## What the System Refuses

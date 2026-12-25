@@ -33,7 +33,7 @@ On 2 February 2026 this is how `PT-00203` was born out of `LD-00417`.
 | Lead Source | Remarks and attachments |
 | The whole contact-information block | The **Contacts** grid |
 | The **Assigned To** grid | The master group |
-| The **Products** grid | The currency and the amount behind it |
+| The **Products** grid | The [Deal and Affordability](/modules/crm/sales-pipeline/crm-lead-deal-details) fields, including the currency |
 | The *Converted To Customer* flag and Customer reference | |
 
 ::: warning The campaign does not survive promotion
