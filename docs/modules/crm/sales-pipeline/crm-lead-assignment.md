@@ -73,7 +73,7 @@ When a lead that matches a rule with a time limit gets an owner, by the rule, by
 
 - a Call, Visit, CRM Task, Follow Up, Offer, Analysis, CRM Project, Work Plan or Potential linked to the lead is saved,
 - a [contact attempt](/modules/crm/sales-pipeline/crm-lead-contact-attempts) is logged on the lead, or
-- the lead's stage changes.
+- a user changes the lead's stage. The automatic [return to a stage](/modules/crm/sales-pipeline/crm-lead-reminders#Return-a-future-lead-to-a-stage) does not stop it.
 
 Editing and saving the lead does not stop it. Once stopped, it starts again only when the lead gets a new owner.
 

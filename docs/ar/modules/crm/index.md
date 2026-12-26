@@ -32,6 +32,7 @@ title: خدمة العملاء
   <LandingCard icon="🌱" title="خيوط البيع" link="/ar/modules/crm/sales-pipeline/crm-leads.md" details="تسجيل العميل المحتمل وتصنيفه وإسناده، والمنتجات التي يهتم بها." />
   <LandingCard icon="🚦" title="مراحل العميل المرتقب" link="/ar/modules/crm/sales-pipeline/crm-lead-stages.md" details="مراحل خيط البيع الخاصة بك، وشروط كل انتقال ومن يحق له، والمواعيد، وسجل المراحل." />
   <LandingCard icon="☎️" title="محاولات التواصل مع العميل المرتقب" link="/ar/modules/crm/sales-pipeline/crm-lead-contact-attempts.md" details="تسجيل كل مكالمة أو رسالة واتساب، وأي المحاولات تُحتسب، واشتراطها قبل المرحلة." />
+  <LandingCard icon="⏰" title="تذكيرات العميل المرتقب" link="/ar/modules/crm/sales-pipeline/crm-lead-reminders.md" details="تنبيه الموظف المسئول في موعد محدد، وإعادة العملاء المؤجلين إلى مرحلة، والتذكير بالمحاولة التالية." />
   <LandingCard icon="🗂️" title="لوحة خيوط البيع" link="/ar/modules/crm/sales-pipeline/crm-lead-board.md" details="خيوط البيع كبطاقات في عمود لكل مرحلة: نقلها، ومعنى ألوان البطاقات." />
   <LandingCard icon="💰" title="تفاصيل الصفقة في خيط البيع" link="/ar/modules/crm/sales-pipeline/crm-lead-deal-details.md" details="طريقة السداد، وقيمة الصفقة من المنتجات وقوائم الأسعار، والقدرة الشرائية لعملاء التمويل." />
   <LandingCard icon="👤" title="توزيع العملاء المرتقبين" link="/ar/modules/crm/sales-pipeline/crm-lead-assignment.md" details="قواعد تحدد الموظف المسئول عن كل خيط بيع، والنقل التلقائي، وطلبات الإسناد." />

@@ -28,6 +28,7 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 | **كود الدولة الافتراضي لأرقام الهواتف** | Default Phone Country Code | `value.defaultPhoneCountryCode` | مثل `+966`. يجعل الرقم المحلي يطابق الرقم نفسه مكتوباً بكود الدولة، في قنوات الاستقبال وفي توزيع العملاء المرتقبين. راجع [قنوات استقبال العملاء المرتقبين](/ar/modules/crm/sales-pipeline/crm-lead-channels). |
 | **عدد الأيام بين محاولات التواصل** | Days Between Contact Attempts | `value.daysBetweenContactAttempts` | محاولة التواصل الأقرب من هذا العدد إلى محاولة محسوبة تُحفظ ولا تُحتسب. راجع [محاولات التواصل](/ar/modules/crm/sales-pipeline/crm-lead-contact-attempts). |
 | **عدم احتساب محاولتين في نفس الساعة** | Do Not Count Attempts At The Same Hour | `value.contactAttemptsAtDifferentHours` | المحاولة التي تقع في ساعة اليوم نفسها لمحاولة محسوبة تُحفظ ولا تُحتسب. |
+| **إنشاء تذكير بموعد المحاولة التالية عند عدم الرد** | Set A Reminder For The Next Attempt When There Is No Answer | `value.remindOfNextContactAttempt` | المحاولة التي لم يتم الرد عليها تنشئ تذكيراً في موعد المحاولة التالية. غير مفعّل افتراضياً. راجع [تذكيرات العميل المرتقب](/ar/modules/crm/sales-pipeline/crm-lead-reminders). |
 
 ![تبويب الإعدادات في إعدادات خدمة العملاء](images/config/crm-settings-tab-ar.png)
 

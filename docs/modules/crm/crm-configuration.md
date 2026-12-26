@@ -28,6 +28,7 @@ Two of the options change how staff enter data every day, so it is worth setting
 | **Default Phone Country Code** | كود الدولة الافتراضي لأرقام الهواتف | `value.defaultPhoneCountryCode` | For example `+966`. Lets a local number match the same number written with its country code, in lead channels and lead assignment. See [Phone matching](/modules/crm/sales-pipeline/crm-lead-channels#Phone-matching). |
 | **Days Between Contact Attempts** | عدد الأيام بين محاولات التواصل | `value.daysBetweenContactAttempts` | A lead contact attempt closer than this to a counted one is saved but not counted. See [Contact Attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts#Which-attempts-count). |
 | **Do Not Count Attempts At The Same Hour** | عدم احتساب محاولتين في نفس الساعة | `value.contactAttemptsAtDifferentHours` | An attempt in the same clock hour as a counted one is saved but not counted. |
+| **Set A Reminder For The Next Attempt When There Is No Answer** | إنشاء تذكير بموعد المحاولة التالية عند عدم الرد | `value.remindOfNextContactAttempt` | An attempt with no answer gives the lead a reminder on its next attempt date. Off by default. See [Lead Reminders](/modules/crm/sales-pipeline/crm-lead-reminders#Remind-of-the-next-contact-attempt). |
 
 ![The Settings tab of CRM Settings](../../ar/modules/crm/images/config/crm-settings-tab-en.png)
 

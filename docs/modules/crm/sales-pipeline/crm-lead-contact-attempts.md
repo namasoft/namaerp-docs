@@ -29,7 +29,7 @@ The rest of the group is read-only and recalculated on every save:
 |---|---|
 | Counted Attempts - `contactAttemptsCount` | How many attempts count |
 | Last Contact Attempt - `lastContactAttemptOn` | The time of the latest attempt, counted or not |
-| Next Attempt Date - `nextContactAttemptDate` | The last counted attempt plus *Days Between Contact Attempts*. Empty when that setting is empty, the customer responded, or the lead is not [open](/modules/crm/sales-pipeline/crm-lead-assignment#What-counts-as-an-open-lead). No alert is sent; filter the lead list by it |
+| Next Attempt Date - `nextContactAttemptDate` | The last counted attempt plus *Days Between Contact Attempts*. Empty when that setting is empty, the customer responded, or the lead is not [open](/modules/crm/sales-pipeline/crm-lead-assignment#What-counts-as-an-open-lead). Filter the lead list by it, or [set a reminder automatically](/modules/crm/sales-pipeline/crm-lead-reminders#Remind-of-the-next-contact-attempt) |
 | Customer Responded - `customerResponded` | At least one attempt has the result Responded |
 
 ### Several leads at once

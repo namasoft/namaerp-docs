@@ -29,7 +29,7 @@ menu: خدمة العملاء ← الدعم ← خيط بيع
 |---|---|
 | عدد المحاولات المحسوبة (Counted Attempts) - `contactAttemptsCount` | عدد المحاولات التي احتُسبت |
 | آخر محاولة تواصل (Last Contact Attempt) - `lastContactAttemptOn` | وقت أحدث محاولة، سواء احتُسبت أم لا |
-| موعد المحاولة التالية (Next Attempt Date) - `nextContactAttemptDate` | آخر محاولة محسوبة مضافاً إليها *عدد الأيام بين محاولات التواصل*. يكون فارغاً إذا كان هذا الإعداد فارغاً، أو رد العميل، أو لم يكن خيط البيع [مفتوحاً](/ar/modules/crm/sales-pipeline/crm-lead-assignment). ولا يصل أي تنبيه؛ استخدمه في فلترة قائمة خيوط البيع |
+| موعد المحاولة التالية (Next Attempt Date) - `nextContactAttemptDate` | آخر محاولة محسوبة مضافاً إليها *عدد الأيام بين محاولات التواصل*. يكون فارغاً إذا كان هذا الإعداد فارغاً، أو رد العميل، أو لم يكن خيط البيع [مفتوحاً](/ar/modules/crm/sales-pipeline/crm-lead-assignment). استخدمه في فلترة قائمة خيوط البيع، أو فعّل [التذكير التلقائي](/ar/modules/crm/sales-pipeline/crm-lead-reminders) |
 | رد العميل (Customer Responded) - `customerResponded` | توجد محاولة واحدة على الأقل نتيجتها رد العميل |
 
 ### لعدة خيوط بيع دفعة واحدة

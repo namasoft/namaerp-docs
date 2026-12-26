@@ -17,7 +17,7 @@ If more boards were added to the list, the button opens a menu; choose **Lead St
 The board shows the same leads as the list: the same criteria, quick filters, sorting and permissions apply. Print, export, delete, the **More** menu and the actions on ticked records, such as **Change Stage** and **Auto-Assign**, are hidden on the board. Return to the list to use them.
 
 ::: warning Board View is missing after an update
-On a database that existed before this feature, regenerate the default screens of `CRMLead` and `CRMLeadStage`. The update that added support for several boards needs `CRMLead` regenerated again, and so does the one that added the column totals.
+On a database that existed before this feature, regenerate the default screens of `CRMLead` and `CRMLeadStage`. The update that added support for several boards needs `CRMLead` regenerated again, and so do the ones that added the column totals and the reminder bell.
 :::
 
 ## Columns
@@ -31,6 +31,8 @@ On a database that existed before this feature, regenerate the default screens o
 ## Cards
 
 A card shows the lead's name, code, mobile, responsible employee, main product, deal value, days in the current stage and **Stage Due Date**. Press it to open the lead.
+
+A bell shows that the lead has a [reminder](/modules/crm/sales-pipeline/crm-lead-reminders); hold the pointer over it to read the time and the reason. When the reminder is due, the bell turns red and the card shakes. *Won* and *Lost* columns show no bell.
 
 The colour of the card's edge:
 

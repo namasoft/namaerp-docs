@@ -66,6 +66,8 @@ Below the header, a separate group holds **Lead Stage** (مرحلة العميل
 
 The **Contact** group logs each call or WhatsApp message and shows how many attempts count, the next attempt date and whether the customer responded. See [Contact Attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts).
 
+The **Reminder** group sets a time and a reason to be notified about the lead. See [Lead Reminders](/modules/crm/sales-pipeline/crm-lead-reminders).
+
 ### The statuses
 
 **Status** has twelve values and no transition rules — any status can follow any other, and nothing is set automatically except by a Call or a Visit.
@@ -128,7 +130,7 @@ Assigning a lead raises no e-mail, no alert, no task and no reminder. The assign
 
 ## The Related Records Tab
 
-The third tab is entirely read-only: the **Contacts** generated from this lead, the **CRM Tasks**, **CRM Calls** and **Visits** that point at it, the **Assigning History** described above, the [Stage History](/modules/crm/sales-pipeline/crm-lead-stages#Stage-history), the [Contact Attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts#Contact-Attempts-history), and the [Incoming Messages](/modules/crm/sales-pipeline/crm-lead-channels#Incoming-messages-and-Retry) of lead channels. Nothing on this tab can be edited; it is the "what has happened to this lead" view.
+The third tab is entirely read-only: the **Contacts** generated from this lead, the **CRM Tasks**, **CRM Calls** and **Visits** that point at it, the **Assigning History** described above, the [Stage History](/modules/crm/sales-pipeline/crm-lead-stages#Stage-history), the [Contact Attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts#Contact-Attempts-history), the [Reminders History](/modules/crm/sales-pipeline/crm-lead-reminders#Reminders-History), and the [Incoming Messages](/modules/crm/sales-pipeline/crm-lead-channels#Incoming-messages-and-Retry) of lead channels. Nothing on this tab can be edited; it is the "what has happened to this lead" view.
 
 ## The Actions Tab
 

@@ -30,6 +30,7 @@ If you define no stages, nothing changes on the lead.
 | Default Stage For New Leads - `defaultForNewLeads` | A new lead saved without a stage gets this one. Only one stage can have it |
 | Requires Change Reason - `changeReasonRequired` | A lead cannot move to this stage without a **Stage Change Reason**. Checked on every save that moves an existing lead; a new lead created in this stage needs no reason |
 | Requires Customer Response - `customerResponseRequired`, Minimum Contact Attempts - `minContactAttempts` | Require [contact attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts#Require-contact-before-a-stage) before a lead enters this stage |
+| Return To Stage When Reminder Is Due - `returnToStage` | When the lead's reminder is due, the lead moves to this stage by itself. See [Return a future lead to a stage](/modules/crm/sales-pipeline/crm-lead-reminders#Return-a-future-lead-to-a-stage) |
 
 3. In **Allowed Next Stages** - `allowedNextStages`, list the stages a lead can move to from this one. Leave the grid empty to allow any stage.
 4. Add **Movement Rules** and **Who Can Move Leads** lines where you need them (below).
