@@ -85,7 +85,7 @@ Below the header, a separate group holds **Lead Stage** (مرحلة العميل
 
 **Lead Source** offers Cold Call, Existing Customer, Self Generated, Employee, Partner, Public Relations, Direct Mail, Conference, Trade Show, Web site, Word Of Mouth, Campaign, Mediator, Grant, Social Networks and Other. **Platform** offers Broker, WhatsApp, SMS Campaign, Customer Call Center, Owner, Freelance, Personal, Hotline, Walk-In, Instagram, Google, Outdoor, Facebook, Empty Platform and three spare labels. **Lead Type** offers only Fresh, Cold Call (which reads **اتصال ارتجالي** in Arabic) and three spare labels.
 
-Leads can also arrive on their own from Facebook lead forms, with **Lead Source** set to Social Networks — see [Facebook Lead Ads](/modules/crm/sales-pipeline/crm-facebook-lead-ads.md).
+Leads can also arrive on their own: from the website, WhatsApp or a call center through [Lead Channels](/modules/crm/sales-pipeline/crm-lead-channels), and from Facebook lead forms, with **Lead Source** set to Social Networks — see [Facebook Lead Ads](/modules/crm/sales-pipeline/crm-facebook-lead-ads.md).
 
 ## The Contacts Grid, and Real Contact Records
 
@@ -126,7 +126,7 @@ Assigning a lead raises no e-mail, no alert, no task and no reminder. The assign
 
 ## The Related Records Tab
 
-The third tab is entirely read-only: the **Contacts** generated from this lead, the **CRM Tasks**, **CRM Calls** and **Visits** that point at it, the **Assigning History** described above, and the [Stage History](/modules/crm/sales-pipeline/crm-lead-stages#Stage-history). Nothing on this tab can be edited; it is the "what has happened to this lead" view.
+The third tab is entirely read-only: the **Contacts** generated from this lead, the **CRM Tasks**, **CRM Calls** and **Visits** that point at it, the **Assigning History** described above, the [Stage History](/modules/crm/sales-pipeline/crm-lead-stages#Stage-history), and the [Incoming Messages](/modules/crm/sales-pipeline/crm-lead-channels#Incoming-messages-and-Retry) of lead channels. Nothing on this tab can be edited; it is the "what has happened to this lead" view.
 
 ## The Actions Tab
 

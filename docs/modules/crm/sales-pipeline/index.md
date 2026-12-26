@@ -7,6 +7,7 @@
   - [Lead Pipeline Board](/modules/crm/sales-pipeline/crm-lead-board.md)
   - [Lead Deal Details](/modules/crm/sales-pipeline/crm-lead-deal-details.md)
   - [Lead Assignment](/modules/crm/sales-pipeline/crm-lead-assignment.md)
+  - [Lead Channels](/modules/crm/sales-pipeline/crm-lead-channels.md)
   - [Facebook Lead Ads](/modules/crm/sales-pipeline/crm-facebook-lead-ads.md)
   - [Potentials](/modules/crm/sales-pipeline/crm-potentials.md)
   - [Converting a Lead](/modules/crm/sales-pipeline/crm-lead-conversion.md)

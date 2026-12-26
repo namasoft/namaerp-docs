@@ -34,6 +34,7 @@ Chasing a lead from first contact to a customer record — and what the pipeline
   <LandingCard icon="🗂️" title="Lead Pipeline Board" link="/modules/crm/sales-pipeline/crm-lead-board.md" details="Leads as cards in one column per stage: moving them, and what the card colours mean." />
   <LandingCard icon="💰" title="Lead Deal Details" link="/modules/crm/sales-pipeline/crm-lead-deal-details.md" details="Payment type, deal value from products and price lists, and what a finance customer can afford." />
   <LandingCard icon="👤" title="Lead Assignment" link="/modules/crm/sales-pipeline/crm-lead-assignment.md" details="Rules that give each lead its responsible employee, automatic transfer, and assignment requests." />
+  <LandingCard icon="📥" title="Lead Channels" link="/modules/crm/sales-pipeline/crm-lead-channels.md" details="Leads created automatically from the website, WhatsApp and calls, matched by phone, with a log and Retry." />
   <LandingCard icon="📣" title="Facebook Lead Ads" link="/modules/crm/sales-pipeline/crm-facebook-lead-ads.md" details="Saving every Facebook lead-form submission as a lead or potential, the moment it arrives." />
   <LandingCard icon="📈" title="Potentials" link="/modules/crm/sales-pipeline/crm-potentials.md" details="Promoting a lead to a live opportunity, and what the sales stage does and does not drive." />
   <LandingCard icon="🔄" title="Converting a Lead" link="/modules/crm/sales-pipeline/crm-lead-conversion.md" details="What each conversion button actually produces — including the quotation that arrives empty." />

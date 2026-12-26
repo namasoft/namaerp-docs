@@ -25,6 +25,7 @@ Two of the options change how staff enter data every day, so it is worth setting
 | **Calculate Affordability Of Finance Leads** | حساب القدرة الشرائية لعملاء التمويل | `value.calculateAffordability` | Calculates the highest price a finance lead can afford, and its grade. Off by default. Regenerate the default screens of `CRMLead` after changing it. See [Affordability of finance leads](/modules/crm/sales-pipeline/crm-lead-deal-details#Affordability-of-finance-leads). |
 | **Medium Affordability Excess Percentage** | نسبة الزيادة المقبولة للقدرة المتوسطة | `value.mediumAffordabilityPercent` | How far the deal value can exceed that price and still be graded Medium. Empty or 0 means 35%. |
 | **Affordability Query** / **Affordability Script** | استعلام أعلى سعر يتحمله العميل / كود Groovy لأعلى سعر يتحمله العميل | `value.affordabilityQuery`, `value.affordabilityScript` | Your own equation, in SQL or Groovy. Fill one at most; if both are empty, the default equation is used. See [Your own equation](/modules/crm/sales-pipeline/crm-lead-deal-details#Your-own-equation). |
+| **Default Phone Country Code** | كود الدولة الافتراضي لأرقام الهواتف | `value.defaultPhoneCountryCode` | For example `+966`. Lets a local number match the same number written with its country code, in lead channels and lead assignment. See [Phone matching](/modules/crm/sales-pipeline/crm-lead-channels#Phone-matching). |
 
 ![The Settings tab of CRM Settings](../../ar/modules/crm/images/config/crm-settings-tab-en.png)
 

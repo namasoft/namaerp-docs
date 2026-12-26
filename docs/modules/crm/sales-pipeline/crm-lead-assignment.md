@@ -44,7 +44,7 @@ If a rule has both a criteria and a query, both must match. A rule with neither 
 
 ### Returning customers
 
-The previous lead is the most recently created other lead that has a Responsible Employee and the same **Customer**, or exactly the same phone number in Mobile, Telephone 1 or Telephone 2. Whether that lead is open, won or lost decides which of the three fields applies:
+The previous lead is the most recently created other lead that has a Responsible Employee and the same **Customer**, or the same phone number in Mobile, Telephone 1 or Telephone 2, [however it is written](/modules/crm/sales-pipeline/crm-lead-channels#Phone-matching). Whether that lead is open, won or lost decides which of the three fields applies:
 
 - **Same Employee**: its owner gets the new lead, even above their Maximum Open Leads. If that employee is not in the rule's Employees grid, the assignment method decides.
 - **Different Employee**: its owner is skipped.
@@ -52,7 +52,7 @@ The previous lead is the most recently created other lead that has a Responsible
 
 ## When a lead is assigned
 
-- **A new lead saved with no Responsible Employee** gets one from the first matching rule, from any source: the screen, an import or the REST API. An employee entered by hand is kept.
+- **A new lead saved with no Responsible Employee** gets one from the first matching rule, from any source: the screen, an import, the REST API or a [lead channel](/modules/crm/sales-pipeline/crm-lead-channels). An employee entered by hand is kept.
 - If no employee in the rule can receive the lead, it is saved without an owner.
 - **Existing leads without an owner are not assigned when they are saved again.** Use Auto-Assign.
 - While at least one rule is active, *fill Responsible Employee With Current Employee* in [CRM Settings](/modules/crm/crm-configuration) is applied only to new leads that match no rule.

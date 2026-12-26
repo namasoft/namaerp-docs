@@ -34,6 +34,7 @@ title: خدمة العملاء
   <LandingCard icon="🗂️" title="لوحة خيوط البيع" link="/ar/modules/crm/sales-pipeline/crm-lead-board.md" details="خيوط البيع كبطاقات في عمود لكل مرحلة: نقلها، ومعنى ألوان البطاقات." />
   <LandingCard icon="💰" title="تفاصيل الصفقة في خيط البيع" link="/ar/modules/crm/sales-pipeline/crm-lead-deal-details.md" details="طريقة السداد، وقيمة الصفقة من المنتجات وقوائم الأسعار، والقدرة الشرائية لعملاء التمويل." />
   <LandingCard icon="👤" title="توزيع العملاء المرتقبين" link="/ar/modules/crm/sales-pipeline/crm-lead-assignment.md" details="قواعد تحدد الموظف المسئول عن كل خيط بيع، والنقل التلقائي، وطلبات الإسناد." />
+  <LandingCard icon="📥" title="قنوات استقبال العملاء المرتقبين" link="/ar/modules/crm/sales-pipeline/crm-lead-channels.md" details="خيوط بيع تُنشأ تلقائياً من الموقع وواتساب والمكالمات، بمطابقة رقم الهاتف، مع سجل وإعادة معالجة." />
   <LandingCard icon="📣" title="إعلانات فيسبوك لجمع العملاء المحتملين" link="/ar/modules/crm/sales-pipeline/crm-facebook-lead-ads.md" details="حفظ كل نموذج تسجيل من فيسبوك كخيط بيع أو فرصة لحظة وصوله." />
   <LandingCard icon="📈" title="الفرص" link="/ar/modules/crm/sales-pipeline/crm-potentials.md" details="ترقية خيط البيع إلى فرصة قائمة، وماذا تقود مرحلة البيع وماذا لا تقود." />
   <LandingCard icon="🔄" title="تحويل خيط البيع" link="/ar/modules/crm/sales-pipeline/crm-lead-conversion.md" details="ماذا ينتج كل زر تحويل فعلاً — بما في ذلك عرض السعر الذي يصل فارغاً." />

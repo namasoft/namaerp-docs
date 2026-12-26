@@ -18,6 +18,7 @@
 | مرحلة العميل المرتقب (Lead Stage) | خدمة العملاء ← الدعم ← مرحلة العميل المرتقب |
 | [قاعدة توزيع العملاء المرتقبين](/ar/modules/crm/sales-pipeline/crm-lead-assignment) (Lead Assignment Rule) | خدمة العملاء ← الدعم ← قاعدة توزيع العملاء المرتقبين |
 | [طلب إسناد عميل مرتقب](/ar/modules/crm/sales-pipeline/crm-lead-assignment) (Lead Assignment Request) | خدمة العملاء ← الدعم ← طلب إسناد عميل مرتقب |
+| [قناة استقبال العملاء المرتقبين](/ar/modules/crm/sales-pipeline/crm-lead-channels) (Lead Channel) | خدمة العملاء ← الدعم ← قناة استقبال العملاء المرتقبين |
 | فرصة (CRM Potential) | خدمة العملاء ← التسويق ← فرصة |
 | CRM عرض (Offer) | خدمة العملاء ← التسويق ← CRM عرض |
 | تحليل (Analysis) | خدمة العملاء ← التسويق ← تحليل |
