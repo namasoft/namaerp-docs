@@ -143,6 +143,12 @@ You type the rows in yourself, one by one. For a survey built from a question te
 [the Questionnaire screens](/modules/crm/questionnaires/crm-questionnaire-templates). The question
 column's English heading reads **Criteria** on screen; it holds the question.
 
+## Call direction and contact attempts
+
+**Call Direction** (*اتجاه المكالمة*) - `callDirection` is Incoming or Outgoing. An *Outgoing* call whose
+Related To is a lead is also added to that lead's [Contact Attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts#Call-documents), with **Answered**
+as its result. A call with no direction is not counted as an attempt.
+
 ## The buttons
 
 | Button | What it does |
@@ -157,11 +163,8 @@ CRM, it is generic to the whole ERP, and the user has to press it.
 
 ## What is not on the Call screen
 
-Two absences surprise people, so it is worth naming them:
+One absence surprises people, so it is worth naming:
 
-- **There is no incoming/outgoing indicator.** The underlying data has a call-direction concept and
-  it is fully translated, but it is not placed on the screen, so there is no supported way to record
-  whether a call was inbound or outbound. Use the Description if you need to note it.
 - **There is no From Document box.** When a Call is produced by a
   [Work Plan](/modules/crm/activities/crm-work-plans) the link is recorded, but only the plan side of
   it is visible: the plan's line shows its **Generated Document**, while the Call gives no on-screen

@@ -26,6 +26,8 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 | **نسبة الزيادة المقبولة للقدرة المتوسطة** | Medium Affordability Excess Percentage | `value.mediumAffordabilityPercent` | مقدار ما يمكن أن تزيد به قيمة الصفقة على ذلك السعر ويبقى التصنيف متوسطاً. والفارغ أو 0 يعني 35%. |
 | **استعلام أعلى سعر يتحمله العميل** / **كود Groovy لأعلى سعر يتحمله العميل** | Affordability Query / Affordability Script | `value.affordabilityQuery`، `value.affordabilityScript` | معادلتك الخاصة بـ SQL أو Groovy. املأ واحداً على الأكثر؛ وإذا كان الاثنان فارغين تُستخدم المعادلة الافتراضية. راجع [تفاصيل الصفقة في خيط البيع](/ar/modules/crm/sales-pipeline/crm-lead-deal-details). |
 | **كود الدولة الافتراضي لأرقام الهواتف** | Default Phone Country Code | `value.defaultPhoneCountryCode` | مثل `+966`. يجعل الرقم المحلي يطابق الرقم نفسه مكتوباً بكود الدولة، في قنوات الاستقبال وفي توزيع العملاء المرتقبين. راجع [قنوات استقبال العملاء المرتقبين](/ar/modules/crm/sales-pipeline/crm-lead-channels). |
+| **عدد الأيام بين محاولات التواصل** | Days Between Contact Attempts | `value.daysBetweenContactAttempts` | محاولة التواصل الأقرب من هذا العدد إلى محاولة محسوبة تُحفظ ولا تُحتسب. راجع [محاولات التواصل](/ar/modules/crm/sales-pipeline/crm-lead-contact-attempts). |
+| **عدم احتساب محاولتين في نفس الساعة** | Do Not Count Attempts At The Same Hour | `value.contactAttemptsAtDifferentHours` | المحاولة التي تقع في ساعة اليوم نفسها لمحاولة محسوبة تُحفظ ولا تُحتسب. |
 
 ![تبويب الإعدادات في إعدادات خدمة العملاء](images/config/crm-settings-tab-ar.png)
 

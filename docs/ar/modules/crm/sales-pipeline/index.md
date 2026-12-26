@@ -4,6 +4,7 @@
   - [نظرة عامة على مسار البيع](/ar/modules/crm/sales-pipeline/crm-pipeline-overview.md)
   - [خيوط البيع](/ar/modules/crm/sales-pipeline/crm-leads.md)
   - [مراحل العميل المرتقب (Lead Stages)](/ar/modules/crm/sales-pipeline/crm-lead-stages.md)
+  - [محاولات التواصل مع العميل المرتقب (Contact Attempts)](/ar/modules/crm/sales-pipeline/crm-lead-contact-attempts.md)
   - [لوحة خيوط البيع (Pipeline Board)](/ar/modules/crm/sales-pipeline/crm-lead-board.md)
   - [تفاصيل الصفقة في خيط البيع (Lead Deal Details)](/ar/modules/crm/sales-pipeline/crm-lead-deal-details.md)
   - [توزيع العملاء المرتقبين وإسنادهم (Lead Assignment)](/ar/modules/crm/sales-pipeline/crm-lead-assignment.md)

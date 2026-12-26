@@ -31,6 +31,7 @@ Chasing a lead from first contact to a customer record — and what the pipeline
   <LandingCard icon="🎯" title="The Sales Pipeline" link="/modules/crm/sales-pipeline/crm-pipeline-overview.md" details="The real chain from lead to customer, and why offers, analysis and projects sit outside it." />
   <LandingCard icon="🌱" title="Leads" link="/modules/crm/sales-pipeline/crm-leads.md" details="Capturing a prospect, classifying it, assigning it, and the products it is interested in." />
   <LandingCard icon="🚦" title="Lead Stages" link="/modules/crm/sales-pipeline/crm-lead-stages.md" details="Your own lead stages, the rules and users that control each move, due dates and the stage history." />
+  <LandingCard icon="☎️" title="Contact Attempts" link="/modules/crm/sales-pipeline/crm-lead-contact-attempts.md" details="Logging each call or WhatsApp to a lead, which attempts count, and requiring them before a stage." />
   <LandingCard icon="🗂️" title="Lead Pipeline Board" link="/modules/crm/sales-pipeline/crm-lead-board.md" details="Leads as cards in one column per stage: moving them, and what the card colours mean." />
   <LandingCard icon="💰" title="Lead Deal Details" link="/modules/crm/sales-pipeline/crm-lead-deal-details.md" details="Payment type, deal value from products and price lists, and what a finance customer can afford." />
   <LandingCard icon="👤" title="Lead Assignment" link="/modules/crm/sales-pipeline/crm-lead-assignment.md" details="Rules that give each lead its responsible employee, automatic transfer, and assignment requests." />

@@ -75,7 +75,7 @@ The honest summary is that the pipeline half of CRM (Lead → Potential → Cust
 
 ## Sales Stage and Probability Are Labels
 
-For stages you define yourself, with rules, due dates and a history, use [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages) on the Lead, and work through them on the [pipeline board](/modules/crm/sales-pipeline/crm-lead-board). The rest of this section is about the separate **Sales Stage** field.
+For stages you define yourself, with rules, due dates and a history, use [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages) on the Lead, and work through them on the [pipeline board](/modules/crm/sales-pipeline/crm-lead-board). A stage can also require [contact attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts). The rest of this section is about the separate **Sales Stage** field.
 
 The Lead and the Potential both carry a **Sales Stage** (مرحلة البيع) with twelve values — Prospecting, Qualification, Needs Analysis, Value Proposition, Decision Makers, Perception Analysis, Price Quote, Review, Closed Won, Closed Lost, Contract Preparation and Price Negotiation — and a **Probability(%)** (الاحتمالية (%)) box beside it.
 

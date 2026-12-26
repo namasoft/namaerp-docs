@@ -29,6 +29,7 @@ menu: خدمة العملاء ← الدعم ← مرحلة العميل الم�
 | أقصى عدد أيام في المرحلة لعملاء التمويل (Maximum Days In Stage For Finance Leads) - `financeMaxDaysInStage` | يُستخدم بدلاً من الحقل السابق إذا كانت [طريقة السداد](/ar/modules/crm/sales-pipeline/crm-lead-deal-details) في خيط البيع هي التمويل. وإذا كان فارغاً أو 0 يُستخدم الحقل السابق |
 | المرحلة الافتراضية للعملاء المرتقبين الجدد (Default Stage For New Leads) - `defaultForNewLeads` | يأخذها خيط البيع الجديد إذا حُفظ بلا مرحلة. ولا تحملها إلا مرحلة واحدة |
 | سبب تغيير المرحلة إجباري (Requires Change Reason) - `changeReasonRequired` | لا ينتقل خيط البيع إلى هذه المرحلة بلا **سبب تغيير المرحلة**. ويُفحص مع كل حفظ ينقل خيط بيع موجوداً؛ وخيط البيع الجديد الذي يُنشأ في هذه المرحلة لا يحتاج إلى سبب |
+| يتطلب رد العميل (Requires Customer Response) - `customerResponseRequired`، الحد الأدنى لمحاولات التواصل (Minimum Contact Attempts) - `minContactAttempts` | يشترطان [محاولات التواصل](/ar/modules/crm/sales-pipeline/crm-lead-contact-attempts) قبل دخول خيط البيع هذه المرحلة |
 
 3. في جدول **المراحل التالية المسموح بها** - `allowedNextStages` أدخل المراحل التي يمكن الانتقال إليها من هذه المرحلة. اترك الجدول فارغاً للسماح بأي مرحلة.
 4. أضف سطور **شروط الانتقال** و**المستخدمون المسموح أو الممنوع انتقالهم** عند الحاجة (انظر أدناه).

@@ -4,6 +4,7 @@
   - [Sales Pipeline Overview](/modules/crm/sales-pipeline/crm-pipeline-overview.md)
   - [Leads](/modules/crm/sales-pipeline/crm-leads.md)
   - [Lead Stages](/modules/crm/sales-pipeline/crm-lead-stages.md)
+  - [Contact Attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts.md)
   - [Lead Pipeline Board](/modules/crm/sales-pipeline/crm-lead-board.md)
   - [Lead Deal Details](/modules/crm/sales-pipeline/crm-lead-deal-details.md)
   - [Lead Assignment](/modules/crm/sales-pipeline/crm-lead-assignment.md)

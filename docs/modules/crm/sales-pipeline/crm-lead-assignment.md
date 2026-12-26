@@ -71,7 +71,8 @@ When a lead that matches a rule with a time limit gets an owner, by the rule, by
 
 **The limit stops** (Action Due is emptied) when:
 
-- a Call, Visit, CRM Task, Follow Up, Offer, Analysis, CRM Project, Work Plan or Potential linked to the lead is saved, or
+- a Call, Visit, CRM Task, Follow Up, Offer, Analysis, CRM Project, Work Plan or Potential linked to the lead is saved,
+- a [contact attempt](/modules/crm/sales-pipeline/crm-lead-contact-attempts) is logged on the lead, or
 - the lead's stage changes.
 
 Editing and saving the lead does not stop it. Once stopped, it starts again only when the lead gets a new owner.

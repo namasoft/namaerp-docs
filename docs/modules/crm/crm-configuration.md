@@ -26,6 +26,8 @@ Two of the options change how staff enter data every day, so it is worth setting
 | **Medium Affordability Excess Percentage** | نسبة الزيادة المقبولة للقدرة المتوسطة | `value.mediumAffordabilityPercent` | How far the deal value can exceed that price and still be graded Medium. Empty or 0 means 35%. |
 | **Affordability Query** / **Affordability Script** | استعلام أعلى سعر يتحمله العميل / كود Groovy لأعلى سعر يتحمله العميل | `value.affordabilityQuery`, `value.affordabilityScript` | Your own equation, in SQL or Groovy. Fill one at most; if both are empty, the default equation is used. See [Your own equation](/modules/crm/sales-pipeline/crm-lead-deal-details#Your-own-equation). |
 | **Default Phone Country Code** | كود الدولة الافتراضي لأرقام الهواتف | `value.defaultPhoneCountryCode` | For example `+966`. Lets a local number match the same number written with its country code, in lead channels and lead assignment. See [Phone matching](/modules/crm/sales-pipeline/crm-lead-channels#Phone-matching). |
+| **Days Between Contact Attempts** | عدد الأيام بين محاولات التواصل | `value.daysBetweenContactAttempts` | A lead contact attempt closer than this to a counted one is saved but not counted. See [Contact Attempts](/modules/crm/sales-pipeline/crm-lead-contact-attempts#Which-attempts-count). |
+| **Do Not Count Attempts At The Same Hour** | عدم احتساب محاولتين في نفس الساعة | `value.contactAttemptsAtDifferentHours` | An attempt in the same clock hour as a counted one is saved but not counted. |
 
 ![The Settings tab of CRM Settings](../../ar/modules/crm/images/config/crm-settings-tab-en.png)
 
