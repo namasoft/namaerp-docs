@@ -5,6 +5,6 @@ left join Customer c on c.id = i.customer_id
 where i.commitedBefore = 1
   and {[xBetween],i.valueDate,fromDate,toDate}
   and {x=,b.code,branchCode}
-  and {xIN,i.legalEntity_id,accessibleLegalEntityIds}
-  and {xIN,i.branch_id,accessibleBranchIds}
+  and ({legalEntityNotUsedInSecurity} = 1 or {xIN,i.legalEntity_id,accessibleLegalEntityIds})
+  and ({branchNotUsedInSecurity} = 1 or {xIN,i.branch_id,accessibleBranchIds})
 order by i.valueDate desc, i.code desc

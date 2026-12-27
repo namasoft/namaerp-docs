@@ -66,7 +66,8 @@ counter sale (`nama.editor` + print), invoice export (CSV, email, outside servic
 
 **SQL (`server/<name>.sql`)**
 - One `SELECT`. Parameters as `{name}`; optional filters as `{x=,col,name}` / `{xIN,col,name}`.
-- The user is `{loginEmployeeId}`, `{loginUserId}`; filter by `{xIN,t.branch_id,accessibleBranchIds}` and siblings.
+- The user is `{loginEmployeeId}`, `{loginUserId}`; filter documents by
+  `({branchNotUsedInSecurity} = 1 or {xIN,t.branch_id,accessibleBranchIds})` and the same for `legalEntity`, and by `commitedBefore = 1`.
   An SQL endpoint reads the tables as they are: it applies no security of its own.
 - Alias every expression. `FOR JSON` writes binary ids as base64: send ids as `convert(varchar(32), x.id, 2)`.
 
@@ -75,12 +76,14 @@ counter sale (`nama.editor` + print), invoice export (CSV, email, outside servic
   `WebAppRequest` or `nama`.
 - `nama` is **not bound by the user's security**: the endpoint decides who may do what. Take the employee from
   `nama.employee`, never from the body; price with `nama.price`, never from the body.
-- `nama.find` to read; `nama.edit` only when you will save (an opened record that is not saved fails the call);
+- `nama.find` to read; `nama.edit` only when you will save (an opened record that is not saved fails the call;
+  a record with a draft or a version returned from approval is refused unless you pass `[allowDraft: true]`);
   `nama.set` to set fields; `record.details << nama.newLine(record, 'details', [...])` (a new line is not added by itself,
   and gets nothing from its item: set its unit `quantity.quantity.primeQty.uom` and price).
 - `nama.save` runs validations and approvals and answers `waitingForApproval`; pass `[confirmed: body.confirmed == true]`
   to answer a question.
-- One call = one transaction. Refuse with `nama.fail('text', 400|403|404)`; never `try` past a refused save.
+- A file: the page sends what `nama.files.upload` returned, and `nama.set(record, 'attachment', body.photo)` takes it as is.
+- One call = one transaction. Refuse with `nama.fail('text', 400|403|404)` (409 means Nama asks a question); never `try` past a refused save.
 - SQL inside Groovy: `nama.sql.rows('... {name} ...', [name: value])` in **single quotes**; a GString query is refused.
 - JSON: Jackson `ObjectMapper` (`groovy.json` is not installed).
 - Return a Map built for the page, or `nama.toMap(record, ['code', 'customer', 'money.netValue'])`.
@@ -89,6 +92,8 @@ counter sale (`nama.editor` + print), invoice export (CSV, email, outside servic
 
 ## Step 5 — Deploy and Test
 
+- Read `warnings` in the answer of every upload: fix each one, or tell the user why it is right as it is. With no Allow line
+  every user can open the app: ask the user who may open it.
 - Nama keeps no versions of a Web App: a push replaces the files for good. The app's repository (git on GitHub, or the
   version control the user prefers) is its only history:
   - New app: create its folder in a repository; if the user has none, recommend one and offer `git init`.

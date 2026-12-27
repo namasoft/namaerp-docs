@@ -510,6 +510,8 @@ nama.ui.busy(true); try { await work(); } finally { nama.ui.busy(false); }
 ```
 
 - `toast` و `confirm` يعرضان نصًا عاديًا؛ والـ HTML في الرسالة يظهر كنص.
+- رسالة `toast` من نوع `success` أو `info` تختفي بعد 4 ثوانٍ، و `warning` بعد 8. أما `error` فتبقى حتى يغلقها المستخدم. والضغط في أي مكان، حتى داخل صفحتك، يغلق الرسائل المفتوحة. ويظهر حتى 5 رسائل معًا.
+- `confirm` تفتح والتركيز على **إلغاء** (أو **لا**)، وتتجاهل Enter في أول نصف ثانية، فلا يجيب عن السؤال زر Enter الذي يرسله قارئ الباركود.
 - نوافذ `pick...` فيها حقل واحد مع **موافق** و **إلغاء**، والأربع تنتهي بالطريقة نفسها: **موافق** تعيد القيمة، و**موافق** والحقل فارغ تعيد `null` (المستخدم مسحه)، و**إلغاء** أو Esc أو زر الإغلاق تعيد `undefined` (أبقِ ما عندك). و `picked == null` صحيح في الحالتين الأخيرتين؛ و `picked === null` في الحقل الممسوح وحده. واستخدم `pickText` و `pickNumber` حيث كانت صفحة قديمة تستدعي `prompt()` الخاصة بالمتصفح: تلك ما زالت تُفتح، لكن كصندوق المتصفح نفسه، خارج لغة نما وألوانه.
 - نوع الكيان في `pickRecord` هو اسم الكيان في [واجهة REST](/ar/integration/nama-erp-api#nZr-aam-aal-mtSfH-lwjh-lbrmjy-API-Browser) وفي عنوان شاشته (`Customer`، `SalesInvoice`، و `User` لمستخدم نما)، لا اسم الجدول. و `value` سجل كما أجاب به `pickRecord`، أو `{code}`.
 - `busy` عدّاد: استدعِ `busy(false)` مرة لكل `busy(true)`. وما دامت نافذة من نما تنتظر المستخدم (`confirm`، نافذة `pick...`، سؤال أو تأكيد من `nama.editor`) يُرفع مؤشر الانتظار، ثم يعود عند إغلاق النافذة.
@@ -551,6 +553,16 @@ await nama.records.save('Customer', {code: 'C-0001', attachment: file});
 ```
 
 `nama.files.upload(file, {fileName})` يرسل `File` أو `Blob` إلى نما وينتهي إلى `{uploadId, fileName, size}`: وهي القيمة التي تُضبط في حقل مرفق. والـ `Blob` يحتاج إلى `fileName`؛ والـ `File` له اسمه. في `nama.records.save` مرّرها كما في المثال. وفي سجل `nama.editor` أسنِدها عند مسار الحقل (`record.attachment = file`) قبل `fieldChanged` أو `save`.
+
+ولحفظ الملف من نقطة نهاية Groovy أرسل الكائن نفسه في جسم JSON، ومرّره إلى `nama.set` كما وصل:
+
+```js
+await nama.app.call('receive', {order: 'SO-0001', photo: file});
+```
+
+```groovy
+nama.set(order, 'attachment', body.photo)
+```
 
 أما `nama.approvals.open` و `canDecide` و `isCandidate` و `showHistory`، و `nama.refreshWidget(element)`، فمشروحة بمثال كامل في [أزرار تنفّذ إجراءات على السجلات](/ar/platform/bi/bi-reference-more-widget-types#zrr-tnfWdh-jrt-aal-lsjlt).
 
@@ -754,7 +766,7 @@ where i.commitedBefore = 1
   and {[xBetween],i.valueDate,fromDate,toDate}
   and {xIN,c.code,customers}
   and {x=,i.branch_id,loginBranchId}
-  and {xIN,i.legalEntity_id,accessibleLegalEntityIds}
+  and ({legalEntityNotUsedInSecurity} = 1 or {xIN,i.legalEntity_id,accessibleLegalEntityIds})
 group by c.code, c.name1, c.name2
 order by netValue desc
 ```
@@ -807,10 +819,11 @@ const rows = await nama.app.call('sales-by-customer', {fromDate: '01-12-2026', t
 - المستخدم: `loginUserId` و `loginUserCode` و `loginUserName1` و `loginUserName2` و `loginEmployeeId`.
 - لكل محدد دخول `<Dim>` من `LegalEntity` و `Sector` و `Branch` و `Department` و `AnalysisSet`:
   - `login<Dim>Id` و `login<Dim>Code` و `login<Dim>AltCode` و `login<Dim>Name1` و `login<Dim>Name2`: المحدد الذي اختاره المستخدم عند الدخول أو بعده في نافذة المحددات (`nama.loginDimensions()`). وكلها `NULL` إذا لم يختر المستخدم شيئًا، فالشرط `{x=,i.branch_id,loginBranchId}` لا يصفّي شيئًا لذلك المستخدم؛
-  - `accessible<Dim>Ids`: قائمة المعرّفات التي تصفّي بها اللوحات والتقارير. استخدمها هكذا: `{xIN,col,accessibleBranchIds}`؛
+  - `accessible<Dim>Ids`: قائمة المعرّفات التي تصفّي بها اللوحات والتقارير. استخدمها مع التالي؛
+  - `<dim>NotUsedInSecurity` (`legalEntityNotUsedInSecurity` و `branchNotUsedInSecurity` ...): قيمته `1` إذا كان هذا المستخدم يرى سجلات كل قيم المحدد، كما في قوائم نما نفسها: المحدد غير مستخدم في الصلاحيات، أو دخل المستخدم دون محدد أو بمحدد عام. و**الشرط الذي يعرض ما تعرضه قوائم نما** هو `({branchNotUsedInSecurity} = 1 or {xIN,i.branch_id,accessibleBranchIds})`. أما القائمة وحدها فتخفي سجلات عن المستخدم الذي دخل بمحدد عام؛
   - `public<Dim>Id`: معرّف القيمة العامة لذلك المحدد.
 - اللغة: `loginLanguage` و `originalLoginLanguage`.
-- ويملأ الخادم كذلك الأسماء التالية، فلا تستخدمها أبدًا لمعاملات من عندك: `guiServerURL` و `externalServerURL` و `currentGUIURL` و `legalEntityNotUsedInSecurity` و `sectorNotUsedInSecurity` و `branchNotUsedInSecurity` و `departmentNotUsedInSecurity` و `analysisSetNotUsedInSecurity`.
+- ويملأ الخادم كذلك الأسماء التالية، فلا تستخدمها أبدًا لمعاملات من عندك: `guiServerURL` و `externalServerURL` و `currentGUIURL`.
 
 وهي الأسماء التي تستخدمها التقارير: [مدخلات النظام الجاهزة](/ar/platform/reports/reports-namarep-reference#mdkhlt-lnZm-ljhz).
 
@@ -921,6 +934,19 @@ const answer = await nama.app.call('hello', {name: 'Sara'});      // {message: '
 | `<prefix>PutHtmlWidget(code, htmlArabic?, htmlEnglish?, dataSource?, openInIFrame?, chartTitle?, englishChartTitle?)` | تغيّر ما يُمرَّر فقط؛ وكل قيمة تستبدل الحقل كله. ويجب أن يكون العنصر موجودًا ومن نوع HTML |
 
 الملف الثنائي (صورة، خط) يُرسل كـ `base64`. وللملف الكبير، أو ملف zip، احصل على رابط بـ `<prefix>PrepareAttachmentUpload`، وارفع الملف إليه، ومرّر رمزه في `uploadId`. وروابط التنزيل تعمل مرة واحدة ولدقائق قليلة.
+
+**التحذيرات.** قد تحمل إجابة الرفع (`PutWebAppFiles` و `EditWebAppFile` و `UploadWebAppZip`، والعمليات نفسها عبر HTTP) قائمة نصوص باسم `warnings`. والملفات تُحفظ في كل الأحوال. والفحص يعتمد على شكل النص فقد يخطئ: أصلح كل نقطة، أو اشرح للمستخدم لماذا هي صحيحة كما هي.
+
+| التحذير عن | ما العمل |
+|---|---|
+| لا يوجد سطر **سماح** في جدول التحكم في الوصول | أي مستخدم يمكنه فتح التطبيق. اسأل المستخدم من يحق له فتحه، واطلب منه إضافة السطور من شاشة السجل |
+| مفتاح سري أو كلمة مرور في ملف | احذفه من الكود، واطلب من المستخدم إلغاءه: فهو محفوظ الآن في التطبيق وفي نسخه الاحتياطية |
+| استعلام على مستندات بلا شرط على صلاحيات المستخدم | أضف شرط [معاملات الجلسة](#nqT-nhy-SQL) |
+| استعلام على مستندات لا يفحص `commitedBefore` | أضف `commitedBefore = 1`، وإلا حُسبت المسودات التي لم تُحفظ |
+| أجزاء داخلية من نما في نقطة نهاية Groovy | استخدم [الكائن `nama`](/ar/integration/nama-server-api-for-groovy) إذا كان يؤدي الغرض نفسه |
+| `nama.save` بدون `confirmed` | اسأل المستخدم عند الرمز 409، ثم استدعِ مرة أخرى مع `confirmed: true` |
+
+فحص الملفات يشمل ملفات هذا الرفع فقط؛ أما جدول التحكم في الوصول فيُفحص كل مرة.
 
 **دورة الدفع**
 

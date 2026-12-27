@@ -510,6 +510,8 @@ nama.ui.busy(true); try { await work(); } finally { nama.ui.busy(false); }
 ```
 
 - `toast` and `confirm` show plain text; HTML in the message is shown as text.
+- A `success` or an `info` toast closes after 4 seconds and a `warning` after 8. An `error` stays until the user closes it. A click anywhere, in your page too, closes the toasts that are open. Up to 5 show together.
+- `confirm` opens with the focus on **Cancel** (or **No**), and ignores Enter for its first half second, so the Enter that a barcode scanner sends does not answer the question.
 - The `pick...` dialogs hold one field with **OK** and **Cancel**, and all four end the same way: **OK** resolves to the value, **OK** on an empty field to `null` (the user cleared it), and **Cancel**, Esc or the close button to `undefined` (keep what you had). `picked == null` is true for both of the last two; `picked === null` only for the cleared field. Use `pickText` and `pickNumber` where an old page called the browser's `prompt()`: that one still opens, but as the browser's own box, outside Nama's language and theme.
 - The entity type of `pickRecord` is the name the entity has in the [REST API](/integration/nama-erp-api#API-Browser-Overview) and in the address of its screen (`Customer`, `SalesInvoice`, `User` for a Nama user), not the table's name. `value` is a record as `pickRecord` answered it, or `{code}`.
 - `busy` is counted: call `busy(false)` once for each `busy(true)`. While a Nama dialog waits for the user (`confirm`, a `pick...` dialog, a question or a confirmation of `nama.editor`), the spinner is lifted and comes back when the dialog closes.
@@ -551,6 +553,16 @@ await nama.records.save('Customer', {code: 'C-0001', attachment: file});
 ```
 
 `nama.files.upload(file, {fileName})` sends a `File` or a `Blob` to Nama and resolves to `{uploadId, fileName, size}`: the value to set in an attachment field. A `Blob` needs `fileName`; a `File` has its own. In `nama.records.save` pass it as above. In a `nama.editor` record assign it at the field's path (`record.attachment = file`) before `fieldChanged` or `save`.
+
+To save the file from a Groovy endpoint, send the same object in the JSON body, and give it to `nama.set` as it arrived:
+
+```js
+await nama.app.call('receive', {order: 'SO-0001', photo: file});
+```
+
+```groovy
+nama.set(order, 'attachment', body.photo)
+```
 
 `nama.approvals.open`, `canDecide`, `isCandidate` and `showHistory`, and `nama.refreshWidget(element)`, are described with a full example in [Buttons that act on records](/platform/bi/bi-reference-more-widget-types#Buttons-that-act-on-records).
 
@@ -754,7 +766,7 @@ where i.commitedBefore = 1
   and {[xBetween],i.valueDate,fromDate,toDate}
   and {xIN,c.code,customers}
   and {x=,i.branch_id,loginBranchId}
-  and {xIN,i.legalEntity_id,accessibleLegalEntityIds}
+  and ({legalEntityNotUsedInSecurity} = 1 or {xIN,i.legalEntity_id,accessibleLegalEntityIds})
 group by c.code, c.name1, c.name2
 order by netValue desc
 ```
@@ -807,10 +819,11 @@ Text in exactly one of those shapes cannot be sent as text (a 32-hex-digit code 
 - User: `loginUserId`, `loginUserCode`, `loginUserName1`, `loginUserName2`, `loginEmployeeId`.
 - For each login dimension `<Dim>` = `LegalEntity`, `Sector`, `Branch`, `Department`, `AnalysisSet`:
   - `login<Dim>Id`, `login<Dim>Code`, `login<Dim>AltCode`, `login<Dim>Name1`, `login<Dim>Name2`: the one the user chose at login or later in the dimensions dialog (`nama.loginDimensions()`). All `NULL` when the user chose none, so `{x=,i.branch_id,loginBranchId}` filters nothing for that user;
-  - `accessible<Dim>Ids`: the list of ids dashboards and reports filter with. Use it as `{xIN,col,accessibleBranchIds}`;
+  - `accessible<Dim>Ids`: the list of ids dashboards and reports filter with. Use it together with the next one;
+  - `<dim>NotUsedInSecurity` (`legalEntityNotUsedInSecurity`, `branchNotUsedInSecurity`, ...): `1` when this login sees the records of every value of the dimension, as in Nama's own lists: the dimension is not used in security, or the user logged in with none or with a public one. **The filter that shows what Nama's lists show** is `({branchNotUsedInSecurity} = 1 or {xIN,i.branch_id,accessibleBranchIds})`. The list alone hides records from a user who logged in with a public dimension;
   - `public<Dim>Id`: the id of that dimension's public value.
 - Language: `loginLanguage`, `originalLoginLanguage`.
-- Also filled by the server, so never use these names for parameters of your own: `guiServerURL`, `externalServerURL`, `currentGUIURL`, `legalEntityNotUsedInSecurity`, `sectorNotUsedInSecurity`, `branchNotUsedInSecurity`, `departmentNotUsedInSecurity`, `analysisSetNotUsedInSecurity`.
+- Also filled by the server, so never use these names for parameters of your own: `guiServerURL`, `externalServerURL`, `currentGUIURL`.
 
 They are the names reports use: [Built-in system parameters](/platform/reports/reports-namarep-reference#Built-in-system-parameters).
 
@@ -921,6 +934,19 @@ The tools are added to an [AI Tool Definition](/modules/ai/ai-tool-definitions) 
 | `<prefix>PutHtmlWidget(code, htmlArabic?, htmlEnglish?, dataSource?, openInIFrame?, chartTitle?, englishChartTitle?)` | Changes only what is passed; each value replaces the whole field. The widget must exist and be of type HTML |
 
 A binary file (an image, a font) goes as `base64`. For a large one, or a zip, get a link with `<prefix>PrepareAttachmentUpload`, upload the file to it, and pass its token as `uploadId`. Download links work once and for a few minutes.
+
+**Warnings.** The answer of an upload (`PutWebAppFiles`, `EditWebAppFile`, `UploadWebAppZip`, and the same operations over HTTP) can hold `warnings`, a list of texts. The files are saved all the same. The checks go by how the text looks, so they can be wrong: fix each point, or tell the user why it is right as it is.
+
+| Warning about | What to do |
+|---|---|
+| No **Allow** line in the access grid | Every logged-in user can open the app. Ask the user who may open it, and have them add the lines on the record's screen |
+| A key or a password in a file | Take it out of the code, and tell the user to revoke it: the app and its backups already hold it |
+| A query on documents with no filter on the login | Add the filter of the [session parameters](#SQL-endpoints) |
+| A query on documents that does not check `commitedBefore` | Add `commitedBefore = 1`, or drafts that were never saved are counted |
+| Internal classes of Nama in a Groovy endpoint | Use the [`nama` object](/integration/nama-server-api-for-groovy) where it can do the same |
+| `nama.save` without `confirmed` | Ask the user on status 409, and call again with `confirmed: true` |
+
+The checks on files cover the files of that upload only; the access grid is checked each time.
 
 **The push loop**
 

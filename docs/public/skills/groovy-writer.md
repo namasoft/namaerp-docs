@@ -131,7 +131,7 @@ Every entity action script, and every Web App endpoint, gets **`nama`**, the sta
 |---|---|
 | Find a record by code or id | `nama.find('Customer', code)` (null when none) |
 | List records | `nama.list('SalesOrder', [criteria: 'customer.code,Equal,C1,AND;', orderBy: 'valueDate desc', pageSize: 20])` |
-| Create / change another record | `nama.create(type, [field: value])`, `nama.edit(type, codeOrId)`, then `nama.set(record, field, value)` and `nama.save(record)` (approvals and validations run) |
+| Create / change another record | `nama.create(type, [field: value])`, `nama.edit(type, codeOrId)` (refused when the record has a draft, unless `[allowDraft: true]` is passed as a third parameter), then `nama.set(record, field, value)` and `nama.save(record)` (approvals and validations run) |
 | Add a line | `record.details << nama.newLine(record, 'details', ['item.item': item, ...])` (it does not add itself) |
 | Change the flow's own record | `nama.set(object, 'field', value)` on an action before the save; never `nama.edit` / `nama.save` on it (refused) |
 | Refuse | `nama.fail('message')`, or return `Result.createFailureResult(...)` for several messages |

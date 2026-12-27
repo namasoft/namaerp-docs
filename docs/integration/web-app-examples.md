@@ -57,7 +57,7 @@ Then deploy the folder as in [Deploying](/integration/custom-front-ends-web-apps
 
 ## Sales board
 
-`by-branch.sql` totals the invoices of a period per branch; clicking a branch calls `invoices.sql` with its code. Both filter with `{xIN,i.branch_id,accessibleBranchIds}`, so a user sees only the branches they may work in.
+`by-branch.sql` totals the invoices of a period per branch; clicking a branch calls `invoices.sql` with its code. Both filter by company and by branch with `({branchNotUsedInSecurity} = 1 or {xIN,i.branch_id,accessibleBranchIds})`, so a user sees the same invoices that Nama's own list shows them.
 
 <<< @/public/webapp-examples/sales-board/server/by-branch.sql{sql}
 

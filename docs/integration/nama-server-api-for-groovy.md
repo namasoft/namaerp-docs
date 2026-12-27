@@ -146,7 +146,8 @@ nama.save(order)
 |---|---|
 | `nama.create(type)`, `nama.create(type, values)` | A new record, not saved yet |
 | `nama.newLine(record, grid)`, `nama.newLine(record, grid, values)` | A new line for that grid. **Add it to the grid yourself**, as above |
-| `nama.edit(type, codeOrId)`, `nama.edit(record)` | A saved record or a draft, opened for change |
+| `nama.edit(type, codeOrId)`, `nama.edit(record)` | A saved record, opened for change. Refused when the record has a draft or a version that an approval returned |
+| `nama.edit(type, codeOrId, [allowDraft: true])`, `nama.edit(record, [allowDraft: true])` | The same, and opens the draft or the returned version when there is one |
 | `nama.set(target, field, value)`, `nama.set(target, values)` | Sets fields of a record or of a line, in the order written, and returns the target |
 
 **What `nama.set` accepts**
@@ -161,7 +162,7 @@ nama.save(order)
 | An option of a list | Its id: `'NotStarted'` |
 | Reference | The record, its code or its id, or the `{entityType, id, code}` a page sends |
 | Reference that can point to several entity types | The record, `'Customer#C-0001'`, or `[entityType: 'Customer', code: 'C-0001']` |
-| Attachment | `nama.file(name, content)`, an attachment of another record, or the id of a file that Nama holds. An address is refused: a page must not choose what the server connects to |
+| Attachment | `nama.file(name, content)`, what [`nama.files.upload`](/integration/custom-front-ends-web-apps#namaui-print-openRecord-files-approvals) returned in the page (in an endpoint, when the page sends it in the JSON body), an attachment of another record, or the id of a file that Nama holds. An address is refused: a page must not choose what the server connects to |
 | Any | `null` or a blank text empties it |
 
 - A nested field is written with dots, and the objects on the way are created: `nama.set(customer, 'contactInfo.mobile', '0555')`.
@@ -175,6 +176,8 @@ nama.save(order)
 - **A line gets nothing from its item.** Set its unit (`quantity.quantity.primeQty.uom`; the item's base unit is `item.primaryUOM.baseUnit`), and its price and discounts: see [Prices](#Prices). Without the unit the save is refused with *Field Item Quantity | UOM is required, can not be empty*.
 
 **An opened record has to be saved.** A record that was opened with `nama.edit` and not saved when the code ends stops the whole call with an error, because its changes would otherwise be stored without validation. So check first with `nama.find`, and call `nama.edit` when you are sure to change it. After `nama.save`, call `nama.edit` again before you change the record again.
+
+**A record with a draft.** When a saved record has a draft, or an approval returned it for changes, `nama.edit` would open that version, while `nama.find` shows the saved one. So `nama.edit` refuses it unless you pass `allowDraft: true`. Pass it when the endpoint is meant to continue a draft, such as one saved earlier with `nama.saveDraft`.
 
 ## Save, approvals and questions
 
@@ -220,7 +223,7 @@ try {
 def customer = nama.find('Customer', body.customer) ?: nama.fail('There is no such customer', 404)
 ```
 
-In an endpoint the second value is the HTTP status: `400` (the default), `403` or `404`. In an entity action it has no effect.
+In an endpoint the second value is the HTTP status: `400` (the default), `403` or `404`. In an entity action it has no effect. Use `400` for a refusal of your own: **409** is kept for a save that asks a question, which the page answers by calling again.
 
 ## Prices
 
@@ -318,6 +321,8 @@ A misspelled option or parameter (`nama.list('Customer', [orderby: 'code'])`) is
 | *Field {0} can not be set because record {1} is not opened for change. Get it with nama.edit instead of nama.find, and call nama.edit again after each save* — «لا يمكن تغيير الحقل {0} لأن السجل {1} غير مفتوح للتعديل. احصل عليه باستخدام nama.edit بدلًا من nama.find، واستدع nama.edit مرة أخرى بعد كل حفظ» | `nama.set` on a record from `nama.find` or `nama.list`, or on a record already saved in this call | Open it with `nama.edit` |
 | *Record {0} was opened with nama.edit but was never saved. Call nama.save after changing it, or use nama.find to read it only* — «تم فتح السجل {0} باستخدام nama.edit ولم يتم حفظه. استدع nama.save بعد تعديله، أو استخدم nama.find لقراءته فقط» | The code ended with a record opened and not saved; nothing of the call was stored | Save it, or read it with `nama.find` |
 | *{0} can not be used with record {1} because Nama is already saving it. Change its fields directly, or with nama.set, in an action that runs before the save* — «لا يمكن استخدام {0} مع السجل {1} لأن نما يقوم بحفظه بالفعل. غيّر حقوله مباشرة، أو باستخدام nama.set، في إجراء يعمل قبل الحفظ» | An entity action called `nama.edit`, `nama.save`, `nama.saveDraft` or `nama.delete` on the record of its own flow | Use `nama.set` on it, on a target action before the save |
+| *Record {0} has a draft, or a version that an approval returned, and nama.edit would open that version. Call nama.edit with allowDraft: true to change it* — «السجل {0} له مسودة، أو نسخة راجعة من الاعتماد، و nama.edit سيفتح هذه النسخة. لتعديلها استدع nama.edit مع allowDraft: true» | `nama.edit` on a record that has a draft or a returned version | Tell the user to finish the draft first, or pass `allowDraft: true` when the code should change it |
+| *The uploaded file {0} was not found. Upload it again with nama.files.upload* — «الملف المرفوع {0} غير موجود. ارفعه مرة أخرى باستخدام nama.files.upload» | The file is no longer on the server, its object did not come in the JSON body of this call, or the code is not a Web App endpoint | Upload the file again, and send what `nama.files.upload` returned in the body |
 | *There is no field {0} in {1}* — «لا يوجد حقل {0} في {1}» | A field id that the record does not have | Take the id from the data model |
 | *No record with the code or id {0} was found for the field {1}* — «لم يتم العثور على سجل بالكود أو المعرف {0} للحقل {1}» | `nama.set` of a reference with a code that does not exist | Check the code; nothing is saved without it |
 | *The value {0} is not valid for the field {1}* — «القيمة {0} غير صالحة للحقل {1}» | A text that is no number, a fraction in a field of whole numbers, a tick that is not true or false, a date in another form | See [What nama.set accepts](#Create-and-change) |

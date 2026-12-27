@@ -57,7 +57,7 @@ entities: [WebApp]
 
 ## لوحة المبيعات
 
-`by-branch.sql` يجمع فواتير الفترة لكل فرع؛ والضغط على فرع يستدعي `invoices.sql` بكوده. وكلاهما يصفّي بـ `{xIN,i.branch_id,accessibleBranchIds}`، فلا يرى المستخدم إلا الفروع التي يحق له العمل فيها.
+`by-branch.sql` يجمع فواتير الفترة لكل فرع؛ والضغط على فرع يستدعي `invoices.sql` بكوده. وكلاهما يصفّي بالشركة وبالفرع بالشرط `({branchNotUsedInSecurity} = 1 or {xIN,i.branch_id,accessibleBranchIds})`، فيرى المستخدم الفواتير نفسها التي تعرضها له قائمة نما.
 
 <<< @/public/webapp-examples/sales-board/server/by-branch.sql{sql}
 
