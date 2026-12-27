@@ -174,6 +174,8 @@ The record has two grids:
 | **Link Target** | The app screen to open (vacation request, sales order, customer visit, settings, log out…) |
 | **App Shortcut** | Required when the target is **Home Shortcut**: the shortcut set to open |
 | **Mobile Dashboard** / **Web Dashboard** | For the **Dashboard** target: the Mobile Application Dashboard, or the BI dashboard (shown as a web page inside the app), that the line opens. Fill one at most; both on one line is refused with *A line can have either a mobile dashboard or a web dashboard, not both* — «يمكن أن يحتوي السطر على لوحة جوال أو لوحة ويب، وليس كلتيهما». The line's **Web Dashboard** is ignored for a user who has a Mobile Application Dashboard of their own. Both empty opens the user's own dashboard ([which one](/modules/mobile/mobile-administration#The-Mobile-Application-Dashboard)) |
+| **Web App** | Required when the target is **Web App**: the [Web App](/integration/custom-front-ends-web-apps) to open. The item takes the line's title, else the app's own name, and reaches only the users the app's **Security (Access Control)** grid lets in. Printing from the app's pages: [The page inside Nama](/integration/custom-front-ends-web-apps#The-page-inside-Nama) |
+| **Web App Page** | For the **Web App** target: a page inside the app, with its parameters, such as `driver.html?kind=corp`. Empty opens the app's entry file |
 | **App Home Replacement** | Makes this screen the user's home page — see below |
 
 Screens in a group whose module the organization is not licensed for stay hidden, even when they are listed here.
@@ -189,11 +191,12 @@ To give a user a home page made of big shortcut cards, first create a **Mobile A
 
 | Column | Purpose |
 |---|---|
-| **Target Item** | The screen the card opens; it also gives the card its title |
+| **Target Item** | The screen the card opens; it also gives the card its title (a **Web App** card takes the app's name) |
 | **Shortcut Type** | **Create View** opens a new, empty document of that kind. **List View** opens the list of existing records |
 | **Group Icon Name** | The card's icon, using the same icon names as the menu groups |
 | **Icon Color** / **Background Color** | The card's colours |
 | **Mobile Dashboard** / **Web Dashboard** | For a card whose target is **Dashboard**, as in the menu definition's **Target Items** |
+| **Web App** / **Web App Page** | For a card whose target is **Web App**, as in the menu definition's **Target Items**. **Shortcut Type** has no effect on it |
 
 Then pick that record in the **Home Shortcuts** field of the menu definition. From then on the user's **Home** tab shows only this grid of cards; the attendance card and the monthly summary no longer appear.
 
@@ -201,7 +204,7 @@ A shortcut set can also sit in the menu rather than on the home page: add a **Ta
 
 ### Opening the app on a different screen
 
-Tick **App Home Replacement** on one **Target Items** line to show that screen inside the **Home** tab in place of the usual home content, with the bottom navigation bar kept — useful for a driver who should always land on their delivery tasks. The screen can be a dashboard (the line's **Web Dashboard**, else the user's own dashboard), a list, or a shortcut group; a shortcut group with a single **List View** card opens that list directly. A screen that cannot be shown inside the home page leaves the usual home content. Only one line per definition may carry the option.
+Tick **App Home Replacement** on one **Target Items** line to show that screen inside the **Home** tab in place of the usual home content, with the bottom navigation bar kept — useful for a driver who should always land on their delivery tasks. The screen can be a dashboard (the line's **Web Dashboard**, else the user's own dashboard), a Web App, a list, or a shortcut group; a shortcut group with a single **List View** card opens that list directly. A screen that cannot be shown inside the home page leaves the usual home content. Only one line per definition may carry the option.
 
 ## Syncing and working offline
 

@@ -31,7 +31,8 @@ Complete apps to start from are in [Web App Examples](/integration/web-app-examp
 
 - a menu entry whose **Type** is **Web App** and whose reference is the app (see [What an entry can open](/platform/menus/menu-structure#What-an-entry-can-open)); a user who may not open the app does not get the entry. To open one page of the app, or to pass it parameters, write the path inside the app in the entry's **Link**: `board.html?station=B1` opens `#/apps/<code>/board.html?station=B1`. An empty **Link** opens the entry file, and a **Link** that is only parameters (`?view=all`) opens the entry file with them. A button of a **Card Menu** widget takes the same **Type**, reference and **Link**;
 - a link to `#/apps/<code>`. Anything after the code travels to the page: `#/apps/SALES/daily?branch=B1` loads `apps/SALES/daily?branch=B1` (see [Unknown paths](#Unknown-paths-and-single-page-apps) before using inner paths). Add `?fs=1` to open the link in full screen;
-- a dashboard: an HTML widget shows a page of the app with [`nama.embedApp`](#A-Web-App-page-on-a-dashboard). That is also how an app becomes a tab of a tabbed dashboard or a user's home page.
+- a dashboard: an HTML widget shows a page of the app with [`nama.embedApp`](#A-Web-App-page-on-a-dashboard). That is also how an app becomes a tab of a tabbed dashboard or a user's home page;
+- Nama Mobile: a menu line, a home shortcut card or the home page itself, set in the ERP ([Customizing the home screen and the menu](/modules/mobile/mobile-application-guide#Customizing-the-home-screen-and-the-menu)).
 
 No entry type lists the Web Apps a user may open: each menu definition that should offer the app needs its own entry.
 
@@ -537,7 +538,7 @@ await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4');  // 
   - A field id or a value that contains `--`, `:=` or `:@` rejects with a `NamaError`, and so does a reference without a `code`.
   - For lines, or for values the user must not see first, build the document with [`nama.editor`](#namaeditor).
 
-`print` prints a **saved** record as the screen's print button does. For a layout the page draws itself (a receipt), a Web App page calls the browser's own `window.print()` with a print style sheet.
+`print` prints a **saved** record as the screen's print button does. For a layout the page draws itself (a receipt), a Web App page calls the browser's own `window.print()` with a print style sheet. In Nama Mobile the printed form opens in the app ([printing and downloads](#The-page-inside-Nama)).
 
 ```js
 // record.attachment of a compact record is {id, fileName, size}; in SQL the id is the attachment_id column
@@ -727,7 +728,8 @@ Inside Nama the address is passed one way: `#/apps/SALES/orders/15?x=1` opens th
 Inside Nama the page runs in a frame of Nama's own address, with no sandbox. What follows from that:
 
 - **Links.** A link that leaves the app takes `target="_blank"` and opens in a new browser tab. Never use `target="_top"` or `target="_parent"`: they replace Nama itself. A Nama record opens with `nama.openRecord`. A `tel:` or `mailto:` link works as on any page: the browser hands it to the device's phone or mail program, and the page and Nama stay as they are.
-- **Printing and downloads.** `window.print()` prints the app's page, and a file the page builds (a Blob address with `<a download>`) is downloaded, as on any page.
+- **Printing and downloads.** In a browser, `window.print()` prints the app's page, and a file the page builds (a Blob address with `<a download>`) is downloaded, as on any page.
+- **Printing and downloads in Nama Mobile.** `nama.print`, a link to a report's PDF (`runreport.rpt`) and a link from `nama.files.url` open the file in the app, in the user's own session. A PDF opens in a viewer with print and share buttons; another file type opens in the device's program for it. When the server refuses, the app shows its message. The page needs no code of its own for this: call `nama.print` as in a browser.
 - **Storage.** `localStorage` and `sessionStorage` work. They are one store for Nama itself, every Web App and every HTML widget of the server: start every key with the app's code (`SALES:draft`) and never clear the whole store.
 - **Timers and the page's life.** The page lives while the user is on it. When the user moves to another Nama screen the frame is removed with its timers and everything it held in memory; coming back loads the page anew. So a `setInterval` that refreshes data needs no cleanup, and whatever must survive goes to storage or to the server.
 - **Fonts and style sheets.** Keep fonts as files of the app (`fonts/brand.woff2` with `@font-face`): the page then asks no other server. A style sheet from another host cannot always carry an `integrity` hash (a fonts service answers each browser differently); when the app has a CSP, name that host in `style-src` and `font-src`.
