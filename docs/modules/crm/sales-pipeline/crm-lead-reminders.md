@@ -32,7 +32,7 @@ In the **Reminder** group of the lead, fill these fields and save:
 | Field | What it does |
 |---|---|
 | Reminder Time - `reminderOn` | Date and time. A new time must be in the future |
-| Reminder Reason - `reminderReason` | Optional. Shown in the notification and on the board |
+| Reminder Reason - `reminderReason` | Optional. Shown in the notification, on the board and in the list |
 | Reminder Sent On - `reminderNotifiedOn` | Read-only. When the task processed the reminder |
 
 - To change the time, type a new one. To cancel the reminder, empty the time.
@@ -51,6 +51,7 @@ This is the standard [Bulk Edit](/platform/list-views/bulk-edit) dialog, built i
 
 - The task sends one notification to the lead's current **Responsible Employee**. If the lead has none, it goes to the user who set the reminder. The notification opens the lead.
 - On the [pipeline board](/modules/crm/sales-pipeline/crm-lead-board#Cards), the bell on the card turns red and the card shakes. This does not need the task.
+- In the lead list, the time in the **Reminder Time** column turns red and the bell beside it turns red and shakes. Before the time, the bell is grey. Point at the bell to see the reason. This does not need the task. If you do not see the column, show it from the column menu. To get the same bell in another list, see [Screen Modifier](/platform/screen-modifier/screen-modifier-list-and-search).
 
 ## When a reminder ends
 

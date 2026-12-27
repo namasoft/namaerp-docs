@@ -31,6 +31,8 @@ Only header fields can be used, including fields inside a group such as `contact
 | **Change Reason Field** `changeReasonField` | A text field. When set, moving a card opens a box for an optional reason, saved in this field. When empty, the card moves without a box |
 | **Entered On Field** `enteredOnField` | A date field. The card shows the number of days since it |
 | **Due Date Field** `dueDateField` | A date field. The card shows it, and it sets the colour of the card's edge |
+| **Reminder Time Field** `reminderField` | A date field, with or without a time. The card shows a bell while it is filled. Once the time has passed, the bell turns red and the card shakes until the field is emptied or given a later time. A date without a time is due from the start of that day |
+| **Reminder Reason Field** `reminderReasonField` | A text field. Its text appears with the time when the pointer is over the bell. Needs **Reminder Time Field** |
 | **Board Columns** `boardColumns` | Optional. **Column Value**: the code of the record, or the value of the fixed list. The order of the lines is the order of the columns. **Color Code** and **Start Collapsed** apply to that column. Values without a line still appear, after the others |
 | **Card Fields** `cardFields` | The fields shown on the card, after its name and code |
 
