@@ -78,6 +78,21 @@ Applies to invoices, sales/purchase return, stock receipt/issue/transfer and sal
 
 **No Accounting Effect** `termConfig.config.noAccountingEffect` — When set, the document creates no GL entry at all. Stock receipt / issue / transfer only.
 
+**Do Not Create Cost For Transfers Within The Same Warehouse** `termConfig.config.doNotCostSameWarehouseTransfers` — Stock Transfer only. A transfer line that only moves stock between locators of one warehouse is processed for quantity only: it gets no cost lines and no part in the GL entry. A line is left uncosted when it meets all of these:
+
+- the line's warehouse and its to-warehouse are the same warehouse;
+- nothing the item's cost is tracked by differs between the two sides (the locator is never part of the cost);
+- the line has no additional cost.
+
+The other lines of the same transfer are costed as usual. For an uncosted line:
+
+- quantities, serial numbers and stock ages are processed as usual;
+- the line has no unit cost and is absent from cost reports;
+- under FIFO the moved quantity stays in its original cost layer. Without the option, a transfer takes the quantity out of its layers and brings it back as a new layer dated at the transfer;
+- a transfer in which every line is uncosted never enters the cost queue.
+
+The option acts on a transfer the next time it is processed. Cost lines and the GL entry made before the option was ticked stay until the transfer is saved again or deleted; that save removes them for the lines that are now uncosted.
+
 ## Control Journals
 
 A second (control/memo) journal pair recorded in parallel to the main entry, for control-journal accounting.

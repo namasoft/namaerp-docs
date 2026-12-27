@@ -131,11 +131,17 @@ The **Prevent Editing Lines Linked To From Doc** (`termConfig.propertiesOfLinesL
 
 ## Customer, Supplier and Overdraft
 
-These two sit in the From Document group of most stock, sales and purchase terms.
+These options sit in the From Document group of most stock, sales and purchase terms.
 
 **Customer/supplier required** `termConfig.customerOrSupplierRequired` — The document cannot be saved without a customer (sales side) or a supplier (purchase side). It is refused with *Customer is required* — «يجب عليك أدخال العميل», or on purchase invoices *Supplier is required* — «يجب عليك ادخال المورد». On a stock receipt or issue either party is enough. The check runs on stock receipts, stock issues and issue requests, sales and purchase invoices and returns, sales orders and proforma invoices, sales and purchase quotations and their requests, and sales replacements.
 
 **Prevent Overdraft** `termConfig.config.preventOverdraft` — Checks every line of the term's documents for overdraft, even where the item, section, dimensions or global policy would allow it. It only tightens the check; turning it off never lets through a document the policy blocks. See [Overdraft & Quantity Checking Configuration](../configuration/overdraft-and-quantity-checking.md#Switches-on-the-document-and-its-term).
+
+**High Priority Quantity Processing** `termConfig.highPriorityQtyProcessing` — The inventory transaction requests of the term's documents are processed for quantity before the requests of every document whose term does not have the option, whatever their dates. It is meant for documents whose quantities must show at once, such as warehouse management transfers, on a site where bursts of other documents (point of sale invoices, e-commerce orders) fill the queue.
+
+- Documents that have the option keep their usual order among themselves: value date, then creation time.
+- Only quantity processing is moved forward. Cost is processed in its usual order.
+- Tick it on every term of the same stock flow (the receipt as well as the transfer that follows it). A prioritised document processed before an earlier document that is still waiting in the normal queue can fail on a serial-tracked item with *You are trying to issue the serial {0} for Item {1} before delivering it to the warehouse at {2}* — «أنت تحاول صرف الرقم المسلسل {0} للصنف {1} قبل إيصاله للمخزن في تاريخ {2}». Reprocess the failed request from [Business Requests](/platform/background-processing/business-requests) once the earlier document is processed.
 
 ## Sales Payments and Salesman
 
