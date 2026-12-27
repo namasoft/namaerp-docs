@@ -828,7 +828,7 @@ NamaRep.groupExpression(field1, field2, field3)
 - `notAllowedEntities`، `notAllowedDocuments`، `notAllowedFiles`
 - `accessibleLegalEntityIds`، `accessibleSectorIds`، `accessibleBranchIds`
 - `accessibleDepartmentIds`، `accessibleAnalysisSetIds`
-- `legalEntityNotUsedInSecurity`، `sectorNotUsedInSecurity`، `branchNotUsedInSecurity`، `departmentNotUsedInSecurity`، `analysisSetNotUsedInSecurity`
+- `legalEntityNotUsedInSecurity`، `sectorNotUsedInSecurity`، `branchNotUsedInSecurity`، `departmentNotUsedInSecurity`، `analysisSetNotUsedInSecurity`: قيمته `1` إذا كان المستخدم يرى سجلات كل قيم المحدد، كما في قوائم نما نفسها: المحدد غير مستخدم في الصلاحيات، أو دخل المستخدم دون محدد أو بمحدد عام. استخدم كلًّا منها مع قائمته: `($P{branchNotUsedInSecurity} = 1 or $X{IN, i.branch_id, accessibleBranchIds})`. وقارن العمود الذي يحمل المحدد نفسه الذي في القائمة
 
 ### ما بقي
 

@@ -829,7 +829,7 @@ The system fills the parameters below at run time — no query and no configurat
 - `notAllowedEntities`, `notAllowedDocuments`, `notAllowedFiles`
 - `accessibleLegalEntityIds`, `accessibleSectorIds`, `accessibleBranchIds`
 - `accessibleDepartmentIds`, `accessibleAnalysisSetIds`
-- `legalEntityNotUsedInSecurity`, `sectorNotUsedInSecurity`, `branchNotUsedInSecurity`, `departmentNotUsedInSecurity`, `analysisSetNotUsedInSecurity`
+- `legalEntityNotUsedInSecurity`, `sectorNotUsedInSecurity`, `branchNotUsedInSecurity`, `departmentNotUsedInSecurity`, `analysisSetNotUsedInSecurity`: `1` when the login sees the records of every value of the dimension, as in Nama's own lists: the dimension is not used in security, or the user logged in with none of it or with a public one. Use each with its list: `($P{branchNotUsedInSecurity} = 1 or $X{IN, i.branch_id, accessibleBranchIds})`. Compare the column that holds the same dimension as the list
 
 ### Everything else
 
