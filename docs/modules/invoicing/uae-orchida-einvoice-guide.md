@@ -31,6 +31,19 @@ Before starting the setup, you need:
 5. Create a new key (set expiration date and name)
 6. Copy the API Key and Company ID
 
+### Completing the Company Profile in Orchida
+
+Orchida fills the seller's name, address and tax number on every invoice from the company profile saved in Orchida, not from Nama. Before sending the first invoice, make sure the profile has:
+
+| Profile value | What to enter |
+|---|---|
+| Street, city | The company's address |
+| Country | `AE` |
+| Country subdivision | The emirate **code**, such as `SHJ`, not a name. See the emirate codes in [Step 3](#Step-3-Customer-Setup). |
+| TRN, TIN | The company's tax numbers |
+
+To see what Orchida has saved, call `GET <API URL>/api/GetCompanyInfo` with the headers `Authorization: Bearer <API Key>` and `Company-Id: <Company ID>`. An empty `street`, `city`, `country` or `countrySubentity` in the answer must be filled in Orchida.
+
 ## System Setup
 
 ### Step 1: Global E-Invoice Settings
@@ -123,8 +136,8 @@ For each customer that will receive electronic invoices, fill in the following f
 |--------------|-------------|
 | Tax Registeration NO | Customer's Tax Registration Number (TRN) |
 | Special Number | Customer's Peppol Endpoint ID |
-| `description4` (not on the standard Customer screen) | Agency ID (e.g. `TL`) |
-| `description5` (not on the standard Customer screen) | Agency Name (e.g. company name) |
+| `description4` (not on the standard Customer screen) | Type of the customer's legal document: `TL` (trade license), `EID` (Emirates ID), `PAS` (passport) or `CD` (cabinet decision) |
+| `description5` (not on the standard Customer screen) | The authority that issued that document, **not the customer's name**. For `TL`, the licensing authority, e.g. `Dubai Department of Economy and Tourism`. For `PAS`, the two-letter code of the issuing country. |
 
 #### Address
 
@@ -133,7 +146,7 @@ For each customer that will receive electronic invoices, fill in the following f
 | Country Code | Country code (e.g. `AE`); when it is empty, **Country** is sent instead |
 | City        | City name |
 | Street      | Street address |
-| State       | Emirate code |
+| State       | Emirate code when the country is `AE`, such as `DXB`, not the emirate's name. For a customer in another country, the region name. |
 
 ::: tip Emirate Codes
 
@@ -190,3 +203,15 @@ After sending, the document status is set to:
 ## Maximum Days to Send
 
 The default number of days allowed to send an invoice after its value date is **14 days**. This can be changed in the Tax Payer Configuration under **Max Days To Send Invoices** (`maxDaysToSendInvoice`). A document older than the limit cannot be saved once its book or term sends to the tax authority, and one that ages past it is no longer collected.
+
+## Messages you may see
+
+These messages come from Orchida in English, on Arabic screens too. In a message that carries an `IBT` number, the **Term** says whose data is wrong: *Seller* is the company profile in Orchida, *Buyer* is the customer in Nama.
+
+| Message | Why | What to do |
+|---|---|---|
+| `Validation-Missing branchCode: is not found...` | The company profile in Orchida is incomplete. `branchCode` is Orchida's own value; Nama has no field for it. It appears together with `Failed to determine the document type details` and a list of missing *Seller* elements. | Complete the [company profile in Orchida](#Completing-the-Company-Profile-in-Orchida), then send again. If the message stays, contact Orchida support. |
+| `osValidation-Missing Element, IBT=IBT-035,Term=Seller address line 1,Element=cbc:StreetName` | The same cause. The message repeats for the seller's name, city, country subdivision and electronic address. | The same fix. |
+| `does not comply with the list:AE-CountrySubentity, IBTId=IBT-039,Term=Seller country subdivision,Element=cbc:CountrySubentity` | The company profile in Orchida has a name, such as `United Arab Emirates`, where the emirate code belongs. | Enter the emirate code in the Orchida company profile. |
+| `[ibr-128-ae]-When Country code (IBT-040, IBT-055, IBT-069, IBT-080) is AE, then country subdivision (IBT-039, IBT-054, IBT-068, IBT-079) must be one of (AUH, DXB, SHJ, UAQ, FUJ, AJM, RAK).` | An `AE` address of the seller or the buyer has no valid emirate code. | Seller: correct the Orchida company profile. Buyer: enter the emirate code in the customer's **State**. |
+| `[ibr-133-ae]-VAT scheme code, if provided in (IBT-095-1) or (IBT-031-1) or (IBT-048-1) or (IBT-063-1) or (IBT-102-1) or (IBT-118-1) shall be 'VAT' except when Seller tax registration identifier (IBT-032) is provided.` | Nama sent the buyer's type (`B`, `P` or `F`) where Orchida expects `VAT`. No setting or customer data causes it. | Update Nama to a release that sends `VAT`, then send again. |
