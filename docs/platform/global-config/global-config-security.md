@@ -37,6 +37,8 @@ These are checked whenever a password is set or changed.
 
 **Send Password By Mail Template** / **Send Password By SMS Template** `value.info.sendPasswordByMailTemplate`, `value.info.sendPasswordBySMSTemplate` — The messages sent when a new password is delivered. Both accept placeholders — `{name1}` for the user's name, `{loginId}` for the login, and `{changePasswordRequest.newPassword}` for the new password itself.
 
+**Password Reset Token SMS Template** `value.info.resetPasswordTokenSMSTemplate` — The SMS sent when a user asks to reset a forgotten password. `{settings.resetPasswordToken}` is the reset code, and `{name1}` and `{loginId}` also work. Left empty, a fixed English text is sent. If the SMS provider requires registered templates, use [the registered template tags](../../admin/tempo.md#SMS-by-a-Registered-Template).
+
 ## Two-factor authentication
 
 **Login Two-Factor Authentication Method** `value.info.login2FAMethod` — The second factor required at login: **None**, **Message OTP** (a one-time code sent to the user), or **Estidamah API**.
@@ -117,6 +119,7 @@ Every field on this tab with its exact on-screen label in both languages, so you
 | `value.info.preventSamePasswordWhenChanging` | Prevent Using The Same Old Password When Changing It | منع استعمال نفس كلمة المرور القديمة عند تغييرها | [Password policy](#Password-policy) |
 | `value.info.sendPasswordByMailTemplate` | Send Password By Mail Template | Send Password By Mail Template | [Password policy](#Password-policy) |
 | `value.info.sendPasswordBySMSTemplate` | Send Password By SMS Template | Send Password By SMS Template | [Password policy](#Password-policy) |
+| `value.info.resetPasswordTokenSMSTemplate` | Password Reset Token SMS Template | قالب رسالة SMS لرمز إعادة تعيين كلمة المرور | [Password policy](#Password-policy) |
 | `value.info.login2FAMethod` | Login Two-Factor Authentication Method | نوع المصادقة الثنائية لتسجيل الدخول | [Two-factor authentication](#Two-factor-authentication) |
 | `value.info.notificationFor2FAOtp` | Notification For Two-Factor Authentication OTP | تنبيه OTP للمصادقة الثنائية | [Two-factor authentication](#Two-factor-authentication) |
 | `value.info.otpFormat` | OTP Format | OTP Format | [Two-factor authentication](#Two-factor-authentication) |

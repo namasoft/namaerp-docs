@@ -1100,7 +1100,7 @@ You can chain multiple conditions using `else if=`, `elseif=`, or `else`.
 
 * `else` must come last.
 * `endelse` is optional and not recommended.
-* You can prepend `else` to `ifnot` and to every two-value condition (`if=`, `if!=`, `if<`, `if<=`, `if>`, `if>=` and their `ifnumber` forms).
+* You can prepend `else` to `if`, `ifnot` and every two-value condition (`if=`, `if!=`, `if<`, `if<=`, `if>`, `if>=` and their `ifnumber` forms).
 :::
 
 This structure allows full control over conditional content rendering within Tempo templates.
@@ -1277,6 +1277,28 @@ Message content here
 ::: tip
 Typically used inside `{loop}` blocks to send individualized messages.
 :::
+
+---
+
+#### SMS by a Registered Template
+
+Some SMS providers accept a message only if it was registered with them as a template. Write the full message inside `{smstemplate("name")}…{endsmstemplate}` and mark each variable part with `{smsvar("name")}…{endsmsvar}`:
+
+```tempo
+{smstemplate("invoicelink")}
+شكرا لاختياركم
+https://erp.example.com/r/{smsvar("link")}psi/{retrieverFileId}.{code}{endsmsvar}.pdf
+إجمالي الكاش باك: {smsvar("cashback")}{customer.$availableRewardPoints.$round2}{endsmsvar} ريال
+{endsmstemplate}
+```
+
+* The names must match the template name and the variable names registered at the provider. A name without quotes is read from a field: `{smstemplate(description1)}`.
+* `taqnyat.sa` receives the template name and the variable values only. The customer gets the text registered at the provider, so keep the text in Nama the same.
+* Every other SMS provider receives the full text without the tags.
+* Spaces and line breaks around a variable value are removed.
+* A message holds one `{smstemplate}` block, with no text outside it. Inside `{openmsg}`, each message has its own block, and `{sendto}` may stay outside it.
+
+The SMS fails with a clear error, and is not sent, if a tag is not closed, a name is empty, a variable name is repeated, or there is text outside the block.
 
 ---
 

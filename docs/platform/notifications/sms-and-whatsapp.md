@@ -44,6 +44,26 @@ A few entries read as bare lower-case identifiers (`mobilyws`, `maktoobicom`, `a
   Go to **Developers > Application**, click the ➕ icon, provide a name, then click the ✔️ mark. Copy the resulting **Bearer Token**.
   ![Bearer Token Screenshot](../../ar/platform/notifications/images/taqnyat-bearer-token.png)
 
+### Taqnyat registered templates
+
+Saudi rules require every SMS to match a template that was registered and approved in advance. Providers announce the start as January 2027.
+
+1. In the Taqnyat portal, open the SMS templates screen (**قوالب الرسائل**) and add a template for each message Nama sends. Choose the same sender name that Nama uses.
+2. After the template is approved, wrap the SMS text of the notification, approval or scheduled task in Nama with [the registered template tags](../../admin/tempo.md#SMS-by-a-Registered-Template). Use the same template name and variable names.
+3. If users reset their password by SMS, do the same in [Password Reset Token SMS Template](../global-config/global-config-security.md#Password-policy).
+
+Taqnyat's main limits: at most 2 variables in a template, 30 characters each, and at most 40% of the text. The template cannot start or end with a variable. Links must use `https` and cannot use public link shorteners. The full list is in the [Taqnyat guide](https://taqnyat.sa/en/Interactive-guide-Taqnyat-portal/).
+
+If Taqnyat refuses the message, its error is shown on the failed SMS:
+
+| Error code | Meaning |
+|---|---|
+| 131 | The template name does not exist for this sender, or is not active |
+| 134, 135 | The number or names of the variables differ from the template |
+| 136 | A value is empty or has characters that are not allowed |
+| 137 | A value is longer than the template allows |
+| 138 | A value does not match the variable type |
+
 ---
 
 ## SMS Provider: Vodafone Egypt

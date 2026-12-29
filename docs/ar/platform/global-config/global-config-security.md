@@ -37,6 +37,8 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 
 **Send Password By Mail Template** / **Send Password By SMS Template** `value.info.sendPasswordByMailTemplate`, `value.info.sendPasswordBySMSTemplate` — الرسالتان المُرسلتان عند تسليم كلمة مرور جديدة. وكلتاهما تقبلان بدائل: `{name1}` لاسم المستخدم، و`{loginId}` لاسم الدخول، و`{changePasswordRequest.newPassword}` لكلمة المرور الجديدة نفسها.
 
+**قالب رسالة SMS لرمز إعادة تعيين كلمة المرور** `value.info.resetPasswordTokenSMSTemplate` — الرسالة التي تُرسل عندما يطلب المستخدم إعادة تعيين كلمة مرور نسيها. `{settings.resetPasswordToken}` هو رمز إعادة التعيين، ويمكن أيضًا استخدام `{name1}` و`{loginId}`. إذا تُرك فارغًا يُرسل نص إنجليزي ثابت. إذا كان مزود SMS يشترط قوالب مسجلة، فاستخدم [وسوم القالب المسجل](../../admin/tempo.md#rsl-SMS-bqlb-msjl-ld-lmzwd).
+
 ## المصادقة الثنائية
 
 **نوع المصادقة الثنائية لتسجيل الدخول** `value.info.login2FAMethod` — العامل الثاني المطلوب عند الدخول: **بدون**، أو **رمز تحقق برسالة (OTP)**، أو **Estidamah API**.
@@ -117,6 +119,7 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 | منع استعمال نفس كلمة المرور القديمة عند تغييرها | Prevent Using The Same Old Password When Changing It | `value.info.preventSamePasswordWhenChanging` | [سياسة كلمة المرور](#sys-klm-lmrwr) |
 | Send Password By Mail Template | Send Password By Mail Template | `value.info.sendPasswordByMailTemplate` | [سياسة كلمة المرور](#sys-klm-lmrwr) |
 | Send Password By SMS Template | Send Password By SMS Template | `value.info.sendPasswordBySMSTemplate` | [سياسة كلمة المرور](#sys-klm-lmrwr) |
+| قالب رسالة SMS لرمز إعادة تعيين كلمة المرور | Password Reset Token SMS Template | `value.info.resetPasswordTokenSMSTemplate` | [سياسة كلمة المرور](#sys-klm-lmrwr) |
 | نوع المصادقة الثنائية لتسجيل الدخول | Login Two-Factor Authentication Method | `value.info.login2FAMethod` | [المصادقة الثنائية](#lmSdq-lthnyy) |
 | تنبيه OTP للمصادقة الثنائية | Notification For Two-Factor Authentication OTP | `value.info.notificationFor2FAOtp` | [المصادقة الثنائية](#lmSdq-lthnyy) |
 | OTP Format | OTP Format | `value.info.otpFormat` | [المصادقة الثنائية](#lmSdq-lthnyy) |
