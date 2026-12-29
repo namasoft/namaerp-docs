@@ -125,7 +125,25 @@ The **Fill Fields From Column** grid, on the modifier's **Search View Modify** p
 
 ## Moving blocks between pages
 
-The **Blocks** grid, on the modifier's **modified Blocks** page, works on whole blocks. Each line names a block on its **From Page** by its title or position (**Block title/Order**) and sets an **Effect Type**: **Move** takes the block to **To Page** at position **Block Order**, **Copy** puts a copy there and leaves the original in place, and **Delete** removes the block. With **To Page** empty the block stays on its own page, and with **Block Order** empty it keeps its position. The same line can also give the block a new Arabic or English title, an icon and a size. This is handy for reorganising a busy screen — for example, pulling the attachments group onto its own tab.
+The **Blocks** grid, on the modifier's **modified Blocks** page, works on whole blocks. Each line names a block on its **From Page** by its title or position (**Block title/Order**) and sets an **Effect Type**: **Move** takes the block to **To Page** at position **Block Order**, **Copy** puts a copy there and leaves the original in place, and **Delete** removes the block. With **To Page** empty the block stays on its own page, and with **Block Order** empty it keeps its position. The same line can also give the block a new Arabic or English title, an icon and a size. This is handy for reorganising a busy screen — for example, pulling the attachments group onto its own tab. The discussion block and the [Gallery](/platform/documents-and-records/file-gallery) have no title of their own to name them by: write `discussions` or `gallery` in **Block title/Order**.
+
+## Adding the Discussions or Gallery block
+
+The **Add Blocks** grid, under the **Blocks** grid on the same **modified Blocks** page, adds the discussion block or the [Gallery](/platform/documents-and-records/file-gallery) to the screen.
+
+| Column | What it does |
+|---|---|
+| **Block Type** | **Discussions** or **Gallery**. Required. |
+| **Page Number** | The page (tab) that gets the block: its number or its page id, as in **From Page** of the Blocks grid. Required. |
+| **Order** | The block's position on that page; 1 is the first. Required. |
+| **Arabic Title / English Title** | The block's title. Both empty: the default title (**Discussions** / **Gallery**). One of them empty: that language shows the default title. |
+
+- A modifier takes one row per block type. A second row of the same type is refused: *The block {0} is added more than once* — «البلوك {0} مضاف أكثر من مرة».
+- A row is skipped when the screen already has that block on any page, for example the Gallery that Customer, Employee, Supplier, Remark, Detailed Remark and Meeting Remark have out of the box. A screen never gets a second copy; to move or rename an existing block, use the **Blocks** grid above.
+- A **Discussions** row is also skipped when an **Add Discussion To** line in [Fields and Entities Settings](/platform/fields-and-entities-settings/fields-settings-record-behaviour#Add-Discussion-To) reaches the screen: that line places the block.
+- The **Add Blocks** grid runs after the **Blocks** grid of the same modifier. A modifier that deletes the default Gallery with the Blocks grid and has a Gallery row here therefore ends with a new Gallery at the row's position.
+
+Save the modifier, then run **Regenerate GUI For Applicable Types Only** (or **Regenerate Screens**) — see [Making your changes take effect](/platform/screen-modifier/screen-modifier-overview.md#Making-your-changes-take-effect).
 
 ## See also
 

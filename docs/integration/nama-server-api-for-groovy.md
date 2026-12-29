@@ -225,6 +225,25 @@ def customer = nama.find('Customer', body.customer) ?: nama.fail('There is no su
 
 In an endpoint the second value is the HTTP status: `400` (the default), `403` or `404`. In an entity action it has no effect. Use `400` for a refusal of your own: **409** is kept for a save that asks a question, which the page answers by calling again.
 
+## The gallery
+
+`nama.gallery(record)` gives the files of a saved record's [File Gallery](/platform/documents-and-records/file-gallery), in their order. `nama.changeGallery(record, change)` changes them and gives the files as they are after the change.
+
+```groovy
+def customer = nama.find('Customer', body.customer) ?: nama.fail('There is no such customer', 404)
+def files = nama.gallery(customer)                                  // GalleryItem: id, fileName, fileSize, fileType, attachment, sortOrder
+files = nama.changeGallery(customer, [
+        add    : [nama.file('visit.txt', body.note)],               // added after the others
+        replace: [(files[0]): nama.file('front.jpg', body.photo)],  // the file keeps its place
+        delete : files.findAll { it.fileName.toString() == 'old.pdf' },
+        order  : [files[1]]])                                       // first; the others keep their order
+```
+
+- **Without saving the record**, as the Gallery's own **Save** button does: no validations, entity flows or new version, and one **Gallery Modified** line in the record's history. All the parts are saved together. The record must be saved already, and not be the record its own entity action is saving.
+- `add` takes files made with `nama.file`, or the attachment fields of records. `replace` is a map from a gallery file to its new file; put the file in brackets, `[(file): newFile]`. `delete` and `order` take files of `nama.gallery` or their ids.
+- `order` names only the files to move: the ones it leaves out keep their order after them, and added files go last.
+- Like the rest of `nama`, it is not bound by the user's rights on the Gallery. A Web App page that changes a Gallery through the user's own rights calls [`nama.gallery`](/integration/custom-front-ends-web-apps#namagallery) in the page instead.
+
 ## Prices
 
 `nama.price` gives the sales price of an item with the discounts and taxes of the price lists and offers.
@@ -335,3 +354,6 @@ A misspelled option or parameter (`nama.list('Customer', [orderby: 'code'])`) is
 | *A notification can be sent to an employee or a user only, and {0} is neither* — «يمكن إرسال الإشعار إلى موظف أو مستخدم فقط، و{0} ليس أيًا منهما» | `to` of `nama.notify` is another kind of record | Pass the employee or the user |
 | *No employee with the code or id {0} was found to receive the message* — «لم يتم العثور على موظف بالكود أو المعرف {0} لاستلام الرسالة» | `to` of `nama.email` or `nama.notify` is a code that no employee has | Check the code |
 | *nama.fail can answer with the status 400, 403 or 404 only, not {0}* — «يمكن أن يرد nama.fail بالحالة 400 أو 403 أو 404 فقط، وليس {0}» | Another status in `nama.fail` | Use one of the three |
+| *Save the record first, its gallery is saved with it* — «احفظ السجل أولاً، وسيتم حفظ معرض الملفات معه» | `nama.changeGallery` on a record that was never saved | Save it with `nama.save` first |
+| *A file of nama.changeGallery is made with nama.file, or taken from an attachment field, not {0}* — «ملف nama.changeGallery يُنشأ بـ nama.file أو يؤخذ من حقل مرفق، وليس {0}» | `add` or `replace` holds something else, such as a text | Make the file with `nama.file` |
+| *The order of nama.changeGallery names {0}, which is not a file of this gallery or is being deleted* — «ترتيب nama.changeGallery يذكر {0}، وهو ليس ملفًا في معرض الملفات هذا أو سيُحذف» | `order` names a file of another record, or one that `delete` removes | Take the files from `nama.gallery` of the same record |

@@ -11,6 +11,7 @@ Every screen in Nama ERP saves one of two things: a **document** — something t
   <LandingCard icon="♻️" title="Recovering and Finding Records" link="/platform/documents-and-records/recovering-and-finding-records.md" details="The Recycle Bin — what lands there, previewing and restoring a deleted record, and how the bin is emptied — and All Records, every live record of every type in one list." />
   <LandingCard icon="🗂️" title="Master Groups" link="/platform/documents-and-records/master-groups.md" details="The master-file twin of a document book — it codes customers, items and the rest, and files them into the tree beside every list." />
   <LandingCard icon="📎" title="Attachments" link="/platform/documents-and-records/attachments.md" details="Storing files on a record: header and detail-line attachment fields, scanning and signatures, and where the bytes are kept." />
+  <LandingCard icon="🖼️" title="File Gallery" link="/platform/documents-and-records/file-gallery.md" details="The Gallery block: any number of files on a record, previewed, sorted and reordered, saved with its own Save button or with the record." />
 </LandingGrid>
 
 ## When the System Says No

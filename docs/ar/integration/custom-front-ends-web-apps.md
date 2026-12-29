@@ -87,7 +87,7 @@ menu: إدارة النظام ← لوحات ← تطبيق ويب
 
 | عند الفتح المباشر | ما يحدث |
 |---|---|
-| `nama.records` و `nama.lookups.itemPrice` و `itemPrices` و `nama.app.call` و `nama.app.request` و `nama.files.url` و `nama.files.upload` | تعمل |
+| `nama.records` و `nama.lookups.itemPrice` و `itemPrices` و `nama.app.call` و `nama.app.request` و `nama.files.url` و `nama.files.upload` و `nama.gallery` | تعمل |
 | `nama.currentUser()` و `nama.loginDimensions()` و `nama.ui.toast` و `nama.ui.busy` و `nama.embedApp` و `nama.approvals.isCandidate` | ترمي `NamaError` فورًا: افحص `nama.hosted` قبل استدعائها |
 | `nama.editor`، و `nama.lookups.optionLabels`، و `nama.ui.confirm` و `pickRecord` و `pickDate`، و `nama.print`، و `nama.openRecord`، و `nama.refreshWidget`، وبقية استدعاءات `nama.approvals` | تُرفض بخطأ `NamaError` |
 | `nama.app.exitFullScreen()` | لا يفعل شيئًا |
@@ -118,7 +118,7 @@ try {
 
 | العضو | القيمة |
 |---|---|
-| `nama.version` | `2` |
+| `nama.version` | `3`. تحقّق من `nama.version >= 3` قبل استخدام `nama.gallery` |
 | `nama.hosted` | `true` داخل نما، و `false` في صفحة فُتحت مباشرة |
 | `nama.lang` | لغة واجهة المستخدم: `ar` أو `en` أو لغة إضافية مثل `fr` |
 | `nama.baseLang` | `ar` أو `en`: أيّ اسمَي البيانات يُعرض. `ar` ← `name1`، و `en` ← `name2` |
@@ -566,6 +566,28 @@ nama.set(order, 'attachment', body.photo)
 ```
 
 أما `nama.approvals.open` و `canDecide` و `isCandidate` و `showHistory`، و `nama.refreshWidget(element)`، فمشروحة بمثال كامل في [أزرار تنفّذ إجراءات على السجلات](/ar/platform/bi/bi-reference-more-widget-types#zrr-tnfWdh-jrt-aal-lsjlt).
+
+## nama.gallery
+
+[معرض الملفات](/ar/platform/documents-and-records/file-gallery) في سجل محفوظ، عبر [الواجهة البرمجية REST](/ar/integration/nama-erp-api). ويعمل أيضاً في الصفحة المفتوحة مباشرة.
+
+```js
+const gallery = await nama.gallery.list('Customer', 'C-0001');
+// {entityType, recordId, readOnly, canAdd, canDelete, items: [{id, file: {id, fileName, size}, fileType, sortOrder, uploadedOn, uploadedBy}]}
+gallery.items.forEach(item => addThumbnail(nama.files.url(item.file, {entityType: 'Customer', purpose: 'thumbnail'})));
+
+await nama.gallery.add('Customer', 'C-0001', input.files[0]);                 // a File, a Blob, or an array of them
+await nama.gallery.replace('Customer', 'C-0001', item, newFile);               // the file keeps its place
+await nama.gallery.remove('Customer', 'C-0001', [item, otherItem]);
+await nama.gallery.reorder('Customer', 'C-0001', [cover]);                     // cover first, the others keep their order
+await nama.gallery.change('Customer', 'C-0001', {add: [...input.files], delete: [old], order: [cover]});
+```
+
+- **يُحفظ فوراً** دون حفظ السجل: فلا تعمل التحققات، ولا يأخذ السجل إصداراً جديداً، ويُضاف إلى سجل إجراءاته سطر واحد من نوع **تعديل معرض الملفات**، كما يفعل زر **حفظ** الخاص بالمعرض. و`change` يحفظ أجزاءه كلها معاً أو لا يحفظ أياً منها. وكل استدعاء ينتهي إلى المعرض كما صار بعده.
+- **تُطبَّق صلاحيات المستخدم.** فـ `readOnly` و`canAdd` و`canDelete` تبيّن ما يحق للمستخدم فعله، فأخفِ ما سيرفضه الخادم. والرفض ينتهي إلى `NamaError` بالحالة 403، والسجل غير الموجود إلى 404.
+- **الملف** إما `File` أو `Blob` (يُرفع أولاً، قبل أن يتغير أي شيء؛ والـ `Blob` يحتاج إلى اسم، فارفعه بـ `nama.files.upload(blob, {fileName})` ومرّر النتيجة)، أو ما أعاده `nama.files.upload`، أو `{url, fileName}` لعنوان عام يُنزّل الخادم الملف منه.
+- **ملف المعرض** يُحدَّد بالعنصر الذي أعاده `list` أو بمعرّفه `id`. ونزّله بـ `item.file` لا بـ `item`: فـ `item.id` يحدد الملف داخل المعرض، و`item.file.id` هو مرفقه.
+- **`order`** يذكر الملفات التي تريد نقلها فقط. فالملفات غير المذكورة تحتفظ بترتيبها بعدها، والملفات المضافة تأتي في الآخر.
 
 ## كتابة عنصر HTML
 

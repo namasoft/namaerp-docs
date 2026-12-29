@@ -11,6 +11,7 @@
   <LandingCard icon="♻️" title="استعادة السجلات والبحث عنها" link="/ar/platform/documents-and-records/recovering-and-finding-records.md" details="سلة المحذوفات — ما يصل إليها، ومطالعة السجل المحذوف واستعادته، وكيف تُفرَّغ — وكل السجلات: كل سجل موجود من كل الأنواع في قائمة واحدة." />
   <LandingCard icon="🗂️" title="المجموعات" link="/ar/platform/documents-and-records/master-groups.md" details="توأم دفتر المستند في جانب الملفات الرئيسية — تُكوِّد العملاء والأصناف وغيرها، وتصنّفها في الشجرة المجاورة لكل قائمة." />
   <LandingCard icon="📎" title="المرفقات" link="/ar/platform/documents-and-records/attachments.md" details="تخزين الملفات على السجل: حقول المرفقات في الرأس وفي سطور التفاصيل، والمسح الضوئي والتوقيع، وأين تُحفظ الملفات." />
+  <LandingCard icon="🖼️" title="معرض الملفات" link="/ar/platform/documents-and-records/file-gallery.md" details="كتلة معرض الملفات: أي عدد من الملفات على السجل، تُعاين وتُرتَّب ويُعاد ترتيبها، وتُحفظ بزر الحفظ في المعرض أو مع السجل." />
 </LandingGrid>
 
 ## حين يرفض النظام

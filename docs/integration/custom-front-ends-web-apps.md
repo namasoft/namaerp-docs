@@ -87,7 +87,7 @@ The path is relative to the page: `../_sdk/nama.js` from a page in the app's roo
 
 | Directly opened | What happens |
 |---|---|
-| `nama.records`, `nama.lookups.itemPrice` and `itemPrices`, `nama.app.call`, `nama.app.request`, `nama.files.url`, `nama.files.upload` | Work |
+| `nama.records`, `nama.lookups.itemPrice` and `itemPrices`, `nama.app.call`, `nama.app.request`, `nama.files.url`, `nama.files.upload`, `nama.gallery` | Work |
 | `nama.currentUser()`, `nama.loginDimensions()`, `nama.ui.toast`, `nama.ui.busy`, `nama.embedApp`, `nama.approvals.isCandidate` | Throw a `NamaError` at once: test `nama.hosted` before calling them |
 | `nama.editor`, `nama.lookups.optionLabels`, `nama.ui.confirm`, `pickRecord` and `pickDate`, `nama.print`, `nama.openRecord`, `nama.refreshWidget`, the other `nama.approvals` calls | Reject with a `NamaError` |
 | `nama.app.exitFullScreen()` | Does nothing |
@@ -118,7 +118,7 @@ try {
 
 | Member | Value |
 |---|---|
-| `nama.version` | `2` |
+| `nama.version` | `3`. Check `nama.version >= 3` before using `nama.gallery` |
 | `nama.hosted` | `true` inside Nama, `false` in a page opened directly |
 | `nama.lang` | The user's interface language: `ar`, `en`, or an extra language such as `fr` |
 | `nama.baseLang` | `ar` or `en`: which data name to show. `ar` → `name1`, `en` → `name2` |
@@ -566,6 +566,28 @@ nama.set(order, 'attachment', body.photo)
 ```
 
 `nama.approvals.open`, `canDecide`, `isCandidate` and `showHistory`, and `nama.refreshWidget(element)`, are described with a full example in [Buttons that act on records](/platform/bi/bi-reference-more-widget-types#Buttons-that-act-on-records).
+
+## nama.gallery
+
+The [File Gallery](/platform/documents-and-records/file-gallery) of a saved record, through the [REST API](/integration/nama-erp-api#Managing-a-Records-Gallery). It works in a page opened directly too.
+
+```js
+const gallery = await nama.gallery.list('Customer', 'C-0001');
+// {entityType, recordId, readOnly, canAdd, canDelete, items: [{id, file: {id, fileName, size}, fileType, sortOrder, uploadedOn, uploadedBy}]}
+gallery.items.forEach(item => addThumbnail(nama.files.url(item.file, {entityType: 'Customer', purpose: 'thumbnail'})));
+
+await nama.gallery.add('Customer', 'C-0001', input.files[0]);                 // a File, a Blob, or an array of them
+await nama.gallery.replace('Customer', 'C-0001', item, newFile);               // the file keeps its place
+await nama.gallery.remove('Customer', 'C-0001', [item, otherItem]);
+await nama.gallery.reorder('Customer', 'C-0001', [cover]);                     // cover first, the others keep their order
+await nama.gallery.change('Customer', 'C-0001', {add: [...input.files], delete: [old], order: [cover]});
+```
+
+- **Saved at once,** without saving the record: no validations, no new version, one **Gallery Modified** line in its history, as the Gallery's own **Save** button does. `change` saves all its parts together, or none of them. Every call resolves to the Gallery as it is after it.
+- **The user's permissions apply.** `readOnly`, `canAdd` and `canDelete` say what the user may do: hide what the server would refuse. A refusal rejects with a `NamaError` of status 403; a record that does not exist, 404.
+- **A file** is a `File` or a `Blob` (uploaded first, before anything changes; a `Blob` needs a name, so upload it with `nama.files.upload(blob, {fileName})` and pass the result), what `nama.files.upload` answered, or `{url, fileName}` of a public address the server downloads.
+- **A gallery file** is named by the item `list` answered, or by its `id`. Download it with `item.file`, not `item`: `item.id` names the file in the Gallery, `item.file.id` is its attachment.
+- **`order`** names only the files to move. The ones it leaves out keep their order after them, and added files go last.
 
 ## Writing an HTML widget
 

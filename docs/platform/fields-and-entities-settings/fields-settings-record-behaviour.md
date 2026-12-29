@@ -91,6 +91,10 @@ Leaving **Add To Page** empty does not mean "the default tab" — it means **eve
 
 To delete discussion entries, open the record's discussions list, tick the rows and use **Delete Selected Discussion Records** (More menu or toolbar). Only the admin and users treated as admin may run it (*Only admin users can delete discussion records*, English only); the record's Action History logs the deletion with the number of entries deleted.
 
+The [Gallery](/platform/documents-and-records/file-gallery) block has no grid on this screen: it is added with
+a Screen Modifier's **Add Blocks** grid, see
+[Adding the Discussions or Gallery block](/platform/screen-modifier/screen-modifier-edit-screen#Adding-the-Discussions-or-Gallery-block).
+
 ## Add Related Documents To
 
 The related-documents panel answers the other recurring question: what came out of this record? It is a collapsible list titled **Related From Documents** that shows every record whose *From Document* is the record on screen — on a sales order, the invoices made from it; on an invoice, the return made from it — so a user can walk down the chain without going back to the menu and searching.
@@ -162,6 +166,7 @@ Every grid and column this page covers, with its exact on-screen label in both l
 - [Fields and Entities Settings — Overview](/platform/fields-and-entities-settings/fields-settings-overview) — the scope columns, the lookup order and how the whole screen is organised.
 - [Reference Lookups and Search](/platform/fields-and-entities-settings/fields-settings-reference-lookups) — the sibling page on how reference fields find and offer records.
 - [Screen Modifier — Edit-Screen Modifications](/platform/screen-modifier/screen-modifier-edit-screen) — the tool for arranging everything else on an edit screen, including the tabs the discussion and related-documents panels are placed on.
+- [File Gallery](/platform/documents-and-records/file-gallery) — the Gallery block, added to a screen with a Screen Modifier.
 - [Nama ERP Notification System](/platform/notifications/notifications-system) — the other way a record reaches a person, and the natural companion to both the discussion panel and e-mail sending.
 - [Revise and Unrevise](/platform/governance/revise-and-unrevise) — pulling a processed document back for editing, where a detailed audit trail earns its keep.
 - [Approvals System](/platform/approvals/approvals-system) — approval states are a classic Clear On Duplicate candidate, and a classic thing to audit in detail.

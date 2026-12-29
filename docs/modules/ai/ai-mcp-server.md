@@ -299,6 +299,30 @@ It reads nothing but the file, which makes it the cheap way to fetch one line's 
 
 It does not check whether the user may see the record the attachment belongs to: any signed-in user who has the id can fetch the file, just as with the attachment links on Nama's own screens. `PrepareAttachmentDownload`, by contrast, checks access to the record.
 
+### import_ListGalleryFiles — the files in a record's gallery
+
+Lists the files of a record's [File Gallery](../../platform/documents-and-records/file-gallery.md), in their order, with what the user may do with them.
+
+| Parameter | Required | Description |
+|---|---|---|
+| `entityType` | Yes | The entity type, e.g. `Customer` |
+| `idOrCode` | Yes | The record's code or id |
+
+The answer is the Gallery as the [REST API](../../integration/nama-erp-api.md#Managing-a-Records-Gallery) reads it: `readOnly`, `canAdd`, `canDelete`, and `items`, each with its gallery `id` (what `ChangeGalleryFiles` takes), `file` (`{"id", "fileName", "size"}`; its `id` goes to `PrepareAttachmentDownloadById`), `fileType`, `sortOrder`, `uploadedOn` and `uploadedBy`.
+
+### import_ChangeGalleryFiles — add, replace, delete and reorder gallery files
+
+| Parameter | Required | Description |
+|---|---|---|
+| `entityType` | Yes | The entity type |
+| `idOrCode` | Yes | The code or id of a saved record |
+| `add` | No | Files to add after the others: each `{"uploadId":"<token>"}` from `PrepareAttachmentUpload`, or `{"url":"<address>"}`, with an optional `fileName` |
+| `replace` | No | `{"id":"<gallery file id>","file":<a file as in add>}`; the file keeps its place |
+| `delete` | No | Gallery file ids |
+| `order` | No | Gallery file ids in the order wanted; the files it leaves out keep their order after them, and added files go last |
+
+All the parts are saved together, or none of them, without saving the record — no validations, entity flows or new version — and the record's actions history gets one **Gallery Modified** line, exactly as when a user presses the Gallery's **Save** button. The user's rights on the Gallery apply. The answer is the Gallery after the change, as `ListGalleryFiles` gives it.
+
 ### Field Settings and Approval Locks
 
 The tools act as the key's user, so that user's [Field Settings](../../platform/security/field-page-listview-security.md#Imports-exports-and-the-API-follow-the-same-rows) apply to them just as they do on screen. Those are the rows on the security profile and user record that make a field *Disabled* or *InVisible*, or prevent adding or deleting grid lines. Each record is matched by its own state: a record about to be created counts as New, a draft as Draft and a committed record as Edit.
@@ -334,6 +358,11 @@ Fetching an attachment from a detail line of a large record — say one line's f
 1. **import_FindRecords** with `fields` = `<collection>.<field>` and `criteria` = `code,Equal,<code>,AND;` → one `{"id", "fileName", "size"}` per line.
 2. **import_PrepareAttachmentDownloadById** with the `id` of the line you want → a one-time `downloadUrl`.
 3. `curl -o "<file name>" "<downloadUrl>"`.
+
+Adding photos to a record's Gallery — "add these three site photos to customer CUST001" — needs no import:
+
+1. **import_PrepareAttachmentUpload** once per file, and `curl --data-binary` each file to its link.
+2. **import_ChangeGalleryFiles** with `add` = `[{"uploadId":"<token 1>"}, {"uploadId":"<token 2>"}, {"uploadId":"<token 3>"}]` → the Gallery with the three new files at the end.
 
 The links point at two endpoints that live in the services web app next to the MCP endpoint:
 

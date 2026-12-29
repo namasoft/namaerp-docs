@@ -597,6 +597,75 @@ Read responses — a single record, or a list — show an attachment field as a 
 
 Each entity's reference, in Scalar or Swagger UI, carries an **Attachments** section with the upload operation, which you can try directly from the page: pick a file, send the request, and copy the `fileId` from the answer into `{"uploadId":"..."}` in the body of the save operation. The save operation's own description repeats the two object forms.
 
+## Managing a Record's Gallery
+
+The [File Gallery](/platform/documents-and-records/file-gallery) of a record — the block that holds any number of files — is read and changed with its own operation. A change is saved at once, without saving the record: no validations, entity flows or approval rules run, the record gets no new version, and its actions history gets one **Gallery Modified** line, exactly as when a user presses the Gallery's own **Save** button. The record must already be saved, and the API user needs the same rights as on the screen: to see the record, and to change the Gallery.
+
+### Reading the files
+
+```http
+GET /erp/rest/v1/{entity}/gallery?idOrCode={idOrCode}
+X-API-Key: {api-key}
+```
+
+`idOrCode` is the record's id or code; it may also be the last part of the path (`/erp/rest/v1/Customer/gallery/CUST001`), but a code with a space or a slash only matches as a parameter. The answer:
+
+```json
+{
+  "entityType": "Customer",
+  "recordId": "...",
+  "readOnly": false,
+  "canAdd": true,
+  "canDelete": true,
+  "items": [
+    {
+      "id": "<gallery file id>",
+      "file": {"id": "<attachment id>", "fileName": "front.jpg", "size": 48213},
+      "fileType": "Image",
+      "sortOrder": 1,
+      "uploadedOn": "2026-12-28 17:38:20",
+      "uploadedBy": {"code": "admin", "name1": "مدير النظام", "name2": "System Administrator"}
+    }
+  ]
+}
+```
+
+- `readOnly`, `canAdd` and `canDelete` say what the API user may do with this Gallery, so a client can hide what the server would refuse.
+- `items` are in the Gallery's order. `id` names the file in the Gallery: it is what a change takes. `file` has the shape of an attachment field (see [Reading attachment fields](#Reading-attachment-fields)), and its `id` is the one to download the file with.
+- `fileType` is the kind of file, worked out from its extension: `Image`, `Video`, `Audio`, `Pdf`, `Document`, `Spreadsheet`, `Presentation`, `Archive` or `Other`.
+
+### Changing the files
+
+```http
+POST /erp/rest/v1/{entity}/gallery?idOrCode={idOrCode}
+X-API-Key: {api-key}
+Content-Type: application/json
+
+{
+  "add": [{"uploadId": "<fileId>"}, {"url": "https://files.example.com/plan.pdf", "fileName": "site-plan.pdf"}],
+  "replace": [{"id": "<gallery file id>", "file": {"uploadId": "<fileId>"}}],
+  "delete": ["<gallery file id>"],
+  "order": ["<gallery file id>"]
+}
+```
+
+Every part is optional, and all of them are saved together, or none of them. The answer is the Gallery as it is after the change, in the same form as a read.
+
+| Part | What it does |
+|---|---|
+| `add` | Adds files after the others. Each file is written as an attachment field is: `{"uploadId":...}` for a file sent beforehand to the [upload endpoint](#Option-1-upload-the-file-then-save), or `{"url":...}` for one the server downloads, under the [same rules](#Option-2-let-the-server-fetch-the-file); either may carry `fileName` |
+| `replace` | Replaces the content of files, which keep their place: `{"id":"<gallery file id>","file":<a file as in add>}` |
+| `delete` | Deletes files, by their gallery file ids. A file already deleted, by another user for example, is skipped |
+| `order` | Gallery file ids in the order wanted. Name only the files to move: the ones left out keep their order after them, and added files go last. So `{"order":["<id>"]}` makes one file the first |
+
+### Messages from gallery calls
+
+| Status | When |
+|---|---|
+| 400 | The body is not a JSON object, it is empty, or it has a part other than the four above; a part is not a list; a file is neither `{"uploadId":...}` nor `{"url":...}`; an `uploadId` names no upload; `order` names a file that is not in the Gallery or is being deleted; a replaced file was deleted by another user. The format messages are in English whatever the caller's language, and say what to send |
+| 403 | The API user may not see the record or change its Gallery |
+| 404 | There is no record with that id or code |
+
 ## Testing APIs
 
 ### Using the API Browser for Testing

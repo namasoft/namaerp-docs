@@ -225,6 +225,25 @@ def customer = nama.find('Customer', body.customer) ?: nama.fail('There is no su
 
 في نقطة النهاية القيمة الثانية هي رمز HTTP: `400` (الافتراضي) أو `403` أو `404`. وفي إجراء مسار الكيان لا أثر لها. استخدم `400` لأي رفض من عندك: فالرمز **409** محجوز للحفظ الذي يسأل سؤالًا، وتجيب عنه الصفحة باستدعاء ثانٍ.
 
+## معرض الملفات
+
+`nama.gallery(record)` يعطي ملفات [معرض الملفات](/ar/platform/documents-and-records/file-gallery) في سجل محفوظ بترتيبها. و`nama.changeGallery(record, change)` يعدّلها ويعطي الملفات كما صارت بعد التعديل.
+
+```groovy
+def customer = nama.find('Customer', body.customer) ?: nama.fail('There is no such customer', 404)
+def files = nama.gallery(customer)                                  // GalleryItem: id, fileName, fileSize, fileType, attachment, sortOrder
+files = nama.changeGallery(customer, [
+        add    : [nama.file('visit.txt', body.note)],               // added after the others
+        replace: [(files[0]): nama.file('front.jpg', body.photo)],  // the file keeps its place
+        delete : files.findAll { it.fileName.toString() == 'old.pdf' },
+        order  : [files[1]]])                                       // first; the others keep their order
+```
+
+- **دون حفظ السجل**، كما يفعل زر **حفظ** الخاص بالمعرض: فلا تعمل التحققات ولا إجراءات الكيان، ولا يأخذ السجل إصداراً جديداً، ويُضاف إلى سجل إجراءاته سطر واحد من نوع **تعديل معرض الملفات**. وتُحفظ الأجزاء كلها معاً. ويجب أن يكون السجل محفوظاً من قبل، وألا يكون السجل الذي يحفظه إجراء الكيان الخاص به.
+- `add` يأخذ ملفات أُنشئت بـ `nama.file`، أو حقول المرفقات في السجلات. و`replace` خريطة من ملف المعرض إلى ملفه الجديد، وضع الملف بين قوسين: `[(file): newFile]`. و`delete` و`order` يأخذان ملفات `nama.gallery` أو معرّفاتها.
+- `order` يذكر الملفات التي تريد نقلها فقط: فالملفات غير المذكورة تحتفظ بترتيبها بعدها، والملفات المضافة تأتي في الآخر.
+- ومثل بقية `nama`، لا يتقيد بصلاحيات المستخدم على المعرض. فصفحة تطبيق الويب التي تعدّل معرضاً بصلاحيات المستخدم نفسه تستدعي `nama.gallery` في الصفحة بدلاً منه (انظر [الواجهات المخصصة](/ar/integration/custom-front-ends-web-apps)).
+
 ## الأسعار
 
 `nama.price` يعطي سعر بيع الصنف بخصومات قوائم الأسعار والعروض وضرائبها.
@@ -335,3 +354,6 @@ nama.notify(to: order.salesMan, title: "Order ${order.code} was confirmed", abou
 | «يمكن إرسال الإشعار إلى موظف أو مستخدم فقط، و{0} ليس أيًا منهما» | `to` في `nama.notify` سجل من نوع آخر | مرّر الموظف أو المستخدم |
 | «لم يتم العثور على موظف بالكود أو المعرف {0} لاستلام الرسالة» | `to` في `nama.email` أو `nama.notify` كود لا يحمله أي موظف | راجع الكود |
 | «يمكن أن يرد nama.fail بالحالة 400 أو 403 أو 404 فقط، وليس {0}» | رمز آخر في `nama.fail` | استخدم أحد الثلاثة |
+| «احفظ السجل أولاً، وسيتم حفظ معرض الملفات معه» | `nama.changeGallery` على سجل لم يُحفظ قط | احفظه أولاً بـ `nama.save` |
+| «ملف nama.changeGallery يُنشأ بـ nama.file أو يؤخذ من حقل مرفق، وليس {0}» | `add` أو `replace` فيه شيء آخر، كنص مثلاً | أنشئ الملف بـ `nama.file` |
+| «ترتيب nama.changeGallery يذكر {0}، وهو ليس ملفًا في معرض الملفات هذا أو سيُحذف» | `order` يذكر ملفاً في سجل آخر، أو ملفاً يحذفه `delete` | خذ الملفات من `nama.gallery` للسجل نفسه |
