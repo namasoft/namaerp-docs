@@ -25,7 +25,7 @@ Complete apps to start from are in [Web App Examples](/integration/web-app-examp
 | Where it opens | On every dashboard that holds the widget | On a page of its own inside Nama, at `#/apps/<code>` |
 | Its data | The widget's own query, plus `nama.records` and `nama.lookups` | `nama.records`, `nama.lookups` and its own server endpoints (`nama.app.call`) |
 | `window.nama` | Already there | Loaded by one script tag |
-| Choose it when | The content is one block among other widgets, drawn from one query, with little script | You need several views, your own libraries and assets, your own SQL or server logic, or the whole screen |
+| Choose it when | The content is one block among other widgets, drawn from one query, with little script, and the HTML is under about 100,000 characters ([Large pages](/platform/bi/bi-reference-more-widget-types#Large-pages)) | You need several views, your own libraries and assets, your own SQL or server logic, or the whole screen; or the page is large |
 
 **Opening a Web App.** A user reaches it from:
 

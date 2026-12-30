@@ -230,6 +230,22 @@ has a rich-text editor and needs no query. Use HTML when the content comes from 
 
 ![The HTML Settings tab of an HTML widget](../../ar/platform/bi/images/bi-widget-html-settings-tab-en.png)
 
+### Large pages
+
+Keep the template under about 100,000 characters. The whole HTML is stored in the widget, prepared on the server and sent
+to the browser again each time the widget is drawn, and the mobile app receives both languages. For anything larger
+(a page with its own library, long scripts, images written inside the HTML):
+
+1. Put the page in a [Web App](/integration/custom-front-ends-web-apps). Its files are kept by the browser and are
+   not Tempo templates, so they need no `<useCSSFriendlyBrackets/>`.
+2. To keep it on the dashboard, leave only the short
+   [`nama.embedApp`](/integration/custom-front-ends-web-apps#A-Web-App-page-on-a-dashboard) script in the widget.
+
+If a widget of a few hundred thousand characters takes many seconds to appear, or Nama Mobile shows
+*Request failed: Network Error* for its dashboard, update the server: older releases needed four times as long for
+twice the text. Until the update, a template that has no columns and no Tempo commands can start with `<notempo/>` in
+place of `<useCSSFriendlyBrackets/>`: the server then sends it as it is.
+
 ### Buttons that act on records
 
 An HTML widget can do more than show figures: a `<script>` or an `onclick` in the template runs in
