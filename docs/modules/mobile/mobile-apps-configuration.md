@@ -92,6 +92,26 @@ How a line is chosen depends on the request. Saving an attendance, a vacation, a
 **Allow Edit From Mobile**, **Copy Details From Doc**, **Auto Add New Line**, **Allow Save Offline** and **Print Record As Report** reach the app per screen. When any line of a screen has one ticked, it is on for every user and device on that screen. The two HTML formulas come from the **last** line of the screen, even when that line leaves them empty. Keep these options the same on every line of a screen.
 :::
 
+### Users Required To Turn On Location When Entering The App
+
+The **Users Required To Turn On Location When Entering The App** grid (`value.requireLocationLines`) names the users who cannot open Nama Mobile with the phone's location off. No lines: nobody is checked.
+
+| Column (Arabic / English) | Field id | What it does |
+|---|---|---|
+| تطبق على / **Apply To** | `value.requireLocationLines.applyTo` | One employee, user, employee group, security profile, master group, or the employees or users matching a criteria. |
+| تطبق عند توافق ملف المستخدم مع الاستعلام / **Apply To Matched User Profile** | `value.requireLocationLines.applyToMatchedUserProfile` | A query on the user record. The line applies only to users it matches. Ignored when **Apply To** is filled. |
+
+A user is checked when any line applies to them. To check every user, add one line with the query `select 1`: a line with both columns empty is dropped on save.
+
+After signing in, and each time the app starts, a checked user sees a message in place of the home page until both of these are true:
+
+1. The phone's location is on. **Open Location Settings** opens the phone's location settings. On iPhone it opens the app's own settings.
+2. Nama Mobile is allowed to use the location. **Allow Location** asks for it. After a final refusal, **Open Settings** opens the app's settings on the phone.
+
+The app checks again when the user comes back to it, and goes on to the home page by itself. The only other way out is **Logout**. Turning the location off later, while the app is open, is not checked until the app starts again.
+
+This works in Nama Mobile only, and needs an app version that has it: an older version ignores the grid.
+
 ### Online Read For Savable Types In Mobile
 
 The app keeps a copy of some master files on the phone, such as customers, items and warehouses, and its pick lists search that copy. For a type listed in the **Online Read For Savable Types In Mobile** grid (الأنواع المقروءة من النظام مباشرة, `value.onlineReadForSavableTypesInMobile`), the pick lists search the server live instead. Use it when the list is too large to keep on the phone or changes too often. Its one column, **Entity Type** (`value.onlineReadForSavableTypesInMobile.entityType`), offers customer, currency, unit, warehouse, locator, sales price list, item, vacation type, loan type, leave reason, machine, maintenance notice and order, and CRM lead, project and potential.
