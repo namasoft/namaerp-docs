@@ -1,18 +1,18 @@
 ---
-description: "When to use the Calendar, Resource View, Timeline, Report, HTML, Card Menu and Recent Visits dashboard widgets, and how to configure each one on the DashBoard Widget screen: the Parameters grid, the HTML Settings, Card Menu and Timeline tabs, and the report fields."
+description: "When to use the Calendar, Resource View, Timeline, Report, HTML, Card Menu, Recent Visits and Web App dashboard widgets, and how to configure each one on the DashBoard Widget screen: the Parameters grid, the HTML Settings, Card Menu and Timeline tabs, and the report fields."
 entities: [DashBoardWidget]
 menu: Administration → DashBoards → DashBoard Widget
 ---
 # BI Reference — Calendar, Timeline, Report and Other Widgets
 
 Most dashboards are built from charts, tables and metric cards, and those have their own guides.
-Seven older widget types fill the gaps between them: a **Calendar** and a **Resource View** for
+Eight more widget types fill the gaps between them: a **Calendar** and a **Resource View** for
 anything with a start and an end, a **Timeline** for a stream of events, a **Report** that runs a
 printed report inside the dashboard, an **HTML** block for free-form content built from a query,
-a **Card Menu** of shortcut buttons and **Recent Visits**, which shows the screens a user opens
-most. This page says when each one is the right choice and how to fill it in.
+a **Card Menu** of shortcut buttons, **Recent Visits**, which shows the screens a user opens
+most, and a **Web App**, which shows a page of an app. This page says when each one is the right choice and how to fill it in.
 
-All seven are made on the **DashBoard Widget** screen (*Administration → DashBoards → DashBoard
+All eight are made on the **DashBoard Widget** screen (*Administration → DashBoards → DashBoard
 Widget*): pick the **Type**, give the widget an **Arabic Chart Title** and **English Chart Title**,
 and then fill the fields that type uses. They are placed on a dashboard like any other widget.
 
@@ -25,9 +25,10 @@ and then fill the fields that type uses. They are placed on a dashboard like any
 | [HTML](#HTML) | Free-form text or a list built from query rows | Optional |
 | [Card Menu](#Card-Menu) | Big shortcut buttons to lists, new records, reports and dashboards | No |
 | [Recent Visits](#Recent-Visits) | The screens this user opens most often | No |
+| [Web App](#Web-App) | A page of a Web App that follows the dashboard's filters | No |
 
-::: info Timeline, Card Menu and Recent Visits need the new UI
-Opened from the old interface, these three show a message that their type is supported in the new
+::: info Timeline, Card Menu, Recent Visits and Web App need the new UI
+Opened from the old interface, these four show a message that their type is supported in the new
 UI only, with a link that opens the same dashboard there. Calendar, Resource View, Report and HTML
 work in both.
 :::
@@ -238,8 +239,7 @@ to the browser again each time the widget is drawn, and the mobile app receives 
 
 1. Put the page in a [Web App](/integration/custom-front-ends-web-apps). Its files are kept by the browser and are
    not Tempo templates, so they need no `<useCSSFriendlyBrackets/>`.
-2. To keep it on the dashboard, leave only the short
-   [`nama.embedApp`](/integration/custom-front-ends-web-apps#A-Web-App-page-on-a-dashboard) script in the widget.
+2. To keep it on the dashboard, show it in a widget of type [Web App](#Web-App).
 
 If a widget of a few hundred thousand characters takes many seconds to appear, or Nama Mobile shows
 *Request failed: Network Error* for its dashboard, update the server: older releases needed four times as long for
@@ -402,3 +402,22 @@ someone who signs in on a new computer starts with an empty list, and people who
 see one shared list. Clearing the browser's site data empties it.
 
 Like a Card Menu, it sizes itself to its content.
+
+## Web App
+
+A **Web App** widget shows a page of a [Web App](/integration/custom-front-ends-web-apps) and gives it the values of the
+dashboard's filters. Use it for anything the other types cannot draw, and for HTML that is too large for an
+[HTML](#HTML) widget. It has no query: the page reads its own data.
+
+1. Create the Web App, or choose an existing one.
+2. Create the widget with **Type** = **Web App** (`WebApp`) and fill **Web App** (`webApp`).
+3. To open a page other than the app's entry file, write its path in **Web App Page** (`webAppPage`). It may carry
+   parameters: `board.html?station=B1`.
+4. Place the widget on the dashboard. It fills the height the dashboard gives it.
+
+- The app gets the value of every filter on the dashboard, also those bound to other widgets only. A filter that only
+  the app uses is bound to the Web App widget itself, so that the dashboard shows it. How the page reads them is in [The dashboard's filters](/integration/custom-front-ends-web-apps#The-dashboards-filters).
+- A filter change or a refresh does not load the page again: the app is told the new values.
+- The app cannot set the dashboard's filters.
+- A user who may not open the app sees *This app is not available* in the widget's place.
+- Nama Mobile's own dashboards do not accept this type.

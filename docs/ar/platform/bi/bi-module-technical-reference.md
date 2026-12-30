@@ -1089,6 +1089,7 @@ h.value_date <= :ToDocDate
 | `EnhancedTable` | جدول AG Grid مُشغَّل بالكامل بواسطة `chartConfigJSON.columns`. انظر القسم 14. | نعم |
 | `CrossFilterControl` | widget فلتر slicer — يُعرض `BICrossFilter` واحد كمحرر على شبكة لوحة البيانات. يتطلب فقط `crossFilterRef`. انظر القسم 9a. | لا |
 | `TextBlock` | widget HTML غني غير بياني. الاستخدام الرئيسي: رؤوس أقسام وعناوين. انظر القسم 9b. | نعم |
+| `WebApp` | صفحة من تطبيق ويب؛ يحتاج `webApp`، و`webAppPage` اختياري. انظر [تطبيق ويب](/ar/platform/bi/bi-reference-more-widget-types#tTbyq-wyb-Web-App). | لا |
 | `EnhancedMetricsCard` | شريط بطاقات مؤشرات مقاد بالـJSON — بطاقات وخانات وخطوط اتجاه مصغّرة وتلوين شرطي. انظر القسم 15. | نعم |
 | `MetricsCards` | بطاقات مؤشرات قديمة تُقاد بحقول `metricsCardConfig` على سجل الـwidget لا بـ`chartConfigJSON`. | لا |
 | `PieChart` و`ColumnWithRotatedLabels` إلخ | أنواع Highcharts القديمة (تُترجم تلقائياً إلى ECharts من جانب الخادم) | لا |
@@ -1239,7 +1240,9 @@ widget HTML غني غير بياني. الاستخدام الرئيسي: رؤو�
 | `name1` / `name2` | نعم | الاسم العربي / الإنجليزي |
 | `chartTitle` / `englishChartTitle` | لا | العنوان المُترجَم المعروض فوق المخطط. |
 | `type` | نعم | أحد: `"EChart"` أو `"Table"` أو `"EnhancedTable"` أو `"EnhancedMetricsCard"` أو `"MetricsCards"` (قديم) أو `"CrossFilterControl"` أو `"TextBlock"` أو `"PieChart"` وغيرها. انظر §9. |
-| `dataSource` | معظم الأنواع | استعلام SQL مع placeholder `/*AND-FILTERS*/`. يُتخطى لـ`CrossFilterControl` و`TextBlock`. |
+| `dataSource` | معظم الأنواع | استعلام SQL مع placeholder `/*AND-FILTERS*/`. يُتخطى لـ`CrossFilterControl` و`TextBlock`، ويجب أن يكون فارغًا لـ`WebApp`. |
+| `webApp` | إذا type=`WebApp` | كود تطبيق الويب. ويبقى فارغًا لكل نوع آخر. |
+| `webAppPage` | لا | للنوع `WebApp` فقط: مسار داخل التطبيق بمعاملاته (`board.html?station=B1`). والفارغ = ملف البداية. |
 | `chartConfigJSON` | إذا EChart / EnhancedTable / EnhancedMetricsCard / TextBlock | **كائن** JSON متداخل يُكتب مباشرةً بلا تهريب. يتولّى الاستيراد تسلسله إلى السلسلة المخزَّنة نيابةً عنك. وتظل القيم القديمة على هيئة سلسلة مُهرَّبة مقبولة. |
 | `wizardDataSource` | لا | كود كيان `DashBoardWidgetWizard` (بديل لـSQL الخام). انظر §13. |
 | `horizontalMode` | لا | تلميح تخطيط. على widgets `CrossFilterControl`، true = شريط chip مضمَّن، false = محرر مكدَّس. |

@@ -57,8 +57,9 @@ All SQL is T-SQL (SQL Server).
 | KPI cards | `EnhancedMetricsCard` | yes: the card definitions |
 | a filter tile on the dashboard | `CrossFilterControl` | no — only `crossFilterRef` |
 | a heading or explanatory text | `TextBlock` | yes: `html` / `htmlEn` |
+| a custom page the other types cannot draw | `WebApp` | no — `webApp` (the app's code) and optionally `webAppPage` |
 
-`dataSource` (the SQL) is required for every type except `CrossFilterControl`, `TextBlock`, `Report`, `CardMenu`
+`dataSource` (the SQL) is required for every type except `CrossFilterControl`, `TextBlock`, `WebApp`, `Report`, `CardMenu`
 and `RecentVisits`, and except when the widget has a `wizardDataSource`.
 
 For an `EChart`, the `dataMapping.type` decides which `$DATA.*` placeholders the server fills

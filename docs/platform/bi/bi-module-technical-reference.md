@@ -1101,6 +1101,7 @@ Preset keys: `Today`, `Yesterday`, `ThisWeek`, `PreviousWeek`, `ThisMonth`, `Pre
 | `EnhancedTable` | AG Grid table driven entirely by `chartConfigJSON.columns` — per-column formatting, renderers, conditional formatting, column groups, pinning, aggregation. See Section 14. | Yes |
 | `CrossFilterControl` | Slicer-style filter widget — renders one `BICrossFilter` as an editor on the dashboard grid. Requires only `crossFilterRef`. See Section 9a. | No |
 | `TextBlock` | Non-data rich-HTML widget. Main usage: section headers and titles between data widgets. Also: subtitles, descriptions, instructions. See Section 9b. | Yes |
+| `WebApp` | A page of a Web App; needs `webApp` and optionally `webAppPage`. See [Web App](/platform/bi/bi-reference-more-widget-types#Web-App). | No |
 | `EnhancedMetricsCard` | JSON-driven KPI card strip — cards, slots, sparklines, conditional colouring. See Section 15. | Yes |
 | `MetricsCards` | Legacy KPI cards driven by `metricsCardConfig` fields on the widget record, not by `chartConfigJSON`. | No |
 | `PieChart`, `ColumnWithRotatedLabels`, etc. | Legacy Highcharts types (auto-translated to ECharts server-side) | No |
@@ -1251,8 +1252,10 @@ Each entry creates a `DashBoardWidget` entity. Key fields:
 | `code` | Yes | Unique widget code |
 | `name1` / `name2` | Yes | Arabic / English name |
 | `chartTitle` / `englishChartTitle` | No | Localized title shown above the chart. Emoji prefixes are fine. |
-| `type` | Yes | One of: `"EChart"`, `"Table"`, `"EnhancedTable"`, `"EnhancedMetricsCard"`, `"MetricsCards"` (legacy), `"CrossFilterControl"`, `"TextBlock"`, `"PieChart"`, `"ColumnWithRotatedLabels"`, `"ColumnWithCategsAndLabels"`, `"CombinationChart"`, `"BasicAreaChart"`, `"Gauge"`, `"HeatMap"`, `"HTML"`, `"ThreeDPieChart"`, `"ColumnRange"`, `"Calendar"`, `"ResourceView"`, `"Report"`, `"StackedAndGroupedColumn"`, `"CardMenu"`, `"Timeline"`, `"RecentVisits"`. See §9 for which need `chartConfigJSON`. |
-| `dataSource` | Most types | SQL query with `/*AND-FILTERS*/` placeholder. Skipped for `CrossFilterControl`, `TextBlock`. |
+| `type` | Yes | One of: `"EChart"`, `"Table"`, `"EnhancedTable"`, `"EnhancedMetricsCard"`, `"MetricsCards"` (legacy), `"CrossFilterControl"`, `"TextBlock"`, `"PieChart"`, `"ColumnWithRotatedLabels"`, `"ColumnWithCategsAndLabels"`, `"CombinationChart"`, `"BasicAreaChart"`, `"Gauge"`, `"HeatMap"`, `"HTML"`, `"ThreeDPieChart"`, `"ColumnRange"`, `"Calendar"`, `"ResourceView"`, `"Report"`, `"StackedAndGroupedColumn"`, `"CardMenu"`, `"Timeline"`, `"RecentVisits"`, `"WebApp"`. See §9 for which need `chartConfigJSON`. |
+| `dataSource` | Most types | SQL query with `/*AND-FILTERS*/` placeholder. Skipped for `CrossFilterControl`, `TextBlock`; must be empty for `WebApp`. |
+| `webApp` | If type=`WebApp` | Code of the Web App. Empty for every other type. |
+| `webAppPage` | No | Type `WebApp` only: a path inside the app, with its parameters (`board.html?station=B1`). Empty = the entry file. |
 | `chartConfigJSON` | If EChart / EnhancedTable / EnhancedMetricsCard / TextBlock | A nested JSON **object**, written inline — no escaping. The importer serializes it to the stored string for you. Legacy escaped-string values are still accepted. |
 | `wizardDataSource` | No | Code of a `DashBoardWidgetWizard` entity (alternative to raw SQL). See §13. |
 | `horizontalMode` | No | Layout hint. On `CrossFilterControl` widgets, true = inline chip strip, false = stacked editor. |

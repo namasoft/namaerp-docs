@@ -31,7 +31,7 @@ Complete apps to start from are in [Web App Examples](/integration/web-app-examp
 
 - a menu entry whose **Type** is **Web App** and whose reference is the app (see [What an entry can open](/platform/menus/menu-structure#What-an-entry-can-open)); a user who may not open the app does not get the entry. To open one page of the app, or to pass it parameters, write the path inside the app in the entry's **Link**: `board.html?station=B1` opens `#/apps/<code>/board.html?station=B1`. An empty **Link** opens the entry file, and a **Link** that is only parameters (`?view=all`) opens the entry file with them. A button of a **Card Menu** widget takes the same **Type**, reference and **Link**;
 - a link to `#/apps/<code>`. Anything after the code travels to the page: `#/apps/SALES/daily?branch=B1` loads `apps/SALES/daily?branch=B1` (see [Unknown paths](#Unknown-paths-and-single-page-apps) before using inner paths). Add `?fs=1` to open the link in full screen;
-- a dashboard: an HTML widget shows a page of the app with [`nama.embedApp`](#A-Web-App-page-on-a-dashboard). That is also how an app becomes a tab of a tabbed dashboard or a user's home page;
+- a dashboard: a widget of type [Web App](#A-Web-App-page-on-a-dashboard) shows a page of the app. That is also how an app becomes a tab of a tabbed dashboard or a user's home page;
 - Nama Mobile: a menu line, a home shortcut card or the home page itself, set in the ERP ([Customizing the home screen and the menu](/modules/mobile/mobile-application-guide#Customizing-the-home-screen-and-the-menu)).
 
 No entry type lists the Web Apps a user may open: each menu definition that should offer the app needs its own entry.
@@ -118,7 +118,7 @@ try {
 
 | Member | Value |
 |---|---|
-| `nama.version` | `3`. Check `nama.version >= 3` before using `nama.gallery` |
+| `nama.version` | `4`. Check `nama.version >= 4` before using `nama.dashboard`, `>= 3` before `nama.gallery` |
 | `nama.hosted` | `true` inside Nama, `false` in a page opened directly |
 | `nama.lang` | The user's interface language: `ar`, `en`, or an extra language such as `fr` |
 | `nama.baseLang` | `ar` or `en`: which data name to show. `ar` → `name1`, `en` → `name2` |
@@ -153,7 +153,7 @@ applyTheme(nama.theme);
 nama.onThemeChange(applyTheme);     // called after the CSS variables have changed
 ```
 
-`onThemeChange` is for a Web App page opened from the menu or a link. A dashboard draws its widgets again when the theme changes: a widget's script runs again and an [embedded page](#A-Web-App-page-on-a-dashboard) loads again, so there reading `nama.theme` once is enough.
+`onThemeChange` is for a Web App page opened from the menu or a link, or shown by a widget of type Web App. A dashboard draws its widgets again when the theme changes: a widget's script runs again and a page embedded in an [HTML widget](#A-page-inside-an-HTML-widget) loads again, so there reading `nama.theme` once is enough. A page in a widget of type Web App stays loaded, so it follows the theme with `onThemeChange`.
 
 ## nama.records
 
@@ -596,7 +596,7 @@ A widget is a **DashBoard Widget** record of type HTML (**Administration → Das
 - A template that contains JavaScript or CSS starts with `<useCSSFriendlyBrackets/>` and writes its columns as `%{column}%`, because `{ }` would otherwise be read as a column. Every other template command takes the same brackets (`%{loop()}%`, `%{shortlinks}%`). A percent sign after a column is written twice: `+%{growth}%%` shows `+12.5%`.
 - A button that opens a new record calls `nama.openRecord('<entity type>')`. A link written by the template's `creator` command (a new record with values filled in) needs `%{shortlinks}%` before it, so that it opens inside the new UI.
 - With **HTMLOpenInIFrame** = `false` the HTML is placed straight into the dashboard page, next to every other widget, and its scripts run again each time the widget is drawn. So wrap every script in `(() => { ... })();`, find your own elements from `document.currentScript` and not by an id, and prefix your CSS classes. With `true` the widget is a page of its own in a frame, which suits a complete page with its own styles.
-- A widget has no server endpoints: reading `nama.app` in a widget throws. Its data comes from its query, `nama.records` and `nama.lookups`. If it needs its own SQL beyond the widget query, or server logic, make it a Web App and [show it in a widget](#A-Web-App-page-on-a-dashboard).
+- A widget has no server endpoints: reading `nama.app` in a widget throws. Its data comes from its query, `nama.records` and `nama.lookups`. If it needs its own SQL beyond the widget query, or server logic, make it a Web App and [show it on the dashboard](#A-Web-App-page-on-a-dashboard).
 
 ```html
 <useCSSFriendlyBrackets/>
@@ -619,7 +619,40 @@ A widget is a **DashBoard Widget** record of type HTML (**Administration → Das
 
 ### A Web App page on a dashboard
 
-`nama.embedApp(container, appCode, path?)` puts a page of a Web App in a frame inside `container` and returns the frame. The page gets its own `nama`, bound to that app: `nama.app.call`, `nama.openRecord`, the language and the theme work as in the app opened from the menu. The whole widget (its query can be `select 1 x`; **HTMLOpenInIFrame** = `false`):
+Use a widget of type **Web App**: choose the app in **Web App** and, for a page other than the entry file, write its path in **Web App Page** (`board.html?station=B1`). No HTML and no query are needed ([Web App widget](/platform/bi/bi-reference-more-widget-types#Web-App)). The page gets its own `nama`, bound to that app, as in the app opened from the menu, and it stays loaded while the dashboard is refreshed or its filters change.
+
+#### The dashboard's filters
+
+`nama.dashboard` is there only in a page that a Web App widget shows; everywhere else it is `null`.
+
+| Member | Value |
+|---|---|
+| `nama.dashboard.filters` | The current values, by filter code: every filter of the dashboard, default values included, plus the widget's own inputs by their id. A filter that is not set is absent |
+| `nama.dashboard.onFiltersChange(listener)` | Calls `listener(filters)` with all the values each time one of them changes. Returns a function that ends it |
+
+```js
+function load(filters) {
+  const period = filters.PERIOD;                       // {from: '01-12-2026', to: '31-12-2026'} or undefined
+  return nama.app.call('sales', {from: period?.from, to: period?.to, branch: filters.BRANCH?.code});
+}
+load(nama.dashboard?.filters ?? {});                   // also works when the app is opened from the menu
+nama.dashboard?.onFiltersChange(load);
+```
+
+| Filter | Its value |
+|---|---|
+| Text, option, number, tick | As it is |
+| Date | `'dd-MM-yyyy'` |
+| Date range | `{from, to}`, each `'dd-MM-yyyy'`; an open end is `null`. A period such as *this month* arrives as its two dates |
+| Reference | `{entityType, id, code, name1, name2}` |
+| A filter that takes several values | An array of the above |
+| The user clicked a chart point that has no value | `null`: the records without a value are wanted |
+
+The values come from the user's browser: a server endpoint must check them like any other input.
+
+#### A page inside an HTML widget
+
+Use `nama.embedApp` when the page shares its widget with other HTML. `nama.embedApp(container, appCode, path?)` puts a page of a Web App in a frame inside `container` and returns the frame. The page gets its own `nama`, bound to that app: `nama.app.call`, `nama.openRecord`, the language and the theme work as in the app opened from the menu. The whole widget (its query can be `select 1 x`; **HTMLOpenInIFrame** = `false`):
 
 ```html
 <useCSSFriendlyBrackets/>
@@ -632,7 +665,7 @@ A widget is a **DashBoard Widget** record of type HTML (**Administration → Das
 - The page loads again each time the widget is drawn: a refresh of the dashboard or of the widget, a change of the theme, a return to the dashboard or to its tab. Calling `embedApp` again on the same container replaces the page.
 - In a widget with **HTMLOpenInIFrame** = `true` call `window.parent.nama.embedApp(...)` and give `html`, `body` and the container a height of 100%.
 
-**The dashboard's inputs.** To pass them to the page, give the widget the same inputs, return them as columns of its query, and build the path from them:
+**The dashboard's inputs.** Such a page has no `nama.dashboard`. To pass it the inputs, give the widget the same inputs, return them as columns of its query, and build the path from them:
 
 ```html
 <useCSSFriendlyBrackets/>

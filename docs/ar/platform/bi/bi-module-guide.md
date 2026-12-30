@@ -239,10 +239,11 @@ entities: [DashBoardWidget, DashBoard, DashBoardGroup, BICrossFilter, DashBoardW
 | **Resource View** | جدولة الموارد. انظر [Resource View](/ar/platform/bi/bi-reference-more-widget-types#Resource-View) |
 | **عنصر فلتر تفاعلي (Cross Filter Control)** (`CrossFilterControl`) | مُقسِّم (slicer) — يعرض فلتراً متقاطعاً واحداً كمنتقي على شبكة لوحة المعلومات، فيضبط المستخدم الفلتر دون فتح حوار الفلاتر |
 | **كتلة نص (Text Block)** (`TextBlock`) | نص ثابت غني — رؤوس أقسام وعناوين فرعية وتعليمات تُوضع بين الـ widgets البيانية. ويُكتب محتواه مرة لكل لغة |
+| **تطبيق ويب (Web App)** (`WebApp`) | صفحة من تطبيق ويب تستقبل فلاتر اللوحة. انظر [تطبيق ويب](/ar/platform/bi/bi-reference-more-widget-types#tTbyq-wyb-Web-App) |
 
 ::: warning بعض أنواع العناصر تحتاج الواجهة الجديدة
 الأنواع **eChart** و**جدول محسن (Table v2 (Enhanced))** و**بطاقات قياس (Metrics Cards)** و**بطاقات قياس محسنة (Metrics Cards v2 (Enhanced))** و**خط زمني (Timeline)**
-و**الزيارات الأخيرة (Recent Visits)** و**قائمة بطاقات (Card Menu)** و**عنصر فلتر تفاعلي (Cross Filter Control)** و**كتلة نص (Text Block)** تُعرض في الواجهة الجديدة فقط.
+و**الزيارات الأخيرة (Recent Visits)** و**قائمة بطاقات (Card Menu)** و**عنصر فلتر تفاعلي (Cross Filter Control)** و**كتلة نص (Text Block)** و**تطبيق ويب (Web App)** تُعرض في الواجهة الجديدة فقط.
 إذا فتحت لوحة تحتوي عليها من الواجهة القديمة، فسيظهر مكان كل عنصر منها الرسالة التالية، وتحتها رابط **فتح في الواجهة الجديدة** يفتح اللوحة نفسها في الواجهة الجديدة في تبويب جديد:
 
 «نوع {0} مدعوم في الواجهة الجديدة فقط»

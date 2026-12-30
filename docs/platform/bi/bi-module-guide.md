@@ -238,10 +238,11 @@ While ECharts are the star of the show, dashboards support several other widget 
 | **Resource View** | Resource scheduler. See [Resource View](/platform/bi/bi-reference-more-widget-types#Resource-View) |
 | **Cross Filter Control** (`CrossFilterControl`) | A slicer — renders one cross-filter as a picker sitting on the dashboard grid, so users set the filter without opening the Filters dialog |
 | **Text Block** (`TextBlock`) | Static rich text — section headers, subtitles, and instructions placed between the data widgets. Its content is written once per language |
+| **Web App** (`WebApp`) | A page of a Web App that receives the dashboard's filters. See [Web App](/platform/bi/bi-reference-more-widget-types#Web-App) |
 
 ::: warning Some widget types need the new UI
 **eChart**, **Table v2 (Enhanced)**, **Metrics Cards**, **Metrics Cards v2 (Enhanced)**, **Timeline**,
-**Recent Visits**, **Card Menu**, **Cross Filter Control** and **Text Block** are drawn by the new UI only.
+**Recent Visits**, **Card Menu**, **Cross Filter Control**, **Text Block** and **Web App** are drawn by the new UI only.
 Open a dashboard that contains them from the old interface and each of these widgets shows the message
 below, with an **Open in the new UI** link under it that opens the same dashboard in the new UI in a new tab:
 
