@@ -44,6 +44,7 @@ description: "وحدة الفواتير والضرائب والخصومات: ا�
   <LandingCard icon="🛠️" title="تثبيت ZATCA SDK ونشر zatca.war" link="/ar/modules/invoicing/zatca-sdk-installation.md" details="تجهيز خادم نما للربط مع الهيئة خطوة بخطوة، مع صورة لكل خطوة." />
   <LandingCard icon="🇯🇴" title="JoFotara (الأردن)" link="/ar/modules/invoicing/jofotara-jordan-guide.md" details="بيانات الدخول، وهوية المشتري، وما تعيده المنصّة الأردنية مع كل فاتورة." />
   <LandingCard icon="🇪🇬" title="الفاتورة والإيصال الإلكتروني في مصر" link="/ar/modules/invoicing/egypt-einvoice-guide.md" details="الاتصال بمصلحة الضرائب المصرية، وتسجيل أكواد الأصناف وأجهزة نقاط البيع، والبيانات البنكية، والتوقيع والإرسال والإلغاء." />
+  <LandingCard icon="🔌" title="Nama Connector" link="/ar/modules/invoicing/nama-connector.md" details="إرسال الفواتير المصرية من خادم نما موجود خارج مصر، عن طريق جهاز داخل مصر." />
   <LandingCard icon="🇦🇪" title="الفاتورة الإلكترونية في الإمارات (Orchida osTax)" link="/ar/modules/invoicing/uae-orchida-einvoice-guide.md" details="الربط مع نظام الفاتورة الإلكترونية في الإمارات عبر خدمة Orchida osTax." />
 </LandingGrid>
 

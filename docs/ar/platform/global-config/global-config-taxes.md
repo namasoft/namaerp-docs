@@ -74,6 +74,8 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 
 **أقصى عدد للسطور عند تجميع مستندات الضرائب** `value.info.maxNumberOfLinesWhenCollectTaxAuthDocs` — عند تجميع المستندات في **إرسال مستندات إلى مصلحة الضرائب**، يحدّ هذا الخيار عدد السطور التي يجلبها التجميع الواحد. وتأتي أولاً قيمة مستند الإرسال نفسه، ثم القيمة في **إعدادات مصلحة الضرائب**، ثم هذه القيمة؛ وإن كانت الثلاث فارغة فالحد 750. أنقصه إذا انتهت مهلة الإرسال، وزده لترسل دفعات أقل عدداً وأكبر حجماً.
 
+**إرسال الفواتير الإلكترونية المصرية عن طريق Nama Connector** `value.info.useTaxConnector` و **مفتاح Nama Connector** `value.info.taxConnectorKey` — لخادم موجود خارج مصر، ومعهما الزران **إنشاء مفتاح Nama Connector** و **عرض حالة Nama Connector**. راجع [Nama Connector](/ar/modules/invoicing/nama-connector).
+
 ## الإعدادات في هذه الصفحة
 
 كل حقول هذه الصفحة باسمها الظاهر على الشاشة باللغتين، لتجد الإعداد بالاسم الذي تراه. ويشير العمود الأخير إلى القسم الذي يشرحه.
@@ -143,3 +145,5 @@ menu: إدارة النظام ← الإعدادات ← إعدادات النظ
 | اعتبار إجمالي المدفوع من السندات مع تفعيل خصم التقريب | Consider Vouchers Payment With Activate Approximation Discount | `value.info.considerVouchersPaymentWithApproxDisc` | [خصم التقريب](#khSm-ltqryb) |
 | عرض صفحة الفاتورة الإلكترونية الخاصة بـ | e-Invoice Page To Show | `value.info.einvoicePageShowType` | [الفاتورة الإلكترونية](#lftwr-llktrwny) |
 | أقصى عدد للسطور عند تجميع مستندات الضرائب | Max Number Of Lines When Collect Tax Auth Docs | `value.info.maxNumberOfLinesWhenCollectTaxAuthDocs` | [الفاتورة الإلكترونية](#lftwr-llktrwny) |
+| إرسال الفواتير الإلكترونية المصرية عن طريق Nama Connector | Send Egyptian e-Invoices Through Nama Connector | `value.info.useTaxConnector` | [الفاتورة الإلكترونية](#lftwr-llktrwny) |
+| مفتاح Nama Connector | Nama Connector Key | `value.info.taxConnectorKey` | [الفاتورة الإلكترونية](#lftwr-llktrwny) |

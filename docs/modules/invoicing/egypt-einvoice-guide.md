@@ -42,6 +42,8 @@ Your ERP system is registered on the portal as an application, and the portal gi
 
 The pre-production portal issues its own client ID and secret, separate from the live ones. Moving to live means changing the **Tax Payer Type** *and* pasting in the live credentials.
 
+If the Nama server is hosted outside Egypt, the authority does not answer it, and sending needs [Nama Connector](/modules/invoicing/nama-connector) on a PC in Egypt.
+
 ## Which documents are sent
 
 A document goes to the authority when its **document book** or **term** has **Send To Tax Authority** ticked and names the configuration in its **Tax Configuration** field. If the book and the term both name a configuration, they must name the same one. Any document type that can carry tax can be sent this way: sales invoices and returns, credit and debit notes, real estate, hospital, contracting and point-of-sale documents, and others.

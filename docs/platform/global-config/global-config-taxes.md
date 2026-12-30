@@ -74,6 +74,8 @@ These three decide *whether* and *how far* to round. *Where* the rounded-off amo
 
 **Max Number Of Lines When Collect Tax Auth Docs** `value.info.maxNumberOfLinesWhenCollectTaxAuthDocs` — When documents are gathered into a **Tax Authority Submission Document**, this caps how many lines one collection brings in. The submission document's own value comes first, then the one in **Electronic Tax Authority Configuration**, then this one; with all three empty the cap is 750. Lower it if submissions time out; raise it to submit fewer, larger batches.
 
+**Send Egyptian e-Invoices Through Nama Connector** `value.info.useTaxConnector` and **Nama Connector Key** `value.info.taxConnectorKey` — for a server hosted outside Egypt. The buttons **Generate Connector Key** and **Show Connector Status** belong to them. See [Nama Connector](/modules/invoicing/nama-connector).
+
 ## Settings on this tab
 
 Every field on this tab with its exact on-screen label in both languages, so you can find a setting by the name you see. The last column points to the section that explains it.
@@ -143,3 +145,5 @@ Every field on this tab with its exact on-screen label in both languages, so you
 | `value.info.considerVouchersPaymentWithApproxDisc` | Consider Vouchers Payment With Activate Approximation Discount | اعتبار إجمالي المدفوع من السندات مع تفعيل خصم التقريب | [Approximation discount](#Approximation-discount) |
 | `value.info.einvoicePageShowType` | e-Invoice Page To Show | عرض صفحة الفاتورة الإلكترونية الخاصة بـ | [Electronic invoice](#Electronic-invoice) |
 | `value.info.maxNumberOfLinesWhenCollectTaxAuthDocs` | Max Number Of Lines When Collect Tax Auth Docs | أقصى عدد للسطور عند تجميع مستندات الضرائب | [Electronic invoice](#Electronic-invoice) |
+| `value.info.useTaxConnector` | Send Egyptian e-Invoices Through Nama Connector | إرسال الفواتير الإلكترونية المصرية عن طريق Nama Connector | [Electronic invoice](#Electronic-invoice) |
+| `value.info.taxConnectorKey` | Nama Connector Key | مفتاح Nama Connector | [Electronic invoice](#Electronic-invoice) |
