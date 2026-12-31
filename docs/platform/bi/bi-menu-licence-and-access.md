@@ -92,7 +92,8 @@ On BI records it behaves like this:
 - **On a widget.** A user who does not hold the widget's View Capability simply does not get that
   widget. The rest of the dashboard draws normally and the widget's place stays empty; there is no
   message. Use it to keep, for example, a margin chart on the sales dashboard for managers only,
-  without building a second dashboard for everyone else.
+  without building a second dashboard for everyone else. A drill-down to that widget is refused with
+  the message above, so give the capability to everyone who should reach it by drill-down.
 - **On a sub-dashboard of a Tabbed dashboard.** The tab still shows, so users can tell something is
   there, but opening it shows *You do not have permission to view this sub-dashboard.* instead of
   its widgets. This message has no Arabic text and appears in English on Arabic screens too.
