@@ -260,6 +260,7 @@ button can never do something that user could not do by hand.
 | `nama.approvals.canDecide(caseId, {decision})` | The same check, asked of the server for one case. With a `decision`, it also checks that this user is allowed to take that decision |
 | `nama.approvals.showHistory(caseId)` | Shows the approval case's steps so far |
 | `nama.openRecord(entityType, id)` | Opens the record over the dashboard, as a widget link does. Add `{mode: 'navigate'}` to go to its screen instead, or `{mode: 'newTab'}` to open that screen in another browser tab. Without an id it opens the screen of a new record. All its options are in [Custom Front-Ends](/integration/custom-front-ends-web-apps#namaui-print-openRecord-files-approvals) |
+| `nama.openMobileScreen(screen)` | In Nama Mobile, opens one of the app's own screens over the dashboard, such as `ElectronicAttendance`. In a browser it fails with an error. The codes are in [Custom Front-Ends](/integration/custom-front-ends-web-apps#namaui-print-openRecord-files-approvals) |
 | `nama.refreshWidget(element)` | Reloads the widget that contains `element` |
 | `nama.currentUser()` | The current user's `userId`, `userCode`, `loginId`, `name1`, `name2`, `employeeId`, `employeeCode` and `language` (`ar` or `en`) |
 

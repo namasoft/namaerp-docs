@@ -243,6 +243,7 @@ HTML حين يأتي المحتوى من البيانات. انظر [TextBlock](
 | `nama.approvals.canDecide(caseId, {decision})` | نفس التحقق، لكن تسأل الخادم عن حالة واحدة. ومع `decision` تتحقق أيضًا أن هذا المستخدم مسموح له باتخاذ هذا القرار |
 | `nama.approvals.showHistory(caseId)` | تعرض خطوات حالة الموافقة حتى الآن |
 | `nama.openRecord(entityType, id)` | تفتح السجل فوق اللوحة، كما يفعل رابط العنصر. أضف `{mode: 'navigate'}` للانتقال إلى شاشته بدلًا من ذلك، أو `{mode: 'newTab'}` لفتح تلك الشاشة في تبويب آخر من المتصفح. وبدون معرّف تفتح شاشة سجل جديد. وكل خياراتها في [الواجهات المخصصة](/ar/integration/custom-front-ends-web-apps#namaui-wlTbaa-wftH-lsjlt-wlmlft-wlmwfqt) |
+| `nama.openMobileScreen(screen)` | في نما موبايل تفتح شاشة من شاشات التطبيق نفسه فوق اللوحة، مثل `ElectronicAttendance`. وفي المتصفح تفشل برسالة خطأ. والأكواد في [الواجهات المخصصة](/ar/integration/custom-front-ends-web-apps#namaui-wlTbaa-wftH-lsjlt-wlmlft-wlmwfqt) |
 | `nama.refreshWidget(element)` | تعيد تحميل العنصر الذي يحتوي `element` |
 | `nama.currentUser()` | بيانات المستخدم الحالي: `userId` و`userCode` و`loginId` و`name1` و`name2` و`employeeId` و`employeeCode` و`language` (`ar` أو `en`) |
 

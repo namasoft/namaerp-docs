@@ -89,7 +89,7 @@ The path is relative to the page: `../_sdk/nama.js` from a page in the app's roo
 |---|---|
 | `nama.records`, `nama.lookups.itemPrice` and `itemPrices`, `nama.app.call`, `nama.app.request`, `nama.files.url`, `nama.files.upload`, `nama.gallery` | Work |
 | `nama.currentUser()`, `nama.loginDimensions()`, `nama.ui.toast`, `nama.ui.busy`, `nama.embedApp`, `nama.approvals.isCandidate` | Throw a `NamaError` at once: test `nama.hosted` before calling them |
-| `nama.editor`, `nama.lookups.optionLabels`, `nama.ui.confirm`, `pickRecord` and `pickDate`, `nama.print`, `nama.openRecord`, `nama.refreshWidget`, the other `nama.approvals` calls | Reject with a `NamaError` |
+| `nama.editor`, `nama.lookups.optionLabels`, `nama.ui.confirm`, `pickRecord` and `pickDate`, `nama.print`, `nama.openRecord`, `nama.openMobileScreen`, `nama.refreshWidget`, the other `nama.approvals` calls | Reject with a `NamaError` |
 | `nama.app.exitFullScreen()` | Does nothing |
 | `nama.lang`, `nama.dir` | From the page's `<html lang dir>`, else the browser's language |
 | `nama.theme` | `{dark, primaryColor: '', vars: {}}`: `dark` is the browser's colour scheme, and there are no colours |
@@ -118,7 +118,7 @@ try {
 
 | Member | Value |
 |---|---|
-| `nama.version` | `4`. Check `nama.version >= 4` before using `nama.dashboard`, `>= 3` before `nama.gallery` |
+| `nama.version` | `5`. Check `nama.version >= 5` before using `nama.openMobileScreen`, `>= 4` before `nama.dashboard`, `>= 3` before `nama.gallery` |
 | `nama.hosted` | `true` inside Nama, `false` in a page opened directly |
 | `nama.lang` | The user's interface language: `ar`, `en`, or an extra language such as `fr` |
 | `nama.baseLang` | `ar` or `en`: which data name to show. `ar` → `name1`, `en` → `name2` |
@@ -537,6 +537,28 @@ await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4');  // 
   - A reference whose code is not found shows the screen's error and stays empty. An id the entity does not have is skipped. With an existing record `defaults` are not used.
   - A field id or a value that contains `--`, `:=` or `:@` rejects with a `NamaError`, and so does a reference without a `code`.
   - For lines, or for values the user must not see first, build the document with [`nama.editor`](#namaeditor).
+
+**`nama.openMobileScreen(screen)`** opens one of Nama Mobile's own screens over the page, with the same user; the app's back button returns to the page. Use it where the app's screen does what the web screen cannot, such as recording attendance:
+
+```html
+<button onclick="nama.openMobileScreen('ElectronicAttendance').catch(e => nama.ui.toast(e.message, 'error'))">Attendance</button>
+```
+
+- `screen` is one of these codes, with the same letter case. The user needs the screen's module in the licence, not a menu entry for it.
+
+| Screens | Codes |
+|---|---|
+| Basics | `ApprovalCase` · `Notification` · `GeneralAnnouncement` · `Dashboard` · `Customer` · `Currency` · `Reports` · `Remark` · `DetailedRemark` · `MeetingRemark` · `FormDoc1` ... `FormDoc4` · `HomeShortcut` |
+| Employees | `EmployeeInfo` · `ElectronicAttendance` · `ElectronicAttendanceHistory` · `SystemAttendanceHistory` · `VacationRequest` · `LeavePermissionReq` · `HRLoanRequest` · `SalaryDocument` · `MissionDocument` · `FiringDocument` · `WorkStartingDocument` · `ResidenceRenewReq` · `HOExitReEntryVisaReq` |
+| CRM and maintenance | `CRMVisit` · `CRMVisitHistory` · `CRMLead` · `CRMCall` · `CRMFollowUp` · `CRMQuestionair` · `MnVisit` · `MnMachine` · `MnOrder` · `MnNotice` |
+| Sales and delivery | `SalesOrder` · `SalesInvoice` · `SalesQuotation` · `SalesQuotationRequest` · `SalesDocument` · `SalesReturn` · `InvItem` · `QueryItemDetails` · `UOM` · `Warehouse` · `Locator` · `DeliveryDocument` · `DeliveryOrders` · `PendingOrders` · `AssignDeliveryDocs` · `DLVDeliveryDocument` · `DLVDeliveryOrders` · `DriverTasksScreen` · `ElectronicReceiptVoucher` |
+| Warehouse | `ItemDetails` · `PurchaseInvoice` · `AllocationFile` · `StockTransfer` · `StockTransferRequest` · `IssueStockTransfer` · `ReceiptStockTransfer` · `StockIssue` · `StockReceipt` · `ElectronicStockTaking` · `WMSPicking` · `WMSPackaging` · `WMSStockReceipt` · `WMSPutAway` · `WMSInventoryInquiry` |
+| Service center | `SISalesOrder` · `SIReceipt` · `SIFinalDelivery` · `SIAllocation` |
+| Device and user | `QRScannerIntegrator` · `Settings` · `loginDimensions` · `changePassword` · `Help_Screen` |
+
+- The menu's actions, such as logout or clearing the app's data, are not screens and cannot be called. A Web App opens inside another page with [`nama.embedApp`](#A-page-inside-an-HTML-widget).
+- The promise resolves once the screen is open, not when the user leaves it.
+- It rejects with a `NamaError` in a browser, in an app version older than the command, for an unknown code, and when the licence does not include the screen.
 
 `print` prints a **saved** record as the screen's print button does. For a layout the page draws itself (a receipt), a Web App page calls the browser's own `window.print()` with a print style sheet. In Nama Mobile the printed form opens in the app ([printing and downloads](#The-page-inside-Nama)).
 

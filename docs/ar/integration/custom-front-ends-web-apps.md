@@ -89,7 +89,7 @@ menu: إدارة النظام ← لوحات ← تطبيق ويب
 |---|---|
 | `nama.records` و `nama.lookups.itemPrice` و `itemPrices` و `nama.app.call` و `nama.app.request` و `nama.files.url` و `nama.files.upload` و `nama.gallery` | تعمل |
 | `nama.currentUser()` و `nama.loginDimensions()` و `nama.ui.toast` و `nama.ui.busy` و `nama.embedApp` و `nama.approvals.isCandidate` | ترمي `NamaError` فورًا: افحص `nama.hosted` قبل استدعائها |
-| `nama.editor`، و `nama.lookups.optionLabels`، و `nama.ui.confirm` و `pickRecord` و `pickDate`، و `nama.print`، و `nama.openRecord`، و `nama.refreshWidget`، وبقية استدعاءات `nama.approvals` | تُرفض بخطأ `NamaError` |
+| `nama.editor`، و `nama.lookups.optionLabels`، و `nama.ui.confirm` و `pickRecord` و `pickDate`، و `nama.print`، و `nama.openRecord`، و `nama.openMobileScreen`، و `nama.refreshWidget`، وبقية استدعاءات `nama.approvals` | تُرفض بخطأ `NamaError` |
 | `nama.app.exitFullScreen()` | لا يفعل شيئًا |
 | `nama.lang` و `nama.dir` | من `<html lang dir>` في الصفحة، وإلا فمن لغة المتصفح |
 | `nama.theme` | `{dark, primaryColor: '', vars: {}}`: و `dark` هو نظام ألوان المتصفح، ولا ألوان فيه |
@@ -118,7 +118,7 @@ try {
 
 | العضو | القيمة |
 |---|---|
-| `nama.version` | `4`. تحقّق من `nama.version >= 4` قبل استخدام `nama.dashboard`، ومن `>= 3` قبل `nama.gallery` |
+| `nama.version` | `5`. تحقّق من `nama.version >= 5` قبل استخدام `nama.openMobileScreen`، ومن `>= 4` قبل `nama.dashboard`، ومن `>= 3` قبل `nama.gallery` |
 | `nama.hosted` | `true` داخل نما، و `false` في صفحة فُتحت مباشرة |
 | `nama.lang` | لغة واجهة المستخدم: `ar` أو `en` أو لغة إضافية مثل `fr` |
 | `nama.baseLang` | `ar` أو `en`: أيّ اسمَي البيانات يُعرض. `ar` ← `name1`، و `en` ← `name2` |
@@ -537,6 +537,28 @@ await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4');  // 
   - المرجع الذي لا يوجد كوده يُظهر خطأ الشاشة ويبقى فارغًا. والمعرّف الذي ليس في الكيان يُتجاوز. ومع سجل موجود لا تُستخدم `defaults`.
   - معرّف الحقل أو القيمة التي فيها `--` أو `:=` أو `:@` تُرفض بخطأ `NamaError`، وكذلك المرجع الذي ليس فيه `code`.
   - للأسطر، أو للقيم التي يجب ألا يراها المستخدم أولًا، ابنِ المستند بـ [`nama.editor`](#namaeditor).
+
+**`nama.openMobileScreen(screen)`** تفتح شاشة من شاشات تطبيق نما موبايل نفسه فوق الصفحة، بالمستخدم نفسه؛ وزر الرجوع في التطبيق يعود إلى الصفحة. استخدمها حيث تفعل شاشة التطبيق ما لا تفعله شاشة الويب، مثل تسجيل الحضور:
+
+```html
+<button onclick="nama.openMobileScreen('ElectronicAttendance').catch(e => nama.ui.toast(e.message, 'error'))">الحضور</button>
+```
+
+- `screen` أحد هذه الأكواد، بحالة الأحرف نفسها. ويلزم أن يكون موديول الشاشة في الترخيص، ولا يلزم أن تكون الشاشة في قائمة المستخدم.
+
+| الشاشات | الأكواد |
+|---|---|
+| الأساسيات | `ApprovalCase` · `Notification` · `GeneralAnnouncement` · `Dashboard` · `Customer` · `Currency` · `Reports` · `Remark` · `DetailedRemark` · `MeetingRemark` · `FormDoc1` ... `FormDoc4` · `HomeShortcut` |
+| الموظفون | `EmployeeInfo` · `ElectronicAttendance` · `ElectronicAttendanceHistory` · `SystemAttendanceHistory` · `VacationRequest` · `LeavePermissionReq` · `HRLoanRequest` · `SalaryDocument` · `MissionDocument` · `FiringDocument` · `WorkStartingDocument` · `ResidenceRenewReq` · `HOExitReEntryVisaReq` |
+| علاقات العملاء والصيانة | `CRMVisit` · `CRMVisitHistory` · `CRMLead` · `CRMCall` · `CRMFollowUp` · `CRMQuestionair` · `MnVisit` · `MnMachine` · `MnOrder` · `MnNotice` |
+| المبيعات والتوصيل | `SalesOrder` · `SalesInvoice` · `SalesQuotation` · `SalesQuotationRequest` · `SalesDocument` · `SalesReturn` · `InvItem` · `QueryItemDetails` · `UOM` · `Warehouse` · `Locator` · `DeliveryDocument` · `DeliveryOrders` · `PendingOrders` · `AssignDeliveryDocs` · `DLVDeliveryDocument` · `DLVDeliveryOrders` · `DriverTasksScreen` · `ElectronicReceiptVoucher` |
+| المخازن | `ItemDetails` · `PurchaseInvoice` · `AllocationFile` · `StockTransfer` · `StockTransferRequest` · `IssueStockTransfer` · `ReceiptStockTransfer` · `StockIssue` · `StockReceipt` · `ElectronicStockTaking` · `WMSPicking` · `WMSPackaging` · `WMSStockReceipt` · `WMSPutAway` · `WMSInventoryInquiry` |
+| مركز الخدمة | `SISalesOrder` · `SIReceipt` · `SIFinalDelivery` · `SIAllocation` |
+| الجهاز والمستخدم | `QRScannerIntegrator` · `Settings` · `loginDimensions` · `changePassword` · `Help_Screen` |
+
+- إجراءات القائمة، مثل تسجيل الخروج أو مسح بيانات التطبيق، ليست شاشات ولا يمكن استدعاؤها. وتطبيق الويب يُفتح داخل صفحة أخرى بـ [`nama.embedApp`](#SfH-dkhl-aanSr-HTML).
+- الوعد يتحقق بمجرد فتح الشاشة، لا عند خروج المستخدم منها.
+- تُرفض بخطأ `NamaError` في المتصفح، وفي إصدار من التطبيق أقدم من هذا الأمر، ومع كود غير معروف، وعندما لا يشمل الترخيص الشاشة.
 
 `print` يطبع سجلًا **محفوظًا** كما يفعل زر الطباعة في الشاشة. أما التصميم الذي ترسمه الصفحة بنفسها (إيصال مثلًا) فتطبعه صفحة تطبيق الويب بـ `window.print()` الخاصة بالمتصفح مع تنسيقات للطباعة. وفي نما موبايل يُفتح النموذج المطبوع داخل التطبيق (انظر فقرة «الصفحة داخل نما» أدناه).
 
