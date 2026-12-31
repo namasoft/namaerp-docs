@@ -148,6 +148,8 @@ How to choose:
 - every other type with at least **Min Records To Suggest Delete** documents is added to the second grid with **Delete Documents** ticked;
 - lines you already had are kept as they are; only their **Records Count** is refreshed.
 
+The action reads the saved record, so **Up To Period** has to be saved first: on a configuration that was never saved, or saved only as a draft, it refuses.
+
 Review the suggestion with the customer, change behaviours where needed, then save. The record counts come from a quick count that includes drafts, so they can be a little higher than what the purge will actually process.
 
 If both grids are left empty while archivable documents exist in the range, the purge refuses to start: an untouched configuration would only mark everything, which is never what was meant.
@@ -174,6 +176,7 @@ From **Planning** onwards the record can no longer be edited or deleted, and a d
 | Message | Why | What to do |
 |---|---|---|
 | *Period {0} must be of type {1}* — «الفترة {0} يجب أن تكون من نوع {1}» | **Up To Period** is not a purge period. | Add a purge period to the fiscal year and choose it. |
+| *Purge {0} has no saved up to period, save it (not as a draft) then populate its grids* — «الحذف {0} ليس له حقل "حتى الفترة المالية" محفوظ، احفظه (ليس كمسودة) ثم املأ جداوله» | **Populate Purge Grids** was pressed on a configuration whose saved record has no **Up To Period**. | Save the configuration (not as a draft), then press **Populate Purge Grids** again. |
 | *The purge cut-off period {0} must end before today (its end date is {1}); purging up to the current or a future date would delete live data* — «فترة نهاية الحذف {0} يجب أن تنتهي قبل اليوم (تاريخ نهايتها {1})، لأن الحذف حتى التاريخ الحالي أو تاريخ مستقبلي سيحذف بيانات ما زالت مستخدمة» | The purge period ends today or later. | Choose an earlier year. |
 | *The purge config {0} already purged up to {1}; purging backwards up to {2} would roll the same range up a second time and duplicate the opening balances - a purge can only move forward* — «ملف إعدادات الحذف {0} حذف بالفعل حتى {1}، والحذف بأثر رجعي حتى {2} سيعيد تجميع نفس المدى مرة ثانية ويكرر الأرصدة الافتتاحية - لا يمكن للحذف أن يتقدم إلا للأمام» | An earlier purge already reached a later or equal cut-off. | Choose a later cut-off. |
 | *There is already another purge file {0} for the period {1}* — «يوجد بالفعل ملف حذف آخر {0} للفترة {1}» | Another configuration uses this period. | Use that configuration, or delete it while it is still Initial. If that purge is finished and you want to delete more from the same period, tick the supplementary run on the new record. |

@@ -33,3 +33,9 @@ description: "الصفحة الرئيسية لحذف البيانات القدي
   <LandingCard icon="🔁" title="حين يفشل الحذف" link="/ar/admin/data-purge/purge-failure-and-resume.md" details="أين يظهر الخطأ، ولماذا هو عاجل، وكيف تستأنف، وما الذي يمكن تكراره بأمان." />
   <LandingCard icon="✅" title="بعد الحذف" link="/ar/admin/data-purge/after-a-data-purge.md" details="ما تتحقق منه، والفروق المعروفة غير الضارة، ومساحة قاعدة البيانات، وقاعدة الأرشيف." />
 </LandingGrid>
+
+## ليس حذفاً للبيانات القديمة: البدء من جديد
+
+<LandingGrid>
+  <LandingCard icon="🧹" title="قاعدة بيانات بالملفات الرئيسية فقط (تجريبية)" link="/ar/admin/data-purge/master-files-only-database.md" details="الأداة التي تحذف كل مستندات نسخة من قاعدة البيانات وكل أرصدتها وتُبقي الملفات الرئيسية والإعدادات." />
+</LandingGrid>

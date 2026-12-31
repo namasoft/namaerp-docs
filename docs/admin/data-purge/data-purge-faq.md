@@ -13,7 +13,7 @@ This page collects what the purge does not do, and the questions that come up at
 - **No replication.** Replication must be off during the purge; the sites then get a copy of the purged database.
 - **Forward only, one at a time.** Each purge needs a later cut-off than the one before, one configuration per purge period, and one purge running at a time.
 - **No undo** except restoring the backup of both databases.
-- **Attachments are not archived.** The attachments of deleted documents are deleted with them; the archive keeps only the reference. Attachment files stored outside the database are not removed from the disk.
+- **Attachments and gallery files are not archived.** The attachments of deleted documents and the files of their **Gallery** are deleted with them; the archive keeps only the reference. Attachment files stored outside the database are not removed from the disk.
 - **Some secondary document grids are not archived.** The archive keeps the header and the lines of an archived document; a grid that has no archive table is deleted without a copy.
 - **Only ten document types can be archived**: sales and purchase invoices and returns, stock issues and receipts, point of sale invoices and returns, car sales invoices and returns. Every other type can be deleted or marked.
 - **FIFO issue lines kept across the cut-off lose their document.** An issue of the range still waiting for a layer at the cut-off is kept under a roll-up receipt. When a later receipt gives it a layer, its cost is matched as usual, but no cost-of-sales entry is created for it, because its document and request are gone. A kept transfer-out line no longer reads as a transfer; where cost is tracked per warehouse, its transfer-in layer would stay at cost zero. The pre-flight warning *FIFO issue lines kept open across the cut-off* lists these lines before the run.
@@ -71,6 +71,10 @@ Yes. That is the recommended routine once the first purge is done: after each ye
 ### Can we purge 2018 after we already purged 2020?
 
 No. A purge can only move forward. A configuration whose cut-off is not later than an earlier started purge is refused, because the same range would be rolled up twice.
+
+### The customer wants to start over and keep only the master files. Is that a purge?
+
+No. A purge always carries the balances forward, so the ledger, the stock and the open amounts are still there afterwards. Emptying a copy of a database of every document and every balance is done by a separate utility, still Beta and run through Namasoft support: [Master Files Only Database](/admin/data-purge/master-files-only-database).
 
 ### Who can run it?
 

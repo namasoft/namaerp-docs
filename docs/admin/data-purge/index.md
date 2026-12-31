@@ -33,3 +33,9 @@ Read the pages in order the first time.
   <LandingCard icon="🔁" title="When a Purge Fails" link="/admin/data-purge/purge-failure-and-resume.md" details="Where the error shows, why it is urgent, how to resume and what is safe to repeat." />
   <LandingCard icon="✅" title="After the Purge" link="/admin/data-purge/after-a-data-purge.md" details="What to verify, the known harmless differences, database space and the archive database." />
 </LandingGrid>
+
+## Not a purge: starting over
+
+<LandingGrid>
+  <LandingCard icon="🧹" title="Master Files Only Database (Beta)" link="/admin/data-purge/master-files-only-database.md" details="The utility that deletes every document and balance of a copy of a database and keeps the master files and settings." />
+</LandingGrid>

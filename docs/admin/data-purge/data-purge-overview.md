@@ -43,7 +43,7 @@ Every document type in the range is handled in one of three ways. You choose the
 - **Delete only.** The document is deleted from the main database without a copy.
 - **Mark as purged.** The document stays in the main database, flagged as purged. You can still open and read it, but it can no longer be changed, and its ledger, stock and cost effects are gone like everybody else's in the range. This is the behaviour of every type you did not list, because it is the only one that destroys nothing.
 
-When a document is deleted, the purge also deletes its attachments, its approval cases, its aliases and its system entries, and it empties every link that a surviving record had to it (for example, a return dated after the cut-off that names a deleted invoice keeps its own data, but the link to the invoice becomes empty). The highest document number of every book and prefix is kept, so numbering continues where it was.
+When a document is deleted, the purge also deletes its attachments, the files of its **Gallery**, its approval cases, its aliases and its system entries, and it empties every link that a surviving record had to it (for example, a return dated after the cut-off that names a deleted invoice keeps its own data, but the link to the invoice becomes empty). The highest document number of every book and prefix is kept, so numbering continues where it was.
 
 ## What is carried forward
 
@@ -60,6 +60,7 @@ Roll-up journals and receipts are coded from the configuration's code and a runn
 For every company and item configuration, **Purge Stock Receipt** documents restate the quantity on hand at the cut-off for each item and dimension (warehouse, locator, lot, …) together with its cost.
 
 - Under **average costing**, each on-hand line carries its share of the cost. A group that is negative at the cut-off is carried as a negative line, and value that sits on a key with no stock (average costing moves value between warehouses of one cost dimension) is carried on a line with zero quantity, so the stock valuation does not change.
+  Cost is matched to stock on the whole cost dimension, instead of warehouse by warehouse, when all three hold: **Track Cost On Wares** (`trackCostOnWares`) is off in the item configuration, **Consider Overdraft Per Cost Dimension Not Per Qty Dimension** is on in the [costing configuration](/modules/supplychain/configuration/costing-configuration), and **Disable Warehouses Adjustment** is on in the [global configuration](/platform/global-config/global-config-accounting). Then every line of one cost dimension is rolled up at the same unit cost, whichever warehouse its cost was recorded on, and what the cost dimension still holds after the stock took its share is carried on one line with zero quantity.
 - Under **FIFO costing**, nothing is averaged. The remaining FIFO layers stay exactly as they were, with their own quantity, unit cost, date and dimensions, and are moved under the roll-up receipts. Issue lines that are still waiting for a layer at the cut-off are kept too (see [Limitations](/admin/data-purge/data-purge-faq#Limitations)).
 
 ### Customer and supplier open amounts
@@ -82,6 +83,7 @@ Once a purge has started, the purged range is protected for good, also after the
 
 - It is **not a repair tool.** Old inconsistencies (a cost transaction whose stock effect was deleted, a stock shortage never received, debt lines that never matched the ledger) are either carried forward as they are or make the [pre-flight check](/admin/data-purge/purge-preflight-and-dry-run) refuse the run. They are never silently corrected.
 - It is **not a way to remove one company's data.** It always covers every company.
+- It is **not a way to start over with master files only.** A purge carries every balance forward. Deleting all documents and their balances from a copy of a database is a separate utility, still Beta: [Master Files Only Database](/admin/data-purge/master-files-only-database).
 - It does **not shrink the database files.** The space it frees is reused by new data; see [Database space](/admin/data-purge/after-a-data-purge#Database-space).
 - It does **not work with replication.** Replication must be switched off for the purge; afterwards, sites get a copy of the purged database.
 - It does **not delete master files**, and it never touches anything dated after the cut-off: the years that are still open go on exactly as before.

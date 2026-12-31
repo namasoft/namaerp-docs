@@ -42,7 +42,8 @@
     "/admin/data-purge/running-a-data-purge.md",
     "/admin/data-purge/purge-failure-and-resume.md",
     "/admin/data-purge/after-a-data-purge.md",
-    "/admin/data-purge/data-purge-faq.md"
+    "/admin/data-purge/data-purge-faq.md",
+    "/admin/data-purge/master-files-only-database.md"
   ],
   "folderTitles": {
     "/admin": {
