@@ -17,6 +17,7 @@ Records what you buy services from suppliers for. Each list has:
 - **Validity period (Valid From / Valid To)**, currency, and exchange rate.
 - A default **Markup** for the list.
 - Lines per service type: **ocean freight, customs clearance, trucking, genset, courier, other** — each with its price and conditions.
+- On ocean-freight lines, two free-text columns for the carrier's terms: **Estimated Duration** (for example *10-15 Days*) and **Free Time** (for example *5 free detention / 5 free demurrage*). Write them once on the purchase list: they follow the line to its price list element, the sales price list and the operation order. **Estimated Time (day/s)** stays a separate, numeric column.
 
 ![Purchase price list](../../ar/modules/freight/images/pricing/purchase-price-list-en.png)
 
