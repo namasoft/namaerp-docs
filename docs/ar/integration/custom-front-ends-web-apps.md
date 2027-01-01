@@ -89,7 +89,7 @@ menu: إدارة النظام ← لوحات ← تطبيق ويب
 |---|---|
 | `nama.records` و `nama.lookups.itemPrice` و `itemPrices` و `nama.app.call` و `nama.app.request` و `nama.files.url` و `nama.files.upload` و `nama.gallery` | تعمل |
 | `nama.currentUser()` و `nama.loginDimensions()` و `nama.ui.toast` و `nama.ui.busy` و `nama.embedApp` و `nama.approvals.isCandidate` | ترمي `NamaError` فورًا: افحص `nama.hosted` قبل استدعائها |
-| `nama.editor`، و `nama.lookups.optionLabels`، و `nama.ui.confirm` و `pickRecord` و `pickDate`، و `nama.print`، و `nama.openRecord`، و `nama.openMobileScreen`، و `nama.refreshWidget`، و `nama.dashboards.showWidget`، وبقية استدعاءات `nama.approvals` | تُرفض بخطأ `NamaError` |
+| `nama.editor`، و `nama.lookups.optionLabels`، و `nama.ui.confirm` و `pickRecord` و `pickDate`، و `nama.print`، و `nama.openRecord`، و `nama.openMobileScreen`، و `nama.refreshWidget`، و `nama.dashboards.show` و `showWidget`، وبقية استدعاءات `nama.approvals` | تُرفض بخطأ `NamaError` |
 | `nama.app.exitFullScreen()` | لا يفعل شيئًا |
 | `nama.lang` و `nama.dir` | من `<html lang dir>` في الصفحة، وإلا فمن لغة المتصفح |
 | `nama.theme` | `{dark, primaryColor: '', vars: {}}`: و `dark` هو نظام ألوان المتصفح، ولا ألوان فيه |
@@ -118,7 +118,7 @@ try {
 
 | العضو | القيمة |
 |---|---|
-| `nama.version` | `6`. تحقّق من `nama.version >= 6` قبل استخدام `nama.dashboards`، ومن `>= 5` قبل `nama.openMobileScreen`، ومن `>= 4` قبل `nama.dashboard`، ومن `>= 3` قبل `nama.gallery` |
+| `nama.version` | `7`. تحقّق من `nama.version >= 7` قبل استخدام `nama.dashboards.show`، ومن `>= 6` قبل `nama.dashboards.showWidget`، ومن `>= 5` قبل `nama.openMobileScreen`، ومن `>= 4` قبل `nama.dashboard`، ومن `>= 3` قبل `nama.gallery` |
 | `nama.hosted` | `true` داخل نما، و `false` في صفحة فُتحت مباشرة |
 | `nama.lang` | لغة واجهة المستخدم: `ar` أو `en` أو لغة إضافية مثل `fr` |
 | `nama.baseLang` | `ar` أو `en`: أيّ اسمَي البيانات يُعرض. `ar` ← `name1`، و `en` ← `name2` |
@@ -735,8 +735,8 @@ nama.dashboard?.onFiltersChange(load);
 | `filters` | القيم الحالية لفلاتر المجموعة بكود الفلتر، ومعها القيم الافتراضية. والفلتر الذي لا قيمة له لا يظهر. والقيم هي نفسها في [فلاتر اللوحة](#fltr-llwH) |
 | `setFilters({CODE: value})` | يضبط الفلاتر التي تذكرها، ويترك غيرها، ويحمّل عناصر المجموعة من جديد. و `null` يمسح الفلتر، فإن كانت له قيمة افتراضية عاد إليها |
 | `onFiltersChange(listener)` | يستدعي `listener(filters)` كلما تغيرت قيمة، من المستخدم أو من الصفحة. ويعيد دالة توقفه |
-| `refresh()` | يحمّل بيانات هذا العنصر من جديد. ولا يحدث ذلك من نفسه: ليس للعنصر داخل التطبيق فترة تحديث |
-| `remove()` | يزيل العنصر من الصفحة |
+| `refresh()` | يحمّل البيانات من جديد. ولا يحدث ذلك من نفسه للعنصر المفرد: ليس له داخل التطبيق فترة تحديث |
+| `remove()` | يزيله من الصفحة |
 
 اكتب القيمة في `setFilters` بالصورة التي تعطيها `filters`. ويمكنك أيضًا كتابة صورتين مختصرتين: المرجع `{code: 'B1'}`، والفترة باسمها (`'ThisMonth'` أو `'PreviousMonth'` أو `'Last30'`).
 
@@ -751,6 +751,26 @@ nama.dashboard?.onFiltersChange(load);
 **CSP.** التطبيق الذي له **Content Security Policy** يجب أن يسمح بـ `'unsafe-inline'` في `style-src` وبـ `'self'` في `font-src`.
 
 **عناصر HTML.** عنصر **HTML** الذي فيه سكربت يحتاج **HTMLOpenInIFrame** = `true` ليعمل داخل تطبيق. وبدونه يعمل السكربت لكنه لا يجد أي جزء من العنصر. أما عنصر HTML بلا سكربت فيعمل في الحالتين.
+
+### لوحات كاملة داخل تطبيق ويب
+
+`nama.dashboards.show(container, dashboardCode, options?)` يعرض لوحة كاملة بالطريقة نفسها، ومعها شريط الفلاتر والتبويبات والتصدير وفترات التحديث.
+
+```html
+<div id="sales" style="height:700px"></div>
+<script type="module">
+  const sales = await nama.dashboards.show(document.getElementById('sales'), 'SALES', {filters: {PERIOD: 'ThisMonth'}});
+  sales.onFiltersChange(filters => document.title = filters.BRANCH?.name1 ?? 'All branches');
+</script>
+```
+
+ينطبق هنا كل ما في [عناصر اللوحات داخل تطبيق ويب](#aanSr-llwHt-dkhl-tTbyq-wyb): الخيارات، والكائن الذي يعيده، وارتفاع الحاوية، والتنسيق، و CSP، وعناصر HTML. والفروق هي:
+
+- `dashboardCode` هو كود سجل **اللوحة**. ويُرفض `show` إذا لم توجد لوحة بهذا الكود أو لم يكن للمستخدم حق عرضها. ولا تظهر العناصر التي لا يحق له عرضها.
+- اللوحة والعناصر المفردة التي لها `group` نفسه يفلتر بعضها بعضًا. ويعرض شريط اللوحة عندئذ فلاتر المجموعة كلها.
+- لعرض اللوحة بلا شريط فعّل **إخفاء شريط أدوات اللوحة** في سجلها. وتبقى تبويبات اللوحة ذات التبويبات.
+- لا يمكن للمستخدم من هناك طي العناصر ولا اختيار تصميم ولا فتح سجلات اللوحة.
+- عنصر **تطبيق ويب** الذي يعرض التطبيق نفسه تظهر مكانه رسالة، لأن التطبيق سيفتح داخل نفسه بلا نهاية.
 
 ## تطبيق الويب: السجل وملفاته
 

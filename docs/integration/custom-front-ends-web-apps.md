@@ -89,7 +89,7 @@ The path is relative to the page: `../_sdk/nama.js` from a page in the app's roo
 |---|---|
 | `nama.records`, `nama.lookups.itemPrice` and `itemPrices`, `nama.app.call`, `nama.app.request`, `nama.files.url`, `nama.files.upload`, `nama.gallery` | Work |
 | `nama.currentUser()`, `nama.loginDimensions()`, `nama.ui.toast`, `nama.ui.busy`, `nama.embedApp`, `nama.approvals.isCandidate` | Throw a `NamaError` at once: test `nama.hosted` before calling them |
-| `nama.editor`, `nama.lookups.optionLabels`, `nama.ui.confirm`, `pickRecord` and `pickDate`, `nama.print`, `nama.openRecord`, `nama.openMobileScreen`, `nama.refreshWidget`, `nama.dashboards.showWidget`, the other `nama.approvals` calls | Reject with a `NamaError` |
+| `nama.editor`, `nama.lookups.optionLabels`, `nama.ui.confirm`, `pickRecord` and `pickDate`, `nama.print`, `nama.openRecord`, `nama.openMobileScreen`, `nama.refreshWidget`, `nama.dashboards.show` and `showWidget`, the other `nama.approvals` calls | Reject with a `NamaError` |
 | `nama.app.exitFullScreen()` | Does nothing |
 | `nama.lang`, `nama.dir` | From the page's `<html lang dir>`, else the browser's language |
 | `nama.theme` | `{dark, primaryColor: '', vars: {}}`: `dark` is the browser's colour scheme, and there are no colours |
@@ -118,7 +118,7 @@ try {
 
 | Member | Value |
 |---|---|
-| `nama.version` | `6`. Check `nama.version >= 6` before using `nama.dashboards`, `>= 5` before `nama.openMobileScreen`, `>= 4` before `nama.dashboard`, `>= 3` before `nama.gallery` |
+| `nama.version` | `7`. Check `nama.version >= 7` before using `nama.dashboards.show`, `>= 6` before `nama.dashboards.showWidget`, `>= 5` before `nama.openMobileScreen`, `>= 4` before `nama.dashboard`, `>= 3` before `nama.gallery` |
 | `nama.hosted` | `true` inside Nama, `false` in a page opened directly |
 | `nama.lang` | The user's interface language: `ar`, `en`, or an extra language such as `fr` |
 | `nama.baseLang` | `ar` or `en`: which data name to show. `ar` → `name1`, `en` → `name2` |
@@ -735,8 +735,8 @@ It answers with an object:
 | `filters` | The current values of the group's filters, by filter code, default values included. A filter that is not set is absent. The values are those of [the dashboard's filters](#The-dashboards-filters) |
 | `setFilters({CODE: value})` | Sets the filters you name, leaves the others, and loads the group's widgets again. `null` clears a filter; one that has a default value goes back to it |
 | `onFiltersChange(listener)` | Calls `listener(filters)` each time a value changes, by the user or by the page. Returns a function that ends it |
-| `refresh()` | Loads this widget's data again. Nothing else does: a widget in an app has no refresh period |
-| `remove()` | Takes the widget off the page |
+| `refresh()` | Loads the data again. Nothing else does for a single widget: it has no refresh period in an app |
+| `remove()` | Takes it off the page |
 
 Write a value to `setFilters` in the form `filters` gives it. Two short forms are accepted too: a reference as `{code: 'B1'}`, and a date range as the name of a period (`'ThisMonth'`, `'PreviousMonth'`, `'Last30'`).
 
@@ -751,6 +751,26 @@ Write a value to `setFilters` in the form `filters` gives it. Two short forms ar
 **CSP.** An app with a **Content Security Policy** must allow `'unsafe-inline'` in `style-src` and `'self'` in `font-src`.
 
 **HTML widgets.** An **HTML** widget that has a script needs **HTMLOpenInIFrame** = `true` to work in an app. Without it the script runs but finds none of the widget's elements. An HTML widget without a script works either way.
+
+### Whole dashboards inside a Web App
+
+`nama.dashboards.show(container, dashboardCode, options?)` shows a whole dashboard in the same way, with its filter bar, tabs, exports and refresh periods.
+
+```html
+<div id="sales" style="height:700px"></div>
+<script type="module">
+  const sales = await nama.dashboards.show(document.getElementById('sales'), 'SALES', {filters: {PERIOD: 'ThisMonth'}});
+  sales.onFiltersChange(filters => document.title = filters.BRANCH?.name1 ?? 'All branches');
+</script>
+```
+
+Everything in [Dashboard widgets inside a Web App](#Dashboard-widgets-inside-a-Web-App) applies: the options, the object it answers with, the container's height, the styles, the CSP and the HTML widgets. What differs:
+
+- `dashboardCode` is the code of the **DashBoard** record. `show` rejects when no dashboard has that code or the user may not view it. Widgets the user may not view are left out.
+- A dashboard and single widgets that have the same `group` filter each other. The dashboard's filter bar then offers the filters of the whole group.
+- For a dashboard without its bar, tick **Hide Dashboard Toolbar** in its record. The tabs of a tabbed dashboard stay.
+- The user cannot collapse widgets, choose a design or open the records of the dashboard from there.
+- A **Web App** widget that shows the same app gives a message in its place, because the app would open inside itself without end.
 
 ## Web App: the record and its files
 
