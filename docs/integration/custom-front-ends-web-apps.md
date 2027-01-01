@@ -118,7 +118,7 @@ try {
 
 | Member | Value |
 |---|---|
-| `nama.version` | `7`. Check `nama.version >= 7` before using `nama.dashboards.show`, `>= 6` before `nama.dashboards.showWidget`, `>= 5` before `nama.openMobileScreen`, `>= 4` before `nama.dashboard`, `>= 3` before `nama.gallery` |
+| `nama.version` | `8`. Check `nama.version >= 8` before the `format` of `nama.print`, `>= 7` before using `nama.dashboards.show`, `>= 6` before `nama.dashboards.showWidget`, `>= 5` before `nama.openMobileScreen`, `>= 4` before `nama.dashboard`, `>= 3` before `nama.gallery` |
 | `nama.hosted` | `true` inside Nama, `false` in a page opened directly |
 | `nama.lang` | The user's interface language: `ar`, `en`, or an extra language such as `fr` |
 | `nama.baseLang` | `ar` or `en`: which data name to show. `ar` → `name1`, `en` → `name2` |
@@ -527,6 +527,8 @@ link.onclick = () => nama.openRecord('Account', row.accountId, {mode: 'newTab'})
 await nama.openRecord('VacationDocument', row.id, {onClose: () => loadList()});                // told when the user closes it
 await nama.print({entityType: 'SalesInvoice', id: invoice.id, code: invoice.code});            // the form Nama chooses
 await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4');  // a specific form: a Report Definition code or id
+await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4', {format: 'PDF'});   // downloads the form as a file
+await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, null, {format: 'DOCX'});     // the form Nama chooses, as Word
 ```
 
 - **`mode`** is `dialog` (default: the record's screen over the page), `navigate` (the page is left; coming back loads it anew) or `newTab` (the record's screen in another browser tab). Call `newTab` straight from the user's click: after an `await` the browser may block the new tab.
@@ -561,6 +563,8 @@ await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4');  // 
 - It rejects with a `NamaError` in a browser, in an app version older than the command, for an unknown code, and when the licence does not include the screen.
 
 `print` prints a **saved** record as the screen's print button does. For a layout the page draws itself (a receipt), a Web App page calls the browser's own `window.print()` with a print style sheet. In Nama Mobile the printed form opens in the app ([printing and downloads](#The-page-inside-Nama)).
+
+**`format`** downloads the form as a file, as the screen's **Multi Printing** button does, in place of opening the print window: `PDF`, `DOCX` (Word), `XLSX` (Excel) or `PPTX` (PowerPoint). Any other value is refused. Forms related to the chosen form download too. The user's printing rights and the print limit apply, and the download counts as a print. In an endpoint or an entity flow, [`nama.formFile`](/integration/nama-server-api-for-groovy#The-printing-form-as-a-file) makes the same file to attach or email.
 
 ```js
 // record.attachment of a compact record is {id, fileName, size}; in SQL the id is the attachment_id column

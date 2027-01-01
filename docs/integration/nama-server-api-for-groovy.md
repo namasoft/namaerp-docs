@@ -23,7 +23,7 @@ entities: [WebApp, EntityFlow]
 
 **Use `nama` before any other server class.** Its calls are a contract: they get additions, never changes. Everything else that a script can import (`Persister`, `EntityMediator`, `GenericReference`, ...) belongs to Nama's own code and can change in any release.
 
-**It is not bound by the user's security**, like entity flows: `nama` checks no entity rights, no field security and no dimensions. The code decides who may do what. Validations, numbering, entity flows, approvals and accounting and stock effects do run.
+**It is not bound by the user's security**, like entity flows: `nama` checks no entity rights, no field security and no dimensions. The one exception is [`nama.formFile`](#The-printing-form-as-a-file), which follows the user's printing rights. The code decides who may do what. Validations, numbering, entity flows, approvals and accounting and stock effects do run.
 
 ```groovy
 // server/confirm-order.groovy of a Web App
@@ -287,6 +287,23 @@ def same  = nama.sql.file('reports/top-items', [fromDate: body.fromDate])       
 - **Never put a value in the text of the query**: `"... where code = '$code'"` is refused. Use a parameter.
 - There is no call that changes tables. Change records with `nama.edit` and `nama.save`.
 
+## The printing form as a file
+
+`nama.formFile(record, options)` prints a saved record and returns the file, for an attachment field, the gallery or an email.
+
+```groovy
+def pdf = nama.formFile(invoice)                                    // the form Nama chooses, as PDF
+def word = nama.formFile(invoice, [form: 'SI-A4', format: 'DOCX'])  // form: a Report Definition code or id
+
+nama.email(to: invoice.customer, subject: "Invoice ${invoice.code}", attachments: [pdf], about: invoice)
+```
+
+- **`format`** is `PDF` (the default), `DOCX`, `XLSX` or `PPTX`.
+- **It follows the logged-in user's printing rights**, unlike the rest of `nama`: what the print button refuses this user (no print right, a record that may not be printed yet, the print limit, PDF only) is refused here with the same message.
+- **Each file counts as a print**, once the call ends well. A call that fails counts nothing. So a user who may print a record once can not print it by hand after the code made its file.
+- Only the chosen form is returned, without the forms related to it.
+- It prints the saved data: after `nama.edit`, call `nama.save` first.
+
 ## Emails and notifications
 
 ```groovy
@@ -301,7 +318,7 @@ nama.notify(to: order.salesMan, title: "Order ${order.code} was confirmed", abou
 | `to` | An address, an employee (record or code), a customer or another record with contact data, or a list of them | An employee (record or code), a user record, or a list of them |
 | `subject` / `title` | Text | Text, required |
 | `body` | HTML or text | HTML or text. Without it the title is shown |
-| `attachments` | Files made with `nama.file`, or attachment fields of records | |
+| `attachments` | Files made with `nama.file` or `nama.formFile`, or attachment fields of records | |
 | `about` | The record the message belongs to. Default: the Web App, or the record of the flow | The record the notification opens. The same default |
 | `from` | One of the senders in the email settings | |
 
@@ -328,6 +345,7 @@ nama.notify(to: order.salesMan, title: "Order ${order.code} was confirmed", abou
 | `nama.lang` | `'ar'` or `'en'` |
 | `nama.today`, `nama.now` | The date; the date and time |
 | `nama.file(name, content)` | A file from bytes, a text (stored as UTF-8) or an input stream, for an attachment field or an email |
+| `nama.formFile(record, options)` | The printing form of a record as a file: see [The printing form as a file](#The-printing-form-as-a-file) |
 | `nama.toMap(record, fields)` | A Map of the wanted fields, ready to be returned to a page: `nama.toMap(order, ['code', 'customer', 'money.netValue'])`. A reference becomes `{entityType, id, code, name1, name2}`, a group of fields (`money`, a line) a Map of its own fields, an attachment `{id, fileName, size}` |
 | `nama.log(message)` | Writes to the server log, with the name of the endpoint or the action in front |
 
@@ -357,3 +375,9 @@ A misspelled option or parameter (`nama.list('Customer', [orderby: 'code'])`) is
 | *Save the record first, its gallery is saved with it* — «احفظ السجل أولاً، وسيتم حفظ معرض الملفات معه» | `nama.changeGallery` on a record that was never saved | Save it with `nama.save` first |
 | *A file of nama.changeGallery is made with nama.file, or taken from an attachment field, not {0}* — «ملف nama.changeGallery يُنشأ بـ nama.file أو يؤخذ من حقل مرفق، وليس {0}» | `add` or `replace` holds something else, such as a text | Make the file with `nama.file` |
 | *The order of nama.changeGallery names {0}, which is not a file of this gallery or is being deleted* — «ترتيب nama.changeGallery يذكر {0}، وهو ليس ملفًا في معرض الملفات هذا أو سيُحذف» | `order` names a file of another record, or one that `delete` removes | Take the files from `nama.gallery` of the same record |
+| *nama.formFile prints with the rights of the logged-in user, and this code runs without a user* — «يطبع nama.formFile بصلاحيات المستخدم الحالي، وهذا الكود يعمل بدون مستخدم» | The code runs with no logged-in user, as in some scheduled tasks | Call it where a user is logged in |
+| *nama.formFile can not make a file of the format {0}. It makes: {1}* — «لا يمكن أن ينشئ nama.formFile ملفًا بالصيغة {0}. الصيغ المتاحة: {1}» | Another value in `format` | Use one of the formats listed |
+| *Record {0} has changes that are not saved, and a form prints the saved data. Call nama.save before nama.formFile* — «السجل {0} به تعديلات غير محفوظة، والنموذج يطبع البيانات المحفوظة. استدع nama.save قبل nama.formFile» | `nama.formFile` between `nama.edit` and `nama.save` | Save the record first |
+| *There is no printing form with the code or id {0}* — «لا يوجد نموذج طباعة بالكود أو المعرف {0}» | `form` is not the code of a Report Definition | Check the code |
+| *{0} is not a printing form of {1}* — «{0} ليس نموذج طباعة للنوع {1}» | `form` is a report, or a form of another record type | Use a printing form of the record's own type |
+| *There is no printing form that fits record {0}* — «لا يوجد نموذج طباعة مناسب للسجل {0}» | `form` was left out and no form fits the record | Define a printing form for the type, or name one in `form` |

@@ -118,7 +118,7 @@ try {
 
 | العضو | القيمة |
 |---|---|
-| `nama.version` | `7`. تحقّق من `nama.version >= 7` قبل استخدام `nama.dashboards.show`، ومن `>= 6` قبل `nama.dashboards.showWidget`، ومن `>= 5` قبل `nama.openMobileScreen`، ومن `>= 4` قبل `nama.dashboard`، ومن `>= 3` قبل `nama.gallery` |
+| `nama.version` | `8`. تحقّق من `nama.version >= 8` قبل استخدام `format` في `nama.print`، ومن `>= 7` قبل `nama.dashboards.show`، ومن `>= 6` قبل `nama.dashboards.showWidget`، ومن `>= 5` قبل `nama.openMobileScreen`، ومن `>= 4` قبل `nama.dashboard`، ومن `>= 3` قبل `nama.gallery` |
 | `nama.hosted` | `true` داخل نما، و `false` في صفحة فُتحت مباشرة |
 | `nama.lang` | لغة واجهة المستخدم: `ar` أو `en` أو لغة إضافية مثل `fr` |
 | `nama.baseLang` | `ar` أو `en`: أيّ اسمَي البيانات يُعرض. `ar` ← `name1`، و `en` ← `name2` |
@@ -527,6 +527,8 @@ link.onclick = () => nama.openRecord('Account', row.accountId, {mode: 'newTab'})
 await nama.openRecord('VacationDocument', row.id, {onClose: () => loadList()});                // told when the user closes it
 await nama.print({entityType: 'SalesInvoice', id: invoice.id, code: invoice.code});            // the form Nama chooses
 await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4');  // a specific form: a Report Definition code or id
+await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4', {format: 'PDF'});   // downloads the form as a file
+await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, null, {format: 'DOCX'});     // the form Nama chooses, as Word
 ```
 
 - **`mode`** هو `dialog` (الافتراضي: شاشة السجل فوق الصفحة) أو `navigate` (تُغادَر الصفحة، والعودة إليها تحمّلها من جديد) أو `newTab` (شاشة السجل في تبويب آخر من المتصفح). استدعِ `newTab` مباشرة من نقرة المستخدم: بعد `await` قد يحجب المتصفح التبويب الجديد.
@@ -561,6 +563,8 @@ await nama.print({entityType: 'SalesInvoice', code: 'SI-000123'}, 'SI-A4');  // 
 - تُرفض بخطأ `NamaError` في المتصفح، وفي إصدار من التطبيق أقدم من هذا الأمر، ومع كود غير معروف، وعندما لا يشمل الترخيص الشاشة.
 
 `print` يطبع سجلًا **محفوظًا** كما يفعل زر الطباعة في الشاشة. أما التصميم الذي ترسمه الصفحة بنفسها (إيصال مثلًا) فتطبعه صفحة تطبيق الويب بـ `window.print()` الخاصة بالمتصفح مع تنسيقات للطباعة. وفي نما موبايل يُفتح النموذج المطبوع داخل التطبيق (انظر فقرة «الصفحة داخل نما» أدناه).
+
+**`format`** ينزّل النموذج كملف بدلًا من فتح نافذة الطباعة، كما يفعل زر **طباعة متعددة** في الشاشة: `PDF` أو `DOCX` (Word) أو `XLSX` (Excel) أو `PPTX` (PowerPoint). وأي قيمة أخرى تُرفض. وتُنزَّل معه النماذج المرتبطة به. وتسري صلاحيات الطباعة للمستخدم وحد عدد مرات الطباعة، ويُحسب التنزيل مرة طباعة. وفي نقطة نهاية أو مسار كيان، ينشئ `nama.formFile` الملف نفسه لإرفاقه أو إرساله بالبريد (انظر [nama في كود الخادم](/ar/integration/nama-server-api-for-groovy)).
 
 ```js
 // record.attachment of a compact record is {id, fileName, size}; in SQL the id is the attachment_id column
