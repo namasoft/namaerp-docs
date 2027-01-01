@@ -181,6 +181,7 @@ Picking classes one by one from the suggestion list is slow, and a tool group is
 | **Add Report Tools** | 5 classes, 17 tools — read a report's SQL, run it, correct it; run a dashboard and check what each chart shows; read and change HTML widgets and the files of Web Apps | administrators and support staff chasing wrong figures in a report or a dashboard, and whoever writes custom pages |
 | **Add Term and Config Tools** | 2 classes, 4 tools — read and change document terms and configuration entries | administrators who configure documents |
 | **Add Discussion Tools** | 2 classes, 2 tools — add a discussion to a record, list a record's discussions | an in-app assistant that comments on records |
+| **Add Approval and Notification Tools** | 4 classes, 4 tools — list the user's pending approvals and decide on them, list the user's notifications and mark them as read | users who follow up their approvals and notifications through an assistant |
 
 A button adds only the lines that are not on the definition yet and fills each line's description automatically, so pressing two buttons adds up and pressing the same one twice changes nothing. Delete any line you do not want afterwards — that is how a definition is kept read-only.
 
@@ -295,6 +296,19 @@ For a document term, `ReadTermOrConfig` also returns the term record's own heade
 | `AITAddDiscussionToRecord` | `<prefix>AddDiscussionToRecord` | Add a discussion (comment) to any record |
 | `AITListDiscussionsOfARecord` | `<prefix>ListDiscussionsForARecord` | List the discussions of a given record |
 
+#### Approval and notification tools (Add Approval and Notification Tools)
+
+All four work only for the logged-in user: nobody can list, decide or mark for somebody else. The notification tools cover what the user's notifications screen shows, including notifications that reach them through a [delegation](/platform/approvals/responsibilities-and-delegation). The approval tools need the user to be linked to an employee.
+
+| Tool Class Name | Generated tool(s) | Purpose |
+|---|---|---|
+| `AITApprovalReadTools` | `<prefix>ListMyApprovals` | List the records waiting for the user's approval, with pagination (`page`, `pageSize`: 20 by default, 50 at most). Each row gives the record, the step sequence, the summary, the previous decision and comment, and whether a one-time password or a reason is needed. The answer also gives the decisions the user may take and the approval reasons for each entity type |
+| `AITApprovalDecisionTools` | `<prefix>DecideApproval` | Take one decision on **one** record: approve, reject, return, or escalate, with an optional `comment`, `approvalReason`, `escalateTo`, `returnToStep` and `otp`. `stepSequence` must come from `ListMyApprovals`; if the record has moved to another step the call is refused. Every check of the approval screen applies |
+| `AITNotificationReadTools` | `<prefix>ListMyNotifications` | List the user's notifications, newest first, with pagination. Unread ones only unless `unreadOnly=false`; long texts are shortened unless `fullText=true`, and links are removed because an approval link in a notification takes the decision without a login. **Listing does not mark anything as read** |
+| `AITNotificationMarkTools` | `<prefix>MarkNotificationsAsRead` | Mark notifications as read by their ids (comma-separated, 200 at most). The answer gives `marked`, `alreadyRead` or `notFound` for each id |
+
+To let an assistant report on approvals without deciding on them, press the button and then delete the `AITApprovalDecisionTools` line.
+
 ### Other system tools
 
 The remaining ready-made tools are single classes with no group of their own; add them by picking the class name from the **Tool Class Name** suggestion list:
@@ -315,7 +329,7 @@ Nama ships monthly, and both this documentation and the [release notes](/release
 :::
 
 ::: tip Building a read-only assistant
-Reading and writing are deliberately kept in separate classes so you can leave the writing ones out: `AITTermAndConfigReadTools` without `AITTermAndConfigWriteTools` lets the assistant explain how a document term is configured while having no way to change it, and the same holds for `AITReportReadTools` without `AITUpdateReportTools`, for `AITEntityMetadataTools` and `AITReadRecordTools` without `AITImportTools`, and for `AITRecycleBinReadTools` without `AITRecycleBinRestoreTools`. Each group button adds both halves, so on a read-only definition press the button and then delete the writing line.
+Reading and writing are deliberately kept in separate classes so you can leave the writing ones out: `AITTermAndConfigReadTools` without `AITTermAndConfigWriteTools` lets the assistant explain how a document term is configured while having no way to change it, and the same holds for `AITReportReadTools` without `AITUpdateReportTools`, for `AITEntityMetadataTools` and `AITReadRecordTools` without `AITImportTools`, for `AITRecycleBinReadTools` without `AITRecycleBinRestoreTools`, and for `AITApprovalReadTools` and `AITNotificationReadTools` without `AITApprovalDecisionTools` and `AITNotificationMarkTools`. Each group button adds both halves, so on a read-only definition press the button and then delete the writing line.
 :::
 
 ::: info Module-specific system tools
