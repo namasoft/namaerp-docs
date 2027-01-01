@@ -89,7 +89,7 @@ The path is relative to the page: `../_sdk/nama.js` from a page in the app's roo
 |---|---|
 | `nama.records`, `nama.lookups.itemPrice` and `itemPrices`, `nama.app.call`, `nama.app.request`, `nama.files.url`, `nama.files.upload`, `nama.gallery` | Work |
 | `nama.currentUser()`, `nama.loginDimensions()`, `nama.ui.toast`, `nama.ui.busy`, `nama.embedApp`, `nama.approvals.isCandidate` | Throw a `NamaError` at once: test `nama.hosted` before calling them |
-| `nama.editor`, `nama.lookups.optionLabels`, `nama.ui.confirm`, `pickRecord` and `pickDate`, `nama.print`, `nama.openRecord`, `nama.openMobileScreen`, `nama.refreshWidget`, the other `nama.approvals` calls | Reject with a `NamaError` |
+| `nama.editor`, `nama.lookups.optionLabels`, `nama.ui.confirm`, `pickRecord` and `pickDate`, `nama.print`, `nama.openRecord`, `nama.openMobileScreen`, `nama.refreshWidget`, `nama.dashboards.showWidget`, the other `nama.approvals` calls | Reject with a `NamaError` |
 | `nama.app.exitFullScreen()` | Does nothing |
 | `nama.lang`, `nama.dir` | From the page's `<html lang dir>`, else the browser's language |
 | `nama.theme` | `{dark, primaryColor: '', vars: {}}`: `dark` is the browser's colour scheme, and there are no colours |
@@ -118,7 +118,7 @@ try {
 
 | Member | Value |
 |---|---|
-| `nama.version` | `5`. Check `nama.version >= 5` before using `nama.openMobileScreen`, `>= 4` before `nama.dashboard`, `>= 3` before `nama.gallery` |
+| `nama.version` | `6`. Check `nama.version >= 6` before using `nama.dashboards`, `>= 5` before `nama.openMobileScreen`, `>= 4` before `nama.dashboard`, `>= 3` before `nama.gallery` |
 | `nama.hosted` | `true` inside Nama, `false` in a page opened directly |
 | `nama.lang` | The user's interface language: `ar`, `en`, or an extra language such as `fr` |
 | `nama.baseLang` | `ar` or `en`: which data name to show. `ar` → `name1`, `en` → `name2` |
@@ -705,6 +705,52 @@ Use `nama.embedApp` when the page shares its widget with other HTML. `nama.embed
 The widget's query is `select format(cast({date} as date), 'dd-MM-yyyy') d, isnull({user}, '') u`. The dashboard asks for its inputs when it opens, and the page loads with what the user entered.
 
 **An app as a tab or as the home page.** Make a dashboard that holds this one widget over all its rows and columns and tick **Hide Dashboard Toolbar**. Add it as a tab of a tabbed dashboard, or choose it as the user's or the security profile's home dashboard ([How users reach a dashboard](/platform/bi/bi-menu-licence-and-access#How-users-reach-a-dashboard)).
+
+### Dashboard widgets inside a Web App
+
+`nama.dashboards.showWidget(container, widgetCode, options?)` shows a dashboard widget inside an element of the app's page, without a frame. The widget looks and works as on a dashboard: a click filters, and its menus, exports and drill-downs open. It works in a page of a Web App that is open inside Nama.
+
+```html
+<div style="display:flex; gap:12px">
+  <div id="chart" style="flex:1; height:320px"></div>
+  <div id="list" style="flex:1; height:320px"></div>
+</div>
+<script type="module">
+  const chart = await nama.dashboards.showWidget(document.getElementById('chart'), 'SALES-BY-MONTH', {group: 'sales', filters: {PERIOD: 'ThisMonth'}});
+  await nama.dashboards.showWidget(document.getElementById('list'), 'SALES-LIST', {group: 'sales'});
+  chart.onFiltersChange(filters => document.title = filters.BRANCH?.name1 ?? 'All branches');
+</script>
+```
+
+- `widgetCode` is the code of the **DashBoard Widget** record.
+- `options.group`: the widgets of the page that have the same group name share their filters, as on one dashboard. Without a group, a widget keeps its own filters.
+- `options.filters`: the values to start with.
+- **Give the container a height.** The widget fills it.
+- Calling it again on the same container replaces the widget. Removing the container from the page removes the widget.
+
+It answers with an object:
+
+| Member | What it does |
+|---|---|
+| `filters` | The current values of the group's filters, by filter code, default values included. A filter that is not set is absent. The values are those of [the dashboard's filters](#The-dashboards-filters) |
+| `setFilters({CODE: value})` | Sets the filters you name, leaves the others, and loads the group's widgets again. `null` clears a filter; one that has a default value goes back to it |
+| `onFiltersChange(listener)` | Calls `listener(filters)` each time a value changes, by the user or by the page. Returns a function that ends it |
+| `refresh()` | Loads this widget's data again. Nothing else does: a widget in an app has no refresh period |
+| `remove()` | Takes the widget off the page |
+
+Write a value to `setFilters` in the form `filters` gives it. Two short forms are accepted too: a reference as `{code: 'B1'}`, and a date range as the name of a period (`'ThisMonth'`, `'PreviousMonth'`, `'Last30'`).
+
+`showWidget` rejects with a `NamaError` when:
+
+- no widget has that code;
+- the user may not view the widget. The user's view rights apply as on a dashboard;
+- the widget's type is **Web App**. Use `nama.embedApp` to show an app.
+
+**Styles.** The page's CSS does not reach the widget, and Nama's CSS does not reach the page. The widget takes the user's theme, dark mode and language.
+
+**CSP.** An app with a **Content Security Policy** must allow `'unsafe-inline'` in `style-src` and `'self'` in `font-src`.
+
+**HTML widgets.** An **HTML** widget that has a script needs **HTMLOpenInIFrame** = `true` to work in an app. Without it the script runs but finds none of the widget's elements. An HTML widget without a script works either way.
 
 ## Web App: the record and its files
 

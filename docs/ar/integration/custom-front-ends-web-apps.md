@@ -89,7 +89,7 @@ menu: إدارة النظام ← لوحات ← تطبيق ويب
 |---|---|
 | `nama.records` و `nama.lookups.itemPrice` و `itemPrices` و `nama.app.call` و `nama.app.request` و `nama.files.url` و `nama.files.upload` و `nama.gallery` | تعمل |
 | `nama.currentUser()` و `nama.loginDimensions()` و `nama.ui.toast` و `nama.ui.busy` و `nama.embedApp` و `nama.approvals.isCandidate` | ترمي `NamaError` فورًا: افحص `nama.hosted` قبل استدعائها |
-| `nama.editor`، و `nama.lookups.optionLabels`، و `nama.ui.confirm` و `pickRecord` و `pickDate`، و `nama.print`، و `nama.openRecord`، و `nama.openMobileScreen`، و `nama.refreshWidget`، وبقية استدعاءات `nama.approvals` | تُرفض بخطأ `NamaError` |
+| `nama.editor`، و `nama.lookups.optionLabels`، و `nama.ui.confirm` و `pickRecord` و `pickDate`، و `nama.print`، و `nama.openRecord`، و `nama.openMobileScreen`، و `nama.refreshWidget`، و `nama.dashboards.showWidget`، وبقية استدعاءات `nama.approvals` | تُرفض بخطأ `NamaError` |
 | `nama.app.exitFullScreen()` | لا يفعل شيئًا |
 | `nama.lang` و `nama.dir` | من `<html lang dir>` في الصفحة، وإلا فمن لغة المتصفح |
 | `nama.theme` | `{dark, primaryColor: '', vars: {}}`: و `dark` هو نظام ألوان المتصفح، ولا ألوان فيه |
@@ -118,7 +118,7 @@ try {
 
 | العضو | القيمة |
 |---|---|
-| `nama.version` | `5`. تحقّق من `nama.version >= 5` قبل استخدام `nama.openMobileScreen`، ومن `>= 4` قبل `nama.dashboard`، ومن `>= 3` قبل `nama.gallery` |
+| `nama.version` | `6`. تحقّق من `nama.version >= 6` قبل استخدام `nama.dashboards`، ومن `>= 5` قبل `nama.openMobileScreen`، ومن `>= 4` قبل `nama.dashboard`، ومن `>= 3` قبل `nama.gallery` |
 | `nama.hosted` | `true` داخل نما، و `false` في صفحة فُتحت مباشرة |
 | `nama.lang` | لغة واجهة المستخدم: `ar` أو `en` أو لغة إضافية مثل `fr` |
 | `nama.baseLang` | `ar` أو `en`: أيّ اسمَي البيانات يُعرض. `ar` ← `name1`، و `en` ← `name2` |
@@ -705,6 +705,52 @@ nama.dashboard?.onFiltersChange(load);
 واستعلام العنصر هو `select format(cast({date} as date), 'dd-MM-yyyy') d, isnull({user}, '') u`. واللوحة تسأل عن مدخلاتها عند فتحها، وتُحمَّل الصفحة بما أدخله المستخدم.
 
 **التطبيق تبويبًا أو صفحة رئيسية.** أنشئ لوحة فيها هذا العنصر وحده على كل صفوفها وأعمدتها وفعّل **إخفاء شريط أدوات اللوحة**. ثم أضفها تبويبًا في لوحة ذات تبويبات، أو اخترها لوحة الصفحة الرئيسية للمستخدم أو لملف صلاحياته ([كيف يصل المستخدم إلى اللوحة](/ar/platform/bi/bi-menu-licence-and-access#kyf-ySl-lmstkhdm-l-llwH)).
+
+### عناصر اللوحات داخل تطبيق ويب
+
+`nama.dashboards.showWidget(container, widgetCode, options?)` يعرض عنصر لوحة داخل عنصر من صفحة التطبيق، بلا إطار. ويبدو العنصر ويعمل كما على اللوحة: الضغط عليه يفلتر، وتفتح قوائمه وتصديره وتفاصيله. ويعمل في صفحة تطبيق ويب مفتوح داخل نما.
+
+```html
+<div style="display:flex; gap:12px">
+  <div id="chart" style="flex:1; height:320px"></div>
+  <div id="list" style="flex:1; height:320px"></div>
+</div>
+<script type="module">
+  const chart = await nama.dashboards.showWidget(document.getElementById('chart'), 'SALES-BY-MONTH', {group: 'sales', filters: {PERIOD: 'ThisMonth'}});
+  await nama.dashboards.showWidget(document.getElementById('list'), 'SALES-LIST', {group: 'sales'});
+  chart.onFiltersChange(filters => document.title = filters.BRANCH?.name1 ?? 'All branches');
+</script>
+```
+
+- `widgetCode` هو كود سجل **عنصر اللوحة**.
+- `options.group`: عناصر الصفحة التي لها اسم المجموعة نفسه تشترك في الفلاتر، كما على لوحة واحدة. وبدون مجموعة يحتفظ العنصر بفلاتره وحده.
+- `options.filters`: القيم التي يبدأ بها.
+- **أعطِ الحاوية ارتفاعًا.** فالعنصر يملؤها.
+- استدعاؤه مرة أخرى على الحاوية نفسها يستبدل العنصر. وإزالة الحاوية من الصفحة تزيل العنصر.
+
+ويعيد كائنًا:
+
+| العضو | ما يفعله |
+|---|---|
+| `filters` | القيم الحالية لفلاتر المجموعة بكود الفلتر، ومعها القيم الافتراضية. والفلتر الذي لا قيمة له لا يظهر. والقيم هي نفسها في [فلاتر اللوحة](#fltr-llwH) |
+| `setFilters({CODE: value})` | يضبط الفلاتر التي تذكرها، ويترك غيرها، ويحمّل عناصر المجموعة من جديد. و `null` يمسح الفلتر، فإن كانت له قيمة افتراضية عاد إليها |
+| `onFiltersChange(listener)` | يستدعي `listener(filters)` كلما تغيرت قيمة، من المستخدم أو من الصفحة. ويعيد دالة توقفه |
+| `refresh()` | يحمّل بيانات هذا العنصر من جديد. ولا يحدث ذلك من نفسه: ليس للعنصر داخل التطبيق فترة تحديث |
+| `remove()` | يزيل العنصر من الصفحة |
+
+اكتب القيمة في `setFilters` بالصورة التي تعطيها `filters`. ويمكنك أيضًا كتابة صورتين مختصرتين: المرجع `{code: 'B1'}`، والفترة باسمها (`'ThisMonth'` أو `'PreviousMonth'` أو `'Last30'`).
+
+ويُرفض `showWidget` بخطأ `NamaError` في هذه الحالات:
+
+- لا يوجد عنصر بهذا الكود؛
+- لا يحق للمستخدم عرض العنصر. وتسري صلاحيات العرض كما على اللوحة؛
+- نوع العنصر **تطبيق ويب**. استعمل `nama.embedApp` لعرض تطبيق.
+
+**التنسيق.** لا يصل CSS الصفحة إلى العنصر، ولا يصل CSS نما إلى الصفحة. ويأخذ العنصر مظهر المستخدم والوضع الداكن واللغة.
+
+**CSP.** التطبيق الذي له **Content Security Policy** يجب أن يسمح بـ `'unsafe-inline'` في `style-src` وبـ `'self'` في `font-src`.
+
+**عناصر HTML.** عنصر **HTML** الذي فيه سكربت يحتاج **HTMLOpenInIFrame** = `true` ليعمل داخل تطبيق. وبدونه يعمل السكربت لكنه لا يجد أي جزء من العنصر. أما عنصر HTML بلا سكربت فيعمل في الحالتين.
 
 ## تطبيق الويب: السجل وملفاته
 
