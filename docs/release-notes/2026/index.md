@@ -12,5 +12,6 @@
   - [Nama ERP Release Notes - September 2026](/release-notes/2026/nama-erp-202609-release-notes.md)
   - [Nama ERP Release Notes - October 2026](/release-notes/2026/nama-erp-202610-release-notes.md)
   - [Nama ERP Release Notes - November 2026](/release-notes/2026/nama-erp-202611-release-notes.md)
+  - [Nama ERP Release Notes - December 2026](/release-notes/2026/nama-erp-202612-release-notes.md)
 
 </div>
