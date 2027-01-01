@@ -48,11 +48,12 @@ The main menu slides in from the side of the screen when you press the **Menu** 
 
 ![POS slide menu](../../ar/modules/pos/images/getting-started/pos-slide-menu-en.png)
 
+The [new POS screen](/modules/pos/pos-new-screen) opens from its own button in the title bar, not from this menu.
+
 An entry whose permission the user lacks is hidden, unless the POS settings say not to hide such fields. The groups and what their entries do:
 
 | Group | Entry | Arabic caption | What pressing it does |
 |---|---|---|---|
-| *(first level, above the groups)* | **New POS Screen** | «شاشة نقطة البيع الجديدة» | Opens the [new POS screen](/modules/pos/pos-new-screen) and hands it the invoice in progress. Shown once the new screen has been downloaded to this machine, and only to users with **Can Open New POS Screen**. |
 | **Documents** «مستندات» | **Sales Screen** | «شاشة المبيعات» | Opens a new sales invoice. |
 | | **Sales Return** / **Sales Replacement** | «مردودات مبيعات» / «استبدال مبيعات» | Opens a new return or exchange — see [Returns & replacements](./pos-returns-and-replacements.md). |
 | | **Stock Transfer Request**, **Stock Receipt**, **Stock Taking Details**, **Shortfalls Documents**, **Scrap Documents** | «طلب تحويل مخزني»، «توريد مخزني»، «لجنة جرد مخزني»، «مستندات النواقص»، «مستندات الهوالك» | Opens that stock document — see [Inventory operations](./pos-inventory-operations.md). |

@@ -1,5 +1,5 @@
 ---
-description: "The new POS screen of Nama POS: how a register opens it (sign-in, slide menu, desktop app or web browser), the register fields and permission that control it, the Retail and Restaurant layouts, which POS settings it reads, its display settings, and its messages."
+description: "The new POS screen of Nama POS: how a register opens it (sign-in, title bar button, desktop app or web browser), the register fields that control it, the option that hides it, the Retail and Restaurant layouts, which POS settings it reads, its display settings, and its messages."
 ---
 
 # The New POS Screen
@@ -8,13 +8,13 @@ The **new POS screen** («الشاشة الجديدة») is a second sales scree
 
 ## Opening it
 
-The new screen is offered on a register only when it is installed on that machine (see [Installing it on the register](#Installing-it-on-the-register)).
+The new screen is offered by default on every register where it is installed (see [Installing it on the register](#Installing-it-on-the-register)), to every cashier; no permission is needed. To hide it, tick **Hide New POS Screen** («إخفاء شاشة نقاط البيع الجديدة», `value.hideNewPOSScreen`) in [POS Settings](/modules/pos/erp-setup/pos-settings-screen): both buttons below disappear and every register starts with the classic screen.
 
 | Where | Arabic caption | What happens |
 |---|---|---|
 | **Screen At Sign-In** on the register (table below) | الشاشة عند تسجيل الدخول | **Login** (or Enter) on the sign-in screen opens the screen this field names. |
 | **New Screen** / **Classic Screen** button on the sign-in screen | «الشاشة الجديدة» / «الشاشة الكلاسيكية» | Beside **Login**. Signs in and opens the screen the register does *not* start with, for this sign-in only. |
-| **New POS Screen**, first entry of the classic slide menu | «شاشة نقطة البيع الجديدة» | Opens the new screen. Shown only to a user whose [POS Security Profile](/modules/pos/erp-setup/pos-security-profiles) grants **Can Open New POS Screen**. |
+| **New POS Screen** button in the classic screen's title bar | «شاشة نقطة البيع الجديدة» | Opens the new screen. |
 | **Classic screen** in the new screen's title bar | «الشاشة الكلاسيكية» | Closes the new screen and shows the classic one again. |
 
 - The new screen opens signed in as the classic screen's cashier. An unfinished sales invoice moves to the other screen in both directions.
@@ -39,7 +39,7 @@ The new screen comes with every POS upgrade. Its runtime (a separate download) i
 
 - A register whose POS settings use **Use Domain Server For Release** ([The POS Settings Screen](/modules/pos/erp-setup/pos-settings-screen)) tries your Nama server first, then `https://namasoft.com/bin/new-pos-runtime/`.
 - Any other register downloads it from `https://namasoft.com/bin/new-pos-runtime/`.
-- Until the runtime has been downloaded, the sign-in button and the menu entry do not show and **Screen At Sign-In** = New Screen opens the classic screen. A register with **New Screen Opens In** = Web Browser does not need the runtime.
+- Until the runtime has been downloaded, the sign-in and title bar buttons do not show and **Screen At Sign-In** = New Screen opens the classic screen. A register with **New Screen Opens In** = Web Browser does not need the runtime.
 
 ## The Retail and Restaurant layouts
 
@@ -54,8 +54,8 @@ The new screen comes with every POS upgrade. Its runtime (a separate download) i
 
 Nothing is set in the new screen itself apart from its display settings. It reads the same records as the classic screen ([Screen, Keyboard & Device Settings](/modules/pos/erp-setup/pos-screen-and-device-settings)):
 
-- **Pos UI Settings**: the line switches (size and colour, revision, lot, serial, second serial, box, production and expiry dates, locator), **Add Warehouse And Locator**, **Add Currency Rate Field**, **Add Address In Sales**, the **Sales Line Buttons**, the **Customer Fields** of the customer dialog, **POS Favourite Procedures** and **Shortcut Image Buttons To Text Buttons**. **Salesman**, **Invoice Classification**, **Customer Address**, **Driver** and **Address Region** show when they are in the **Main Page Fields** or **Other Page Fields** of **Invoice Settings** (Driver and Address Region also with the delivery item).
-- The page layouts, search-dialog columns and fonts of Pos UI Settings are not used: the new screen's layout is fixed.
+- **Pos UI Settings**: the line switches (size and colour, revision, lot, serial, second serial, box, production and expiry dates, locator), **Add Warehouse And Locator**, **Add Currency Rate Field**, **Add Address In Sales**, the **Sales Line Buttons**, the **Customer Fields** of the customer dialog, **POS Favourite Procedures** and **Shortcut Image Buttons To Text Buttons**. **Salesman**, **Invoice Classification**, **Customer Address**, **Driver** and **Address Region** show when they are in the **Main Page Fields** or **Other Page Fields** of **Invoice Settings** (Driver and Address Region also with the delivery item), and so do **Description 1** and **Remarks**. The discount columns (1 to 8) shown are those among the **Sales Grid Fields**; when that grid is empty, discount 1 and those ticked in the add-discount options.
+- Nothing else of the page layouts is used, nor the search-dialog columns and fonts of Pos UI Settings: the new screen's layout is fixed.
 - **Nama POS Shortcuts**: the register's keys replace the default keys, including lines with a **POS Screen Field ID**, which move to that field or press it. Keys do nothing for a user whose profile has **Deactivate Shortcuts**.
 - **POS Security Profile** and the POS Settings grid **Request Authorization From Another User When User Does Not Have Capability**: a command the user lacks is hidden, or shows with a lock and asks a supervisor ([POS Security Profiles](/modules/pos/erp-setup/pos-security-profiles)).
 - The register's **Favourite Documents** (the **Documents** tab) and favourite items.

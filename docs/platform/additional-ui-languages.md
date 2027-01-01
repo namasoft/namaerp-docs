@@ -70,8 +70,10 @@ A label in an added language comes from, in order:
 ## What stays in Arabic and English
 
 - Printed reports take record names from the Arabic and English names.
-- The mobile app, the POS, the customer portal, email templates and e-invoices use Arabic and English
-  only.
+- The POS, the customer portal, email templates and e-invoices use Arabic and English only.
+- The Nama Mobile app has all six languages, chosen in the app's own settings and not from the Additional
+  Languages grid. Record names and server messages stay in Arabic and English there; see
+  [Nama Mobile App — Settings](/modules/mobile/mobile-application-guide).
 - The on-screen translation editor (**Alt + Ctrl + T**) and **Export Translations** fill the Arabic and
   English columns only; enter Language 3 to Language 8 on the Translation Overrider lines by hand.
 

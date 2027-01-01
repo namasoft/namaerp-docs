@@ -172,7 +172,7 @@ The tables group the permissions by what they control. The **Arabic** column is 
 | Can Use Calculator | إمكانية استعمال الآلة الحاسبة | The on-screen calculator. |
 | Can Use Keyboard | إمكانية استعمال لوحة المفاتيح | The on-screen keyboard. |
 | Can Enroll Fingerprints *(grid only)* | إمكانية تسجيل بصمة إصبع الموظفين | Enrolling users' fingerprints (see [Fingerprint Login](../pos-fingerprint-login.md)). |
-| Can Open New POS Screen *(grid only)* | إمكانية فتح شاشة نقاط البيع الجديدة | The **New POS Screen** entry of the classic slide menu (see [The New POS Screen](/modules/pos/pos-new-screen)). |
+| Can Open New POS Screen *(grid only)* | إمكانية فتح شاشة نقاط البيع الجديدة | No effect: every cashier can open the new screen. To hide it, use **Hide New POS Screen** (see [The New POS Screen](/modules/pos/pos-new-screen)). |
 | Prevent View Notifications *(restriction)* | عدم إمكانية الاطلاع على التنبيهات | Hides notifications. |
 | Deactivate Shortcuts *(restriction)* | تعطيل الاختصارات | Keyboard shortcuts do nothing for this user. |
 | Prevent Reorder Columns *(restriction, Advanced group)* | منع تغيير ترتيب أعمدة الجداول | The user cannot drag grid columns into a new order. |
