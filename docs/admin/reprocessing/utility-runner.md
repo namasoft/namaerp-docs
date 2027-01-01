@@ -40,7 +40,7 @@ The sections are:
 
 | Section | Utilities in it | Documented on |
 |---|---|---|
-| 1- Indexing and Size saving | Reference column narrowing, origin index repair, duplicate index finder, index advisor, dropping the old code prefix index; on a server in debug mode also the Beta [Master Files Only Database](/admin/data-purge/master-files-only-database) | [Database Size and Index Utilities](/admin/reprocessing/database-size-and-index-utilities.md) |
+| 1- Indexing and Size saving | Reference column narrowing, origin index repair, duplicate index finder, index advisor, dropping the old code prefix index, and [Master Files Only Database](/admin/data-purge/master-files-only-database) | [Database Size and Index Utilities](/admin/reprocessing/database-size-and-index-utilities.md) |
 | 2- Dynamic Schema | The tools that find and remove columns the application no longer uses | Beta — listed only on servers running in debug mode |
 | 3- Inventory and Costing | Fixing invalid current net quantity and cost, fast average-cost reprocessing from a date, fast reprocessing of stock transfers whose costs disagree, stock ages rebuild, stock ages rebuild of chosen dimensions, the stock ages errors finder | [Reprocessing Quantity, Cost, and Stock Ages](/admin/reprocessing/reprocess-qty-and-cost.md) and [Cost and Quantity Problems](/admin/reprocessing/cost-and-qty-problems.md) |
 | 4- Rebuild and Recalculate | Rent contract system entries, contracting cost executions and project extract costs | [Rebuilding Module System Entries](/admin/reprocessing/module-entries-rebuild-utilities.md) |

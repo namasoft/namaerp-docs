@@ -83,7 +83,7 @@ Once a purge has started, the purged range is protected for good, also after the
 
 - It is **not a repair tool.** Old inconsistencies (a cost transaction whose stock effect was deleted, a stock shortage never received, debt lines that never matched the ledger) are either carried forward as they are or make the [pre-flight check](/admin/data-purge/purge-preflight-and-dry-run) refuse the run. They are never silently corrected.
 - It is **not a way to remove one company's data.** It always covers every company.
-- It is **not a way to start over with master files only.** A purge carries every balance forward. Deleting all documents and their balances from a copy of a database is a separate utility, still Beta: [Master Files Only Database](/admin/data-purge/master-files-only-database).
+- It is **not a way to start over with master files only.** A purge carries every balance forward. Deleting all documents and their balances from a copy of a database is a separate utility: [Master Files Only Database](/admin/data-purge/master-files-only-database).
 - It does **not shrink the database files.** The space it frees is reused by new data; see [Database space](/admin/data-purge/after-a-data-purge#Database-space).
 - It does **not work with replication.** Replication must be switched off for the purge; afterwards, sites get a copy of the purged database.
 - It does **not delete master files**, and it never touches anything dated after the cut-off: the years that are still open go on exactly as before.

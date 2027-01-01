@@ -74,7 +74,7 @@ No. A purge can only move forward. A configuration whose cut-off is not later th
 
 ### The customer wants to start over and keep only the master files. Is that a purge?
 
-No. A purge always carries the balances forward, so the ledger, the stock and the open amounts are still there afterwards. Emptying a copy of a database of every document and every balance is done by a separate utility, still Beta and run through Namasoft support: [Master Files Only Database](/admin/data-purge/master-files-only-database).
+No. A purge always carries the balances forward, so the ledger, the stock and the open amounts are still there afterwards. Emptying a copy of a database of every document and every balance is done by a separate utility, run through Namasoft support: [Master Files Only Database](/admin/data-purge/master-files-only-database).
 
 ### Who can run it?
 

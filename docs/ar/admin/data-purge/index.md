@@ -37,5 +37,5 @@ description: "الصفحة الرئيسية لحذف البيانات القدي
 ## ليس حذفاً للبيانات القديمة: البدء من جديد
 
 <LandingGrid>
-  <LandingCard icon="🧹" title="قاعدة بيانات بالملفات الرئيسية فقط (تجريبية)" link="/ar/admin/data-purge/master-files-only-database.md" details="الأداة التي تحذف كل مستندات نسخة من قاعدة البيانات وكل أرصدتها وتُبقي الملفات الرئيسية والإعدادات." />
+  <LandingCard icon="🧹" title="قاعدة بيانات بالملفات الرئيسية فقط" link="/ar/admin/data-purge/master-files-only-database.md" details="الأداة التي تحذف كل مستندات نسخة من قاعدة البيانات وكل أرصدتها وتُبقي الملفات الرئيسية والإعدادات." />
 </LandingGrid>
