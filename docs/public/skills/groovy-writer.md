@@ -136,6 +136,7 @@ Every entity action script, and every Web App endpoint, gets **`nama`**, the sta
 | Change the flow's own record | `nama.set(object, 'field', value)` on an action before the save; never `nama.edit` / `nama.save` on it (refused) |
 | Refuse | `nama.fail('message')`, or return `Result.createFailureResult(...)` for several messages |
 | Price of an item | `nama.price(item: code, customer: code, quantity: 3).unitPrice` |
+| Values in a photo, with the AI model | `nama.readImage(body.photo, [km: [type: 'number', description: 'Odometer, total km']]).km` gives `value` (`null` when unclear) and `confidence` (0 to 1). Call it before `nama.edit`, and let the user confirm the value |
 | A query | `nama.sql.rows('select ... where x = {name}', [name: value])` (single quotes, `{name}` parameters) |
 | Email / notification | `nama.email(to: ..., subject: ..., body: ..., about: object)`, `nama.notify(to: employeeCode, title: ..., about: object)` |
 

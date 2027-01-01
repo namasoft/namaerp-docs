@@ -244,6 +244,36 @@ files = nama.changeGallery(customer, [
 - `order` names only the files to move: the ones it leaves out keep their order after them, and added files go last.
 - Like the rest of `nama`, it is not bound by the user's rights on the Gallery. A Web App page that changes a Gallery through the user's own rights calls [`nama.gallery`](/integration/custom-front-ends-web-apps#namagallery) in the page instead.
 
+## Reading an image
+
+`nama.readImage(image, values)` reads values from a photo, such as an odometer or a fuel pump, with the AI model of the system. It needs the AI module, and a model that accepts images: the one ticked **Use for Image Reading** in the [AI Module settings](/modules/ai/ai-configuration), or the first one of the grid when none is ticked.
+
+```groovy
+import com.namasoft.modules.basic.util.webapp.*
+
+class ReadMeter implements WebAppEndpoint {
+    Object handle(WebAppRequest req) {
+        def read = nama.readImage(req.json().photo, [               // what nama.files.upload returned in the page
+                odometer: [type: 'number', description: 'Total distance on the odometer in km, not the trip meter'],
+                plate   : 'The plate number of the car'])
+        return read     // {"odometer": {"value": 84213, "confidence": 0.96}, "plate": {"value": null, "confidence": 0}}
+    }
+}
+```
+
+- `image` is an attachment field of a record, a file made with `nama.file`, or what `nama.files.upload` returned in the page. JPG, PNG and WebP are read; large photos are made smaller and turned upright first.
+- `values` is a map from names of your choice to what each one is: a description, or a map with `description` and `type`. The types are `text` (the default), `number` and `date`. A precise description gives a better reading.
+- Each name comes back with its `value` and its `confidence`, from 0 to 1. What is unclear, missing, or not of the wanted type has the value `null` and the confidence 0.
+
+::: warning Let the user confirm the value
+The confidence is the model's own estimate, not a measured one. Show the value in the page for the user to confirm or correct, and check it in the code as well: an odometer, for example, is never below its last reading.
+:::
+
+- The call waits for the model, for up to 45 seconds, and keeps the database transaction open. Give it an endpoint of its own, or call it before `nama.edit` and `nama.save`.
+- When there is no model, or the model refuses or is too slow, the call fails with a message. To let the user type the value instead, catch it: `try { ... } catch (Exception e) { return [failed: e.message] }`.
+- An upload that was only read is not kept. To keep the photo, set it in an attachment field when the record is saved.
+- The photo is sent to the provider of the model, and every call is charged by that provider.
+
 ## Prices
 
 `nama.price` gives the sales price of an item with the discounts and taxes of the price lists and offers.
@@ -375,6 +405,10 @@ A misspelled option or parameter (`nama.list('Customer', [orderby: 'code'])`) is
 | *Save the record first, its gallery is saved with it* — «احفظ السجل أولاً، وسيتم حفظ معرض الملفات معه» | `nama.changeGallery` on a record that was never saved | Save it with `nama.save` first |
 | *A file of nama.changeGallery is made with nama.file, or taken from an attachment field, not {0}* — «ملف nama.changeGallery يُنشأ بـ nama.file أو يؤخذ من حقل مرفق، وليس {0}» | `add` or `replace` holds something else, such as a text | Make the file with `nama.file` |
 | *The order of nama.changeGallery names {0}, which is not a file of this gallery or is being deleted* — «ترتيب nama.changeGallery يذكر {0}، وهو ليس ملفًا في معرض الملفات هذا أو سيُحذف» | `order` names a file of another record, or one that `delete` removes | Take the files from `nama.gallery` of the same record |
+| *No AI model is defined. Add one to the Models Definition of the AI module settings* — «لا يوجد نموذج ذكاء اصطناعي معرّف. أضف نموذجًا إلى تعريفات النماذج في إعدادات الذكاء الاصطناعي» | `nama.readImage` when no line of the grid has a provider, a model name and a key | Define a model that accepts images |
+| *The AI model could not read the image: {0}* — «لم يتمكن نموذج الذكاء الاصطناعي من قراءة الصورة: {0}» | The provider refused the call: a wrong key, no credit, or a model that does not accept images | Read the reason at the end of the message; tick another model **Use for Image Reading** if it is the model |
+| *The AI model did not answer within {0} seconds* — «لم يرد نموذج الذكاء الاصطناعي خلال {0} ثانية» | The model is slow, or the server can not reach the provider | Try again, or use a faster model |
+| *The file {0} is not an image that can be read. Use a JPG, PNG or WebP image* — «الملف {0} ليس صورة يمكن قراءتها. استخدم صورة JPG أو PNG أو WebP» | Another kind of file, such as a PDF or an iPhone HEIC photo | Send one of the three kinds |
 | *nama.formFile prints with the rights of the logged-in user, and this code runs without a user* — «يطبع nama.formFile بصلاحيات المستخدم الحالي، وهذا الكود يعمل بدون مستخدم» | The code runs with no logged-in user, as in some scheduled tasks | Call it where a user is logged in |
 | *nama.formFile can not make a file of the format {0}. It makes: {1}* — «لا يمكن أن ينشئ nama.formFile ملفًا بالصيغة {0}. الصيغ المتاحة: {1}» | Another value in `format` | Use one of the formats listed |
 | *Record {0} has changes that are not saved, and a form prints the saved data. Call nama.save before nama.formFile* — «السجل {0} به تعديلات غير محفوظة، والنموذج يطبع البيانات المحفوظة. استدع nama.save قبل nama.formFile» | `nama.formFile` between `nama.edit` and `nama.save` | Save the record first |

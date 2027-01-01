@@ -21,6 +21,7 @@ The heart of the setup is the **Models Definition** grid: each line is a languag
 | **Model URL** | The endpoint address. For chat messages only two providers read it: DeepSeek, which falls back to `https://api.deepseek.com/v1` when it is empty, and the OpenAI-compatible provider, which falls back to `http://localhost:11434/v1` (a local Ollama); every other provider ignores it. When a [file is attached to the chat](/modules/ai/ai-assistant#Attaching-a-File), **OPEN AI**, **Anthropic** and **GEMINI** also use it, in place of the provider's own address, when it is filled |
 | **API Key** | The authentication key at the provider (stored encrypted) |
 | **Top P** | An optional parameter controlling answer diversity. Only the Gemini and OpenAI providers use it; the others ignore it |
+| **Use for Image Reading** | Tick the model that reads photos for Web Apps and Groovy scripts through [`nama.readImage`](/integration/nama-server-api-for-groovy). The model must accept images. Only one model can be ticked; when none is, the first model of the grid is used |
 
 ::: tip More than one model at once
 Define several models to let the user pick the most suitable one for each task from the model list at the top of the assistant window — an economical, fast model for everyday questions and a stronger one for complex analysis.
