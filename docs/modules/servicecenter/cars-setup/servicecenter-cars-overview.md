@@ -137,7 +137,7 @@ where to click. In Arabic it is **سيارات**. Underneath it are seven folder
 | Folder | Arabic | What lives there |
 |---|---|---|
 | Car Files | ملفات السيارات | The car record, Car Status Configurations, the five sales price classifiers, Customer, External Agency, Insurance Company |
-| [Car Purchases](/modules/servicecenter/car-purchasing/car-purchase-invoice.md) | مشتريات السيارات | Purchase order, purchase invoice, proforma purchase invoice, purchase return, Sub Item Assembly Document |
+| [Car Purchases](/modules/servicecenter/car-purchasing/car-purchase-invoice.md) | مشتريات السيارات | Purchase request, purchase quotation request, purchase quotation, purchase order, purchase invoice, proforma purchase invoice, purchase return, Sub Item Assembly Document |
 | [Car Inventory](/modules/servicecenter/car-purchasing/car-receipt.md) | مخازن السيارات | Car receipt and its cancel, car final delivery and its cancel |
 | [Car Sales](/modules/servicecenter/car-sales/car-sales-cycle.md) | مبيعات السيارات | Sales order, sales invoice, traffic letter requests and traffic letters with their cancels, sales return, allocation, quotation request, quotation, sales approval, proforma sales invoice |
 | Car Sales Cancellation | إلغاء مبيعات سيارات | Car Sales Order Cancel and Car Allocation Cancel |

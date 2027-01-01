@@ -126,7 +126,7 @@ entities: [SubItem, SubItemStatusConfigurations, ExternalAgency]
 | المجلد | بالإنجليزية | ما فيه |
 |---|---|---|
 | ملفات السيارات | Car Files | ملف السيارة، وإعدادات حالة السيارة، ومصنّفات أسعار البيع الخمسة، والعميل، والمعرض الخارجي، وشركة التأمين |
-| [مشتريات السيارات](/ar/modules/servicecenter/car-purchasing/car-purchase-invoice.md) | Car Purchases | أمر الشراء، وفاتورة الشراء، والفاتورة المبدئية، ومردود المشتريات، وسند تجميع صنف فرعي |
+| [مشتريات السيارات](/ar/modules/servicecenter/car-purchasing/car-purchase-invoice.md) | Car Purchases | طلب الشراء، وطلب عرض الأسعار، وعرض الأسعار، وأمر الشراء، وفاتورة الشراء، والفاتورة المبدئية، ومردود المشتريات، وسند تجميع صنف فرعي |
 | [مخازن السيارات](/ar/modules/servicecenter/car-purchasing/car-receipt.md) | Car Inventory | سند توريد السيارة وإلغاؤه، والتسليم النهائي للسيارة وإلغاؤه |
 | [مبيعات السيارات](/ar/modules/servicecenter/car-sales/car-sales-cycle.md) | Car Sales | أمر البيع، وفاتورة البيع، وطلبات خطاب المرور وخطابات المرور مع إلغاءاتها، والمردود، والتخصيص، وطلب عرض الأسعار، وعرض الأسعار، واعتماد البيع، وفاتورة المبيعات المبدئية |
 | إلغاء مبيعات سيارات | Car Sales Cancellation | إلغاء أمر بيع سيارة وإلغاء تخصيص سيارة |

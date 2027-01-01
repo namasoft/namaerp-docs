@@ -1,6 +1,6 @@
 ---
 description: "The Car Purchase Order and Car Proforma Purchase Invoice that open the car buying chain: their screens, payment schedules, where car records are created, actions and car status changes."
-entities: [SIPurchaseOrder, SIProformaPurchaseInvoice]
+entities: [SIPurchaseOrder, SIPurchaseRequest, SIPurchaseQuotationRequest, SIPurchaseQuotation, SIProformaPurchaseInvoice]
 ---
 # Ordering Cars
 
@@ -56,6 +56,28 @@ This is where the commercial terms of the order live:
   Document) this order and know what is still outstanding.
 - **[Car records](/modules/servicecenter/cars-setup/car-master-file.md)**, if the term says so — see
   below.
+
+## Before the order: request, quotation request, quotation
+
+Three documents can come before the order, all in `سيارات > مشتريات السيارات` (cars > Car Purchases):
+
+| Document | On screen | Use it for | *From Document* accepts |
+|---|---|---|---|
+| Car Purchase Request (`SIPurchaseRequest`) | طلب شراء سيارة | the internal need: which cars, how many | not restricted |
+| Car Purchase Quotation Request (`SIPurchaseQuotationRequest`) | طلب عرض أسعار مشتريات سيارة | asking a supplier for a price | Car Purchase Request |
+| Car Purchase Quotation (`SIPurchaseQuotation`) | عرض أسعار مشتريات سيارة | the supplier's offer | Car Purchase Quotation Request, Car Purchase Request |
+
+All three are optional. Each has the same screen, grids, actions and document term options as the Car
+Purchase Order, and does the same on commit: everything this page says about the order applies to them.
+
+- **The car creation option** (*Create Sub Item From Line Information*) is on their terms too. Leave it
+  off there: see *Where car records are born* below.
+- **Accounting**: a request or quotation should normally post nothing. On each of their terms, clear
+  *Account Source type* (`termConfig.config.debit.accountSource.type` and
+  `termConfig.config.credit.accountSource.type`). A new term starts with *Specific* there, and refuses to
+  save until you clear it or choose an account.
+- Creating an order from a request does not close the request. To limit ordering to the requested
+  quantity, use the quantity tracking options on the request's term.
 
 ## The Car Proforma Purchase Invoice
 

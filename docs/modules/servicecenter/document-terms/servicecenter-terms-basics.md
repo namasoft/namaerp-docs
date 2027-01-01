@@ -73,7 +73,7 @@ other, which is worth knowing before you tune anything.
 | Car receipt documents | Car Receipt, Car Receipt Cancel |
 | Car Sales Invoice | Car Sales Invoice |
 | Car Sales Return | Car Sales Return |
-| Car Purchase Order | Car Purchase Order |
+| Car Purchase Order | Car Purchase Order, Car Purchase Request, Car Purchase Quotation Request, Car Purchase Quotation |
 | Car Pro-forma Purchase Invoice | Car Pro-forma Purchase Invoice |
 | Car Purchase Invoice | Car Purchase Invoice |
 | Car Purchase Return | Car Purchase Return |
