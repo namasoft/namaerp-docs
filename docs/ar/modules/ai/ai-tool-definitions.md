@@ -303,7 +303,7 @@ menu: الذكاء الاصطناعي ← الملفات ← تعريف أداة
 |---|---|---|
 | `AITApprovalReadTools` | `<prefix>ListMyApprovals` | عرض السجلات التي تنتظر موافقة المستخدم صفحة بصفحة (`page` و`pageSize`: 20 افتراضيًا و50 كحد أقصى). يعطي كل صف السجل ورقم الخطوة والملخص والقرار السابق وتعليقه، وهل يلزم رمز تحقق (OTP) أو سبب. وتعطي الإجابة أيضًا القرارات المسموحة للمستخدم وأسباب الموافقة لكل نوع كيان |
 | `AITApprovalDecisionTools` | `<prefix>DecideApproval` | اتخاذ قرار واحد في سجل **واحد**: موافقة أو رفض أو إرجاع أو تصعيد، مع مدخلات اختيارية: `comment` و`approvalReason` و`escalateTo` و`returnToStep` و`otp`. خذ `stepSequence` من `ListMyApprovals`؛ وإن انتقل السجل إلى خطوة أخرى رُفض النداء. وتسري كل تحققات شاشة الموافقة |
-| `AITNotificationReadTools` | `<prefix>ListMyNotifications` | عرض تنبيهات المستخدم صفحة بصفحة، الأحدث أولًا. تعرض غير المقروء فقط ما لم تمرر `unreadOnly=false`، وتختصر النص الطويل ما لم تمرر `fullText=true`، وتحذف الروابط لأن رابط الموافقة داخل التنبيه ينفّذ القرار بدون تسجيل دخول. **العرض لا يعلّم أي تنبيه كمقروء** |
+| `AITNotificationReadTools` | `<prefix>ListMyNotifications` | عرض تنبيهات المستخدم صفحة بصفحة، الأحدث أولًا. تعرض غير المقروء فقط ما لم تمرر `unreadOnly=false`. ويعود عنوان التنبيه ونصه كما هما محفوظان، بما فيهما من روابط. **العرض لا يعلّم أي تنبيه كمقروء** |
 | `AITNotificationMarkTools` | `<prefix>MarkNotificationsAsRead` | تعليم التنبيهات كمقروءة بمعرّفاتها (تفصل بينها فاصلة، و200 كحد أقصى). تعطي الإجابة لكل معرّف `marked` أو `alreadyRead` أو `notFound` |
 
 إن أردت مساعدًا يعرض الموافقات ولا يقرر فيها، فاضغط الزر ثم احذف سطر `AITApprovalDecisionTools`.
